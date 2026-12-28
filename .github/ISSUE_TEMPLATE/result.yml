@@ -1,0 +1,27 @@
+name: New result
+description: You tested something, and it worked or it didn't
+labels: [result]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: What did you run?
+      placeholder: python bench/run.py --out scratch/mine -- python my_shortener.py
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Your summary.json
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and version, if you used one
+  - type: textarea
+    id: misses
+    attributes:
+      label: What got lost?
+      description: The misses are the interesting part.

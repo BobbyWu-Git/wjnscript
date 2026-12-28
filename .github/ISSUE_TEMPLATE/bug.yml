@@ -1,0 +1,22 @@
+name: Bug
+description: An error, or a view that hides something it should keep
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: A short invented log that shows it
+      description: Please rebuild it with made-up data. No real logs.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Output of wjnscript --version, and your system
+    validations:
+      required: true

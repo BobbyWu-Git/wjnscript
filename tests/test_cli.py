@@ -1,0 +1,67 @@
+"""The command, and proof that it is the program the results describe."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+
+import wjnscript
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src/wjnscript"
+
+
+def run(*args):
+    return subprocess.run([sys.executable, "-m", "wjnscript", *args], capture_output=True, cwd=ROOT)
+
+
+class Command(unittest.TestCase):
+    def test_help_lists_every_command(self):
+        for args in ([], ["-h"], ["--help"]):
+            result = run(*args)
+            self.assertEqual(result.returncode, 0)
+            for name in "demo audit focus ledger fold view find fetch unfold encode".split():
+                self.assertIn(name, result.stdout.decode())
+
+    def test_version_is_the_same_everywhere(self):
+        self.assertIn(wjnscript.__version__, run("--version").stdout.decode())
+        project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn(f'version = "{wjnscript.__version__}"', project)
+        self.assertIn(f"## {wjnscript.__version__}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+
+    def test_mistakes_fail_politely(self):
+        for args in (["nope"], ["audit", "no-such-file.txt"], ["view", "--notes"]):
+            result = run(*args)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b"error:", result.stderr)
+            self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_demo_uses_the_published_example(self):
+        example = (ROOT / "examples/release.log.txt").read_bytes()
+        self.assertEqual((SRC / "example.log.txt").read_bytes(), example)
+        view = run("demo").stdout.decode()
+        self.assertIn("refund is 19.99, expected 20.00", view)
+        self.assertIn("238 omitted", view)
+
+    def test_known_miss_is_still_described_truthfully(self):
+        # The README shows this miss. When a new version fixes it, change the page.
+        view = run("audit", "examples/missed-value.log.txt").stdout.decode()
+        self.assertNotIn("latency 262 ms", view)
+        self.assertIn("001..262", view)
+
+
+class SameProgram(unittest.TestCase):
+    """The package may differ from the measured files only in imports and the command line."""
+
+    def body(self, path):
+        text = path.read_text(encoding="utf-8")
+        text = re.split(r"\ndef (?:cli|main)\(", text)[0]
+        return [line.rstrip() for line in text.splitlines()
+                if line.strip() and not re.match(r"(from|import) ", line)]
+
+    def test_against_lab(self):
+        names = {name: f"wjn{name}.py" for name in ("audit", "ledger", "focus", "fold", "notes")}
+        names.update(codec="wjnscript.py", logic="logic.py", channel="channel.py", delta="delta.py")
+        for ours, frozen in names.items():
+            with self.subTest(ours):
+                self.assertEqual(self.body(SRC / f"{ours}.py"), self.body(ROOT / "lab" / frozen))

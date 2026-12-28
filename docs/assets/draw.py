@@ -1,0 +1,502 @@
+"""Draw every picture on the front page from the example log and the result records.
+
+    python docs/assets/draw.py            write the pictures and the README blocks
+    python docs/assets/draw.py --check    fail if a picture is out of date
+
+Standard library only. Token counts for the example are stored in counts.json.
+If the example or the program changes, run it once with tiktoken installed.
+"""
+import hashlib
+from html import escape
+import json
+from pathlib import Path
+import re
+import sys
+import textwrap
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = ROOT / "docs/assets"
+sys.path.insert(0, str(ROOT / "src"))
+from wjnscript import __version__  # noqa: E402
+from wjnscript.audit import render  # noqa: E402
+
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
+MODES = {
+    "light": dict(card="#ffffff", edge="#d1d9e0", ink="#1f2328", soft="#59636e", faint="#8c959f",
+                  mark="#ffe58a", short="#e0a100", full="#aab2bb", bad="#cf222e", panel="#f6f8fa"),
+    "dark": dict(card="#0d1117", edge="#3d444d", ink="#f0f6fc", soft="#9198a1", faint="#6e7681",
+                 mark="#5c4a00", short="#ffd84d", full="#59636e", bad="#ff7b72", panel="#151b23"),
+}
+MODELS = {"Sol": "GPT-6.2 Sol", "Astra": "GPT-6.3 Astra"}
+ALLOWED_LOSS, ALLOWED_SHARE = 2, 20
+
+
+def num(n):
+    return f"{n:,}"
+
+
+class Svg:
+    def __init__(self, width, height, title, colors):
+        self.w, self.h, self.title, self.c, self.parts = width, height, title, colors, []
+
+    def add(self, s):
+        self.parts.append(s)
+
+    def rect(self, x, y, w, h, fill, r=0, stroke=None, extra=""):
+        line = f' stroke="{stroke}"' if stroke else ""
+        self.add(f'<rect x="{x:g}" y="{y:g}" width="{max(w, 0):.1f}" height="{h:g}" rx="{r:g}" fill="{fill}"{line}{extra}/>')
+
+    def text(self, x, y, s, size=14, fill=None, weight=400, anchor="start", mono=False, extra=""):
+        family = f' font-family="{MONO}" xml:space="preserve"' if mono else ""
+        bold = f' font-weight="{weight}"' if weight != 400 else ""
+        end = f' text-anchor="{anchor}"' if anchor != "start" else ""
+        self.add(f'<text x="{x:g}" y="{y:g}" font-size="{size:g}" fill="{fill or self.c["ink"]}"{bold}{end}{family}{extra}>{escape(s)}</text>')
+
+    def line(self, x1, y1, x2, y2, color, width=1, dash=""):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        self.add(f'<path d="M{x1:g} {y1:g}L{x2:g} {y2:g}" stroke="{color}" stroke-width="{width:g}" fill="none"{d}/>')
+
+    def arrow(self, x1, y1, x2, y2, color):
+        self.line(x1, y1, x2, y2, color, 2)
+        if x1 == x2:
+            self.add(f'<path d="M{x2-5:g} {y2-6:g}L{x2:g} {y2:g}L{x2+5:g} {y2-6:g}" stroke="{color}" stroke-width="2" fill="none"/>')
+        else:
+            self.add(f'<path d="M{x2-6:g} {y2-5:g}L{x2:g} {y2:g}L{x2-6:g} {y2+5:g}" stroke="{color}" stroke-width="2" fill="none"/>')
+
+    def out(self):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" '
+                f'role="img" aria-label="{escape(self.title)}" font-family="{SANS}">\n<title>{escape(self.title)}</title>\n'
+                + "\n".join(self.parts) + "\n</svg>\n")
+
+
+# ---------------------------------------------------------------- the data
+
+def example():
+    raw = (ROOT / "examples/release.log.txt").read_bytes().decode("utf-8")
+    view = render(raw)
+    digest = hashlib.sha256((raw + "\0" + view).encode()).hexdigest()
+    store = HERE / "counts.json"
+    saved = json.loads(store.read_text()) if store.exists() else {}
+    if saved.get("sha256") != digest:
+        try:
+            import tiktoken
+        except ImportError:
+            raise SystemExit("The example changed. Install tiktoken==0.14.0 and run this again.")
+        encoder = tiktoken.get_encoding("o200k_base")
+        saved = dict(sha256=digest, counter="o200k_base", full=len(encoder.encode_ordinary(raw)),
+                     short=len(encoder.encode_ordinary(view)))
+        store.write_bytes((json.dumps(saved, indent=2) + "\n").encode())
+    return raw.splitlines(), view.splitlines(), saved
+
+
+def rounds():
+    """Every test of a shortened work log with two readers. A new record adds a row."""
+    found = {}
+    for path in sorted((ROOT / "results").glob("*.json")):
+        r = json.loads(path.read_bytes())
+        m = re.fullmatch(r"R(\d+)([a-z]?)-(exchange|free)", r["suite"])
+        if m and r["who"] == "Bobby Wu" and r["model"] in MODELS:
+            row = found.setdefault((int(m[1]), m[2]), dict(label=m[1] + m[2], name=r["program"]))
+            row[r["model"]] = r
+    return [found[k] for k in sorted(found) if all(m in found[k] for m in MODELS)]
+
+
+def talk_data():
+    return json.loads((ROOT / "talk/result.json").read_bytes())
+
+
+def lost(r):
+    return r["right"]["full"] - r["right"]["short"]
+
+
+def share(r):
+    return 100 * r["tokens"]["short"] / r["tokens"]["full"]
+
+
+# ---------------------------------------------------------------- pictures
+
+def mark(svg, x, y, s, ink, hot, faint):
+    """The logo: a log where one line is highlighted."""
+    rows = [(0.62, faint), (0.86, faint), (1.0, hot), (0.7, faint)]
+    for i, (w, color) in enumerate(rows):
+        top = y + i * s * 0.26
+        svg.rect(x, top, s * w, s * 0.15, color, s * 0.05)
+
+
+def logo(c, wide):
+    svg = Svg(840, 150, "WJNscript", c)
+    mark(svg, 216, 40, 78, c["ink"], c["short"], c["full"])
+    svg.text(318, 98, "WJNscript", 64, weight=700, extra=' letter-spacing="-1.5"')
+    return svg
+
+
+KEEP = re.compile(r"FAILED|^E  |^1 failed|release status|^Build|^Do not|^If checkout")
+
+
+def hero(c, wide):
+    raw, view, count = example()
+    title = (f"The same log twice. Left: {len(raw)} lines, {num(count['full'])} tokens. Right: the {len(view)} lines "
+             f"WJNscript prints, {num(count['short'])} tokens. The failed test and the warning are still there.")
+    svg = Svg(*((840, 432) if wide else (400, 728)), title, c)
+    hit = next(i for i, s in enumerate(raw) if "FAILED" in s)
+    before = raw[:5 if wide else 2] + ["⋮"] + raw[hit - (2 if wide else 1):hit + 3]
+    before += raw[hit + 3:hit + (5 if wide else 4)] + ["⋮"] + raw[-5:]
+    after = []
+    for s in view[1:]:
+        after += textwrap.wrap(s, 48, subsequent_indent="  ") if s.startswith("[gaps") else [s]
+
+    def card(x, y, w, rows, head, sub, tokens, tone, short):
+        h = 40 + len(rows) * 17 + 64
+        svg.rect(x + .5, y + .5, w - 1, h - 1, c["card"], 10, c["edge"])
+        svg.text(x + 16, y + 25, head, 14, weight=600)
+        svg.text(x + w - 16, y + 25, sub, 13, c["soft"], anchor="end")
+        svg.line(x, y + 38, x + w, y + 38, c["edge"])
+        for i, s in enumerate(rows):
+            top = y + 58 + i * 17
+            note = s.startswith("[") or s.startswith("  ") and short
+            hot = bool(KEEP.search(s)) and not note
+            if hot and not short:
+                svg.rect(x + 11, top - 12.5, w - 22, 17, c["mark"])
+            svg.text(x + 16, top, s, 12, c["ink"] if hot else c["soft"] if short else c["faint"], mono=True)
+        base = y + h - 17
+        svg.text(x + 16, base, num(tokens), 34, tone, 700)
+        svg.text(x + 24 + len(num(tokens)) * 19, base, "tokens", 16, c["soft"])
+        return h
+
+    if wide:
+        rows = max(len(before), len(after))
+        before += [""] * (rows - len(before))
+        after += [""] * (rows - len(after))
+        h = card(0, 0, 400, before, "The log", f"{len(raw)} lines", count["full"], c["ink"], False)
+        card(440, 0, 400, after, "What the model reads", f"{len(view)} lines", count["short"], c["ink"], True)
+        svg.arrow(408, h / 2, 431, h / 2, c["short"])
+        svg.h = h
+    else:
+        h = card(0, 0, 400, before, "The log", f"{len(raw)} lines", count["full"], c["ink"], False)
+        svg.arrow(200, h + 5, 200, h + 27, c["short"])
+        svg.h = h + 34 + card(0, h + 34, 400, after, "What the model reads", f"{len(view)} lines", count["short"], c["ink"], True)
+    return svg
+
+
+def talk(c, wide):
+    """Messages between agents. Draws whatever talk/result.json holds."""
+    data = talk_data()
+    say = []
+    for p in data["panels"]:
+        say.append(f"{p['title']}, {p['unit'].lower()}: " + ", ".join(
+            f"{r['label']} {num(r['tokens'])}" + (f" with {r['right']} of {p['of']} right answers" if r["right"] is not None else "")
+            for r in p["rows"]))
+    title = f"Round {data['round']}, messages between agents. " + ". ".join(say) + "."
+    count = len(data["panels"])
+    tall = 118 + 34 * max(len(p["rows"]) for p in data["panels"])
+    svg = Svg(*((840, tall) if wide else (400, tall * count)), title, c)
+    svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
+    for i, p in enumerate(data["panels"]):
+        x, y, w = (i * 840 / count, 0, 840 / count) if wide else (0, i * tall, 400)
+        if i and wide:
+            svg.line(x, 20, x, tall - 20, c["edge"])
+        elif i:
+            svg.line(16, y, 384, y, c["edge"])
+        svg.text(x + 20, y + 32, p["title"], 18, weight=700)
+        svg.text(x + 20, y + 52, p["unit"], 13, c["soft"])
+        if p["of"]:
+            svg.text(x + w - 20, y + 52, "Right answers", 13, c["soft"], anchor="end")
+        top = max(r["tokens"] for r in p["rows"])
+        room = w - (262 if p["of"] else 222)
+        for j, r in enumerate(p["rows"]):
+            line = y + 68 + j * 34
+            ours = r.get("ours", False)
+            svg.text(x + 20, line + 15, r["label"], 14, c["ink"] if ours else c["soft"], 600 if ours else 400)
+            svg.rect(x + 122, line, room * r["tokens"] / top, 20, c["short"] if ours else c["full"], 3)
+            svg.text(x + 130 + room * r["tokens"] / top, line + 15, num(r["tokens"]), 14, weight=600)
+            if p["of"]:
+                svg.text(x + w - 20, line + 15, "not tested" if r["right"] is None else f"{r['right']} of {p['of']}", 13, c["soft"], anchor="end")
+        ours = next(r for r in p["rows"] if r.get("ours"))
+        less = [f"{100 - 100 * ours['tokens'] / p['rows'][k]['tokens']:.0f}% less than {name}" for k, name in p["against"]]
+        svg.text(x + 20, y + tall - 20, ", ".join(less), 14, weight=600)
+    return svg
+
+
+def latest():
+    return rounds()[-1]
+
+
+def verdict(r):
+    n = lost(r)
+    if n <= 0:
+        return "none lost" if n == 0 else f"{-n} gained"
+    return f"{n} lost" + ("" if n <= ALLOWED_LOSS else f", {ALLOWED_LOSS} allowed")
+
+
+def numbers(c, wide):
+    row = latest()
+    say = "; ".join(f"{m} {num(row[m]['tokens']['full'])} to {num(row[m]['tokens']['short'])} tokens and "
+                    f"{row[m]['right']['full']} to {row[m]['right']['short']} right answers of {row[m]['questions']}, "
+                    f"{verdict(row[m])}" for m in MODELS)
+    title = f"Round {row['label']}, full log to short view. {say}."
+    svg = Svg(*((840, 300) if wide else (400, 592)), title, c)
+    svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
+    top = max(row[m]["tokens"]["full"] for m in MODELS)
+
+    def bars(x, y, room, r, kind):
+        full, short = r[kind]["full"], r[kind]["short"]
+        scale = top if kind == "tokens" else r["questions"]
+        for i, (label, v, color) in enumerate((("Full log", full, c["full"]), ("WJNscript", short, c["short"]))):
+            line = y + i * 34
+            svg.text(x, line + 15, label, 14, c["soft"])
+            svg.rect(x + 84, line, room * v / scale, 20, color, 3)
+            end = x + 84 + room * v / scale
+            if kind == "right" and i and full > short:
+                svg.rect(end + 2, line, max(room * (full - short) / scale - 2, 2), 20, c["bad"], 1)
+                end = x + 84 + room * full / scale
+            svg.text(end + 8, line + 15, num(v), 14, weight=600)
+        if kind == "tokens":
+            svg.text(x + 84, y + 84, f"{100 - share(r):.0f}% fewer", 14, weight=600)
+        else:
+            n = lost(r)
+            svg.text(x + 84, y + 84, verdict(r), 14, c["bad"] if n > ALLOWED_LOSS else c["ink"], 600)
+
+    if wide:
+        svg.text(110, 32, "Tokens, questions and answers included", 14, c["soft"])
+        svg.text(500, 32, f"Right answers out of {row['Sol']['questions']}", 14, c["soft"])
+        for i, m in enumerate(MODELS):
+            y = 58 + i * 122
+            if i:
+                svg.line(20, y - 18, 820, y - 18, c["edge"])
+            svg.text(20, y + 15, m, 18, weight=700)
+            bars(110, y, 215, row[m], "tokens")
+            bars(500, y, 190, row[m], "right")
+    else:
+        for i, m in enumerate(MODELS):
+            y = 34 + i * 292
+            if i:
+                svg.line(16, y - 26, 384, y - 26, c["edge"])
+            svg.text(16, y, m, 18, weight=700)
+            svg.text(16, y + 24, "Tokens, questions and answers included", 13, c["soft"])
+            bars(16, y + 36, 205, row[m], "tokens")
+            svg.text(16, y + 148, f"Right answers out of {row[m]['questions']}", 13, c["soft"])
+            bars(16, y + 160, 220, row[m], "right")
+    return svg
+
+
+def history(c, wide):
+    rows = rounds()
+    title = ("Every work-log round. Goal: at most 20% of the tokens and at most 2 answers lost per reader. "
+             + " ".join(f"Round {r['label']} {r['name']}: " + ", ".join(
+                 f"{m} {share(r[m]):.0f}% and {lost(r[m])} lost" for m in MODELS) + "." for r in rows))
+    step = 58
+    svg = Svg(840 if wide else 400, 92 + step * len(rows) + 8, title, c)
+    svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
+    x0, x1 = (190, 540) if wide else (100, 262)
+    w0, w1 = (270, 210) if wide else (100, 82)
+    size = 14 if wide else 12
+    worst = max(max(lost(r[m]) for m in MODELS) for r in rows)
+    svg.text(x0, 30, "Tokens kept", size, weight=600)
+    svg.text(x1, 30, "Answers lost of 200" if wide else "Answers lost", size, weight=600)
+    svg.text(x0, 49, "goal 20% or less", size - 1, c["soft"])
+    svg.text(x1, 49, "goal 2 or fewer", size - 1, c["soft"])
+    bottom = 72 + step * len(rows)
+    for x in (x0 + w0 * ALLOWED_SHARE / 100, x1 + w1 * ALLOWED_LOSS / worst):
+        svg.line(x, 58, x, bottom, c["ink"], 1, "3 3")
+    halo = f' stroke="{c["card"]}" stroke-width="5" paint-order="stroke"'
+    for i, r in enumerate(rows):
+        y = 78 + i * step
+        if i:
+            svg.line(16, y - 11, svg.w - 16, y - 11, c["edge"])
+        if wide:
+            svg.text(20, y + 15, f"Round {r['label']}", 14, weight=600)
+            svg.text(20, y + 34, r["name"], 13, c["soft"])
+        else:
+            svg.text(14, y + 11, f"{r['label']} {r['name']}", 12, weight=600)
+        for j, m in enumerate(MODELS):
+            line = y + j * 20
+            if wide:
+                svg.text(136, line + 12, m, 12, c["soft"])
+            kept, gone = share(r[m]), lost(r[m])
+            svg.rect(x0, line, w0 * kept / 100, 14, c["short"] if kept <= ALLOWED_SHARE else c["full"], 2)
+            svg.text(x0 + w0 * kept / 100 + 6, line + 12, f"{kept:.0f}%", 12, extra=halo)
+            svg.rect(x1, line, w1 * max(gone, 0) / worst, 14, c["bad"] if gone > ALLOWED_LOSS else c["short"], 2)
+            svg.text(x1 + w1 * max(gone, 0) / worst + 6, line + 12, str(gone) if gone >= 0 else f"{-gone} gained", 12, extra=halo)
+    if not wide:
+        svg.h += 22
+        svg.parts[0] = svg.parts[0].replace(f'height="{svg.h - 23}"', f'height="{svg.h - 1}"')
+        svg.text(14, svg.h - 12, "Upper bar Sol, lower bar Astra", 12, c["soft"])
+    return svg
+
+
+STEPS = [("Read the log", "Your file stays", "as it is on disk"),
+         ("Spot the routine", "Rows with the same", "shape, over and over"),
+         ("Keep the rest", "Odd rows, warnings,", "values near a limit"),
+         ("Name the gaps", "How many lines went,", "which values they had")]
+
+
+def how(c, wide):
+    title = "How it works: " + ". ".join(" ".join(s) for s in STEPS) + ". If the model needs a hidden line, it opens the original."
+    svg = Svg(*((840, 176) if wide else (400, 424)), title, c)
+    for i, (head, a, b) in enumerate(STEPS):
+        x, y, w, h = (i * 216, 0, 192, 112) if wide else (0, i * 90, 400, 70)
+        svg.rect(x + .5, y + .5, w - 1, h - 1, c["panel"], 10, c["edge"])
+        svg.rect(x + 14, y + 14, 24, 24, c["short"], 12)
+        svg.text(x + 26, y + 31, str(i + 1), 14, "#1f2328", 700, "middle")
+        svg.text(x + 48, y + 32, head, 15, weight=600)
+        if wide:
+            svg.text(x + 14, y + 65, a, 14, c["soft"])
+            svg.text(x + 14, y + 86, b, 14, c["soft"])
+            if i < 3:
+                svg.arrow(x + 196, 56, x + 212, 56, c["faint"])
+        else:
+            svg.text(x + 48, y + 54, a + " " + b, 13, c["soft"])
+            if i < 3:
+                svg.arrow(200, y + 73, 200, y + 87, c["faint"])
+    if wide:
+        svg.add(f'<path d="M744 118V146H96V121" stroke="{c["faint"]}" stroke-width="2" stroke-dasharray="4 4" fill="none"/>')
+        svg.add(f'<path d="M91 127L96 121L101 127" stroke="{c["faint"]}" stroke-width="2" fill="none"/>')
+        svg.text(420, 169, "Need a hidden line? Open the original at that line number.", 14, c["soft"], anchor="middle")
+    else:
+        svg.text(200, 372, "Need a hidden line?", 13, c["soft"], anchor="middle")
+        svg.text(200, 392, "Open the original at that line number.", 13, c["soft"], anchor="middle")
+        svg.h = 402
+    return svg
+
+
+def terminal(_, wide):
+    raw, view, _count = example()
+    c = MODES["dark"]
+    columns = 100 if wide else 50
+    rows = []
+    for s in view + ["", f"{len(raw)} lines in, {len(view)} lines out. Try your own: wjnscript audit FILE"]:
+        kind = "note" if s.startswith("[") or s == view[0] or " lines in" in s else "hot" if KEEP.search(s) else ""
+        rows += [(t, kind) for t in (textwrap.wrap(s, columns, subsequent_indent="  ") or [""])]
+    svg = Svg(840 if wide else 400, 78 + len(rows) * 18, "Recording of the command wjnscript demo. " + " ".join(view[1:]), c)
+    cycle = 14
+    svg.add("<style>.r{animation:show %ds linear infinite both}" % cycle)
+    marks = []
+    for i in range(len(rows) + 1):
+        start = 100 * (1.1 + i * .12) / cycle
+        marks.append(f"@keyframes k{i}{{0%,{start:.2f}%{{opacity:0}}{start + .4:.2f}%,97%{{opacity:1}}100%{{opacity:0}}}}")
+        marks.append(f".k{i}{{animation:k{i} {cycle}s linear infinite both}}")
+    svg.add("".join(marks).replace("@keyframes show", "") + "@media (prefers-reduced-motion:reduce){text{animation:none!important;opacity:1!important}}</style>")
+    svg.parts[0:2] = [(svg.parts[0] + svg.parts[1]).replace(".r{animation:show %ds linear infinite both}" % cycle, "")]
+    svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
+    for i in range(3):
+        svg.add(f'<circle cx="{20 + i * 18}" cy="19" r="5" fill="{c["edge"]}"/>')
+    svg.text(16, 54, "$ wjnscript demo", 13, weight=600, mono=True)
+    for i, (s, kind) in enumerate(rows):
+        color = {"note": c["soft"], "hot": c["short"]}.get(kind, c["ink"])
+        svg.text(16, 78 + i * 18, s, 13 if wide else 12, color, mono=True, extra=f' class="k{i}"')
+    return svg
+
+
+def social(_, wide):
+    raw, view, count = example()
+    c = MODES["dark"]
+    svg = Svg(1280, 640, "WJNscript. Short messages between agents. Short views of long logs.", c)
+    svg.rect(0, 0, 1280, 640, c["card"])
+    mark(svg, 84, 84, 84, c["ink"], c["short"], c["full"])
+    svg.text(196, 146, "WJNscript", 72, weight=700, extra=' letter-spacing="-2"')
+    svg.text(84, 268, "Short messages between agents.", 58, weight=600)
+    svg.text(84, 338, "Short views of long logs.", 58, weight=600)
+    svg.text(84, 440, "Our example log", 30, c["soft"])
+    svg.text(84, 498, num(count["full"]), 56, c["soft"], 700)
+    svg.arrow(252, 479, 306, 479, c["short"])
+    svg.text(330, 498, num(count["short"]), 56, c["short"], 700)
+    svg.text(442, 498, "tokens", 32, c["soft"])
+    svg.text(84, 566, "Every trial is public, the failed ones too.", 32, c["soft"])
+    return svg
+
+
+def badge(left, right, color):
+    a, b = 14 + len(left) * 6.6, 14 + len(right) * 6.8
+    w = round(a + b)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="22" viewBox="0 0 {w} 22" role="img" aria-label="{left}: {right}">'
+            f'<title>{left}: {right}</title><rect width="{w}" height="22" rx="4" fill="#3d444d"/>'
+            f'<path d="M{a:.0f} 0h{w - a - 4:.0f}a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-{w - a - 4:.0f}z" fill="{color}"/>'
+            f'<g font-family="{SANS}" font-size="12" text-anchor="middle"><text x="{a / 2:.1f}" y="15" fill="#ffffff">{left}</text>'
+            f'<text x="{a + (w - a) / 2:.1f}" y="15" fill="#1f2328" font-weight="600">{right}</text></g></svg>\n')
+
+
+# ---------------------------------------------------------------- files
+
+def picture(name, alt, phone=True):
+    rows = ["<picture>"]
+    if phone:
+        rows += [f'  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/{name}-phone-dark.svg">',
+                 f'  <source media="(max-width: 600px)" srcset="docs/assets/{name}-phone-light.svg">']
+    rows += [f'  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/{name}-dark.svg">',
+             f'  <img src="docs/assets/{name}-light.svg" width="100%" alt="{escape(alt)}">', "</picture>"]
+    return "\n".join(rows)
+
+
+def build():
+    files = {}
+    alts = {}
+    for name, make in (("talk", talk), ("hero", hero), ("numbers", numbers), ("rounds", history), ("how", how)):
+        for mode, colors in MODES.items():
+            svg = make(colors, True)
+            alts[name] = svg.title
+            files[f"{name}-{mode}.svg"] = svg.out()
+            files[f"{name}-phone-{mode}.svg"] = make(colors, False).out()
+    for mode, colors in MODES.items():
+        files[f"logo-{mode}.svg"] = logo(colors, True).out()
+    files["terminal.svg"] = terminal(None, True).out()
+    files["terminal-phone.svg"] = terminal(None, False).out()
+    files["social.svg"] = social(None, True).out()
+    gold = "#ffd84d"
+    files["badge-release.svg"] = badge("release", "v" + __version__, gold)
+    files["badge-python.svg"] = badge("python", "3.10+", gold)
+    files["badge-dependencies.svg"] = badge("dependencies", "none", gold)
+    files["badge-license.svg"] = badge("license", "MIT", gold)
+
+    row = latest()
+    a, b = row["Sol"], row["Astra"]
+    client = {m: json.loads((ROOT / "results" / f"r{row['label']}-client-{row['name'].lower()}-{m.lower()}.json").read_bytes())
+              for m in MODELS}
+    passed = [m for m in MODELS if lost(row[m]) <= ALLOWED_LOSS and share(row[m]) <= ALLOWED_SHARE]
+    outcome = ("Both readers made it." if len(passed) == 2 else "Neither reader made it." if not passed
+               else f"{passed[0]} made it, {next(m for m in MODELS if m not in passed)} did not.")
+    blocks = {name: picture(name, alts[name]) for name in alts}
+    blocks["result"] = (
+        f"Ten invented logs, {a['questions']} questions, two readers: {MODELS['Sol']} and {MODELS['Astra']}, the models behind "
+        f"OpenAI's Codex. Each answered once from the full log and once from the short view.\n\n"
+        f"The goal is at most {ALLOWED_SHARE}% of the tokens and at most two lost answers per reader. **{outcome}** "
+        f"Counting everything the Codex app sends along, the saving is {100 - share(client['Sol']):.0f}% and "
+        f"{100 - share(client['Astra']):.0f}%. A second set to confirm this is incomplete.")
+    paste = ROOT / "talk/paste.txt"
+    if paste.exists():
+        blocks["paste"] = ("Paste this into any agent. No program needed.\n\n```text\n"
+                           + paste.read_text(encoding="utf-8").strip() + "\n```")
+    else:
+        blocks["paste"] = ("> **Being tested now:** a short text you paste into any agent, with no program to install. "
+                           "It appears here, with its numbers, when the test is done.")
+    return files, blocks
+
+
+def fill(text, blocks):
+    for name, body in blocks.items():
+        pattern = rf"(<!-- {name}:start -->\n).*?(\n?<!-- {name}:end -->)"
+        text, n = re.subn(pattern, lambda m: m[1] + body + "\n" + m[2].lstrip("\n"), text, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"README.md needs one {name} block")
+    return text
+
+
+def main():
+    files, blocks = build()
+    readme = ROOT / "README.md"
+    old = readme.read_text(encoding="utf-8")
+    new = fill(old, blocks)
+    if "--check" in sys.argv[1:]:
+        stale = [n for n, s in files.items() if not (HERE / n).exists() or (HERE / n).read_text(encoding="utf-8") != s]
+        if stale or old != new:
+            raise SystemExit("Out of date: " + ", ".join(stale + ["README.md"] * (old != new)) + "\nRun python docs/assets/draw.py")
+        print(f"{len(files)} pictures match the records")
+        return
+    for name, s in files.items():
+        (HERE / name).write_bytes(s.encode())
+    readme.write_bytes(new.encode())
+    print(f"Wrote {len(files)} pictures and {len(blocks)} README blocks")
+
+
+if __name__ == "__main__":
+    main()

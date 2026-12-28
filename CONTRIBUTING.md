@@ -1,39 +1,57 @@
 # Contributing
 
-**Never contribute real logs, private data, keys, names, account details or local paths.**
-Invent every example. Check the outputs, metadata and images too. Use a public alias for attribution. Failed trials belong here.
+You don't need to be an expert, and a failed trial is a real contribution.
 
-## Measure a program
+> **Invented logs only.** Never add real logs, names, keys, account details or paths from your computer. Check pictures and replies too.
 
-From the checkout root install the optional counter. It caches a public vocabulary on first use.
+## Five minutes: test your own idea
 
-```sh
-python -m pip install tiktoken==0.14.0
-python bench/run.py --out scratch/size -- python wjncli.py ledger
-```
-
-Replace everything after `--` with your command. It receives one UTF-8 history filename as its last argument and writes only shortened text to stdout. Use a fresh output folder each time. Open its summary.json to compare body tokens. This step never asks a model.
-
-For a scored run, supply your own reader. There is no default service. The example assumes you provide my_reader.py. Check your provider's costs first.
+You need a command that takes a log file as its last argument and prints a shorter text.
 
 ```sh
-python bench/run.py --out scratch/scored --reader python my_reader.py -- python wjncli.py ledger
+git clone https://github.com/BobbyWu-Git/wjnscript
+cd wjnscript
+pip install . tiktoken==0.14.0
+python bench/run.py --out scratch/mine -- python my_shortener.py
 ```
 
-The reader gets one prompt filename per call. Read it as UTF-8, send only that text to a fresh context with tools disabled and print a JSON array of answer strings in order. Use a wrapper for extra flags. Each job runs both arms in alternating order. The driver withholds keys from prompts. Do not let either command inspect other files. The checker compares case-folded answers with whitespace normalized. Wrong lengths abort. Synonyms can fail. Keep these scores separate from historical blind judging.
+This runs your command on the ten logs of round 6 and counts tokens. No model is asked. To see our number, use `wjnscript audit` in place of `python my_shortener.py`. The first run downloads a public word list for counting.
 
-Exchange counts include every prompt and raw reply. Use a single call per arm. Include extra requests, setup, retrieval, shared instructions, returned data and any model-based shortening in totals if you extend the driver. Report client overhead and cache counts separately when available. Never use a body-only count to claim a win.
+Then open a [new result](https://github.com/BobbyWu-Git/wjnscript/issues/new/choose) and tell us what happened. No code yet? Open a new idea instead.
 
-## Add a result
+## Score it with a model
 
-1. Copy [one record](results/r5b-exchange-ledger-sol.json) to a new lowercase filename in results/. Replace every value. Use a submission date (YYYY-MM-DD), exact program and reader versions, suite, grading method and counter. Use scope `exchange` for the driver or `client` for totals that include wrapper overhead. Historical versions identify frozen round snapshots. Run `python bench/receipts.py` to check early reader totals. These measure reading already prepared messages. [TRIALS.md](TRIALS.md) also shows the older text-only measurements.
-2. Copy the reviewed output to a new folder under lab/ and put its relative path in replies. Include prompts, replies, keys or links to existing keys, marks, settings and the command to repeat it. Set cost to null if unknown or give full, short and unit. Use the exchange and right fields from each arm in summary.json.
-3. Run `python bench/results.py` to check all files, then `python bench/results.py --write` to regenerate RESULTS.md. Run `python -m unittest`. Submit a pull request with the data, record and table.
+Fewer tokens only count if the answers stay right. Bring your own model as a command that takes a prompt file and prints a JSON list of answers:
 
-The target on each reader is **at most two fewer right out of 200 and at most 20% of full exchange tokens**. Report every counter and check whether total client tokens also fell. Public histories are practice. A claim needs new histories written after freezing the program, keys fixed before testing, independent readers and blind grading. Keep misses and the full baseline.
+```sh
+python bench/run.py --out scratch/scored --reader python my_reader.py -- python my_shortener.py
+```
 
-## Add histories or an idea
+It asks the same 20 questions about each full log and each short one. Check your provider's price first: that is 20 requests. Give each request a fresh session without tools. Grading here is exact match, so a right answer in other words counts as wrong. Don't compare these scores with our graded ones.
 
-Start a new lab/ folder. Add ten fictional UTF-8 histories in histories/ and matching questions/ files such as [01.json](lab/round5/second/questions/01.json). Each array has twenty objects with q and answer strings. Include rationale and evidence, actions, joins across records, paraphrases and unanswerable questions. Document provenance and reuse rights. Pass `--suite lab/your-folder` before `--out`. Add a linked table at the top of TRIALS.md. Leave frozen rounds untouched.
+## Add your result to the table
 
-For an idea, open a new idea issue with a tiny invented case, the decision at risk and a test that could disprove it.
+1. Copy [this record](results/r6-exchange-audit-sol.json) to a new file in `results/` and replace every value. Use your GitHub name for `who`, and `null` if you don't know the cost.
+2. Put your prompts, replies and the command to repeat it in a new folder under `lab/`, and point `replies` to it.
+3. Run these and commit what changed:
+
+```sh
+python bench/results.py --write
+python docs/assets/draw.py
+python -m unittest
+```
+
+The tests need [Node.js](https://nodejs.org) 22 or newer for one cross-check.
+
+## Rules for a fair claim
+
+- The goal per reader: at most 20% of the tokens and at most two fewer right answers of 200.
+- Count everything: instructions, questions, replies, lookups and any model you used to shorten.
+- The logs here are public, so results on them are practice. A real claim needs new logs, written after you freeze your program, with the answers fixed before the test.
+- Keep the misses in.
+
+## Good to know
+
+- `src/wjnscript/` is the program. `lab/` holds the frozen rounds, please leave those files as they are.
+- A test checks that the program is the one we measured. If you change how a view is made, it is a new version and needs a new round. Say so in your pull request.
+- [First tasks](docs/first-tasks.md) lists small jobs.

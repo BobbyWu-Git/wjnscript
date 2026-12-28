@@ -1,11 +1,8 @@
-## New result
+## What changes, and why
 
-Program, reader, versions and repeat command
+## Check
 
-Suite and freeze date, practice or fresh
-
-Full → short tokens, right answers, cost and misses
-
-- [ ] Included replies, keys, counting scope and grading method
-- [ ] Checked records and regenerated RESULTS.md
-- [ ] Verified rights and removed private details, real logs, names and secrets
+- [ ] `python -m unittest` passes
+- [ ] Only invented data, no names, keys or local paths
+- [ ] If a view changed: new version, and I say so above
+- [ ] If I added a result: record, replies and `python bench/results.py --write`

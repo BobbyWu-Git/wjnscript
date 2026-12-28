@@ -1,0 +1,51 @@
+# Benchmarks
+
+## Round 6, the current log reader
+
+Ten new invented logs, 200 questions. Sol (GPT-6.2 Sol) and Astra (GPT-6.3 Astra) are the models behind OpenAI's Codex. Each answered from the full log and from the short view, in separate sessions.
+
+| | Sol, full log | Sol, short view | Astra, full log | Astra, short view |
+|---|---:|---:|---:|---:|
+| Right answers of 200 | 195 | 194 | 198 | 193 |
+| Tokens, questions and answers included | 418,884 | 60,607 | 417,956 | 58,794 |
+| Tokens, with everything the Codex app adds | 647,240 | 334,969 | 626,908 | 267,752 |
+| Estimated Codex credits | 23.21 | 6.03 | 113.02 | 40.96 |
+| Median seconds per log | 17.60 | 16.07 | 14.05 | 14.23 |
+
+**The goal:** at most 20% of the tokens and at most two lost answers per reader. Sol made it. Astra lost five, so round 6 as a whole missed. A second set to confirm the result is incomplete, and we don't count any part of it.
+
+### It depends on the log
+
+| Logs | Sol, tokens kept | Sol, right of 100 | Astra, tokens kept | Astra, right of 100 |
+|---|---:|---:|---:|---:|
+| Five with long background documents | 17.5% | 97 → 97 | 17.0% | 100 → 97 |
+| Five that are mostly routine rows | 12.1% | 98 → 97 | 11.8% | 98 → 96 |
+
+About 55% of the first group and 95% of the second were routine rows. Logs with less routine will shrink less.
+
+[Full report](../lab/round6/RESULTS.md) · [The six lost answers](../lab/round6/DIAGNOSIS.md) · [Questions and keys](../lab/round6/questions) · [Raw replies](../lab/round6/answers)
+
+## How we count
+
+- **Tokens** use the public o200k_base counter and include instructions, questions, replies and every extra lookup. Three other counters are in the full report.
+- **Answers** are free text. A separate model graded them against keys written beforehand, without seeing which version an answer came from. One grade per question, so a few may be wrong.
+- **Logs** are invented and written by a model that did not know the program. The program was frozen before they existed.
+- **Speed** did not change in a way we can rely on.
+
+Two readers from one company, ten logs, one run each. That is a small test. It can't tell you what happens on your logs.
+
+## Check it yourself
+
+This needs no model and no account:
+
+```sh
+git clone https://github.com/BobbyWu-Git/wjnscript
+cd wjnscript/lab
+python replay_round6.py
+```
+
+It rebuilds all ten logs and views, checks every saved reply and prints the totals. Its last line should say `NARROW MISS`, our word for a small miss like this one.
+
+## Earlier rounds
+
+[The trial notebook](trials.md) has every idea. [All result records](../results/README.md) are in one table. Messages between agents have [their own page](../talk/README.md).

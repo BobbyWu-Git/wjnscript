@@ -55,19 +55,19 @@ def render(root=ROOT):
             raise ValueError(f"{p.name}: {e}") from e
         t, c = r["tokens"], r["cost"]
         cost = pair(c) + " " + c["unit"] if c else "—"
-        row = (f"| [{r['date']}](results/{p.name}) | {r['who']} | {r['suite']} | "
+        row = (f"| [{r['date']}]({p.name}) | {r['who']} | {r['suite']} | "
                f"{r['program']} {r['version']} | {r['model']} | {r['scope']} · {r['counter']} | "
                f"{pair(t)} | {t['short']/t['full']:.2%} | {pair(r['right'])} / {r['questions']} | "
-               f"{r['grading']} | {cost} | [data]({r['replies']}) |")
+               f"{r['grading']} | {cost} | [data](../{r['replies']}) |")
         rows.append((r["date"], p.name, row))
     if not rows:
         raise ValueError("No results")
     return """# Recorded results
 
 Full → short. Dates identify submissions. Click a date for the record. A dash means cost unknown.
-Compare only like suites, counters, scopes and grading methods. [Early client totals](bench/receipts.py) sum reader receipts.
+Compare only like suites, counters, scopes and grading methods. [Early client totals](../bench/receipts.py) sum reader receipts.
 Exchange counts include instructions, questions, lookups and replies. Client counts also include wrapper overhead.
-See [trials](TRIALS.md) for controls and [contributing](CONTRIBUTING.md) to add a row.
+See [trials](../docs/trials.md) for controls and [contributing](../CONTRIBUTING.md) to add a row.
 
 | Date | By | Suite | Program | Reader | Count | Tokens | Kept | Right | Grade | Cost | Replies |
 |---|---|---|---|---|---|---:|---:|---|---|---|---|
@@ -82,5 +82,5 @@ if __name__ == "__main__":
     except ValueError as e:
         raise SystemExit(str(e))
     if sys.argv[1:]:
-        (ROOT / "RESULTS.md").write_bytes(table.encode())
+        (ROOT / "results/README.md").write_bytes(table.encode())
     print(f"Valid: {len(list((ROOT / 'results').glob('*.json')))} results")

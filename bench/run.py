@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / "lab/round5/second"
+DEFAULT = ROOT / "lab/round6"
 
 
 def call(command, path):
