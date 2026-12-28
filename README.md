@@ -52,7 +52,7 @@ permissions, irreversible steps and uncertainty.
 
 We tuned it on the same 20 jobs, so its own numbers prove little: 0.2% more tokens than normal, all 20 right.
 
-**Next:** longer jobs, where agents really report to each other. That is where Talk could matter, and we don't know yet if it does. [Test it in your own work](talk/README.md#test-it-in-your-own-work) and tell us, also when it makes things worse.
+**Next, round 8:** the goal is the fewest tokens two agents need to understand each other. Long instructions are allowed, and so is a small program in the middle that writes and reads the routine parts. We test it on longer jobs, where agents really report to each other, and we want to work out how low the number can go at all. [Test it in your own work](talk/README.md#test-it-in-your-own-work) and tell us, also when it makes things worse.
 
 [Everything about Talk](talk/README.md), with the comparison to [Caveman](https://github.com/JuliusBrussee/caveman) · [Every reply](lab/round7/fresh/runs)
 
