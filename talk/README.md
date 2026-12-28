@@ -28,6 +28,7 @@ Then ten jobs of 30 turns, counting what both agents newly read:
 ## What it does not show
 
 - Haiku got four fewer answers right than with short English.
+- 6 of the 30 WJNscript messages are word for word the Caveman ultra version. Part of that saving is Caveman's.
 - Our goal was 20% under Caveman ultra. We reached 8%.
 - These counts leave out what agents write and the history they read again on every turn. Round 7 counts whole jobs.
 
