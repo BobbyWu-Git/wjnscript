@@ -48,4 +48,8 @@ A high reading can look like every other row. [Two logs with different answers](
 Contributions and failed trials are welcome. Use invented data only.
 For offline verification run `python -m unittest` with Node.js 22+ installed. From `lab/` run `python replay_round5b.py` to verify the latest test without a model. Archived instructions assume that folder. Some live research scripts use paid services. The [practice commands](CONTRIBUTING.md) use no default model.
 
-Bobby Wu · [MIT](LICENSE) · [Third-party notices](NOTICE)
+## Who made it
+
+Idea and direction: Bobby Wu. Codex wrote the program, ran the tests and wrote down the trials. Claude planned the rounds, checked the results and published them.
+
+[MIT](LICENSE) · [Third-party notices](NOTICE)
