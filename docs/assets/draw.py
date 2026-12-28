@@ -193,42 +193,63 @@ def hero(c, wide):
     return svg
 
 
+def against(r, base):
+    d = 100 * r["tokens"] / base["tokens"] - 100
+    return "0.0%" if abs(d) < .05 else f"{'+' if d > 0 else '−'}{abs(d):.1f}%"
+
+
 def talk(c, wide):
-    """Messages between agents. Draws whatever talk/result.json holds."""
+    """Whole jobs, everything counted. Draws what talk/result.json holds."""
     data = talk_data()
-    say = []
-    for p in data["panels"]:
-        say.append(f"{p['title']}, {p['unit'].lower()}: " + ", ".join(
-            f"{r['label']} {num(r['tokens'])}" + (f" with {r['right']} of {p['of']} right answers" if r["right"] is not None else "")
-            for r in p["rows"]))
-    title = f"Round {data['round']}, messages between agents. " + ". ".join(say) + "."
-    count = len(data["panels"])
-    tall = 118 + 34 * max(len(p["rows"]) for p in data["panels"])
-    svg = Svg(*((840, tall) if wide else (400, tall * count)), title, c)
+    rows, jobs = data["rows"], data["jobs"]
+    base = rows[0]
+    title = (f"Round {data['round']}: {jobs} small jobs, every token counted. "
+             + ". ".join(f"{r['label']}: {num(r['tokens'])} tokens"
+                         + ("" if r is base else f", {against(r, base)} against normal")
+                         + f", {r['right']} of {jobs} jobs right" for r in rows)
+             + ". Almost all of each total is what the agent app loads at every start.")
+    svg = Svg(*((840, 112 + 36 * len(rows) + 14) if wide else (400, 128 + 56 * len(rows) + 6)), title, c)
     svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
-    for i, p in enumerate(data["panels"]):
-        x, y, w = (i * 840 / count, 0, 840 / count) if wide else (0, i * tall, 400)
-        if i and wide:
-            svg.line(x, 20, x, tall - 20, c["edge"])
-        elif i:
-            svg.line(16, y, 384, y, c["edge"])
-        svg.text(x + 20, y + 32, p["title"], 18, weight=700)
-        svg.text(x + 20, y + 52, p["unit"], 13, c["soft"])
-        if p["of"]:
-            svg.text(x + w - 20, y + 52, "Right answers", 13, c["soft"], anchor="end")
-        top = max(r["tokens"] for r in p["rows"])
-        room = w - (262 if p["of"] else 222)
-        for j, r in enumerate(p["rows"]):
-            line = y + 68 + j * 34
-            ours = r.get("ours", False)
-            svg.text(x + 20, line + 15, r["label"], 14, c["ink"] if ours else c["soft"], 600 if ours else 400)
-            svg.rect(x + 122, line, room * r["tokens"] / top, 20, c["short"] if ours else c["full"], 3)
-            svg.text(x + 130 + room * r["tokens"] / top, line + 15, num(r["tokens"]), 14, weight=600)
-            if p["of"]:
-                svg.text(x + w - 20, line + 15, "not tested" if r["right"] is None else f"{r['right']} of {p['of']}", 13, c["soft"], anchor="end")
-        ours = next(r for r in p["rows"] if r.get("ours"))
-        less = [f"{100 - 100 * ours['tokens'] / p['rows'][k]['tokens']:.0f}% less than {name}" for k, name in p["against"]]
-        svg.text(x + 20, y + tall - 20, ", ".join(less), 14, weight=600)
+    svg.text(20, 34, f"{jobs} small jobs, every token counted", 18, weight=700)
+    keys = ((c["full"], "Loaded by the agent app at every start"), (c["short"], "Everything else: instructions, files, messages"))
+    x, y = 20, 58
+    for color, name in keys:
+        svg.rect(x, y - 10, 12, 12, color, 2)
+        svg.text(x + 19, y, name, 13, c["soft"])
+        if wide:
+            x += 290
+        else:
+            y += 21
+    top = max(r["tokens"] for r in rows)
+
+    def bar(x, y, room, r):
+        a = room * r["start"] / top
+        svg.rect(x, y, a, 20, c["full"], 2)
+        svg.rect(x + a + 1.5, y, room * r["tokens"] / top - a - 1.5, 20, c["short"], 2)
+
+    if wide:
+        svg.text(634, 92, "Tokens", 13, c["soft"], anchor="end")
+        svg.text(730, 92, "vs. normal", 13, c["soft"], anchor="end")
+        svg.text(820, 92, "Jobs right", 13, c["soft"], anchor="end")
+    for i, r in enumerate(rows):
+        ours = r.get("ours", False)
+        ink, bold = (c["ink"], 600) if ours else (c["soft"], 400)
+        good = f"{r['right']} of {jobs}"
+        change = "" if r is base else against(r, base)
+        if wide:
+            y = 104 + i * 36
+            svg.text(20, y + 15, r["label"], 14, ink, bold)
+            bar(134, y, 410, r)
+            svg.text(634, y + 15, num(r["tokens"]), 14, ink, bold, "end")
+            svg.text(730, y + 15, change, 14, ink, bold, "end")
+            svg.text(820, y + 15, good, 14, ink, bold, "end")
+        else:
+            y = 112 + i * 56
+            svg.text(20, y + 10, r["label"], 14, ink, bold)
+            svg.text(380, y + 10, good + " right", 13, ink, bold, "end")
+            bar(20, y + 18, 214, r)
+            svg.text(312, y + 33, num(r["tokens"]), 14, ink, bold, "end")
+            svg.text(380, y + 33, change, 14, ink, bold, "end")
     return svg
 
 
@@ -475,13 +496,8 @@ def build():
         f"**Your total falls less than the log does.** The Codex app adds its own instructions to every request. "
         f"With those counted, Sol used {100 - share(client['Sol']):.0f}% fewer tokens and Astra "
         f"{100 - share(client['Astra']):.0f}% fewer.")
-    paste = ROOT / "talk/paste.txt"
-    if paste.exists():
-        blocks["paste"] = ("Paste this into any agent. No program needed.\n\n```text\n"
-                           + paste.read_text(encoding="utf-8").strip() + "\n```")
-    else:
-        blocks["paste"] = ("> **Being tested now:** a short text you paste into any agent, with no program to install. "
-                           "It appears here, with its numbers, when the test is done.")
+    paste = (ROOT / "talk/paste.txt").read_text(encoding="utf-8").strip()
+    blocks["paste"] = "```text\n" + "\n".join(textwrap.wrap(paste, 88)) + "\n```"
     return files, blocks
 
 

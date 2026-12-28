@@ -6,14 +6,14 @@ body:
     id: command
     attributes:
       label: What did you run?
-      placeholder: python bench/run.py --out scratch/mine -- python my_shortener.py
+      placeholder: python bench/run.py ... or the same job with and without Talk
     validations:
       required: true
   - type: textarea
     id: summary
     attributes:
-      label: Your summary.json
-      render: json
+      label: Your numbers
+      description: The summary.json from bench/run.py, or the total tokens with and without Talk. No real messages or names.
     validations:
       required: true
   - type: input

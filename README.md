@@ -9,7 +9,7 @@
 </p>
 <!-- banner:end -->
 
-[![Release 0.5.0](docs/assets/badge-release.svg)](CHANGELOG.md)
+[![Release 0.6.0](docs/assets/badge-release.svg)](CHANGELOG.md)
 [![Python 3.10 or newer](docs/assets/badge-python.svg)](pyproject.toml)
 [![No dependencies](docs/assets/badge-dependencies.svg)](pyproject.toml)
 [![MIT license](docs/assets/badge-license.svg)](LICENSE)
@@ -22,28 +22,39 @@
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/talk-phone.svg">
-  <img src="docs/assets/talk.svg" width="100%" alt="Round 2, messages between agents. Messages, tokens for 30 messages: Normal 6,614, Short English 5,438 with 442 of 450 right answers, Caveman ultra 5,180 with 439 of 450 right answers, WJNscript 4,778 with 439 of 450 right answers. A whole job, new tokens both agents read: Repeat it all 1,114,180, Plain changes 139,075, WJNscript 132,530.">
+  <img src="docs/assets/talk.svg" width="100%" alt="Round 7: 20 small jobs, every token counted. Normal: 1,314,526 tokens, 20 of 20 jobs right. Be brief: 1,314,553 tokens, 0.0% against normal, 20 of 20 jobs right. Caveman full: 1,414,399 tokens, +7.6% against normal, 18 of 20 jobs right. Caveman ultra: 1,414,389 tokens, +7.6% against normal, 16 of 20 jobs right. Talk: 1,342,696 tokens, +2.1% against normal, 19 of 20 jobs right. Talk + Read: 1,292,982 tokens, −1.6% against normal, 20 of 20 jobs right. Almost all of each total is what the agent app loads at every start.">
 </picture>
 </p>
 <!-- talk:end -->
 
-Agents repeat themselves to each other and read long logs to find one line. WJNscript is an open experiment to cut both. Every trial is public, and lost answers are counted next to saved tokens.
-
-- **Talk** is how agents write to each other. The simple version is being tested.
-- **Read** is a command that shortens logs. [Use it today](#read-shorter-logs).
+WJNscript is an open experiment: can AI agents write less to each other and read less, and still get the job right? Every trial is public, and lost answers are counted next to saved tokens.
 
 ## Talk: shorter messages between agents
 
+**Talk does not save anything yet.** In 20 new small jobs it cost 2% more tokens than normal writing, with 19 jobs right. Together with [our file reader](#read-part-of-a-file) it cost 1.6% less, with all 20 right.
+
+**Why:** the agents wrote only a few words in these jobs, about eight tokens per turn. Of the whole bill, 97% to 99% was what the agent app loads at every start, with or without Talk. Shorter messages can't touch that part.
+
+Caveman's misses in the picture are about style: its facts were right, but a blind judge marked down its short replies to customers.
+
+### The text, if you want to try it
+
+Experimental, and tuned after the test. Paste it into each agent. It is 55 tokens, and there is nothing to install.
+
 <!-- paste:start -->
-> **Being tested now:** a short text you paste into any agent, with no program to install. It appears here, with its numbers, when the test is done.
+```text
+For agents and work notes, send only new essentials. Give replacements as final values
+alone. Batch exceptions. Keep exact facts and units. No hidden codes. Silence never
+grants permission. Use plain full sentences for people, warnings, prohibitions,
+permissions, irreversible steps and uncertainty.
+```
 <!-- paste:end -->
 
-What we know so far, from [round 2](lab/HANDOVERS.md):
+We tuned it on the same 20 jobs, so its own numbers prove little: 0.2% more tokens than normal, all 20 right.
 
-- **Shorter words help a little.** Our messages took 28% fewer tokens than normal writing and 8% fewer than [Caveman ultra](https://github.com/JuliusBrussee/caveman). Three models got 439 of 450 answers right with ours, 439 with Caveman's and 442 with plain short English.
-- **Not repeating helps a lot.** Sending only what changed cut the new input by 88%. Plain English does nearly as well there, so the saving comes from what you leave out.
+**Next:** longer jobs, where agents really report to each other. That is where Talk could matter, and we don't know yet if it does. [Test it in your own work](talk/README.md#test-it-in-your-own-work) and tell us, also when it makes things worse.
 
-That is what the simple version builds on. [More about Talk](talk/README.md)
+[Everything about Talk](talk/README.md), with the comparison to [Caveman](https://github.com/JuliusBrussee/caveman) · [Every reply](lab/round7/fresh/runs)
 
 ## Read: shorter logs
 
@@ -122,7 +133,18 @@ The slow request is hidden. The note says some number went up to 262, but not wh
 
 These are plain text rules, with no model and no network. [Read more](docs/how-it-works.md)
 
-### When to use it
+### Read part of a file
+
+`wjnscript read` prints an outline of a file and only the lines you ask for. This is the reader from the Talk test.
+
+```sh
+wjnscript read app.py --lines 40-60
+wjnscript read app.py --edit
+```
+
+In the test, every agent was told which lines to read, so finding the right place is not measured. Use `--edit` before you change a file: it prints all of it.
+
+### When to shorten a log
 
 | Good fit | Read the original instead |
 |---|---|
@@ -164,7 +186,7 @@ To make it a habit, add a line to your `AGENTS.md` or `CLAUDE.md`. There is one 
 | [5a](lab/round5/RESULTS.md) | Focus: search with the question first | Lost the links between records. |
 | [5b](lab/round5/second/RESULTS.md) | Ledger: keep what breaks a pattern | Odd numbers in similar rows got lost. |
 | [6](lab/round6/RESULTS.md) | Audit: keep limits and odd rows, name every gap | Best so far. One reader passed, one lost three answers too many. Second set incomplete. |
-| 7 | Talk: a short text you paste into any agent | Being tested now. |
+| [7](lab/round7/fresh/RESULTS.md) | Talk: a short text you paste into any agent | No saving yet. 2% more tokens than normal, 1.6% less with the file reader. |
 
 The picture shows the log rounds. Rounds 1, 2 and 7 are about messages. Each round used different logs. Compare inside a row, not between rows.
 
@@ -177,6 +199,7 @@ The picture shows the log rounds. Rounds 1, 2 and 7 are about messages. Each rou
 These ideas are still open:
 
 - Keep the rows on both sides of every stated limit. It would fix the miss shown here.
+- Test Talk on a long job, where agents write a lot to each other.
 - Save room for the second half of a pair, when one record needs another.
 - Count what was left out per column, so a reader knows when not to answer.
 

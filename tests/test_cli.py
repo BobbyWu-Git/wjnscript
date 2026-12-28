@@ -20,7 +20,7 @@ class Command(unittest.TestCase):
         for args in ([], ["-h"], ["--help"]):
             result = run(*args)
             self.assertEqual(result.returncode, 0)
-            for name in "demo audit focus ledger fold view find fetch unfold encode".split():
+            for name in "demo audit read focus ledger fold view find fetch unfold talk encode".split():
                 self.assertIn(name, result.stdout.decode())
 
     def test_version_is_the_same_everywhere(self):
@@ -30,11 +30,25 @@ class Command(unittest.TestCase):
         self.assertIn(f"## {wjnscript.__version__}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
 
     def test_mistakes_fail_politely(self):
-        for args in (["nope"], ["audit", "no-such-file.txt"], ["view", "--notes"]):
+        for args in (["nope"], ["audit", "no-such-file.txt"], ["view", "--notes"], ["read", "LICENSE", "--lines", "9-2"]):
             result = run(*args)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(b"error:", result.stderr)
             self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_talk_prints_the_text_on_the_page(self):
+        text = (ROOT / "talk/paste.txt").read_text(encoding="utf-8").strip()
+        self.assertEqual(run("talk").stdout.decode().strip(), text)
+        self.assertEqual((ROOT / "lab/round7/value/TALK.txt").read_text(encoding="utf-8").strip(), text)
+        for page in ("README.md", "talk/README.md"):
+            self.assertIn(text, " ".join((ROOT / page).read_text(encoding="utf-8").split()))
+
+    def test_read_keeps_the_exact_lines(self):
+        name = "examples/release.log.txt"
+        raw = (ROOT / name).read_bytes()
+        self.assertEqual(run("read", name, "--edit").stdout, raw)
+        view = run("read", name, "--lines", "208-210").stdout
+        self.assertTrue(view.endswith(b"".join(raw.splitlines(keepends=True)[207:210])))
 
     def test_demo_uses_the_published_example(self):
         example = (ROOT / "examples/release.log.txt").read_bytes()
@@ -60,7 +74,7 @@ class SameProgram(unittest.TestCase):
                 if line.strip() and not re.match(r"(from|import) ", line)]
 
     def test_against_lab(self):
-        names = {name: f"wjn{name}.py" for name in ("audit", "ledger", "focus", "fold", "notes")}
+        names = {name: f"wjn{name}.py" for name in ("audit", "ledger", "focus", "fold", "notes", "read", "talk")}
         names.update(codec="wjnscript.py", logic="logic.py", channel="channel.py", delta="delta.py")
         for ours, frozen in names.items():
             with self.subTest(ours):

@@ -1,5 +1,21 @@
 # Benchmarks
 
+## Round 7, whole jobs with Talk
+
+Twenty new invented jobs on GPT-6.2 Sol, every token the Codex app reported:
+
+| | Normal | Be brief | Caveman full | Caveman ultra | Talk | Talk + Read |
+|---|---:|---:|---:|---:|---:|---:|
+| Jobs right of 20 | 20 | 20 | 18 | 16 | 19 | 20 |
+| All tokens | 1,314,526 | 1,314,553 | 1,414,399 | 1,414,389 | 1,342,696 | 1,292,982 |
+| Loaded at every start | 1,278,498 | 1,278,448 | 1,278,382 | 1,278,440 | 1,301,254 | 1,278,280 |
+
+**The goal:** fewer tokens than every other way of writing, and at most a tenth of Caveman ultra's messages in each team job. Talk missed both. Talk + Read had the fewest tokens, and passed the second part in 11 of 12 team jobs, so it missed too.
+
+The tenth mostly measures the length of the instruction, not of the messages. [Talk](../talk/README.md) explains it and has the runs after the test.
+
+To check it, run `python replay_round7.py fresh` in `lab/`. It needs no model.
+
 ## Round 6, the current log reader
 
 Ten new invented logs, 200 questions. Sol (GPT-6.2 Sol) and Astra (GPT-6.3 Astra) are the models behind OpenAI's Codex. Each answered from the full log and from the short view, in separate sessions.
@@ -48,4 +64,4 @@ It rebuilds all ten logs and views, checks every saved reply and prints the tota
 
 ## Earlier rounds
 
-[The trial notebook](trials.md) has every idea. [All result records](../results/README.md) are in one table. Messages between agents have [their own page](../talk/README.md).
+[The trial notebook](trials.md) has every idea. [All result records](../results/README.md) are in one table. Round 2, single messages, is on the [Talk page](../talk/README.md#round-2-single-messages).

@@ -3,6 +3,24 @@
 Every idea we tested, newest first. Each trial name links to its measurements. Counts use o200k_base unless marked CLI. Arrows run from full to short. Reader order is Sol / Astra / Haiku where tested. A dash means unmeasured or unavailable. Credit estimates refer to reader calls. Earlier experiments often measured only the text handed over. Keep means useful in the stated setting, even when a test failed. Controls stay for comparison.
 
 
+## Round 7 · Whole jobs
+
+The [Talk test](../lab/round7/fresh/RESULTS.md) ran 20 new small jobs from start to finish on Sol. Tokens are CLI totals, from normal writing to the trial. Right counts finished jobs. The last four rows were made after the test and reuse its jobs, so they are hints, not proof.
+
+| Trial | Idea | Tokens | Right | Cost | Decision and reason |
+|---|---|---:|---|---|---|
+| [Talk](../lab/round7/fresh/RESULTS.md) | A 67-token text pasted into each agent | 1,314,526 → 1,342,696 | 20 → 19 / 20 | 7.833 → 8.886 | Revise. No saving. Agents asked each other about the format. |
+| [Talk + Read](../lab/round7/fresh/RESULTS.md) | The same, and only the needed lines of each file | 1,314,526 → 1,292,982 | 20 → 20 / 20 | 7.833 → 6.794 | Keep testing. Fewest tokens, but one team job missed the tenth. |
+| [Be brief](../lab/round7/fresh/RESULTS.md) | Two words | 1,314,526 → 1,314,553 | 20 → 20 / 20 | 7.833 → 7.823 | Control. No change. |
+| [Caveman full](../lab/round7/fresh/RESULTS.md) | The complete pinned skill in each start | 1,314,526 → 1,414,399 | 20 → 18 / 20 | 7.833 → 13.450 | Control. Both misses are the style of replies to people. |
+| [Caveman ultra](../lab/round7/fresh/RESULTS.md) | The same, shortest mode | 1,314,526 → 1,414,389 | 20 → 16 / 20 | 7.833 → 13.062 | Control. All four misses are the style of replies to people. |
+| [No question about format](../lab/round7/trim/RESULTS.md) | Drop that sentence | 1,314,526 → 1,317,972 | 20 → 19 / 20 | 7.833 → 6.736 | Revise. The questions stopped. One builder subtracted twice. |
+| [No question about format + Read](../lab/round7/trim/RESULTS.md) | The same with the file reader | 1,314,526 → 1,292,536 | 20 → 19 / 20 | 7.833 → 4.834 | Revise. Same mistake on another job. |
+| [Final values alone](../lab/round7/value/RESULTS.md) | Send the new value, never the change | 1,314,526 → 1,317,408 | 20 → 20 / 20 | 7.833 → 6.051 | Keep as the text to try. Needs new jobs. |
+| [Final values alone + Read](../lab/round7/value/RESULTS.md) | The same with the file reader | 1,314,526 → 1,291,978 | 20 → 20 / 20 | 7.833 → 5.414 | Keep testing. Needs new jobs. |
+
+Before the test, [ten wordings and five ways to deliver a message](../lab/round7/IDEAS.md) were compared on small pieces, and two development runs picked the text: [first](../lab/round7/dev/RESULTS.md), [with a clearer tool order](../lab/round7/matched/RESULTS.md).
+
 ## Round 6 · Name what was left out
 
 The [Audit test](../lab/round6/RESULTS.md) used ten new jobs, five of them with long background documents. Sol passed the accuracy target, Astra missed it by three answers. The second set to confirm it is incomplete, so there is no second score.

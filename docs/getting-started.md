@@ -63,6 +63,18 @@ and safety decisions, or when the note mentions a value you need.
 
 We tried the command by hand with Codex and Claude Code. Claude Code asks before it runs a new command, so allow `wjnscript` once.
 
+## Read part of a file
+
+```sh
+wjnscript read app.py --lines 40-60
+```
+
+This prints an outline and those lines. `--edit` prints the whole file, byte for byte.
+
+## Try Talk
+
+`wjnscript talk` prints a short text to paste into each agent. It is experimental and has not saved tokens on small jobs. [Numbers and how to test it](../talk/README.md)
+
 ## Keep an exact archive
 
 ```sh

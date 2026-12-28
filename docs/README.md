@@ -6,4 +6,4 @@
 - [Trial notebook](trials.md): every idea we tried, the failed ones too
 - [FAQ](faq.md)
 - [First tasks](first-tasks.md): small things you can pick up
-- [Talk](../talk/README.md): shorter messages between agents
+- [Talk](../talk/README.md): shorter messages between agents, the text and its numbers

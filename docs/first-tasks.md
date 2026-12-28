@@ -22,6 +22,10 @@ Files: `src/wjnscript/focus.py`, `tests/test_focus.py`
 `[gaps within L1-244, 238 omitted: number 238 002..240, ...]` is exact but hard to read. Propose a form that people get at once and that costs no more tokens.
 Files: `src/wjnscript/audit.py`
 
-### 6. Test another reader
+### 6. Try Talk on a long job
+Our jobs were small, so there was little to shorten. Take an invented job where agents report to each other over many turns, run it with and without the text, and count everything.
+Files: `talk/`, `results/`
+
+### 7. Test another reader
 Run the ten round 6 logs with a model we haven't used. [Contributing](../CONTRIBUTING.md#score-it-with-a-model) shows how.
 Files: `results/`

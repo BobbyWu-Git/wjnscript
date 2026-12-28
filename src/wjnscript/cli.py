@@ -15,6 +15,10 @@ Start here
   audit FILE [--task TEXT]     Keep the lines that matter, name what was left out
                                Add --stats for counts
 
+Files
+  read FILE --lines A-B        Print an outline and only those lines
+  read FILE --edit             Print the whole file, byte for byte
+
 Other views
   focus FILE --task TEXT       Rank lines for one question (search only)
   ledger FILE                  Older view, skips repeating rows
@@ -27,6 +31,7 @@ Exact archive
   unfold STORE [-o FILE]       Get the original back, byte for byte
 
 Short messages (experiment)
+  talk                         Print the text you paste into each agent
   encode, decode, check        Read a file or standard input
 
   -h, --help                   Show this help
@@ -76,6 +81,13 @@ def main(argv=None):
     name, rest = args[0], args[1:]
     if name == "demo" and not rest:
         return demo()
+    if name == "talk" and not rest:
+        from .talk import TEXT
+        print(TEXT)
+        return 0
+    if name == "read":
+        from .read import cli
+        return cli(rest)
     if name == "audit":
         from .audit import cli
         return cli(rest)

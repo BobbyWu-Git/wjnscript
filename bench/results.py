@@ -67,6 +67,7 @@ def render(root=ROOT):
 Full → short. Dates identify submissions. Click a date for the record. A dash means cost unknown.
 Compare only like suites, counters, scopes and grading methods. [Early client totals](../bench/receipts.py) sum reader receipts.
 Exchange counts include instructions, questions, lookups and replies. Client counts also include wrapper overhead.
+Round 7 (R7) counts whole jobs. There, full means normal writing without any instruction, and right means jobs done. R7-new is the frozen test. R7-dev and R7-tools came before it. R7-diagnostic and R7-value came after it, on the same jobs.
 See [trials](../docs/trials.md) for controls and [contributing](../CONTRIBUTING.md) to add a row.
 
 | Date | By | Suite | Program | Reader | Count | Tokens | Kept | Right | Grade | Cost | Replies |
