@@ -49,8 +49,9 @@ class Pages(unittest.TestCase):
         message, job = (p["rows"] for p in data["panels"])
         normal = sum(row(n)[0] for n in ("normalSol", "normalAstra", "normalHaiku")) / 3
         self.assertEqual(message[0]["tokens"], round(normal))
-        self.assertEqual((message[1]["tokens"], message[1]["right"]), row("ultra"))
-        self.assertEqual((message[2]["tokens"], message[2]["right"]), row("final"))
+        self.assertEqual((message[2]["tokens"], message[2]["right"]), row("ultra"))
+        self.assertEqual((message[3]["tokens"], message[3]["right"]), row("final"))
+        self.assertEqual((message[1]["tokens"], message[1]["right"]), row("english"))
         report = (ROOT / "lab/HANDOVERS.md").read_text(encoding="utf-8")
         for r in job:
             self.assertIn(f"{r['tokens']:,}", report)

@@ -30,6 +30,8 @@ MODES = {
 }
 MODELS = {"Sol": "GPT-6.2 Sol", "Astra": "GPT-6.3 Astra"}
 ALLOWED_LOSS, ALLOWED_SHARE = 2, 20
+TRIED = {"Fold": "Fold repeats", "Notes": "Keep all prose", "Focus": "Search first",
+         "Ledger": "Keep odd rows", "Audit": "Name the gaps"}
 
 
 def num(n):
@@ -306,17 +308,19 @@ def history(c, wide):
             svg.line(16, y - 11, svg.w - 16, y - 11, c["edge"])
         if wide:
             svg.text(20, y + 15, f"Round {r['label']}", 14, weight=600)
-            svg.text(20, y + 34, r["name"], 13, c["soft"])
+            svg.text(20, y + 34, TRIED.get(r["name"], r["name"]), 13, c["soft"])
         else:
-            svg.text(14, y + 11, f"{r['label']} {r['name']}", 12, weight=600)
+            svg.text(14, y + 11, f"Round {r['label']}", 12, weight=600)
+            svg.text(14, y + 28, TRIED.get(r["name"], r["name"]), 11, c["soft"])
         for j, m in enumerate(MODELS):
             line = y + j * 20
             if wide:
                 svg.text(136, line + 12, m, 12, c["soft"])
             kept, gone = share(r[m]), lost(r[m])
-            svg.rect(x0, line, w0 * kept / 100, 14, c["short"] if kept <= ALLOWED_SHARE else c["full"], 2)
+            new = r is rows[-1]
+            svg.rect(x0, line, w0 * kept / 100, 14, c["short"] if new else c["full"], 2)
             svg.text(x0 + w0 * kept / 100 + 6, line + 12, f"{kept:.0f}%", 12, extra=halo)
-            svg.rect(x1, line, w1 * max(gone, 0) / worst, 14, c["bad"] if gone > ALLOWED_LOSS else c["short"], 2)
+            svg.rect(x1, line, w1 * max(gone, 0) / worst, 14, (c["bad"] if gone > ALLOWED_LOSS else c["short"]) if new else c["full"], 2)
             svg.text(x1 + w1 * max(gone, 0) / worst + 6, line + 12, str(gone) if gone >= 0 else f"{-gone} gained", 12, extra=halo)
     if not wide:
         svg.h += 22
@@ -327,7 +331,7 @@ def history(c, wide):
 
 STEPS = [("Read the log", "Your file stays", "as it is on disk"),
          ("Spot the routine", "Rows with the same", "shape, over and over"),
-         ("Keep the rest", "Odd rows, warnings,", "values near a limit"),
+         ("Keep the rest", "Odd rows, warnings,", "stated limits"),
          ("Name the gaps", "How many lines went,", "which values they had")]
 
 
@@ -361,27 +365,27 @@ def how(c, wide):
 
 
 def terminal(_, wide):
-    raw, view, _count = example()
+    """The known miss, as the command prints it."""
+    name = "examples/missed-value.log.txt"
+    view = render((ROOT / name).read_bytes().decode("utf-8")).splitlines()
     c = MODES["dark"]
-    columns = 100 if wide else 50
     rows = []
-    for s in view + ["", f"{len(raw)} lines in, {len(view)} lines out. Try your own: wjnscript audit FILE"]:
-        kind = "note" if s.startswith("[") or s == view[0] or " lines in" in s else "hot" if KEEP.search(s) else ""
-        rows += [(t, kind) for t in (textwrap.wrap(s, columns, subsequent_indent="  ") or [""])]
-    svg = Svg(840 if wide else 400, 78 + len(rows) * 18, "Recording of the command wjnscript demo. " + " ".join(view[1:]), c)
-    cycle = 14
-    svg.add("<style>.r{animation:show %ds linear infinite both}" % cycle)
-    marks = []
-    for i in range(len(rows) + 1):
-        start = 100 * (1.1 + i * .12) / cycle
-        marks.append(f"@keyframes k{i}{{0%,{start:.2f}%{{opacity:0}}{start + .4:.2f}%,97%{{opacity:1}}100%{{opacity:0}}}}")
-        marks.append(f".k{i}{{animation:k{i} {cycle}s linear infinite both}}")
-    svg.add("".join(marks).replace("@keyframes show", "") + "@media (prefers-reduced-motion:reduce){text{animation:none!important;opacity:1!important}}</style>")
-    svg.parts[0:2] = [(svg.parts[0] + svg.parts[1]).replace(".r{animation:show %ds linear infinite both}" % cycle, "")]
+    for s in [f"Full text: {name}"] + view:
+        kind = "hot" if s.startswith("[gaps") or "limit" in s and "ms" in s else "note" if s.startswith(("[", "Full", "SHORT")) else ""
+        rows += [(t, kind) for t in textwrap.wrap(s, 100 if wide else 50, subsequent_indent="  ")]
+    svg = Svg(840 if wide else 400, 78 + len(rows) * 18, f"Recording of wjnscript audit {name}. " + " ".join(view[1:]), c)
+    # Starts with everything on screen, holds it, then plays the run again.
+    cycle, hold = 16, 11.5
+    style = []
+    for i in range(len(rows)):
+        back = 100 * (hold + 1.2 + i * .12) / cycle
+        style.append(f"@keyframes k{i}{{0%,{100 * hold / cycle:.1f}%{{opacity:1}}{100 * hold / cycle + .1:.1f}%,{back:.1f}%{{opacity:0}}{back + .1:.1f}%,100%{{opacity:1}}}}"
+                     f".k{i}{{animation:k{i} {cycle}s linear infinite}}")
+    svg.add("<style>" + "".join(style) + "@media (prefers-reduced-motion:reduce){text{animation:none!important}}</style>")
     svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
     for i in range(3):
         svg.add(f'<circle cx="{20 + i * 18}" cy="19" r="5" fill="{c["edge"]}"/>')
-    svg.text(16, 54, "$ wjnscript demo", 13, weight=600, mono=True)
+    svg.text(16, 54, f"$ wjnscript audit {name}", 13 if wide else 12, weight=600, mono=True)
     for i, (s, kind) in enumerate(rows):
         color = {"note": c["soft"], "hot": c["short"]}.get(kind, c["ink"])
         svg.text(16, 78 + i * 18, s, 13 if wide else 12, color, mono=True, extra=f' class="k{i}"')
@@ -419,12 +423,12 @@ def badge(left, right, color):
 # ---------------------------------------------------------------- files
 
 def picture(name, alt, phone=True):
-    rows = ["<picture>"]
+    rows = ["<p>", "<picture>"]
     if phone:
         rows += [f'  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/{name}-phone-dark.svg">',
                  f'  <source media="(max-width: 600px)" srcset="docs/assets/{name}-phone-light.svg">']
     rows += [f'  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/{name}-dark.svg">',
-             f'  <img src="docs/assets/{name}-light.svg" width="100%" alt="{escape(alt)}">', "</picture>"]
+             f'  <img src="docs/assets/{name}-light.svg" width="100%" alt="{escape(alt)}">', "</picture>", "</p>"]
     return "\n".join(rows)
 
 
@@ -457,11 +461,14 @@ def build():
                else f"{passed[0]} made it, {next(m for m in MODELS if m not in passed)} did not.")
     blocks = {name: picture(name, alts[name]) for name in alts}
     blocks["result"] = (
-        f"Ten invented logs, {a['questions']} questions, two readers: {MODELS['Sol']} and {MODELS['Astra']}, the models behind "
-        f"OpenAI's Codex. Each answered once from the full log and once from the short view.\n\n"
+        f"Ten invented logs, {a['questions']} questions. Sol and Astra are {MODELS['Sol']} and {MODELS['Astra']}, the models "
+        f"behind OpenAI's Codex. Each answered once from the full log and once from the short view.\n\n"
         f"The goal is at most {ALLOWED_SHARE}% of the tokens and at most two lost answers per reader. **{outcome}** "
-        f"Counting everything the Codex app sends along, the saving is {100 - share(client['Sol']):.0f}% and "
-        f"{100 - share(client['Astra']):.0f}%. A second set to confirm this is incomplete.")
+        f"A second set to confirm this is incomplete.")
+    blocks["bill"] = (
+        f"**Your total falls less than the log does.** The Codex app adds its own instructions to every request. "
+        f"With those counted, Sol used {100 - share(client['Sol']):.0f}% fewer tokens and Astra "
+        f"{100 - share(client['Astra']):.0f}% fewer.")
     paste = ROOT / "talk/paste.txt"
     if paste.exists():
         blocks["paste"] = ("Paste this into any agent. No program needed.\n\n```text\n"

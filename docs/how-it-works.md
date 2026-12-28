@@ -7,7 +7,7 @@ This page is about `wjnscript audit`, the log reader. It uses fixed text rules. 
 - The first lines of each command's output
 - Rows with an unusual shape among many similar ones
 - Warnings, permissions, "do not", errors and failures
-- Values near a stated limit, or measured before and after a change
+- Stated limits, and values near one when the pattern is clear
 - Rows about a name or number that also appears in a short record
 - Lines that match your `--task`, while there is room
 

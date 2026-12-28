@@ -2,7 +2,7 @@
 
 ## 0.5.0
 
-- New `wjnscript audit`: keeps unusual rows and values near a limit, and names what it left out
+- New `wjnscript audit`: keeps unusual rows, warnings and stated limits, and names what it left out
 - New `wjnscript demo`, `--version` and a proper `--help`
 - Round 6 results: about 86% fewer tokens. Sol 195 to 194 and Astra 198 to 193 of 200. Second set incomplete.
 - The program is now a package in `src/wjnscript`. `python wjncli.py` is now `wjnscript`, or `python -m wjnscript`.

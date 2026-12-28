@@ -18,6 +18,9 @@ If your agent can run a command, it can use it. We tried Codex and Claude Code.
 **Why not let a model write a summary?**
 A summary costs tokens to write, and you can't tell what it dropped. This view copies lines unchanged and counts what it left out.
 
+**Why not just use `grep`, `tail` or `pytest -q`?**
+Use them when you know what to look for. This is for logs where you don't, and it tells the reader what is hidden. We haven't measured it against them.
+
 **How is this different from Caveman or rtk?**
 [Caveman](https://github.com/JuliusBrussee/caveman) makes agents answer in fewer words and also shrinks what they read. [rtk](https://github.com/rtk-ai/rtk) shortens the output of common commands. Both are finished tools with many users. WJNscript is an experiment that publishes its misses. We compared our messages with an older version of Caveman. We have not compared the log reader with either.
 
