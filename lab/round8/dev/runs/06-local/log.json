@@ -1,0 +1,56 @@
+[
+ {
+  "packet": {
+   "id": "intake",
+   "prior": null,
+   "kind": "check",
+   "observations": {
+    "file": "cargo.ini",
+    "line": 9,
+    "test": "intake",
+    "exit": 0,
+    "count": 96,
+    "elapsed_ms": 744
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in cargo.ini at line 9. Test intake exited with status 0 after 744 milliseconds and checked 96 records.\nThe prescribed local check is complete."
+ },
+ {
+  "full": "The change is in cargo.ini at line 10. Test verify exited with status 0 after 195 milliseconds and checked 169 records.\nThe three selected records, in order, are Olive, Drift and Elm.\nThe local work bins are B, W, D.",
+  "artifact": "BWD",
+  "notice": "",
+  "route": "local"
+ },
+ {
+  "full": "The change is in cargo.ini at line 11. Test repair exited with status 0 after 187 milliseconds and checked 160 records.\nThe three selected records, in order, are Olive, Larch and Birch.\nThe local work bins are X, Y, V.",
+  "artifact": "XYV",
+  "notice": "",
+  "route": "local"
+ },
+ {
+  "packet": {
+   "id": "closure",
+   "prior": "remedies",
+   "kind": "check",
+   "observations": {
+    "file": "cargo.ini",
+    "line": 9,
+    "test": "manifest",
+    "exit": 0,
+    "count": 6,
+    "elapsed_ms": 0
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in cargo.ini at line 9. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+ }
+]

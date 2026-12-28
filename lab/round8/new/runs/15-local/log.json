@@ -1,0 +1,56 @@
+[
+ {
+  "packet": {
+   "id": "intake",
+   "prior": null,
+   "kind": "check",
+   "observations": {
+    "file": "archive.ini",
+    "line": 18,
+    "test": "intake",
+    "exit": 0,
+    "count": 105,
+    "elapsed_ms": 624
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in archive.ini at line 18. Test intake exited with status 0 after 624 milliseconds and checked 105 records.\nThe prescribed local check is complete."
+ },
+ {
+  "full": "The change is in archive.ini at line 19. Test verify exited with status 0 after 272 milliseconds and checked 136 records.\nThe three selected records, in order, are Thorn, Quartz and Olive.\nThe local work bins are Y, C, R.",
+  "artifact": "YCR",
+  "notice": "",
+  "route": "local"
+ },
+ {
+  "full": "The change is in archive.ini at line 20. Test repair exited with status 0 after 833 milliseconds and checked 226 records.\nThe three selected records, in order, are Olive, Quartz and Grove.\nThe local work bins are R, C, S.",
+  "artifact": "RCS",
+  "notice": "",
+  "route": "local"
+ },
+ {
+  "packet": {
+   "id": "closure",
+   "prior": "remedies",
+   "kind": "check",
+   "observations": {
+    "file": "archive.ini",
+    "line": 18,
+    "test": "manifest",
+    "exit": 0,
+    "count": 6,
+    "elapsed_ms": 0
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in archive.ini at line 18. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+ }
+]

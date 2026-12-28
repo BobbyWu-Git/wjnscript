@@ -34,6 +34,12 @@ Short messages (experiment)
   talk                         Print the text you paste into each agent
   encode, decode, check        Read a file or standard input
 
+Handovers (experiment)
+  relay PACKETS --log OUT      Check a chain of handovers, print what to deliver
+  explain LOG                  Write a saved chain out in full sentences
+  resolve FORM --log OUT       Settle one handover from local records alone
+  observe OLD NEW RESULT       Report a file change and a test result
+
   -h, --help                   Show this help
   -V, --version                Show the version
 
@@ -88,6 +94,15 @@ def main(argv=None):
     if name == "read":
         from .read import cli
         return cli(rest)
+    if name == "relay":
+        from .explain import submit
+        return submit(rest)
+    if name == "explain":
+        from .explain import cli
+        return cli(rest)
+    if name in ("resolve", "observe"):
+        from .resolve import cli
+        return cli(args)
     if name == "audit":
         from .audit import cli
         return cli(rest)

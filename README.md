@@ -9,7 +9,7 @@
 </p>
 <!-- banner:end -->
 
-[![Release 0.6.0](docs/assets/badge-release.svg)](CHANGELOG.md)
+[![Release 0.7.0](docs/assets/badge-release.svg)](CHANGELOG.md)
 [![Python 3.10 or newer](docs/assets/badge-python.svg)](pyproject.toml)
 [![No dependencies](docs/assets/badge-dependencies.svg)](pyproject.toml)
 [![MIT license](docs/assets/badge-license.svg)](LICENSE)
@@ -22,7 +22,7 @@
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/talk-phone.svg">
-  <img src="docs/assets/talk.svg" width="100%" alt="Round 7: 20 small jobs, every token counted. Normal: 1,314,526 tokens, 20 of 20 jobs right. Be brief: 1,314,553 tokens, 0.0% against normal, 20 of 20 jobs right. Caveman full: 1,414,399 tokens, +7.6% against normal, 18 of 20 jobs right. Caveman ultra: 1,414,389 tokens, +7.6% against normal, 16 of 20 jobs right. Talk: 1,342,696 tokens, +2.1% against normal, 19 of 20 jobs right. Talk + Read: 1,292,982 tokens, −1.6% against normal, 20 of 20 jobs right. Almost all of each total is what the agent app loads at every start.">
+  <img src="docs/assets/talk.svg" width="100%" alt="Round 8, tokens per handover, written plus read, instructions not counted. 20 new jobs, 40 handovers. Normal: 41.35, 19 of 20 jobs right. Be brief: 31.65, 19 of 20 jobs right. Caveman ultra: 33.65, 19 of 20 jobs right. WJNscript: 4.35, 18 of 20 jobs right. The goal was 3.37, a tenth of Caveman ultra. When the facts are already on the machine and programs hand over: 1.58, 20 of 20 jobs right.">
 </picture>
 </p>
 <!-- talk:end -->
@@ -31,13 +31,25 @@ WJNscript is an open experiment: can AI agents write less to each other and read
 
 ## Talk: shorter messages between agents
 
-**Talk does not save anything yet.** In 20 new small jobs it cost 2% more tokens than normal writing, with 19 jobs right. Together with [our file reader](#read-part-of-a-file) it cost 1.6% less, with all 20 right.
+How few tokens do two agents need for a handover? In round 8, one agent passes three either-or decisions to another, twice per job. A normal agent wrote "Attribution — 2, Spelling — 1, Chronology — 2". Ours wrote `5`, and a program between them writes it out in full.
 
-**Why:** the agents wrote only a few words in these jobs, about eight tokens per turn. Of the whole bill, 97% to 99% was what the agent app loads at every start, with or without Talk. Shorter messages can't touch that part.
+**4.35 tokens per handover, but two jobs went wrong.** That is written plus read, on 20 new jobs, without the instructions on either side. Caveman ultra took 33.7 and normal writing 41.4, each with one job wrong. Our goal was a tenth of Caveman ultra. We reached 13%, so we missed it. A mended version got 3.58 and all 20 right, but on the same jobs, so that is not a new win.
 
-Caveman's misses in the picture are about style: its facts were right, but a blind judge marked down its short replies to customers.
+**When the facts are already on the machine, it took 1.58.** Programs on both sides did the handover, and an agent was woken only for the five warnings. All 20 jobs were right, and the whole job took 92% fewer tokens than normal. No agent decided anything here, the program did. That is why it is so cheap.
 
-### The text, if you want to try it
+**Between agents, the whole bill did not get smaller.** The mended version used 1.2% more tokens per job than normal, because our instruction and the agent app are loaded at every start.
+
+### How low can it go?
+
+We have [a proof](lab/PROOF.md) for one kind of handover: three either-or choices, sent at once, warnings in full. There are eight possible answers and a message can't be empty, so each side needs at least one token. With the warnings of our test that makes 3.58 per handover, more than the tenth we aimed for.
+
+**It counts each decision by itself, and waiting beats it.** One token can carry about 17 bits, and a decision here needs 3. If five decisions wait and go together, one token can carry all five, so the floor falls from 1 token to about 0.2 per decision and side. That is the next trial.
+
+**Not tested yet:** real reports. These jobs are choices from a list, and real reports are prose.
+
+[Everything about Talk](talk/README.md) · [The proof in plain words](lab/round8/PLAIN.md) · [Every reply](lab/round8/new/runs)
+
+### A text to paste, for ordinary messages
 
 Experimental, and tuned after the test. Paste it into each agent. It is 55 tokens, and there is nothing to install.
 
@@ -50,11 +62,9 @@ permissions, irreversible steps and uncertainty.
 ```
 <!-- paste:end -->
 
-We tuned it on the same 20 jobs, so its own numbers prove little: 0.2% more tokens than normal, all 20 right.
+It does not save anything yet. In round 7, on 20 small jobs, it cost 0.2% more tokens than normal, all 20 right. The version we tested first cost 2% more, with 19 right. [Why](talk/README.md#round-7-whole-jobs)
 
-**Next, round 8:** the goal is the fewest tokens two agents need to understand each other. Long instructions are allowed, and so is a small program in the middle that writes and reads the routine parts. We test it on longer jobs, where agents really report to each other, and we want to work out how low the number can go at all. [Test it in your own work](talk/README.md#test-it-in-your-own-work) and tell us, also when it makes things worse.
-
-[Everything about Talk](talk/README.md), with the comparison to [Caveman](https://github.com/JuliusBrussee/caveman) · [Every reply](lab/round7/fresh/runs)
+[Test it in your own work](talk/README.md#test-it-in-your-own-work) and tell us, also when it makes things worse.
 
 ## Read: shorter logs
 
@@ -187,8 +197,9 @@ To make it a habit, add a line to your `AGENTS.md` or `CLAUDE.md`. There is one 
 | [5b](lab/round5/second/RESULTS.md) | Ledger: keep what breaks a pattern | Odd numbers in similar rows got lost. |
 | [6](lab/round6/RESULTS.md) | Audit: keep limits and odd rows, name every gap | Best so far. One reader passed, one lost three answers too many. Second set incomplete. |
 | [7](lab/round7/fresh/RESULTS.md) | Talk: a short text you paste into any agent | No saving yet. 2% more tokens than normal, 1.6% less with the file reader. |
+| [8](lab/round8/new/RESULTS.md) | Handover: one digit for three decisions, a program in the middle | 4.35 tokens per handover, 13% of Caveman ultra. Goal missed, two jobs wrong. |
 
-The picture shows the log rounds. Rounds 1, 2 and 7 are about messages. Each round used different logs. Compare inside a row, not between rows.
+The picture shows the log rounds. Rounds 1, 2, 7 and 8 are about messages. Each round used different logs. Compare inside a row, not between rows.
 
 </details>
 
@@ -199,7 +210,8 @@ The picture shows the log rounds. Rounds 1, 2 and 7 are about messages. Each rou
 These ideas are still open:
 
 - Keep the rows on both sides of every stated limit. It would fix the miss shown here.
-- Test Talk on a long job, where agents write a lot to each other.
+- Let several decisions wait, then send them in one token.
+- Let a script write the routine report, so the agent adds only what the script can't know.
 - Save room for the second half of a pair, when one record needs another.
 - Count what was left out per column, so a reader knows when not to answer.
 

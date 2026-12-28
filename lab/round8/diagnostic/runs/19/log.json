@@ -1,0 +1,115 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "archive.ini",
+     "line": 22,
+     "test": "intake",
+     "exit": 0,
+     "count": 109,
+     "elapsed_ms": 478
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in archive.ini at line 22. Test intake exited with status 0 after 478 milliseconds and checked 109 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "archive.ini",
+     "line": 23,
+     "test": "verify",
+     "exit": 0,
+     "count": 194,
+     "elapsed_ms": 753
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Quartz",
+      "Pine"
+     ],
+     [
+      "Slate",
+      "Ridge"
+     ],
+     [
+      "Drift",
+      "Cedar"
+     ]
+    ],
+    "notices": [],
+    "code": "4"
+   },
+   "route": "review",
+   "deliver": "4",
+   "full": "The change is in archive.ini at line 23. Test verify exited with status 0 after 753 milliseconds and checked 194 records.\nThe three selected records, in order, are Pine, Slate and Drift."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "archive.ini",
+     "line": 24,
+     "test": "repair",
+     "exit": 0,
+     "count": 151,
+     "elapsed_ms": 561
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Maple",
+      "Quartz"
+     ],
+     [
+      "Vale",
+      "Pine"
+     ],
+     [
+      "Birch",
+      "Larch"
+     ]
+    ],
+    "notices": [],
+    "code": "3"
+   },
+   "route": "review",
+   "deliver": "3",
+   "full": "The change is in archive.ini at line 24. Test repair exited with status 0 after 561 milliseconds and checked 151 records.\nThe three selected records, in order, are Maple, Pine and Larch."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "archive.ini",
+     "line": 22,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in archive.ini at line 22. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

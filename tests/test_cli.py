@@ -1,8 +1,10 @@
 """The command, and proof that it is the program the results describe."""
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 
 import wjnscript
@@ -20,7 +22,7 @@ class Command(unittest.TestCase):
         for args in ([], ["-h"], ["--help"]):
             result = run(*args)
             self.assertEqual(result.returncode, 0)
-            for name in "demo audit read focus ledger fold view find fetch unfold talk encode".split():
+            for name in "demo audit read focus ledger fold view find fetch unfold talk relay explain resolve observe encode".split():
                 self.assertIn(name, result.stdout.decode())
 
     def test_version_is_the_same_everywhere(self):
@@ -30,10 +32,10 @@ class Command(unittest.TestCase):
         self.assertIn(f"## {wjnscript.__version__}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
 
     def test_mistakes_fail_politely(self):
-        for args in (["nope"], ["audit", "no-such-file.txt"], ["view", "--notes"], ["read", "LICENSE", "--lines", "9-2"]):
+        for args in (["nope"], ["audit", "no-such-file.txt"], ["view", "--notes"], ["read", "LICENSE", "--lines", "9-2"], ["explain", "no-such-file.json"]):
             result = run(*args)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn(b"error:", result.stderr)
+            self.assertRegex(result.stderr, b"error:|Refused:")
             self.assertNotIn(b"Traceback", result.stderr)
 
     def test_talk_prints_the_text_on_the_page(self):
@@ -49,6 +51,25 @@ class Command(unittest.TestCase):
         self.assertEqual(run("read", name, "--edit").stdout, raw)
         view = run("read", name, "--lines", "208-210").stdout
         self.assertTrue(view.endswith(b"".join(raw.splitlines(keepends=True)[207:210])))
+
+    def test_handover_examples(self):
+        with tempfile.TemporaryDirectory() as work:
+            for name, form, word in (("relay", "examples/relay.json", "Do not publish this revision."),
+                                     ("resolve", "examples/form.json", "The local work bins are")):
+                log = str(Path(work) / f"{name}.json")
+                done = run(name, form, "--log", log)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertIn(b"Do not publish this revision.", done.stdout)
+                self.assertIn(word, run("explain", log).stdout.decode())
+                self.assertNotEqual(run(name, form, "--log", log).returncode, 0)
+            broken = json.loads((ROOT / "examples/relay.json").read_bytes())
+            broken[1]["code"] = "The project is on hold."
+            path = Path(work) / "broken.json"
+            path.write_text(json.dumps(broken), encoding="utf-8")
+            refused = run("relay", str(path), "--log", str(Path(work) / "refused.json"))
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertFalse(refused.stdout)
+            self.assertIn(b"Do not publish this revision.", refused.stderr)
 
     def test_demo_uses_the_published_example(self):
         example = (ROOT / "examples/release.log.txt").read_bytes()
@@ -71,11 +92,11 @@ class SameProgram(unittest.TestCase):
         text = path.read_text(encoding="utf-8")
         text = re.split(r"\ndef (?:cli|main)\(", text)[0]
         return [line.rstrip() for line in text.splitlines()
-                if line.strip() and not re.match(r"(from|import) ", line)]
+                if line.strip() and not re.match(r"\s*(from|import) ", line)]
 
     def test_against_lab(self):
         names = {name: f"wjn{name}.py" for name in ("audit", "ledger", "focus", "fold", "notes", "read", "talk")}
-        names.update(codec="wjnscript.py", logic="logic.py", channel="channel.py", delta="delta.py")
+        names.update(codec="wjnscript.py", logic="logic.py", relay="wjnrelay.py", resolve="wjnresolve.py", explain="wjnprint.py", channel="channel.py", delta="delta.py")
         for ours, frozen in names.items():
             with self.subTest(ours):
                 self.assertEqual(self.body(SRC / f"{ours}.py"), self.body(ROOT / "lab" / frozen))

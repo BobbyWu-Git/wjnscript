@@ -6,4 +6,5 @@
 - [Trial notebook](trials.md): every idea we tried, the failed ones too
 - [FAQ](faq.md)
 - [First tasks](first-tasks.md): small things you can pick up
-- [Talk](../talk/README.md): shorter messages between agents, the text and its numbers
+- [Talk](../talk/README.md): handovers between agents, the text to paste, and all numbers
+- [The proof](../lab/PROOF.md): the lower limit for one kind of handover

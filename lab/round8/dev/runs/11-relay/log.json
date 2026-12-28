@@ -1,0 +1,115 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "print.ini",
+     "line": 14,
+     "test": "intake",
+     "exit": 0,
+     "count": 101,
+     "elapsed_ms": 602
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in print.ini at line 14. Test intake exited with status 0 after 602 milliseconds and checked 101 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "print.ini",
+     "line": 15,
+     "test": "verify",
+     "exit": 0,
+     "count": 224,
+     "elapsed_ms": 200
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Quartz",
+      "Ridge"
+     ],
+     [
+      "Jade",
+      "Iris"
+     ],
+     [
+      "Kite",
+      "Flint"
+     ]
+    ],
+    "notices": [],
+    "code": "2"
+   },
+   "route": "review",
+   "deliver": "2",
+   "full": "The change is in print.ini at line 15. Test verify exited with status 0 after 200 milliseconds and checked 224 records.\nThe three selected records, in order, are Quartz, Iris and Kite."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "print.ini",
+     "line": 16,
+     "test": "repair",
+     "exit": 0,
+     "count": 154,
+     "elapsed_ms": 282
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Amber",
+      "Vale"
+     ],
+     [
+      "Iris",
+      "North"
+     ],
+     [
+      "Harbor",
+      "Kite"
+     ]
+    ],
+    "notices": [],
+    "code": "7"
+   },
+   "route": "review",
+   "deliver": "7",
+   "full": "The change is in print.ini at line 16. Test repair exited with status 0 after 282 milliseconds and checked 154 records.\nThe three selected records, in order, are Vale, North and Kite."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "print.ini",
+     "line": 14,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in print.ini at line 14. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

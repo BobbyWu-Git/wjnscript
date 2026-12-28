@@ -3,6 +3,22 @@
 Every idea we tested, newest first. Each trial name links to its measurements. Counts use o200k_base unless marked CLI. Arrows run from full to short. Reader order is Sol / Astra / Haiku where tested. A dash means unmeasured or unavailable. Credit estimates refer to reader calls. Earlier experiments often measured only the text handed over. Keep means useful in the stated setting, even when a test failed. Controls stay for comparison.
 
 
+## Round 8 · The fewest tokens for a handover
+
+The [handover test](../lab/round8/new/RESULTS.md) ran 20 new jobs with 40 handovers on Sol. Tokens are per handover, written plus read, without instructions, from normal writing to the trial. Right counts finished jobs. [The proof](../lab/PROOF.md) gives the lower limit for this kind of handover.
+
+| Trial | Idea | Tokens | Right | Cost | Decision and reason |
+|---|---|---:|---|---|---|
+| [One digit for three decisions](../lab/round8/new/RESULTS.md) | A shared code, and a program that writes it out and keeps warnings in full | 41.35 → 4.35 | 19 → 18 / 20 | 11.096 → 11.708 | Revise. 13% of Caveman ultra, goal was 10%. Two agents wrote a sentence in place of the digit. |
+| [Programs on both sides](../lab/round8/new/RESULTS.md) | Records already on the machine, agents woken for warnings only | 41.35 → 1.58 | 19 → 20 / 20 | 11.096 → 0.376 | Keep where the facts are already recorded. No agent decides. |
+| [Be brief](../lab/round8/new/RESULTS.md) | Two words | 41.35 → 31.65 | 19 → 19 / 20 | 11.096 → 7.831 | Control. Shorter than Caveman ultra here. |
+| [Caveman ultra](../lab/round8/new/RESULTS.md) | The complete pinned skill in each start | 41.35 → 33.65 | 19 → 19 / 20 | 11.096 → 15.113 | Control. |
+| [Say who delivers the warning](../lab/round8/diagnostic/RESULTS.md) | One more paragraph in the code, same jobs again | 41.35 → 3.58 | 19 → 20 / 20 | 11.096 → 9.173 | Keep testing. Reaches the proven minimum. Needs new jobs. |
+| [Silence as an answer](../lab/PROOF.md) | A free end mark lets one answer be empty | 3.38 calculated | — | — | Drop. Silence can also mean a crash. |
+| [Several decisions in one token](../lab/PROOF.md#second-reading) | Let five decisions wait and go together | 0.2 per decision and side, calculated | — | — | Next trial. |
+
+A [first run on 12 jobs](../lab/round8/dev/RESULTS.md) picked the design. It also shows what each idea saves by itself.
+
 ## Round 7 · Whole jobs
 
 The [Talk test](../lab/round7/fresh/RESULTS.md) ran 20 new small jobs from start to finish on Sol. Tokens are CLI totals, from normal writing to the trial. Right counts finished jobs. The last four rows were made after the test and reuse its jobs, so they are hints, not proof.

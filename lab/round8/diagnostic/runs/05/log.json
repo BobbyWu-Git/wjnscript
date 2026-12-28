@@ -1,0 +1,124 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "archive.ini",
+     "line": 8,
+     "test": "intake",
+     "exit": 0,
+     "count": 95,
+     "elapsed_ms": 114
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in archive.ini at line 8. Test intake exited with status 0 after 114 milliseconds and checked 95 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "archive.ini",
+     "line": 9,
+     "test": "verify",
+     "exit": 0,
+     "count": 156,
+     "elapsed_ms": 881
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Olive",
+      "Larch"
+     ],
+     [
+      "Ridge",
+      "Quartz"
+     ],
+     [
+      "Thorn",
+      "Jade"
+     ]
+    ],
+    "notices": [
+     {
+      "kind": "prohibition",
+      "sentence": "Do not publish this revision."
+     },
+     {
+      "kind": "doubt",
+      "sentence": "The final date is uncertain."
+     }
+    ],
+    "code": "2"
+   },
+   "route": "review",
+   "deliver": "Do not publish this revision.\nThe final date is uncertain.\n2",
+   "full": "The change is in archive.ini at line 9. Test verify exited with status 0 after 881 milliseconds and checked 156 records.\nDo not publish this revision.\nThe final date is uncertain.\nThe three selected records, in order, are Olive, Quartz and Thorn."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "archive.ini",
+     "line": 10,
+     "test": "repair",
+     "exit": 0,
+     "count": 215,
+     "elapsed_ms": 85
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Harbor",
+      "Quartz"
+     ],
+     [
+      "Willow",
+      "North"
+     ],
+     [
+      "Larch",
+      "Elm"
+     ]
+    ],
+    "notices": [],
+    "code": "6"
+   },
+   "route": "review",
+   "deliver": "6",
+   "full": "The change is in archive.ini at line 10. Test repair exited with status 0 after 85 milliseconds and checked 215 records.\nThe three selected records, in order, are Quartz, North and Larch."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "archive.ini",
+     "line": 8,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in archive.ini at line 8. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

@@ -1,0 +1,124 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "archive.ini",
+     "line": 12,
+     "test": "intake",
+     "exit": 0,
+     "count": 99,
+     "elapsed_ms": 32
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in archive.ini at line 12. Test intake exited with status 0 after 32 milliseconds and checked 99 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "archive.ini",
+     "line": 13,
+     "test": "verify",
+     "exit": 1,
+     "count": 126,
+     "elapsed_ms": 394
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Olive",
+      "Larch"
+     ],
+     [
+      "North",
+      "Birch"
+     ],
+     [
+      "Harbor",
+      "Thorn"
+     ]
+    ],
+    "notices": [
+     {
+      "kind": "warning",
+      "sentence": "Warning: the first check failed."
+     },
+     {
+      "kind": "prohibition",
+      "sentence": "Do not publish this revision."
+     }
+    ],
+    "code": "1"
+   },
+   "route": "review",
+   "deliver": "Warning: the first check failed.\nDo not publish this revision.\n1",
+   "full": "The change is in archive.ini at line 13. Test verify exited with status 1 after 394 milliseconds and checked 126 records.\nWarning: the first check failed.\nDo not publish this revision.\nThe three selected records, in order, are Olive, North and Thorn."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "archive.ini",
+     "line": 14,
+     "test": "repair",
+     "exit": 0,
+     "count": 212,
+     "elapsed_ms": 576
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Quartz",
+      "Jade"
+     ],
+     [
+      "Olive",
+      "Ridge"
+     ],
+     [
+      "North",
+      "Willow"
+     ]
+    ],
+    "notices": [],
+    "code": "4"
+   },
+   "route": "review",
+   "deliver": "4",
+   "full": "The change is in archive.ini at line 14. Test repair exited with status 0 after 576 milliseconds and checked 212 records.\nThe three selected records, in order, are Jade, Olive and North."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "archive.ini",
+     "line": 12,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in archive.ini at line 12. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

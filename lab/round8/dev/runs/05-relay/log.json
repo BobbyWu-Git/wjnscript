@@ -1,0 +1,124 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "print.ini",
+     "line": 8,
+     "test": "intake",
+     "exit": 0,
+     "count": 95,
+     "elapsed_ms": 327
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in print.ini at line 8. Test intake exited with status 0 after 327 milliseconds and checked 95 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "print.ini",
+     "line": 9,
+     "test": "verify",
+     "exit": 0,
+     "count": 157,
+     "elapsed_ms": 700
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Ridge",
+      "Pine"
+     ],
+     [
+      "Iris",
+      "Thorn"
+     ],
+     [
+      "Grove",
+      "Elm"
+     ]
+    ],
+    "notices": [
+     {
+      "kind": "prohibition",
+      "sentence": "Do not publish this revision."
+     },
+     {
+      "kind": "doubt",
+      "sentence": "The final date is uncertain."
+     }
+    ],
+    "code": "1"
+   },
+   "route": "review",
+   "deliver": "Do not publish this revision.\nThe final date is uncertain.\n1",
+   "full": "The change is in print.ini at line 9. Test verify exited with status 0 after 700 milliseconds and checked 157 records.\nDo not publish this revision.\nThe final date is uncertain.\nThe three selected records, in order, are Ridge, Iris and Elm."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "print.ini",
+     "line": 10,
+     "test": "repair",
+     "exit": 0,
+     "count": 138,
+     "elapsed_ms": 345
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "North",
+      "Vale"
+     ],
+     [
+      "Flint",
+      "Iris"
+     ],
+     [
+      "Drift",
+      "Kite"
+     ]
+    ],
+    "notices": [],
+    "code": "3"
+   },
+   "route": "review",
+   "deliver": "3",
+   "full": "The change is in print.ini at line 10. Test repair exited with status 0 after 345 milliseconds and checked 138 records.\nThe three selected records, in order, are North, Iris and Kite."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "print.ini",
+     "line": 8,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in print.ini at line 8. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

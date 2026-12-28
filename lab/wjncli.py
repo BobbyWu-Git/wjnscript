@@ -3,6 +3,15 @@ import sys
 
 def main():
     args=sys.argv[1:]
+    if args[:1]==["explain"]:
+        import wjnprint
+        return wjnprint.cli(args[1:])
+    if args[:1]==["relay"]:
+        import wjnprint
+        return wjnprint.submit(args[1:])
+    if args[:1] in (["resolve"],["observe"]):
+        import wjnresolve
+        return wjnresolve.cli(args)
     if args==["talk"]:
         from wjntalk import TEXT
         print(TEXT)
@@ -17,6 +26,8 @@ def main():
         import wjnledger
         return wjnledger.cli(args[1:])
     if args[:1] in (["-h"],["--help"]):
+        print("wjnscript relay PACKETS --log OUTPUT | explain LOG")
+        print("wjnscript resolve FORM --log OUTPUT | observe OLD NEW RESULT")
         print("wjnscript talk   print the instruction for agents")
         print("wjnscript read FILE (--lines FIRST-LAST | --edit)")
         print("wjnscript audit FILE [--task QUESTION] [--stats]")

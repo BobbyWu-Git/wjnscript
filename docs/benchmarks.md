@@ -1,5 +1,25 @@
 # Benchmarks
 
+## Round 8, tokens per handover
+
+Twenty new invented jobs on GPT-6.2 Sol, 40 handovers of three either-or decisions:
+
+| | Normal | Be brief | Caveman ultra | WJNscript | Programs on both sides |
+|---|---:|---:|---:|---:|---:|
+| Written | 805 | 611 | 651 | 87 | 0 |
+| Read | 849 | 655 | 695 | 87 | 63 |
+| Per handover | 41.35 | 31.65 | 33.65 | 4.35 | 1.58 |
+| Jobs right of 20 | 19 | 19 | 19 | 18 | 20 |
+| All tokens, everything counted | 1,424,449 | 1,424,099 | 1,531,164 | 1,363,908 | 114,367 |
+
+Written and read leave out the instructions, in every column. The last row counts everything.
+
+**The goal:** a tenth of Caveman ultra per handover, and as many jobs right as normal writing. WJNscript reached 13% and got one job fewer, so it missed both. Two of its jobs stopped early, which makes its last number look better than it is. In the last column no agent decides anything.
+
+[Talk](../talk/README.md) explains it, with the mended version and [the proof](../lab/PROOF.md).
+
+To check it, run `python replay_round8.py new` in `lab/`. It needs no model.
+
 ## Round 7, whole jobs with Talk
 
 Twenty new invented jobs on GPT-6.2 Sol, every token the Codex app reported:

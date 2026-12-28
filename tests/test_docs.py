@@ -37,8 +37,28 @@ class Pages(unittest.TestCase):
         result = subprocess.run([sys.executable, "docs/assets/draw.py", "--check"], cwd=ROOT, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr.decode())
 
-    def test_talk_picture_comes_from_the_lab(self):
+    def test_handover_numbers_come_from_the_lab(self):
         data = json.loads((ROOT / "talk/result.json").read_bytes())
+        new = json.loads((ROOT / data["source"]).read_bytes())
+        local = json.loads((ROOT / data["programs"]).read_bytes())["summary"]
+        mended = json.loads((ROOT / "lab/round8/diagnostic/result.json").read_bytes())["summary"]
+        totals = [*(new["summary"][a] for a in ("normal", "brief", "ultra", "relay")), local]
+        self.assertEqual((data["handovers"], data["jobs"]), (new["planned"], len(new["jobs"])))
+        front, page = ((ROOT / p).read_text(encoding="utf-8") for p in ("README.md", "talk/README.md"))
+        for r, t in zip(data["rows"], totals, strict=True):
+            self.assertEqual((r["tokens"], r["right"]), (t["written"] + t["read"], t["done"]), r["label"])
+        for t in [*totals, mended]:
+            self.assertIn(f"{(t['written'] + t['read']) / new['planned'] + 1e-9:.2f} | {t['done']} of 20 | {t['cli']:,} |", page)
+        for t in (totals[3], local, mended):
+            self.assertIn(f"{(t['written'] + t['read']) / new['planned'] + 1e-9:.2f}", front)
+        bound = new["comparison"]["o200k_base"]["bound"]
+        self.assertEqual(bound["both"], 2 * new["planned"] + bound["mandatory"])
+        proof = (ROOT / "lab/PROOF.md").read_text(encoding="utf-8")
+        self.assertIn(f"= {bound['both']}", proof)
+        self.assertIn("## Second reading", proof)
+
+    def test_job_picture_comes_from_the_lab(self):
+        data = json.loads((ROOT / "talk/jobs.json").read_bytes())
         lab = json.loads((ROOT / data["source"]).read_bytes())
         self.assertEqual(data["jobs"], len(lab["jobs"]))
         for r, arm in zip(data["rows"], ("normal", "brief", "full", "ultra", "talk", "both"), strict=True):

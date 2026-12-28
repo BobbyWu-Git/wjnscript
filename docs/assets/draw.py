@@ -199,8 +199,67 @@ def against(r, base):
 
 
 def talk(c, wide):
-    """Whole jobs, everything counted. Draws what talk/result.json holds."""
+    """Tokens per handover. Draws what talk/result.json holds."""
     data = talk_data()
+    jobs, count = data["jobs"], data["handovers"]
+    agents = [r for r in data["rows"] if not r.get("programs")]
+    programs = [r for r in data["rows"] if r.get("programs")]
+    each = {r["label"]: r["tokens"] / count + 1e-9 for r in data["rows"]}  # 1.575 prints as 1.58
+    goal = each["Caveman ultra"] / 10
+    title = (f"Round {data['round']}, tokens per handover, written plus read, instructions not counted. {jobs} new jobs, {count} handovers. "
+             + ". ".join(f"{r['label']}: {each[r['label']]:.2f}, {r['right']} of {jobs} jobs right" for r in agents)
+             + f". The goal was {goal:.2f}, a tenth of Caveman ultra. When the facts are already on the machine and programs hand over: "
+             + ", ".join(f"{each[r['label']]:.2f}, {r['right']} of {jobs} jobs right" for r in programs) + ".")
+    svg = Svg(*((840, 372) if wide else (400, 446)), title, c)
+    svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
+    svg.text(20, 34, "Tokens per handover", 18, weight=700)
+    if wide:
+        svg.text(20, 57, f"Written by one agent plus read by the other. {jobs} new jobs, {count} handovers. Instructions not counted.", 13, c["soft"])
+        x0, room, y, step = 150, 500, 104, 36
+    else:
+        svg.text(20, 55, "Written by one agent plus read by the other.", 13, c["soft"])
+        svg.text(20, 73, f"{jobs} new jobs, {count} handovers. No instructions.", 13, c["soft"])
+        x0, room, y, step = 20, 270, 112, 52
+    top = max(each.values())
+
+    def head(y, s):
+        svg.text(20, y, s, 13, c["ink"], 600)
+        if wide:
+            svg.text(820, y, "Jobs right", 13, c["soft"], anchor="end")
+
+    def row(y, r):
+        ours, v = r.get("ours", False), each[r["label"]]
+        ink, bold = (c["ink"], 600) if ours else (c["soft"], 400)
+        good = f"{r['right']} of {jobs}" + ("" if wide else " right")
+        tone = c["bad"] if r["right"] < agents[0]["right"] else ink
+        svg.text(20, y + (15 if wide else 10), r["label"], 14, ink, bold)
+        svg.text(svg.w - 20, y + (15 if wide else 10), good, 14 if wide else 13, tone, bold, "end")
+        bar = y if wide else y + 17
+        svg.rect(x0, bar, room * v / top, 20, c["short"] if ours else c["full"], 3)
+        svg.text(x0 + room * v / top + 9, bar + 15, f"{v:.2f}" if ours else f"{v:.1f}", 14, ink, bold)
+
+    head(y - 12, "Agent to agent")
+    for i, r in enumerate(agents):
+        row(y + i * step, r)
+    ours = next(i for i, r in enumerate(agents) if r.get("ours"))
+    line, at = y + ours * step + (0 if wide else 17), x0 + room * goal / top
+    svg.line(at, line - 3, at, line + 23, c["card"], 4)
+    svg.line(at, line - 3, at, line + 23, c["ink"], 1.5)
+    svg.text(x0 + room * each[agents[ours]["label"]] / top + 52, line + 15, f"goal {goal:.2f}, missed", 13, c["bad"])
+    y += len(agents) * step + (4 if wide else 2)
+    svg.line(16, y, svg.w - 16, y, c["edge"])
+    head(y + 26, "The facts are already on the machine, so programs hand over" if wide else "Facts already on the machine")
+    y += 40 if wide else 46
+    for i, r in enumerate(programs):
+        row(y + i * step, r)
+    svg.text(20, y + len(programs) * step + (8 if wide else 10),
+             "Agents are woken for warnings only. No agent decides anything here." if wide else "Agents are woken for warnings only.", 13, c["soft"])
+    return svg
+
+
+def jobs(c, wide):
+    """Round 7: whole jobs, everything counted. Draws what talk/jobs.json holds."""
+    data = json.loads((ROOT / "talk/jobs.json").read_bytes())
     rows, jobs = data["rows"], data["jobs"]
     base = rows[0]
     title = (f"Round {data['round']}: {jobs} small jobs, every token counted. "
@@ -470,6 +529,8 @@ def build():
         alts[name] = svg.title
         files[f"{name}.svg"] = svg.out()
         files[f"{name}-phone.svg"] = make(C, False).out()
+    files["jobs.svg"] = jobs(C, True).out()
+    files["jobs-phone.svg"] = jobs(C, False).out()
     files["terminal.svg"] = terminal(None, True).out()
     files["terminal-phone.svg"] = terminal(None, False).out()
     files["social.svg"] = social(None, True).out()

@@ -1,0 +1,124 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "print.ini",
+     "line": 12,
+     "test": "intake",
+     "exit": 0,
+     "count": 99,
+     "elapsed_ms": 383
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in print.ini at line 12. Test intake exited with status 0 after 383 milliseconds and checked 99 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "print.ini",
+     "line": 13,
+     "test": "verify",
+     "exit": 1,
+     "count": 148,
+     "elapsed_ms": 224
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Thorn",
+      "Ridge"
+     ],
+     [
+      "Vale",
+      "Quartz"
+     ],
+     [
+      "Harbor",
+      "Willow"
+     ]
+    ],
+    "notices": [
+     {
+      "kind": "warning",
+      "sentence": "Warning: the first check failed."
+     },
+     {
+      "kind": "prohibition",
+      "sentence": "Do not publish this revision."
+     }
+    ],
+    "code": "4"
+   },
+   "route": "review",
+   "deliver": "Warning: the first check failed.\nDo not publish this revision.\n4",
+   "full": "The change is in print.ini at line 13. Test verify exited with status 1 after 224 milliseconds and checked 148 records.\nWarning: the first check failed.\nDo not publish this revision.\nThe three selected records, in order, are Ridge, Vale and Harbor."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "print.ini",
+     "line": 14,
+     "test": "repair",
+     "exit": 0,
+     "count": 231,
+     "elapsed_ms": 387
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Quartz",
+      "Olive"
+     ],
+     [
+      "Maple",
+      "Kite"
+     ],
+     [
+      "Iris",
+      "North"
+     ]
+    ],
+    "notices": [],
+    "code": "6"
+   },
+   "route": "review",
+   "deliver": "6",
+   "full": "The change is in print.ini at line 14. Test repair exited with status 0 after 387 milliseconds and checked 231 records.\nThe three selected records, in order, are Olive, Kite and Iris."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "print.ini",
+     "line": 12,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in print.ini at line 12. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

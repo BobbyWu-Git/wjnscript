@@ -1,0 +1,115 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "cargo.ini",
+     "line": 9,
+     "test": "intake",
+     "exit": 0,
+     "count": 96,
+     "elapsed_ms": 744
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in cargo.ini at line 9. Test intake exited with status 0 after 744 milliseconds and checked 96 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "cargo.ini",
+     "line": 10,
+     "test": "verify",
+     "exit": 0,
+     "count": 169,
+     "elapsed_ms": 195
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Olive",
+      "Kite"
+     ],
+     [
+      "Drift",
+      "Larch"
+     ],
+     [
+      "Pine",
+      "Elm"
+     ]
+    ],
+    "notices": [],
+    "code": "1"
+   },
+   "route": "review",
+   "deliver": "1",
+   "full": "The change is in cargo.ini at line 10. Test verify exited with status 0 after 195 milliseconds and checked 169 records.\nThe three selected records, in order, are Olive, Drift and Elm."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "cargo.ini",
+     "line": 11,
+     "test": "repair",
+     "exit": 0,
+     "count": 160,
+     "elapsed_ms": 187
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "North",
+      "Olive"
+     ],
+     [
+      "Harbor",
+      "Larch"
+     ],
+     [
+      "Willow",
+      "Birch"
+     ]
+    ],
+    "notices": [],
+    "code": "7"
+   },
+   "route": "review",
+   "deliver": "7",
+   "full": "The change is in cargo.ini at line 11. Test repair exited with status 0 after 187 milliseconds and checked 160 records.\nThe three selected records, in order, are Olive, Larch and Birch."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "cargo.ini",
+     "line": 9,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in cargo.ini at line 9. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "packet": {
+   "id": "intake",
+   "prior": null,
+   "kind": "check",
+   "observations": {
+    "file": "cue.ini",
+    "line": 11,
+    "test": "intake",
+    "exit": 0,
+    "count": 98,
+    "elapsed_ms": 318
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in cue.ini at line 11. Test intake exited with status 0 after 318 milliseconds and checked 98 records.\nThe prescribed local check is complete."
+ },
+ {
+  "full": "The change is in cue.ini at line 12. Test verify exited with status 0 after 851 milliseconds and checked 128 records.\nThe three selected records, in order, are Cedar, Slate and Vale.\nThe local work bins are V, Z, A.",
+  "artifact": "VZA",
+  "notice": "",
+  "route": "local"
+ },
+ {
+  "full": "The change is in cue.ini at line 13. Test repair exited with status 0 after 82 milliseconds and checked 142 records.\nThe three selected records, in order, are Elm, Flint and Maple.\nThe local work bins are S, X, T.",
+  "artifact": "SXT",
+  "notice": "",
+  "route": "local"
+ },
+ {
+  "packet": {
+   "id": "closure",
+   "prior": "remedies",
+   "kind": "check",
+   "observations": {
+    "file": "cue.ini",
+    "line": 11,
+    "test": "manifest",
+    "exit": 0,
+    "count": 6,
+    "elapsed_ms": 0
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in cue.ini at line 11. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+ }
+]

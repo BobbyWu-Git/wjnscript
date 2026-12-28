@@ -1,0 +1,115 @@
+{
+ "rows": [
+  {
+   "packet": {
+    "id": "intake",
+    "prior": null,
+    "kind": "check",
+    "observations": {
+     "file": "cue.ini",
+     "line": 21,
+     "test": "intake",
+     "exit": 0,
+     "count": 108,
+     "elapsed_ms": 142
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in cue.ini at line 21. Test intake exited with status 0 after 142 milliseconds and checked 108 records.\nThe prescribed local check is complete."
+  },
+  {
+   "packet": {
+    "id": "findings",
+    "prior": "intake",
+    "observations": {
+     "file": "cue.ini",
+     "line": 22,
+     "test": "verify",
+     "exit": 0,
+     "count": 178,
+     "elapsed_ms": 606
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "North",
+      "Vale"
+     ],
+     [
+      "Amber",
+      "Pine"
+     ],
+     [
+      "Elm",
+      "Olive"
+     ]
+    ],
+    "notices": [],
+    "code": "3"
+   },
+   "route": "review",
+   "deliver": "3",
+   "full": "The change is in cue.ini at line 22. Test verify exited with status 0 after 606 milliseconds and checked 178 records.\nThe three selected records, in order, are North, Pine and Olive."
+  },
+  {
+   "packet": {
+    "id": "remedies",
+    "prior": "findings",
+    "observations": {
+     "file": "cue.ini",
+     "line": 23,
+     "test": "repair",
+     "exit": 0,
+     "count": 135,
+     "elapsed_ms": 344
+    },
+    "kind": "review",
+    "choices": [
+     [
+      "Drift",
+      "Flint"
+     ],
+     [
+      "Thorn",
+      "Vale"
+     ],
+     [
+      "Larch",
+      "Slate"
+     ]
+    ],
+    "notices": [],
+    "code": "6"
+   },
+   "route": "review",
+   "deliver": "6",
+   "full": "The change is in cue.ini at line 23. Test repair exited with status 0 after 344 milliseconds and checked 135 records.\nThe three selected records, in order, are Flint, Vale and Larch."
+  },
+  {
+   "packet": {
+    "id": "closure",
+    "prior": "remedies",
+    "kind": "check",
+    "observations": {
+     "file": "cue.ini",
+     "line": 21,
+     "test": "manifest",
+     "exit": 0,
+     "count": 6,
+     "elapsed_ms": 0
+    },
+    "choices": [],
+    "code": null,
+    "notices": []
+   },
+   "route": "next",
+   "deliver": "",
+   "full": "The change is in cue.ini at line 21. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+  }
+ ],
+ "error": null
+}

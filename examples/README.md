@@ -17,6 +17,8 @@ wjnscript audit examples/mosaic.log.txt --task "Which tile needs a replacement?"
 
 `wjnscript demo` shows the first one without any file.
 
+[relay.json](relay.json) and [form.json](form.json) are invented handovers for `wjnscript relay` and `wjnscript resolve`. [How to run them](../talk/README.md#try-the-program)
+
 ## A miss
 
 ```sh

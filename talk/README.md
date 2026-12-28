@@ -1,10 +1,74 @@
 # Talk
 
-How agents write to each other, with fewer tokens. It is a short text you paste into each agent. No program, no list of signs to learn.
+How agents write to each other, with fewer tokens. There are two parts:
 
-**It does not save anything yet.** This page shows what we measured, and why.
+- **[Handovers](#round-8-tokens-per-handover):** a program sits between the agents, and routine decisions travel as one digit.
+- **[A text to paste](#the-text)** for ordinary messages. No program needed.
+
+Both are experiments. Neither makes the whole bill smaller yet when agents do the deciding.
+
+## Round 8: tokens per handover
+
+Twenty new invented jobs, two handovers each, on GPT-6.2 Sol in the Codex app. In each handover one agent reads a long report, picks one of two records three times, and tells the other agent. Instructions are not in the first number, for any row.
+
+| Way of writing | Tokens per handover | Jobs right | All tokens, everything counted |
+|---|---:|---:|---:|
+| Normal | 41.35 | 19 of 20 | 1,424,449 |
+| "Be brief" | 31.65 | 19 of 20 | 1,424,099 |
+| Caveman ultra | 33.65 | 19 of 20 | 1,531,164 |
+| **WJNscript** | 4.35 | 18 of 20 | 1,363,908 |
+| **Programs on both sides** | 1.58 | 20 of 20 | 114,367 |
+| WJNscript mended, same jobs again | 3.58 | 20 of 20 | 1,440,839 |
+
+**The goal was a tenth of Caveman ultra, with no more mistakes than normal.** We missed both: 13%, and one more job wrong.
+
+### What went wrong
+
+In two jobs the agent wrote a sentence about a failed check where the program expects a digit. The program refused it and the job stopped. So 37 of 40 handovers arrived, and part of the lower total in our row comes from stopping early. [Both cases](../lab/round8/FAILURES.md)
+
+We then told the agent that the program delivers the warnings by itself. With that, all 20 jobs were right. We had seen the mistakes before we fixed them, so this needs new jobs to count.
+
+### What it costs
+
+- **The code has to be taught.** It takes 207 tokens per agent, 309 in the mended version. If both agents remember it, the mended one pays for itself after 17 handovers against normal writing.
+- **In this test nobody remembered.** Every turn started fresh and loaded it again, so the mended version used 1.2% more tokens than normal.
+
+### Programs on both sides
+
+If the decisions are already in a record on the machine, no agent has to pass them on. A program reads the record, a second one picks the work file. Five jobs had a warning, and only there an agent was woken to read it.
+
+**No agent decided anything here.** The programs only read forms with fixed wording, and refuse everything else. "Signed" in these forms is just a word, it proves nothing about who wrote them.
+
+### The lower limit
+
+[The proof](../lab/PROOF.md) covers one kind of handover: three either-or choices, sent at once, warnings in full.
+
+1. Three either-or choices have eight possible answers, and the receiver needs a different message for each.
+2. A message can't be empty, so that is at least one token written and one read. Eight digits do it.
+3. The warnings in our 20 jobs add 63 tokens to read. That makes 143 tokens for 40 handovers, 3.58 each. A tenth of Caveman ultra would be 134.6.
+
+**It is not the least that two agents need.** It counts each decision by itself. If five decisions wait and go together, one token can carry all five, so the floor falls to about 0.2 per decision and side. We haven't tested that. The proof also says nothing about whether an agent decides right.
+
+[In plain words](../lab/round8/PLAIN.md) · [Second reading](../lab/PROOF.md#second-reading) · [Full report](../lab/round8/new/RESULTS.md) · [How we counted](../lab/round8/METHOD.md) · [Every reply](../lab/round8/new/runs)
+
+### Try the program
+
+```sh
+wjnscript relay examples/relay.json --log review.json
+wjnscript explain review.json
+wjnscript resolve examples/form.json --log work.json
+```
+
+`relay` checks a chain of handovers and prints what to deliver. `explain` writes the saved chain out in full sentences, for you. `resolve` settles one handover from local records alone. They only read and write files, and never approve anything.
+
+### What it does not show
+
+- The jobs are choices from a list. Real reports are prose, and we haven't tested that.
+- One model, one run per job, all jobs made from one pattern.
 
 ## The text
+
+**It does not save anything yet.** Round 7 below shows what we measured, and why.
 
 ```text
 For agents and work notes, send only new essentials. Give replacements as final values
@@ -18,6 +82,13 @@ permissions, irreversible steps and uncertainty.
 To read a short message in full, ask the agent: "Say that in full sentences for a person, preserving every fact, limit and uncertainty. Add nothing."
 
 ## Round 7: whole jobs
+
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="../docs/assets/jobs-phone.svg">
+  <img src="../docs/assets/jobs.svg" width="100%" alt="Round 7, whole jobs. Almost all of each total is what the agent app loads at every start. The table below has the numbers.">
+</picture>
+</p>
 
 Twenty new small jobs, all invented, on GPT-6.2 Sol in the Codex app: collecting stock counts, passing on a delivery, checking a setting, using a tool, answering a customer. We counted every token the app reported.
 
@@ -61,7 +132,7 @@ The version in between lost one job, with and without Read. A reviewer wrote bot
 
 [Full report](../lab/round7/fresh/RESULTS.md) · [The changes afterwards](../lab/round7/value/RESULTS.md) · [How we counted](../lab/round7/METHOD.md) · [Ideas we tried](../lab/round7/IDEAS.md) · [Every reply](../lab/round7/fresh/runs)
 
-## What it does not show
+### What round 7 does not show
 
 - One model, one run per job. All jobs were small and made from five patterns.
 - Each agent started fresh for every turn. That makes long instructions look worse than in a long session.
@@ -69,7 +140,7 @@ The version in between lost one job, with and without Read. A reviewer wrote bot
 
 ## Test it in your own work
 
-We want to see longer jobs next, where agents really report to each other. You can help:
+We want to see jobs where agents really report to each other, in prose. You can help:
 
 1. Pick a job that two or more of your agents do together, and run it as usual.
 2. Paste the text into each agent and run the same job again in fresh sessions.
@@ -99,4 +170,4 @@ Caveman is [a separate project by Julius Brussee](https://github.com/JuliusBruss
 
 ## For maintainers
 
-`result.json` holds the numbers in the picture on the front page, `paste.txt` the text. After a change, run `python docs/assets/draw.py`.
+`result.json` holds the numbers in the picture on the front page, `jobs.json` those in the round 7 picture, `paste.txt` the text. After a change, run `python docs/assets/draw.py`.

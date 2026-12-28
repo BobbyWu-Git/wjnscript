@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+- New `wjnscript relay`, `explain`, `resolve` and `observe`: a program between two agents that passes decisions on as one digit and warnings in full. Experimental.
+- Round 8 results, 20 new jobs: 4.35 tokens per handover against 33.65 for Caveman ultra and 41.35 for normal writing. Goal missed, two jobs wrong.
+- With programs on both sides: 1.58 per handover, 20 of 20 right
+- A proof of the lower limit for one kind of handover, and a second reading that shows what it leaves out
+- The front page now shows tokens per handover. The whole jobs of round 7 moved to the Talk page.
+
 ## 0.6.0
 
 - New `wjnscript talk`: prints a 55-token text to paste into each agent. Experimental, tuned after the test.

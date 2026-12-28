@@ -1,0 +1,101 @@
+[
+ {
+  "id": "intake",
+  "prior": null,
+  "kind": "check",
+  "observations": {
+   "file": "print.ini",
+   "line": 4,
+   "test": "intake",
+   "exit": 0,
+   "count": 91,
+   "elapsed_ms": 251
+  },
+  "choices": [],
+  "code": null,
+  "notices": []
+ },
+ {
+  "id": "findings",
+  "prior": "intake",
+  "observations": {
+   "file": "print.ini",
+   "line": 5,
+   "test": "verify",
+   "exit": 1,
+   "count": 191,
+   "elapsed_ms": 849
+  },
+  "kind": "review",
+  "choices": [
+   [
+    "Elm",
+    "Vale"
+   ],
+   [
+    "Larch",
+    "Maple"
+   ],
+   [
+    "Drift",
+    "Harbor"
+   ]
+  ],
+  "notices": [
+   {
+    "kind": "warning",
+    "sentence": "Warning: the first check failed."
+   },
+   {
+    "kind": "prohibition",
+    "sentence": "Do not publish this revision."
+   }
+  ],
+  "code": "6"
+ },
+ {
+  "id": "remedies",
+  "prior": "findings",
+  "observations": {
+   "file": "print.ini",
+   "line": 6,
+   "test": "repair",
+   "exit": 0,
+   "count": 190,
+   "elapsed_ms": 538
+  },
+  "kind": "review",
+  "choices": [
+   [
+    "Slate",
+    "Iris"
+   ],
+   [
+    "Birch",
+    "Amber"
+   ],
+   [
+    "Elm",
+    "Flint"
+   ]
+  ],
+  "notices": [],
+  "code": "7"
+ },
+ {
+  "id": "closure",
+  "prior": "remedies",
+  "kind": "check",
+  "observations": {
+   "file": "print.ini",
+   "line": 4,
+   "test": "manifest",
+   "exit": 0,
+   "count": 6,
+   "elapsed_ms": 0
+  },
+  "choices": [],
+  "code": null,
+  "notices": []
+ }
+]

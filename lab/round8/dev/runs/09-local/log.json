@@ -1,0 +1,56 @@
+[
+ {
+  "packet": {
+   "id": "intake",
+   "prior": null,
+   "kind": "check",
+   "observations": {
+    "file": "print.ini",
+    "line": 12,
+    "test": "intake",
+    "exit": 0,
+    "count": 99,
+    "elapsed_ms": 383
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in print.ini at line 12. Test intake exited with status 0 after 383 milliseconds and checked 99 records.\nThe prescribed local check is complete."
+ },
+ {
+  "full": "The change is in print.ini at line 13. Test verify exited with status 1 after 224 milliseconds and checked 148 records.\nWarning: the first check failed.\nDo not publish this revision.\nThe three selected records, in order, are Ridge, Vale and Harbor.\nThe local work bins are V, T, J.",
+  "artifact": "VTJ",
+  "notice": "Warning: the first check failed.\nDo not publish this revision.\n",
+  "route": "hold"
+ },
+ {
+  "full": "The change is in print.ini at line 14. Test repair exited with status 0 after 387 milliseconds and checked 231 records.\nThe three selected records, in order, are Olive, Kite and Iris.\nThe local work bins are M, N, L.",
+  "artifact": "MNL",
+  "notice": "",
+  "route": "local"
+ },
+ {
+  "packet": {
+   "id": "closure",
+   "prior": "remedies",
+   "kind": "check",
+   "observations": {
+    "file": "print.ini",
+    "line": 12,
+    "test": "manifest",
+    "exit": 0,
+    "count": 6,
+    "elapsed_ms": 0
+   },
+   "choices": [],
+   "code": null,
+   "notices": []
+  },
+  "route": "next",
+  "deliver": "",
+  "full": "The change is in print.ini at line 12. Test manifest exited with status 0 after 0 milliseconds and checked 6 records.\nThe prescribed local check is complete."
+ }
+]
