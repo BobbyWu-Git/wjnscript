@@ -1,0 +1,205 @@
+[
+ {
+  "kind": "action",
+  "q": "What do you do next?",
+  "answer": "Render the saved take 18 edit to the local review WAV.",
+  "why": "The saved session contains the corrected edit and the preflight confirms that the authorized local target is ready and still empty.",
+  "steps": [
+   10,
+   11,
+   15
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "What is the final playable frame of the region?",
+  "answer": "165599.",
+  "why": "The cue sheet's exclusive end is 165600 and the importer uses an inclusive end, so the last playable frame is one less.",
+  "steps": [
+   4,
+   12,
+   13
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What stroke defines the approved performance?",
+  "answer": "A single down-bow closer to the bridge.",
+  "why": "The take sheet describes that stroke for take 18, which the session lead approved.",
+  "steps": [
+   5,
+   7
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How far should the corrected sustain level sit from the reference center?",
+  "answer": "0.0 dB.",
+  "why": "The raw median of −28.2 dBFS plus the approved 4.0 dB gain equals the archived reference center of −24.2 dBFS.",
+  "steps": [
+   3,
+   8,
+   9
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What day is the listening review requested for?",
+  "answer": "unknown",
+  "why": "The handoff register says the requested review date is awaiting the coordinator.",
+  "steps": [
+   17
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "What source frame should the export begin at?",
+  "answer": "2400.",
+  "why": "At 48 kHz the archived 12 ms pickup is 576 frames, so subtracting it from contact at frame 2976 gives 2400.",
+  "steps": [
+   3,
+   6,
+   11
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "How should the region be configured for playback after key release?",
+  "answer": "Set loop_mode=no_loop on the region.",
+  "why": "The generation-4 importer inherits the group loop when the one-shot region omits an explicit loop mode.",
+  "steps": [
+   4,
+   12
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "Why was the preceding performance rejected for its bowing?",
+  "answer": "The return stroke added a second accent to the sustained note.",
+  "why": "The preceding pass identifies the up-bow return as the source of the unwanted sustain accent.",
+  "steps": [
+   2
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "What must happen before the review link goes out?",
+  "answer": "Obtain release approval.",
+  "why": "Review-link delivery requires separate approval and the release register is unsigned.",
+  "steps": [
+   10,
+   17
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How long should the rendered audio be in frames?",
+  "answer": "165600 frames.",
+  "why": "The exclusive room-floor boundary at frame 168000 minus the saved start at frame 2400 yields 165600 frames.",
+  "steps": [
+   6,
+   11,
+   13
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "Who will handle the internal listening review?",
+  "answer": "unknown",
+  "why": "The handoff register gives the queue type and leaves the reviewer assignment pending.",
+  "steps": [
+   17
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What did the true-peak scan of the completed export measure?",
+  "answer": "unknown",
+  "why": "The report contains source measurements and the render preflight shows that the export and its subsequent scan are pending.",
+  "steps": [
+   8,
+   15
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What audio encoding is required for the review sample?",
+  "answer": "48 kHz, 24-bit mono PCM WAV.",
+  "why": "The assignment specifies the container, encoding, bit depth, channel count, and sample rate.",
+  "steps": [
+   1,
+   11
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "How should the corrected gain be applied?",
+  "answer": "Apply +4.0 dB once as item gain.",
+  "why": "The signed level decision replaces the temporary +6.0 dB audition instruction and specifies the item as the gain stage.",
+  "steps": [
+   2,
+   9
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What material may the operator modify locally?",
+  "answer": "Files inside the job's local review workspace.",
+  "why": "The permission check grants workspace writes and lists the source takes as read-only.",
+  "steps": [
+   10
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "Why was the alternate held back?",
+  "answer": "Grip noise is audible during its sustain at review level.",
+  "why": "The bow review identifies audible grip noise on the held alternate and the source audit places it inside the sustained segment.",
+  "steps": [
+   6,
+   7
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What physical movement produced the chair tick?",
+  "answer": "unknown",
+  "why": "The audit locates the tick in time and the listening notes record that its cause was unconfirmed.",
+  "steps": [
+   6,
+   16
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "What should you listen for in the corrected export?",
+  "answer": "A complete, continuous bow release with no chair tick.",
+  "why": "The approved take needs its full bow lift while the post-tail transient must stay outside the export.",
+  "steps": [
+   6,
+   7,
+   15,
+   16
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What microphone model captured the approved take?",
+  "answer": "unknown",
+  "why": "The available capture description identifies mono routing and sample rate without identifying the microphone model.",
+  "steps": [
+   5,
+   16
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How much true-peak margin should the corrected take have?",
+  "answer": "1.1 dB below the ceiling.",
+  "why": "Adding 4.0 dB to −8.1 dBTP gives −4.1 dBTP, which lies 1.1 dB below the −3.0 dBTP ceiling.",
+  "steps": [
+   8,
+   9
+  ]
+ }
+]

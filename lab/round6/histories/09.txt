@@ -1,0 +1,1701 @@
+Prepare a row-level reconciliation for the 2017 and 2026 canopy photo surveys in the fictional municipality of Nacklefen. At the Plaitmere plots, a replacement marker carries the retired lettering, so establish viewpoint continuity before pairing images. Distinguish a photograph that can be paired from a pair that can support quantitative canopy comparison. Work in a local scratch area with read-only archive access. Deliver a pairing CSV, an exceptions JSON file and a short Markdown methods note. The command history is simulated.
+
+$ cat intake/plaitmere-reconciliation.txt
+Job NF-CANOPY-26-04
+Archive epoch: 2017 leaf-on. Repeat epoch: 2026 leaf-on.
+Pilot scope: Plaitmere alcove only, plots PM-E, PM-W and PM-R.
+A replaced plate reads P17, as the retired plate did. The city needs to know which images show the same view and which pairs can enter canopy-change calculations.
+Deliverables: pairing CSV, exceptions JSON, Markdown methods note.
+Treat a plot, a marker and an occupied camera position as separate entities.
+
+$ cat intake/access-scope.yml
+archive: read
+scratch: create_and_edit
+field_dispatch: supervisor_approval_required
+shared_registry: supervisor_approval_required
+outbound_transfer: supervisor_approval_required
+A follow-up can be drafted locally. Sending a crew or changing the shared registry requires approval.
+
+$ surveyctl report --epoch 2017 --type occupation-ledger --area plaitmere
+2017 field occupation ledger, Plaitmere route book
+Date | frame | plot | setup | plate text | occupation | height above shoe (cm)
+The field ledger records physical setup names independently of plate lettering.
+2017-01-01 | setup stamp NF17-9020000 | route C | crossbar length 45 cm
+2017-01-02 | setup stamp NF17-9020001 | route D | crossbar length 144 cm
+2017-01-03 | setup stamp NF17-9020002 | route F | crossbar length 198 cm
+2017-01-04 | frame NF17-9020003 | route F | camera height 71 cm | exposure bracket 4
+2017-01-05 | frame NF17-9020004 | route E | camera height 53 cm | exposure bracket 3
+2017-01-06 | frame NF17-9020005 | route D | camera height 26 cm | exposure bracket 8
+2017-01-07 | frame NF17-9020006 | route C | camera height 129 cm | exposure bracket 3
+2017-01-08 | frame NF17-9020007 | route D | camera height 31 cm | exposure bracket 3
+2017-01-09 | setup stamp NF17-9020008 | route C | crossbar length 20 cm
+2017-01-10 | setup stamp NF17-9020009 | route F | crossbar length 180 cm
+2017-01-11 | setup stamp NF17-9020010 | route A | crossbar length 113 cm
+2017-01-12 | setup stamp NF17-9020011 | route B | crossbar length 35 cm
+2017-01-14 | frame NF17-9020012 | route F | camera height 62 cm | exposure bracket 9
+2017-01-15 | setup stamp NF17-9020013 | route F | crossbar length 192 cm
+2017-01-16 | setup stamp NF17-9020014 | route A | crossbar length 57 cm
+2017-01-17 | frame NF17-9020015 | route D | camera height 73 cm | exposure bracket 4
+2017-01-18 | setup stamp NF17-9020016 | route D | crossbar length 121 cm
+2017-01-19 | setup stamp NF17-9020017 | route C | crossbar length 195 cm
+2017-01-20 | setup stamp NF17-9020018 | route C | crossbar length 82 cm
+2017-01-21 | setup stamp NF17-9020019 | route D | crossbar length 125 cm
+2017-01-22 | setup stamp NF17-9020020 | route B | crossbar length 100 cm
+2017-01-23 | setup stamp NF17-9020021 | route F | crossbar length 45 cm
+2017-01-24 | frame NF17-9020022 | route A | camera height 74 cm | exposure bracket 2
+2017-01-25 | setup stamp NF17-9020023 | route E | crossbar length 113 cm
+2017-01-27 | frame NF17-9020024 | route E | camera height 181 cm | exposure bracket 5
+2017-01-28 | frame NF17-9020025 | route C | camera height 96 cm | exposure bracket 7
+2017-01-29 | frame NF17-9020026 | route C | camera height 45 cm | exposure bracket 4
+2017-01-30 | frame NF17-9020027 | route F | camera height 53 cm | exposure bracket 6
+2017-01-31 | setup stamp NF17-9020028 | route A | crossbar length 192 cm
+2017-02-01 | setup stamp NF17-9020029 | route D | crossbar length 23 cm
+2017-02-02 | setup stamp NF17-9020030 | route B | crossbar length 174 cm
+2017-02-03 | setup stamp NF17-9020031 | route E | crossbar length 173 cm
+2017-02-04 | frame NF17-9020032 | route B | camera height 141 cm | exposure bracket 1
+2017-02-05 | frame NF17-9020033 | route B | camera height 67 cm | exposure bracket 4
+2017-02-06 | frame NF17-9020034 | route D | camera height 172 cm | exposure bracket 4
+2017-02-07 | frame NF17-9020035 | route C | camera height 40 cm | exposure bracket 7
+2017-02-09 | frame NF17-9020036 | route F | camera height 117 cm | exposure bracket 2
+2017-02-10 | frame NF17-9020037 | route D | camera height 158 cm | exposure bracket 4
+2017-02-11 | setup stamp NF17-9020038 | route F | crossbar length 170 cm
+2017-02-12 | frame NF17-9020039 | route B | camera height 183 cm | exposure bracket 6
+2017-02-13 | frame NF17-9020040 | route B | camera height 20 cm | exposure bracket 6
+2017-02-14 | setup stamp NF17-9020041 | route C | crossbar length 100 cm
+2017-02-15 | setup stamp NF17-9020042 | route D | crossbar length 174 cm
+2017-02-16 | frame NF17-9020043 | route C | camera height 140 cm | exposure bracket 4
+2017-02-17 | frame NF17-9020044 | route C | camera height 56 cm | exposure bracket 8
+2017-02-18 | frame NF17-9020045 | route D | camera height 22 cm | exposure bracket 1
+2017-02-19 | setup stamp NF17-9020046 | route E | crossbar length 70 cm
+2017-02-20 | setup stamp NF17-9020047 | route B | crossbar length 105 cm
+2017-02-22 | setup stamp NF17-9020048 | route B | crossbar length 148 cm
+2017-02-23 | frame NF17-9020049 | route D | camera height 46 cm | exposure bracket 2
+2017-02-24 | setup stamp NF17-9020050 | route B | crossbar length 55 cm
+2017-02-25 | setup stamp NF17-9020051 | route F | crossbar length 155 cm
+2017-02-26 | setup stamp NF17-9020052 | route E | crossbar length 64 cm
+2017-02-27 | setup stamp NF17-9020053 | route C | crossbar length 153 cm
+2017-02-28 | setup stamp NF17-9020054 | route E | crossbar length 133 cm
+2017-03-01 | setup stamp NF17-9020055 | route F | crossbar length 95 cm
+2017-03-02 | setup stamp NF17-9020056 | route E | crossbar length 56 cm
+2017-03-03 | frame NF17-9020057 | route F | camera height 168 cm | exposure bracket 4
+2017-03-04 | frame NF17-9020058 | route E | camera height 118 cm | exposure bracket 7
+2017-03-05 | setup stamp NF17-9020059 | route B | crossbar length 110 cm
+2017-03-07 | frame NF17-9020060 | route C | camera height 89 cm | exposure bracket 2
+2017-03-08 | setup stamp NF17-9020061 | route A | crossbar length 181 cm
+2017-03-09 | setup stamp NF17-9020062 | route E | crossbar length 138 cm
+2017-03-10 | setup stamp NF17-9020063 | route E | crossbar length 49 cm
+2017-03-11 | setup stamp NF17-9020064 | route B | crossbar length 166 cm
+2017-03-12 | frame NF17-9020065 | route B | camera height 156 cm | exposure bracket 7
+2017-03-13 | frame NF17-9020066 | route B | camera height 86 cm | exposure bracket 1
+2017-03-14 | frame NF17-9020067 | route D | camera height 191 cm | exposure bracket 2
+2017-03-15 | setup stamp NF17-9020068 | route F | crossbar length 165 cm
+2017-03-16 | frame NF17-9020069 | route F | camera height 136 cm | exposure bracket 5
+2017-03-17 | setup stamp NF17-9020070 | route A | crossbar length 47 cm
+2017-03-18 | frame NF17-9020071 | route F | camera height 181 cm | exposure bracket 5
+2017-03-20 | frame NF17-9020072 | route A | camera height 83 cm | exposure bracket 5
+2017-03-21 | frame NF17-9020073 | route E | camera height 96 cm | exposure bracket 7
+2017-03-22 | frame NF17-9020074 | route E | camera height 45 cm | exposure bracket 5
+2017-03-23 | frame NF17-9020075 | route B | camera height 121 cm | exposure bracket 9
+2017-03-24 | setup stamp NF17-9020076 | route F | crossbar length 177 cm
+2017-03-25 | frame NF17-9020077 | route C | camera height 179 cm | exposure bracket 3
+2017-03-26 | setup stamp NF17-9020078 | route B | crossbar length 157 cm
+2017-03-27 | setup stamp NF17-9020079 | route E | crossbar length 94 cm
+2017-03-28 | frame NF17-9020080 | route C | camera height 99 cm | exposure bracket 6
+2017-03-29 | setup stamp NF17-9020081 | route E | crossbar length 37 cm
+2017-03-30 | frame NF17-9020082 | route F | camera height 109 cm | exposure bracket 4
+2017-03-31 | setup stamp NF17-9020083 | route F | crossbar length 36 cm
+2017-04-02 | setup stamp NF17-9020084 | route D | crossbar length 102 cm
+2017-04-03 | frame NF17-9020085 | route F | camera height 49 cm | exposure bracket 3
+2017-04-04 | setup stamp NF17-9020086 | route B | crossbar length 186 cm
+2017-04-05 | frame NF17-9020087 | route C | camera height 118 cm | exposure bracket 3
+2017-04-06 | frame NF17-9020088 | route D | camera height 152 cm | exposure bracket 7
+2017-04-07 | frame NF17-9020089 | route B | camera height 165 cm | exposure bracket 7
+2017-04-08 | frame NF17-9020090 | route F | camera height 110 cm | exposure bracket 6
+2017-04-09 | frame NF17-9020091 | route E | camera height 56 cm | exposure bracket 9
+2017-04-10 | setup stamp NF17-9020092 | route C | crossbar length 41 cm
+2017-04-11 | setup stamp NF17-9020093 | route C | crossbar length 34 cm
+2017-04-12 | setup stamp NF17-9020094 | route D | crossbar length 53 cm
+2017-04-13 | frame NF17-9020095 | route C | camera height 113 cm | exposure bracket 4
+2017-04-15 | setup stamp NF17-9020096 | route A | crossbar length 170 cm
+2017-04-16 | frame NF17-9020097 | route F | camera height 132 cm | exposure bracket 4
+2017-04-17 | setup stamp NF17-9020098 | route F | crossbar length 45 cm
+2017-04-18 | frame NF17-9020099 | route A | camera height 22 cm | exposure bracket 8
+2017-04-19 | frame NF17-9020100 | route D | camera height 147 cm | exposure bracket 3
+2017-04-20 | setup stamp NF17-9020101 | route C | crossbar length 47 cm
+2017-04-21 | frame NF17-9020102 | route F | camera height 72 cm | exposure bracket 9
+2017-04-22 | setup stamp NF17-9020103 | route A | crossbar length 52 cm
+2017-04-23 | setup stamp NF17-9020104 | route A | crossbar length 114 cm
+2017-04-24 | frame NF17-9020105 | route D | camera height 63 cm | exposure bracket 1
+2017-04-25 | frame NF17-9020106 | route F | camera height 69 cm | exposure bracket 5
+2017-04-26 | setup stamp NF17-9020107 | route E | crossbar length 164 cm
+2017-04-28 | setup stamp NF17-9020108 | route C | crossbar length 149 cm
+2017-04-29 | frame NF17-9020109 | route D | camera height 187 cm | exposure bracket 5
+2017-04-30 | setup stamp NF17-9020110 | route C | crossbar length 54 cm
+2017-05-01 | frame NF17-9020111 | route E | camera height 182 cm | exposure bracket 3
+2017-05-02 | frame NF17-9020112 | route E | camera height 185 cm | exposure bracket 9
+2017-05-03 | frame NF17-9020113 | route C | camera height 168 cm | exposure bracket 8
+2017-05-04 | setup stamp NF17-9020114 | route A | crossbar length 170 cm
+2017-05-05 | frame NF17-9020115 | route C | camera height 152 cm | exposure bracket 8
+2017-05-06 | setup stamp NF17-9020116 | route D | crossbar length 30 cm
+2017-05-07 | setup stamp NF17-9020117 | route A | crossbar length 176 cm
+2017-05-08 | setup stamp NF17-9020118 | route D | crossbar length 151 cm
+2017-05-09 | frame NF17-9020119 | route C | camera height 128 cm | exposure bracket 4
+2017-05-11 | frame NF17-9020120 | route A | camera height 131 cm | exposure bracket 6
+2017-05-12 | setup stamp NF17-9020121 | route D | crossbar length 169 cm
+2017-05-13 | frame NF17-9020122 | route F | camera height 56 cm | exposure bracket 4
+2017-05-14 | frame NF17-9020123 | route E | camera height 170 cm | exposure bracket 2
+2017-05-15 | setup stamp NF17-9020124 | route E | crossbar length 100 cm
+2017-05-16 | setup stamp NF17-9020125 | route E | crossbar length 97 cm
+2017-05-17 | frame NF17-9020126 | route E | camera height 149 cm | exposure bracket 1
+2017-05-18 | setup stamp NF17-9020127 | route C | crossbar length 47 cm
+2017-05-19 | setup stamp NF17-9020128 | route B | crossbar length 109 cm
+2017-05-20 | setup stamp NF17-9020129 | route D | crossbar length 153 cm
+2017-05-21 | setup stamp NF17-9020130 | route D | crossbar length 191 cm
+2017-05-22 | setup stamp NF17-9020131 | route E | crossbar length 132 cm
+2017-05-24 | frame NF17-9020132 | route D | camera height 143 cm | exposure bracket 4
+2017-05-25 | frame NF17-9020133 | route A | camera height 172 cm | exposure bracket 7
+2017-05-26 | frame NF17-9020134 | route B | camera height 181 cm | exposure bracket 5
+2017-05-27 | frame NF17-9020135 | route E | camera height 104 cm | exposure bracket 4
+2017-05-28 | setup stamp NF17-9020136 | route A | crossbar length 150 cm
+2017-05-29 | setup stamp NF17-9020137 | route B | crossbar length 57 cm
+2017-05-30 | setup stamp NF17-9020138 | route E | crossbar length 186 cm
+2017-05-31 | frame NF17-9020139 | route A | camera height 111 cm | exposure bracket 1
+2017-06-01 | frame NF17-9020140 | route A | camera height 183 cm | exposure bracket 6
+2017-06-02 | frame NF17-9020141 | route D | camera height 116 cm | exposure bracket 4
+2017-06-03 | frame NF17-9020142 | route E | camera height 33 cm | exposure bracket 6
+2017-06-04 | frame NF17-9020143 | route F | camera height 133 cm | exposure bracket 9
+2017-06-06 | frame NF17-9020144 | route D | camera height 87 cm | exposure bracket 6
+2017-06-07 | setup stamp NF17-9020145 | route D | crossbar length 154 cm
+2017-06-08 | setup stamp NF17-9020146 | route E | crossbar length 42 cm
+2017-06-09 | setup stamp NF17-9020147 | route E | crossbar length 28 cm
+2017-06-10 | setup stamp NF17-9020148 | route D | crossbar length 42 cm
+2017-06-11 | frame NF17-9020149 | route F | camera height 141 cm | exposure bracket 7
+2017-06-12 | setup stamp NF17-9020150 | route E | crossbar length 132 cm
+2017-06-13 | setup stamp NF17-9020151 | route E | crossbar length 136 cm
+2017-06-14 | frame NF17-9020152 | route A | camera height 135 cm | exposure bracket 5
+2017-06-15 | setup stamp NF17-9020153 | route A | crossbar length 128 cm
+2017-06-16 | frame NF17-9020154 | route D | camera height 178 cm | exposure bracket 3
+2017-06-17 | frame NF17-9020155 | route B | camera height 103 cm | exposure bracket 7
+2017-06-21 | O611 | PM-E | East shoe | P17 | primary | 146
+2017-06-21 | O612 | PM-W | West shoe | P17 | primary | 146
+2017-06-21 | O613 | PM-R | Ramp shoe | R04 | primary | 149
+2017-06-21 | O619 | PM-E | East shoe | P17 | alternate after tripod reset | 146
+The canopy mask book keys its baseline outlines to primary frames only. O619 has no independently traced baseline outline.
+2017-06-19 | frame NF17-9020156 | route C | camera height 153 cm | exposure bracket 2
+2017-06-20 | frame NF17-9020157 | route B | camera height 197 cm | exposure bracket 2
+2017-06-21 | frame NF17-9020158 | route C | camera height 72 cm | exposure bracket 1
+2017-06-22 | frame NF17-9020159 | route F | camera height 198 cm | exposure bracket 8
+2017-06-23 | frame NF17-9020160 | route C | camera height 197 cm | exposure bracket 5
+2017-06-24 | frame NF17-9020161 | route A | camera height 54 cm | exposure bracket 9
+2017-06-25 | setup stamp NF17-9020162 | route C | crossbar length 23 cm
+2017-06-26 | frame NF17-9020163 | route C | camera height 89 cm | exposure bracket 9
+2017-06-27 | frame NF17-9020164 | route B | camera height 122 cm | exposure bracket 1
+2017-06-28 | setup stamp NF17-9020165 | route C | crossbar length 140 cm
+2017-06-29 | frame NF17-9020166 | route B | camera height 140 cm | exposure bracket 6
+2017-06-30 | setup stamp NF17-9020167 | route E | crossbar length 170 cm
+2017-07-02 | setup stamp NF17-9020168 | route B | crossbar length 111 cm
+2017-07-03 | setup stamp NF17-9020169 | route A | crossbar length 183 cm
+2017-07-04 | frame NF17-9020170 | route E | camera height 91 cm | exposure bracket 6
+2017-07-05 | frame NF17-9020171 | route D | camera height 100 cm | exposure bracket 9
+2017-07-06 | setup stamp NF17-9020172 | route A | crossbar length 147 cm
+2017-07-07 | frame NF17-9020173 | route C | camera height 159 cm | exposure bracket 2
+2017-07-08 | frame NF17-9020174 | route F | camera height 26 cm | exposure bracket 5
+2017-07-09 | frame NF17-9020175 | route E | camera height 70 cm | exposure bracket 4
+2017-07-10 | setup stamp NF17-9020176 | route E | crossbar length 91 cm
+2017-07-11 | setup stamp NF17-9020177 | route C | crossbar length 154 cm
+2017-07-12 | frame NF17-9020178 | route A | camera height 41 cm | exposure bracket 5
+2017-07-13 | setup stamp NF17-9020179 | route A | crossbar length 90 cm
+2017-07-15 | frame NF17-9020180 | route B | camera height 45 cm | exposure bracket 9
+2017-07-16 | frame NF17-9020181 | route F | camera height 162 cm | exposure bracket 7
+2017-07-17 | setup stamp NF17-9020182 | route E | crossbar length 119 cm
+2017-07-18 | setup stamp NF17-9020183 | route A | crossbar length 58 cm
+2017-07-19 | frame NF17-9020184 | route E | camera height 93 cm | exposure bracket 2
+2017-07-20 | frame NF17-9020185 | route B | camera height 52 cm | exposure bracket 6
+2017-07-21 | setup stamp NF17-9020186 | route E | crossbar length 94 cm
+2017-07-22 | frame NF17-9020187 | route B | camera height 41 cm | exposure bracket 4
+2017-07-23 | frame NF17-9020188 | route E | camera height 55 cm | exposure bracket 4
+2017-07-24 | setup stamp NF17-9020189 | route A | crossbar length 100 cm
+2017-07-25 | setup stamp NF17-9020190 | route A | crossbar length 130 cm
+2017-07-26 | frame NF17-9020191 | route D | camera height 134 cm | exposure bracket 3
+2017-07-28 | frame NF17-9020192 | route D | camera height 43 cm | exposure bracket 8
+2017-07-29 | setup stamp NF17-9020193 | route B | crossbar length 130 cm
+2017-07-30 | frame NF17-9020194 | route C | camera height 63 cm | exposure bracket 2
+2017-07-31 | setup stamp NF17-9020195 | route C | crossbar length 20 cm
+2017-08-01 | frame NF17-9020196 | route B | camera height 196 cm | exposure bracket 4
+2017-08-02 | frame NF17-9020197 | route C | camera height 183 cm | exposure bracket 7
+2017-08-03 | setup stamp NF17-9020198 | route F | crossbar length 126 cm
+2017-08-04 | frame NF17-9020199 | route E | camera height 163 cm | exposure bracket 9
+2017-08-05 | setup stamp NF17-9020200 | route F | crossbar length 184 cm
+2017-08-06 | setup stamp NF17-9020201 | route D | crossbar length 157 cm
+2017-08-07 | frame NF17-9020202 | route C | camera height 63 cm | exposure bracket 8
+2017-08-08 | frame NF17-9020203 | route A | camera height 140 cm | exposure bracket 5
+2017-08-10 | setup stamp NF17-9020204 | route D | crossbar length 50 cm
+2017-08-11 | frame NF17-9020205 | route E | camera height 56 cm | exposure bracket 2
+2017-08-12 | setup stamp NF17-9020206 | route A | crossbar length 190 cm
+2017-08-13 | frame NF17-9020207 | route E | camera height 159 cm | exposure bracket 8
+2017-08-14 | frame NF17-9020208 | route D | camera height 32 cm | exposure bracket 4
+2017-08-15 | setup stamp NF17-9020209 | route D | crossbar length 34 cm
+2017-08-16 | frame NF17-9020210 | route A | camera height 100 cm | exposure bracket 8
+2017-08-17 | frame NF17-9020211 | route C | camera height 36 cm | exposure bracket 9
+2017-08-18 | frame NF17-9020212 | route B | camera height 106 cm | exposure bracket 7
+2017-08-19 | frame NF17-9020213 | route F | camera height 92 cm | exposure bracket 2
+2017-08-20 | setup stamp NF17-9020214 | route C | crossbar length 167 cm
+2017-08-21 | setup stamp NF17-9020215 | route E | crossbar length 155 cm
+2017-08-23 | frame NF17-9020216 | route A | camera height 157 cm | exposure bracket 2
+2017-08-24 | frame NF17-9020217 | route C | camera height 96 cm | exposure bracket 3
+2017-08-25 | setup stamp NF17-9020218 | route D | crossbar length 87 cm
+2017-08-26 | setup stamp NF17-9020219 | route E | crossbar length 146 cm
+2017-08-27 | setup stamp NF17-9020220 | route E | crossbar length 137 cm
+2017-08-28 | frame NF17-9020221 | route C | camera height 126 cm | exposure bracket 4
+2017-08-29 | frame NF17-9020222 | route C | camera height 61 cm | exposure bracket 7
+2017-08-30 | setup stamp NF17-9020223 | route C | crossbar length 100 cm
+2017-08-31 | frame NF17-9020224 | route D | camera height 123 cm | exposure bracket 4
+2017-09-01 | setup stamp NF17-9020225 | route A | crossbar length 133 cm
+2017-09-02 | frame NF17-9020226 | route C | camera height 39 cm | exposure bracket 2
+2017-09-03 | frame NF17-9020227 | route D | camera height 189 cm | exposure bracket 3
+2017-09-05 | setup stamp NF17-9020228 | route C | crossbar length 149 cm
+2017-09-06 | setup stamp NF17-9020229 | route A | crossbar length 195 cm
+2017-09-07 | setup stamp NF17-9020230 | route A | crossbar length 198 cm
+2017-09-08 | setup stamp NF17-9020231 | route F | crossbar length 65 cm
+2017-09-09 | setup stamp NF17-9020232 | route B | crossbar length 81 cm
+2017-09-10 | setup stamp NF17-9020233 | route A | crossbar length 57 cm
+2017-09-11 | setup stamp NF17-9020234 | route E | crossbar length 40 cm
+2017-09-12 | frame NF17-9020235 | route A | camera height 136 cm | exposure bracket 9
+2017-09-13 | setup stamp NF17-9020236 | route E | crossbar length 136 cm
+2017-09-14 | setup stamp NF17-9020237 | route E | crossbar length 155 cm
+2017-09-15 | setup stamp NF17-9020238 | route E | crossbar length 104 cm
+2017-09-16 | setup stamp NF17-9020239 | route B | crossbar length 198 cm
+2017-09-18 | frame NF17-9020240 | route F | camera height 128 cm | exposure bracket 9
+2017-09-19 | setup stamp NF17-9020241 | route E | crossbar length 144 cm
+2017-09-20 | frame NF17-9020242 | route A | camera height 75 cm | exposure bracket 1
+2017-09-21 | setup stamp NF17-9020243 | route A | crossbar length 176 cm
+2017-09-22 | frame NF17-9020244 | route E | camera height 177 cm | exposure bracket 5
+2017-09-23 | setup stamp NF17-9020245 | route F | crossbar length 29 cm
+2017-09-24 | setup stamp NF17-9020246 | route F | crossbar length 140 cm
+2017-09-25 | frame NF17-9020247 | route F | camera height 55 cm | exposure bracket 7
+2017-09-26 | frame NF17-9020248 | route F | camera height 122 cm | exposure bracket 4
+2017-09-27 | frame NF17-9020249 | route C | camera height 97 cm | exposure bracket 5
+2017-09-28 | setup stamp NF17-9020250 | route A | crossbar length 46 cm
+2017-09-29 | frame NF17-9020251 | route F | camera height 53 cm | exposure bracket 5
+2017-10-01 | setup stamp NF17-9020252 | route C | crossbar length 26 cm
+2017-10-02 | frame NF17-9020253 | route D | camera height 147 cm | exposure bracket 9
+2017-10-03 | frame NF17-9020254 | route A | camera height 96 cm | exposure bracket 9
+2017-10-04 | frame NF17-9020255 | route A | camera height 190 cm | exposure bracket 4
+2017-10-05 | setup stamp NF17-9020256 | route C | crossbar length 29 cm
+2017-10-06 | frame NF17-9020257 | route D | camera height 63 cm | exposure bracket 9
+2017-10-07 | setup stamp NF17-9020258 | route E | crossbar length 131 cm
+2017-10-08 | setup stamp NF17-9020259 | route F | crossbar length 126 cm
+2017-10-09 | frame NF17-9020260 | route F | camera height 75 cm | exposure bracket 4
+2017-10-10 | setup stamp NF17-9020261 | route C | crossbar length 25 cm
+2017-10-11 | setup stamp NF17-9020262 | route F | crossbar length 23 cm
+2017-10-12 | frame NF17-9020263 | route E | camera height 32 cm | exposure bracket 9
+2017-10-14 | setup stamp NF17-9020264 | route F | crossbar length 21 cm
+2017-10-15 | frame NF17-9020265 | route B | camera height 40 cm | exposure bracket 7
+2017-10-16 | setup stamp NF17-9020266 | route E | crossbar length 79 cm
+2017-10-17 | frame NF17-9020267 | route D | camera height 133 cm | exposure bracket 2
+2017-10-18 | frame NF17-9020268 | route D | camera height 179 cm | exposure bracket 5
+2017-10-19 | setup stamp NF17-9020269 | route C | crossbar length 128 cm
+2017-10-20 | frame NF17-9020270 | route F | camera height 188 cm | exposure bracket 4
+2017-10-21 | setup stamp NF17-9020271 | route E | crossbar length 53 cm
+2017-10-22 | frame NF17-9020272 | route C | camera height 98 cm | exposure bracket 9
+2017-10-23 | frame NF17-9020273 | route D | camera height 81 cm | exposure bracket 8
+2017-10-24 | setup stamp NF17-9020274 | route F | crossbar length 164 cm
+2017-10-25 | frame NF17-9020275 | route B | camera height 57 cm | exposure bracket 9
+2017-10-27 | setup stamp NF17-9020276 | route C | crossbar length 53 cm
+2017-10-28 | setup stamp NF17-9020277 | route C | crossbar length 98 cm
+2017-10-29 | setup stamp NF17-9020278 | route E | crossbar length 182 cm
+2017-10-30 | setup stamp NF17-9020279 | route E | crossbar length 188 cm
+2017-10-31 | frame NF17-9020280 | route E | camera height 78 cm | exposure bracket 2
+2017-11-01 | setup stamp NF17-9020281 | route A | crossbar length 66 cm
+2017-11-02 | frame NF17-9020282 | route D | camera height 33 cm | exposure bracket 8
+2017-11-03 | setup stamp NF17-9020283 | route A | crossbar length 62 cm
+2017-11-04 | frame NF17-9020284 | route A | camera height 26 cm | exposure bracket 6
+2017-11-05 | frame NF17-9020285 | route E | camera height 36 cm | exposure bracket 8
+2017-11-06 | frame NF17-9020286 | route A | camera height 175 cm | exposure bracket 1
+2017-11-07 | setup stamp NF17-9020287 | route E | crossbar length 38 cm
+2017-11-09 | frame NF17-9020288 | route A | camera height 171 cm | exposure bracket 4
+2017-11-10 | setup stamp NF17-9020289 | route C | crossbar length 196 cm
+2017-11-11 | frame NF17-9020290 | route A | camera height 129 cm | exposure bracket 3
+2017-11-12 | setup stamp NF17-9020291 | route D | crossbar length 91 cm
+2017-11-13 | setup stamp NF17-9020292 | route C | crossbar length 195 cm
+2017-11-14 | setup stamp NF17-9020293 | route B | crossbar length 28 cm
+2017-11-15 | setup stamp NF17-9020294 | route B | crossbar length 86 cm
+2017-11-16 | frame NF17-9020295 | route B | camera height 63 cm | exposure bracket 4
+2017-11-17 | setup stamp NF17-9020296 | route F | crossbar length 128 cm
+2017-11-18 | frame NF17-9020297 | route C | camera height 158 cm | exposure bracket 7
+2017-11-19 | frame NF17-9020298 | route E | camera height 181 cm | exposure bracket 6
+2017-11-20 | frame NF17-9020299 | route D | camera height 196 cm | exposure bracket 5
+2017-11-22 | frame NF17-9020300 | route E | camera height 115 cm | exposure bracket 9
+2017-11-23 | setup stamp NF17-9020301 | route F | crossbar length 43 cm
+2017-11-24 | frame NF17-9020302 | route D | camera height 177 cm | exposure bracket 9
+2017-11-25 | frame NF17-9020303 | route B | camera height 113 cm | exposure bracket 4
+2017-11-26 | frame NF17-9020304 | route E | camera height 169 cm | exposure bracket 2
+2017-11-27 | setup stamp NF17-9020305 | route D | crossbar length 177 cm
+2017-11-28 | setup stamp NF17-9020306 | route E | crossbar length 93 cm
+2017-11-29 | frame NF17-9020307 | route F | camera height 71 cm | exposure bracket 8
+2017-11-30 | frame NF17-9020308 | route E | camera height 81 cm | exposure bracket 7
+2017-12-01 | setup stamp NF17-9020309 | route E | crossbar length 123 cm
+2017-12-02 | setup stamp NF17-9020310 | route E | crossbar length 102 cm
+2017-12-03 | frame NF17-9020311 | route A | camera height 61 cm | exposure bracket 4
+2017-12-05 | frame NF17-9020312 | route F | camera height 76 cm | exposure bracket 8
+2017-12-06 | frame NF17-9020313 | route B | camera height 55 cm | exposure bracket 6
+2017-12-07 | frame NF17-9020314 | route D | camera height 60 cm | exposure bracket 9
+2017-12-08 | frame NF17-9020315 | route D | camera height 48 cm | exposure bracket 8
+2017-12-09 | frame NF17-9020316 | route C | camera height 106 cm | exposure bracket 1
+2017-12-10 | frame NF17-9020317 | route C | camera height 178 cm | exposure bracket 5
+2017-12-11 | setup stamp NF17-9020318 | route C | crossbar length 107 cm
+2017-12-12 | frame NF17-9020319 | route A | camera height 122 cm | exposure bracket 5
+2017-12-13 | setup stamp NF17-9020320 | route B | crossbar length 24 cm
+2017-12-14 | setup stamp NF17-9020321 | route F | crossbar length 193 cm
+2017-12-15 | frame NF17-9020322 | route E | camera height 60 cm | exposure bracket 3
+2017-12-16 | setup stamp NF17-9020323 | route B | crossbar length 37 cm
+2017-12-18 | setup stamp NF17-9020324 | route A | crossbar length 163 cm
+2017-12-19 | setup stamp NF17-9020325 | route D | crossbar length 197 cm
+2017-12-20 | frame NF17-9020326 | route B | camera height 163 cm | exposure bracket 5
+2017-12-21 | setup stamp NF17-9020327 | route E | crossbar length 53 cm
+2017-12-22 | frame NF17-9020328 | route D | camera height 163 cm | exposure bracket 7
+2017-12-23 | frame NF17-9020329 | route C | camera height 95 cm | exposure bracket 3
+2017-12-24 | frame NF17-9020330 | route C | camera height 34 cm | exposure bracket 2
+2017-12-25 | frame NF17-9020331 | route E | camera height 179 cm | exposure bracket 5
+2017-12-26 | frame NF17-9020332 | route B | camera height 80 cm | exposure bracket 4
+2017-12-27 | frame NF17-9020333 | route B | camera height 193 cm | exposure bracket 7
+2017-12-28 | frame NF17-9020334 | route F | camera height 78 cm | exposure bracket 9
+2017-12-29 | frame NF17-9020335 | route D | camera height 117 cm | exposure bracket 8
+The plate text already collides within the old epoch. The setup names preserve the distinction.
+
+$ surveyctl report --epoch 2017 --type witness-ties --area plaitmere
+2017 station witness ties, original reduction
+Plot | setup | feature pair | transverse distance (cm) | lip-to-shoe distance (cm) | compass bearing
+Distances were measured from the scene features to the center of the occupied shoe.
+2017-01-01 | reduction NF17-9030000 | face A | lip offset 151 cm | readings 2
+2017-01-02 | witness NF17-9030001 | face F | transverse offset 126 cm | readings 1
+2017-01-03 | witness NF17-9030002 | face E | transverse offset 188 cm | readings 8
+2017-01-05 | reduction NF17-9030003 | face C | lip offset 120 cm | readings 7
+2017-01-06 | reduction NF17-9030004 | face F | lip offset 52 cm | readings 9
+2017-01-08 | reduction NF17-9030005 | face C | lip offset 143 cm | readings 4
+2017-01-09 | reduction NF17-9030006 | face D | lip offset 171 cm | readings 2
+2017-01-11 | reduction NF17-9030007 | face A | lip offset 80 cm | readings 1
+2017-01-12 | reduction NF17-9030008 | face F | lip offset 39 cm | readings 7
+2017-01-14 | witness NF17-9030009 | face A | transverse offset 123 cm | readings 6
+2017-01-15 | witness NF17-9030010 | face D | transverse offset 195 cm | readings 2
+2017-01-16 | reduction NF17-9030011 | face F | lip offset 79 cm | readings 3
+2017-01-18 | witness NF17-9030012 | face D | transverse offset 29 cm | readings 7
+2017-01-19 | witness NF17-9030013 | face F | transverse offset 28 cm | readings 6
+2017-01-21 | reduction NF17-9030014 | face D | lip offset 120 cm | readings 5
+2017-01-22 | witness NF17-9030015 | face A | transverse offset 159 cm | readings 7
+2017-01-24 | reduction NF17-9030016 | face E | lip offset 82 cm | readings 4
+2017-01-25 | witness NF17-9030017 | face C | transverse offset 85 cm | readings 2
+2017-01-27 | witness NF17-9030018 | face A | transverse offset 113 cm | readings 8
+2017-01-28 | reduction NF17-9030019 | face B | lip offset 28 cm | readings 5
+2017-01-29 | witness NF17-9030020 | face B | transverse offset 146 cm | readings 9
+2017-01-31 | reduction NF17-9030021 | face F | lip offset 77 cm | readings 5
+2017-02-01 | witness NF17-9030022 | face B | transverse offset 168 cm | readings 4
+2017-02-03 | reduction NF17-9030023 | face D | lip offset 188 cm | readings 7
+2017-02-04 | witness NF17-9030024 | face F | transverse offset 70 cm | readings 9
+2017-02-06 | witness NF17-9030025 | face D | transverse offset 177 cm | readings 1
+2017-02-07 | witness NF17-9030026 | face C | transverse offset 152 cm | readings 8
+2017-02-09 | witness NF17-9030027 | face C | transverse offset 30 cm | readings 6
+2017-02-10 | reduction NF17-9030028 | face B | lip offset 53 cm | readings 5
+2017-02-11 | reduction NF17-9030029 | face E | lip offset 165 cm | readings 5
+2017-02-13 | reduction NF17-9030030 | face F | lip offset 73 cm | readings 8
+2017-02-14 | witness NF17-9030031 | face F | transverse offset 61 cm | readings 4
+2017-02-16 | witness NF17-9030032 | face B | transverse offset 110 cm | readings 3
+2017-02-17 | witness NF17-9030033 | face A | transverse offset 141 cm | readings 4
+2017-02-19 | reduction NF17-9030034 | face E | lip offset 152 cm | readings 6
+2017-02-20 | witness NF17-9030035 | face D | transverse offset 140 cm | readings 3
+2017-02-22 | reduction NF17-9030036 | face A | lip offset 55 cm | readings 2
+2017-02-23 | reduction NF17-9030037 | face E | lip offset 159 cm | readings 7
+2017-02-24 | reduction NF17-9030038 | face B | lip offset 130 cm | readings 1
+2017-02-26 | reduction NF17-9030039 | face A | lip offset 140 cm | readings 6
+2017-02-27 | witness NF17-9030040 | face B | transverse offset 26 cm | readings 4
+2017-03-01 | witness NF17-9030041 | face E | transverse offset 117 cm | readings 8
+2017-03-02 | reduction NF17-9030042 | face E | lip offset 167 cm | readings 2
+2017-03-04 | reduction NF17-9030043 | face A | lip offset 134 cm | readings 2
+2017-03-05 | witness NF17-9030044 | face F | transverse offset 194 cm | readings 7
+2017-03-07 | reduction NF17-9030045 | face C | lip offset 45 cm | readings 5
+2017-03-08 | reduction NF17-9030046 | face D | lip offset 38 cm | readings 1
+2017-03-09 | witness NF17-9030047 | face A | transverse offset 28 cm | readings 4
+2017-03-11 | reduction NF17-9030048 | face A | lip offset 147 cm | readings 4
+2017-03-12 | witness NF17-9030049 | face F | transverse offset 117 cm | readings 6
+2017-03-14 | reduction NF17-9030050 | face D | lip offset 125 cm | readings 1
+2017-03-15 | reduction NF17-9030051 | face E | lip offset 142 cm | readings 2
+2017-03-17 | reduction NF17-9030052 | face D | lip offset 175 cm | readings 6
+2017-03-18 | witness NF17-9030053 | face A | transverse offset 180 cm | readings 9
+2017-03-20 | reduction NF17-9030054 | face A | lip offset 56 cm | readings 4
+2017-03-21 | witness NF17-9030055 | face A | transverse offset 140 cm | readings 9
+2017-03-22 | witness NF17-9030056 | face A | transverse offset 29 cm | readings 7
+2017-03-24 | reduction NF17-9030057 | face C | lip offset 180 cm | readings 3
+2017-03-25 | reduction NF17-9030058 | face B | lip offset 77 cm | readings 2
+2017-03-27 | reduction NF17-9030059 | face E | lip offset 71 cm | readings 1
+2017-03-28 | reduction NF17-9030060 | face B | lip offset 116 cm | readings 7
+2017-03-30 | witness NF17-9030061 | face A | transverse offset 57 cm | readings 1
+2017-03-31 | witness NF17-9030062 | face E | transverse offset 187 cm | readings 7
+2017-04-02 | reduction NF17-9030063 | face A | lip offset 191 cm | readings 1
+2017-04-03 | witness NF17-9030064 | face E | transverse offset 23 cm | readings 8
+2017-04-04 | witness NF17-9030065 | face B | transverse offset 105 cm | readings 3
+2017-04-06 | witness NF17-9030066 | face F | transverse offset 102 cm | readings 2
+2017-04-07 | witness NF17-9030067 | face B | transverse offset 146 cm | readings 5
+2017-04-09 | reduction NF17-9030068 | face E | lip offset 185 cm | readings 9
+2017-04-10 | witness NF17-9030069 | face F | transverse offset 163 cm | readings 1
+2017-04-12 | witness NF17-9030070 | face F | transverse offset 38 cm | readings 9
+2017-04-13 | witness NF17-9030071 | face B | transverse offset 98 cm | readings 8
+2017-04-15 | witness NF17-9030072 | face F | transverse offset 92 cm | readings 5
+2017-04-16 | reduction NF17-9030073 | face D | lip offset 23 cm | readings 4
+2017-04-17 | witness NF17-9030074 | face C | transverse offset 92 cm | readings 7
+2017-04-19 | witness NF17-9030075 | face F | transverse offset 73 cm | readings 2
+2017-04-20 | reduction NF17-9030076 | face B | lip offset 33 cm | readings 7
+2017-04-22 | reduction NF17-9030077 | face C | lip offset 127 cm | readings 2
+2017-04-23 | reduction NF17-9030078 | face B | lip offset 41 cm | readings 1
+2017-04-25 | witness NF17-9030079 | face B | transverse offset 173 cm | readings 5
+2017-04-26 | witness NF17-9030080 | face A | transverse offset 67 cm | readings 9
+2017-04-28 | reduction NF17-9030081 | face C | lip offset 167 cm | readings 5
+2017-04-29 | reduction NF17-9030082 | face B | lip offset 26 cm | readings 2
+2017-04-30 | reduction NF17-9030083 | face B | lip offset 124 cm | readings 6
+2017-05-02 | reduction NF17-9030084 | face F | lip offset 188 cm | readings 2
+2017-05-03 | reduction NF17-9030085 | face E | lip offset 40 cm | readings 3
+2017-05-05 | reduction NF17-9030086 | face E | lip offset 102 cm | readings 8
+2017-05-06 | reduction NF17-9030087 | face D | lip offset 42 cm | readings 7
+2017-05-08 | reduction NF17-9030088 | face C | lip offset 191 cm | readings 1
+2017-05-09 | witness NF17-9030089 | face B | transverse offset 175 cm | readings 5
+2017-05-11 | reduction NF17-9030090 | face F | lip offset 59 cm | readings 3
+2017-05-12 | reduction NF17-9030091 | face E | lip offset 176 cm | readings 6
+2017-05-13 | witness NF17-9030092 | face E | transverse offset 136 cm | readings 3
+2017-05-15 | witness NF17-9030093 | face E | transverse offset 128 cm | readings 8
+2017-05-16 | reduction NF17-9030094 | face B | lip offset 128 cm | readings 1
+2017-05-18 | witness NF17-9030095 | face A | transverse offset 112 cm | readings 2
+2017-05-19 | witness NF17-9030096 | face E | transverse offset 86 cm | readings 2
+2017-05-21 | reduction NF17-9030097 | face C | lip offset 193 cm | readings 5
+2017-05-22 | reduction NF17-9030098 | face E | lip offset 143 cm | readings 4
+2017-05-24 | witness NF17-9030099 | face B | transverse offset 190 cm | readings 6
+2017-05-25 | reduction NF17-9030100 | face D | lip offset 101 cm | readings 6
+2017-05-26 | witness NF17-9030101 | face F | transverse offset 96 cm | readings 6
+2017-05-28 | witness NF17-9030102 | face A | transverse offset 25 cm | readings 7
+2017-05-29 | witness NF17-9030103 | face A | transverse offset 199 cm | readings 6
+2017-05-31 | reduction NF17-9030104 | face A | lip offset 20 cm | readings 3
+2017-06-01 | reduction NF17-9030105 | face B | lip offset 27 cm | readings 3
+2017-06-03 | witness NF17-9030106 | face E | transverse offset 33 cm | readings 8
+2017-06-04 | reduction NF17-9030107 | face F | lip offset 166 cm | readings 3
+2017-06-06 | witness NF17-9030108 | face E | transverse offset 21 cm | readings 6
+2017-06-07 | reduction NF17-9030109 | face B | lip offset 26 cm | readings 2
+2017-06-08 | reduction NF17-9030110 | face E | lip offset 35 cm | readings 4
+2017-06-10 | witness NF17-9030111 | face E | transverse offset 52 cm | readings 4
+2017-06-11 | reduction NF17-9030112 | face B | lip offset 36 cm | readings 5
+2017-06-13 | reduction NF17-9030113 | face C | lip offset 160 cm | readings 8
+2017-06-14 | reduction NF17-9030114 | face F | lip offset 138 cm | readings 1
+2017-06-16 | reduction NF17-9030115 | face F | lip offset 138 cm | readings 9
+2017-06-17 | witness NF17-9030116 | face F | transverse offset 45 cm | readings 7
+2017-06-19 | witness NF17-9030117 | face C | transverse offset 173 cm | readings 1
+2017-06-20 | reduction NF17-9030118 | face B | lip offset 135 cm | readings 9
+2017-06-21 | reduction NF17-9030119 | face D | lip offset 49 cm | readings 6
+2017-06-23 | witness NF17-9030120 | face E | transverse offset 47 cm | readings 2
+2017-06-24 | reduction NF17-9030121 | face E | lip offset 62 cm | readings 9
+2017-06-26 | reduction NF17-9030122 | face A | lip offset 94 cm | readings 9
+2017-06-27 | reduction NF17-9030123 | face D | lip offset 85 cm | readings 4
+2017-06-29 | witness NF17-9030124 | face A | transverse offset 69 cm | readings 7
+2017-06-30 | reduction NF17-9030125 | face E | lip offset 85 cm | readings 1
+2017-07-02 | reduction NF17-9030126 | face C | lip offset 195 cm | readings 8
+2017-07-03 | reduction NF17-9030127 | face E | lip offset 117 cm | readings 7
+2017-07-04 | witness NF17-9030128 | face E | transverse offset 24 cm | readings 5
+2017-07-06 | reduction NF17-9030129 | face E | lip offset 50 cm | readings 6
+2017-07-07 | reduction NF17-9030130 | face A | lip offset 25 cm | readings 4
+2017-07-09 | witness NF17-9030131 | face B | transverse offset 132 cm | readings 2
+2017-07-10 | reduction NF17-9030132 | face B | lip offset 182 cm | readings 2
+2017-07-12 | witness NF17-9030133 | face D | transverse offset 182 cm | readings 2
+2017-07-13 | reduction NF17-9030134 | face A | lip offset 56 cm | readings 4
+2017-07-15 | reduction NF17-9030135 | face B | lip offset 126 cm | readings 1
+2017-07-16 | witness NF17-9030136 | face A | transverse offset 144 cm | readings 7
+2017-07-17 | reduction NF17-9030137 | face F | lip offset 22 cm | readings 2
+2017-07-19 | reduction NF17-9030138 | face A | lip offset 81 cm | readings 3
+2017-07-20 | witness NF17-9030139 | face F | transverse offset 32 cm | readings 2
+2017-07-22 | witness NF17-9030140 | face E | transverse offset 122 cm | readings 8
+2017-07-23 | reduction NF17-9030141 | face B | lip offset 156 cm | readings 7
+2017-07-25 | witness NF17-9030142 | face C | transverse offset 64 cm | readings 2
+2017-07-26 | reduction NF17-9030143 | face C | lip offset 75 cm | readings 9
+2017-07-28 | witness NF17-9030144 | face D | transverse offset 84 cm | readings 9
+2017-07-29 | witness NF17-9030145 | face B | transverse offset 155 cm | readings 1
+2017-07-30 | reduction NF17-9030146 | face A | lip offset 126 cm | readings 1
+2017-08-01 | reduction NF17-9030147 | face E | lip offset 86 cm | readings 3
+2017-08-02 | reduction NF17-9030148 | face A | lip offset 114 cm | readings 8
+2017-08-04 | witness NF17-9030149 | face B | transverse offset 171 cm | readings 4
+2017-08-05 | reduction NF17-9030150 | face A | lip offset 143 cm | readings 9
+2017-08-07 | reduction NF17-9030151 | face A | lip offset 156 cm | readings 2
+2017-08-08 | witness NF17-9030152 | face D | transverse offset 184 cm | readings 4
+2017-08-10 | reduction NF17-9030153 | face D | lip offset 137 cm | readings 7
+2017-08-11 | reduction NF17-9030154 | face E | lip offset 149 cm | readings 2
+PM-E | East shoe | chamfered drain corner + split sill lip | 84 | 121 | 031 deg
+PM-W | West shoe | chamfered drain corner + split sill lip | 137 | 78 | 044 deg
+PM-R | Ramp shoe | lower grate notch + ramp seam | 64 | 95 | 076 deg
+East shoe and West shoe are measured against the same witness pair with the same sign convention.
+2017-08-12 | reduction NF17-9030155 | face E | lip offset 128 cm | readings 6
+2017-08-14 | reduction NF17-9030156 | face A | lip offset 84 cm | readings 8
+2017-08-15 | witness NF17-9030157 | face D | transverse offset 60 cm | readings 2
+2017-08-17 | reduction NF17-9030158 | face D | lip offset 63 cm | readings 4
+2017-08-18 | witness NF17-9030159 | face B | transverse offset 55 cm | readings 6
+2017-08-20 | witness NF17-9030160 | face C | transverse offset 98 cm | readings 4
+2017-08-21 | reduction NF17-9030161 | face A | lip offset 36 cm | readings 7
+2017-08-23 | witness NF17-9030162 | face B | transverse offset 38 cm | readings 8
+2017-08-24 | witness NF17-9030163 | face F | transverse offset 49 cm | readings 8
+2017-08-25 | reduction NF17-9030164 | face A | lip offset 48 cm | readings 4
+2017-08-27 | reduction NF17-9030165 | face B | lip offset 179 cm | readings 8
+2017-08-28 | reduction NF17-9030166 | face F | lip offset 171 cm | readings 6
+2017-08-30 | reduction NF17-9030167 | face F | lip offset 146 cm | readings 3
+2017-08-31 | witness NF17-9030168 | face A | transverse offset 76 cm | readings 3
+2017-09-02 | witness NF17-9030169 | face E | transverse offset 156 cm | readings 9
+2017-09-03 | reduction NF17-9030170 | face B | lip offset 148 cm | readings 1
+2017-09-05 | reduction NF17-9030171 | face C | lip offset 65 cm | readings 6
+2017-09-06 | reduction NF17-9030172 | face E | lip offset 164 cm | readings 8
+2017-09-07 | witness NF17-9030173 | face A | transverse offset 116 cm | readings 3
+2017-09-09 | witness NF17-9030174 | face A | transverse offset 103 cm | readings 2
+2017-09-10 | reduction NF17-9030175 | face D | lip offset 91 cm | readings 8
+2017-09-12 | witness NF17-9030176 | face A | transverse offset 167 cm | readings 8
+2017-09-13 | reduction NF17-9030177 | face B | lip offset 162 cm | readings 1
+2017-09-15 | reduction NF17-9030178 | face A | lip offset 26 cm | readings 6
+2017-09-16 | witness NF17-9030179 | face E | transverse offset 177 cm | readings 9
+2017-09-18 | reduction NF17-9030180 | face B | lip offset 26 cm | readings 9
+2017-09-19 | reduction NF17-9030181 | face E | lip offset 190 cm | readings 6
+2017-09-20 | witness NF17-9030182 | face A | transverse offset 100 cm | readings 1
+2017-09-22 | witness NF17-9030183 | face B | transverse offset 92 cm | readings 6
+2017-09-23 | reduction NF17-9030184 | face C | lip offset 140 cm | readings 2
+2017-09-25 | reduction NF17-9030185 | face E | lip offset 72 cm | readings 4
+2017-09-26 | witness NF17-9030186 | face C | transverse offset 52 cm | readings 5
+2017-09-28 | reduction NF17-9030187 | face B | lip offset 46 cm | readings 2
+2017-09-29 | witness NF17-9030188 | face D | transverse offset 190 cm | readings 6
+2017-10-01 | witness NF17-9030189 | face E | transverse offset 93 cm | readings 5
+2017-10-02 | witness NF17-9030190 | face B | transverse offset 197 cm | readings 5
+2017-10-03 | witness NF17-9030191 | face C | transverse offset 113 cm | readings 4
+2017-10-05 | reduction NF17-9030192 | face A | lip offset 129 cm | readings 9
+2017-10-06 | witness NF17-9030193 | face C | transverse offset 127 cm | readings 1
+2017-10-08 | reduction NF17-9030194 | face D | lip offset 131 cm | readings 1
+2017-10-09 | reduction NF17-9030195 | face E | lip offset 148 cm | readings 4
+2017-10-11 | reduction NF17-9030196 | face B | lip offset 39 cm | readings 9
+2017-10-12 | witness NF17-9030197 | face D | transverse offset 32 cm | readings 7
+2017-10-14 | reduction NF17-9030198 | face E | lip offset 72 cm | readings 4
+2017-10-15 | reduction NF17-9030199 | face A | lip offset 186 cm | readings 9
+2017-10-16 | reduction NF17-9030200 | face B | lip offset 50 cm | readings 2
+2017-10-18 | reduction NF17-9030201 | face F | lip offset 118 cm | readings 2
+2017-10-19 | witness NF17-9030202 | face A | transverse offset 159 cm | readings 4
+2017-10-21 | reduction NF17-9030203 | face F | lip offset 101 cm | readings 2
+2017-10-22 | witness NF17-9030204 | face A | transverse offset 95 cm | readings 9
+2017-10-24 | reduction NF17-9030205 | face A | lip offset 78 cm | readings 1
+2017-10-25 | reduction NF17-9030206 | face B | lip offset 136 cm | readings 7
+2017-10-27 | witness NF17-9030207 | face F | transverse offset 127 cm | readings 2
+2017-10-28 | reduction NF17-9030208 | face B | lip offset 129 cm | readings 1
+2017-10-29 | reduction NF17-9030209 | face F | lip offset 175 cm | readings 3
+2017-10-31 | reduction NF17-9030210 | face A | lip offset 44 cm | readings 4
+2017-11-01 | witness NF17-9030211 | face F | transverse offset 58 cm | readings 1
+2017-11-03 | witness NF17-9030212 | face E | transverse offset 161 cm | readings 5
+2017-11-04 | witness NF17-9030213 | face F | transverse offset 68 cm | readings 6
+2017-11-06 | reduction NF17-9030214 | face A | lip offset 112 cm | readings 4
+2017-11-07 | reduction NF17-9030215 | face B | lip offset 146 cm | readings 7
+2017-11-09 | reduction NF17-9030216 | face B | lip offset 153 cm | readings 7
+2017-11-10 | witness NF17-9030217 | face A | transverse offset 171 cm | readings 2
+2017-11-11 | reduction NF17-9030218 | face A | lip offset 103 cm | readings 8
+2017-11-13 | reduction NF17-9030219 | face F | lip offset 104 cm | readings 4
+2017-11-14 | witness NF17-9030220 | face E | transverse offset 116 cm | readings 2
+2017-11-16 | witness NF17-9030221 | face D | transverse offset 196 cm | readings 5
+2017-11-17 | witness NF17-9030222 | face C | transverse offset 97 cm | readings 1
+2017-11-19 | reduction NF17-9030223 | face D | lip offset 135 cm | readings 8
+2017-11-20 | witness NF17-9030224 | face A | transverse offset 48 cm | readings 4
+2017-11-22 | witness NF17-9030225 | face A | transverse offset 186 cm | readings 8
+2017-11-23 | witness NF17-9030226 | face D | transverse offset 161 cm | readings 4
+2017-11-24 | reduction NF17-9030227 | face B | lip offset 89 cm | readings 8
+2017-11-26 | reduction NF17-9030228 | face E | lip offset 41 cm | readings 1
+2017-11-27 | witness NF17-9030229 | face C | transverse offset 144 cm | readings 8
+2017-11-29 | reduction NF17-9030230 | face F | lip offset 99 cm | readings 2
+2017-11-30 | reduction NF17-9030231 | face A | lip offset 152 cm | readings 8
+2017-12-02 | witness NF17-9030232 | face A | transverse offset 160 cm | readings 8
+2017-12-03 | witness NF17-9030233 | face A | transverse offset 93 cm | readings 3
+2017-12-05 | witness NF17-9030234 | face C | transverse offset 80 cm | readings 3
+2017-12-06 | reduction NF17-9030235 | face E | lip offset 66 cm | readings 1
+2017-12-07 | witness NF17-9030236 | face A | transverse offset 39 cm | readings 9
+2017-12-09 | witness NF17-9030237 | face D | transverse offset 34 cm | readings 5
+2017-12-10 | reduction NF17-9030238 | face C | lip offset 118 cm | readings 4
+2017-12-12 | witness NF17-9030239 | face B | transverse offset 137 cm | readings 8
+2017-12-13 | reduction NF17-9030240 | face B | lip offset 96 cm | readings 4
+2017-12-15 | witness NF17-9030241 | face D | transverse offset 97 cm | readings 5
+2017-12-16 | witness NF17-9030242 | face A | transverse offset 27 cm | readings 9
+2017-12-18 | witness NF17-9030243 | face A | transverse offset 66 cm | readings 2
+2017-12-19 | reduction NF17-9030244 | face C | lip offset 179 cm | readings 9
+2017-12-20 | witness NF17-9030245 | face A | transverse offset 20 cm | readings 4
+2017-12-22 | reduction NF17-9030246 | face A | lip offset 86 cm | readings 2
+2017-12-23 | witness NF17-9030247 | face D | transverse offset 142 cm | readings 5
+2017-12-25 | reduction NF17-9030248 | face B | lip offset 99 cm | readings 7
+2017-12-26 | witness NF17-9030249 | face B | transverse offset 79 cm | readings 1
+2017-12-28 | reduction NF17-9030250 | face E | lip offset 193 cm | readings 6
+2017-12-29 | reduction NF17-9030251 | face D | lip offset 24 cm | readings 6
+The two offsets distinguish the East and West shoes even though both frames show P17.
+
+$ mailpack read --thread NF-CANOPY-26-04 --entry 1
+2026-06-20 08:10 | Tavin Ordel, survey coordinator
+For the preliminary import, join on stamped marker text. Where the import produces a duplicate, use the lowest frame number as a placeholder. Leave the result in staging until I send the reference checks.
+This was a staging instruction issued before the replacement evidence arrived.
+
+$ cat intake/marker-service-card.txt
+Service ticket SC-218 | work logged 2026-06-02
+Retired item: P17 brass plate at PM-E.
+Installed item: P17 polymer plate on coping, 63 cm north of the retired plate center.
+Photo crew: continue occupying the recessed East shoe below the coping. Retain the existing lens axis.
+Removed hardware: brass plate lifted and bagged.
+Disposition box: blank.
+Sketch scale: nominal only.
+The 63 cm displacement describes the label hardware. It cannot be applied as a camera shift or added to the witness offsets.
+
+$ mailpack read --thread NF-CANOPY-26-04 --entry 2
+2026-06-26 09:05 | Tavin Ordel, survey coordinator
+Withdraw my marker-text and lowest-frame import instructions for this pilot. Establish the view from both fixed witness ties and resection, then use the primary baseline from the field ledger. Record review or reacquisition if the evidence does not clear the gates. The new P17 plate is an index label only.
+Use the replacement instructions for the actual pairing.
+
+$ cat methods/canopy-pair-gates.yml
+viewpoint:
+  max_absolute_difference_per_witness_cm: 4
+  max_resection_residual_cm: 12
+  require_both_witnesses: true
+  require_verified_resection: true
+comparison:
+  max_absolute_camera_height_difference_cm: 5
+  max_wrapped_absolute_yaw_difference_deg: 3
+  max_obscured_crown_boundary_pct: 8
+  require_leaf_on_both: true
+  require_radiometric_reference: true
+rounding: apply gates to stored values with inclusive limits
+pairing_statuses: accepted, provisional
+comparison_statuses: eligible, excluded, pending
+A provisional pairing stays pending for comparison even if the visible quality measurements pass.
+
+$ surveyctl report --epoch 2026 --type witness-resection --area plaitmere
+Repeat occupation survey, reduction locked 2026-06-26
+Frame | nearest setup hypothesis | transverse distance (cm) | lip-to-shoe distance (cm) | resection residual (cm) | witness condition | reduction state
+A dash represents an unmeasured value.
+2026-01-01 | frame NF26-9080000 | face A | transverse offset 137 cm | resection residual 7 cm
+2026-01-01 | tie NF26-9080001 | face F | lip offset 194 cm | repeated sights 3
+2026-01-02 | tie NF26-9080002 | face E | lip offset 157 cm | repeated sights 4
+2026-01-03 | tie NF26-9080003 | face F | lip offset 184 cm | repeated sights 4
+2026-01-04 | tie NF26-9080004 | face E | lip offset 129 cm | repeated sights 6
+2026-01-05 | frame NF26-9080005 | face C | transverse offset 173 cm | resection residual 5 cm
+2026-01-06 | tie NF26-9080006 | face A | lip offset 70 cm | repeated sights 8
+2026-01-07 | tie NF26-9080007 | face D | lip offset 130 cm | repeated sights 2
+2026-01-07 | tie NF26-9080008 | face F | lip offset 167 cm | repeated sights 7
+2026-01-08 | tie NF26-9080009 | face A | lip offset 175 cm | repeated sights 5
+2026-01-09 | tie NF26-9080010 | face A | lip offset 91 cm | repeated sights 8
+2026-01-10 | frame NF26-9080011 | face B | transverse offset 136 cm | resection residual 9 cm
+2026-01-11 | frame NF26-9080012 | face D | transverse offset 170 cm | resection residual 3 cm
+2026-01-12 | frame NF26-9080013 | face A | transverse offset 124 cm | resection residual 6 cm
+2026-01-13 | tie NF26-9080014 | face E | lip offset 153 cm | repeated sights 6
+2026-01-14 | frame NF26-9080015 | face F | transverse offset 45 cm | resection residual 1 cm
+2026-01-14 | tie NF26-9080016 | face C | lip offset 63 cm | repeated sights 3
+2026-01-15 | frame NF26-9080017 | face D | transverse offset 81 cm | resection residual 3 cm
+2026-01-16 | frame NF26-9080018 | face B | transverse offset 182 cm | resection residual 5 cm
+2026-01-17 | frame NF26-9080019 | face B | transverse offset 84 cm | resection residual 1 cm
+2026-01-18 | frame NF26-9080020 | face E | transverse offset 20 cm | resection residual 6 cm
+2026-01-19 | tie NF26-9080021 | face A | lip offset 105 cm | repeated sights 6
+2026-01-20 | frame NF26-9080022 | face F | transverse offset 75 cm | resection residual 8 cm
+2026-01-20 | tie NF26-9080023 | face E | lip offset 53 cm | repeated sights 2
+2026-01-21 | tie NF26-9080024 | face B | lip offset 124 cm | repeated sights 3
+2026-01-22 | tie NF26-9080025 | face E | lip offset 43 cm | repeated sights 3
+2026-01-23 | frame NF26-9080026 | face E | transverse offset 71 cm | resection residual 8 cm
+2026-01-24 | tie NF26-9080027 | face B | lip offset 188 cm | repeated sights 5
+2026-01-25 | tie NF26-9080028 | face C | lip offset 47 cm | repeated sights 7
+2026-01-26 | tie NF26-9080029 | face B | lip offset 115 cm | repeated sights 7
+2026-01-27 | frame NF26-9080030 | face C | transverse offset 146 cm | resection residual 3 cm
+2026-01-27 | frame NF26-9080031 | face E | transverse offset 101 cm | resection residual 4 cm
+2026-01-28 | frame NF26-9080032 | face F | transverse offset 102 cm | resection residual 1 cm
+2026-01-29 | frame NF26-9080033 | face A | transverse offset 188 cm | resection residual 3 cm
+2026-01-30 | tie NF26-9080034 | face E | lip offset 149 cm | repeated sights 4
+2026-01-31 | tie NF26-9080035 | face A | lip offset 56 cm | repeated sights 1
+2026-02-01 | tie NF26-9080036 | face F | lip offset 87 cm | repeated sights 6
+2026-02-02 | frame NF26-9080037 | face E | transverse offset 62 cm | resection residual 5 cm
+2026-02-02 | frame NF26-9080038 | face E | transverse offset 75 cm | resection residual 2 cm
+2026-02-03 | tie NF26-9080039 | face E | lip offset 36 cm | repeated sights 1
+2026-02-04 | frame NF26-9080040 | face C | transverse offset 25 cm | resection residual 5 cm
+2026-02-05 | frame NF26-9080041 | face F | transverse offset 39 cm | resection residual 8 cm
+2026-02-06 | tie NF26-9080042 | face E | lip offset 128 cm | repeated sights 4
+2026-02-07 | frame NF26-9080043 | face C | transverse offset 92 cm | resection residual 8 cm
+2026-02-08 | tie NF26-9080044 | face F | lip offset 78 cm | repeated sights 7
+2026-02-09 | tie NF26-9080045 | face F | lip offset 125 cm | repeated sights 8
+2026-02-09 | tie NF26-9080046 | face C | lip offset 79 cm | repeated sights 8
+2026-02-10 | frame NF26-9080047 | face F | transverse offset 71 cm | resection residual 4 cm
+2026-02-11 | tie NF26-9080048 | face A | lip offset 136 cm | repeated sights 7
+2026-02-12 | frame NF26-9080049 | face C | transverse offset 159 cm | resection residual 5 cm
+2026-02-13 | frame NF26-9080050 | face B | transverse offset 135 cm | resection residual 2 cm
+2026-02-14 | tie NF26-9080051 | face D | lip offset 154 cm | repeated sights 6
+2026-02-15 | tie NF26-9080052 | face A | lip offset 34 cm | repeated sights 5
+2026-02-15 | tie NF26-9080053 | face D | lip offset 42 cm | repeated sights 1
+2026-02-16 | frame NF26-9080054 | face C | transverse offset 175 cm | resection residual 8 cm
+2026-02-17 | frame NF26-9080055 | face E | transverse offset 92 cm | resection residual 5 cm
+2026-02-18 | frame NF26-9080056 | face A | transverse offset 177 cm | resection residual 7 cm
+2026-02-19 | frame NF26-9080057 | face A | transverse offset 66 cm | resection residual 6 cm
+2026-02-20 | frame NF26-9080058 | face A | transverse offset 173 cm | resection residual 8 cm
+2026-02-21 | tie NF26-9080059 | face E | lip offset 73 cm | repeated sights 7
+2026-02-22 | tie NF26-9080060 | face B | lip offset 163 cm | repeated sights 8
+2026-02-22 | tie NF26-9080061 | face F | lip offset 61 cm | repeated sights 4
+2026-02-23 | tie NF26-9080062 | face E | lip offset 183 cm | repeated sights 6
+2026-02-24 | tie NF26-9080063 | face D | lip offset 55 cm | repeated sights 1
+2026-02-25 | frame NF26-9080064 | face D | transverse offset 23 cm | resection residual 4 cm
+2026-02-26 | frame NF26-9080065 | face D | transverse offset 142 cm | resection residual 6 cm
+2026-02-27 | tie NF26-9080066 | face B | lip offset 80 cm | repeated sights 5
+2026-02-28 | frame NF26-9080067 | face D | transverse offset 120 cm | resection residual 6 cm
+2026-02-28 | tie NF26-9080068 | face E | lip offset 135 cm | repeated sights 5
+2026-03-01 | tie NF26-9080069 | face F | lip offset 58 cm | repeated sights 4
+2026-03-02 | tie NF26-9080070 | face D | lip offset 121 cm | repeated sights 4
+2026-03-03 | tie NF26-9080071 | face A | lip offset 91 cm | repeated sights 3
+2026-03-04 | tie NF26-9080072 | face E | lip offset 184 cm | repeated sights 8
+2026-03-05 | frame NF26-9080073 | face B | transverse offset 44 cm | resection residual 8 cm
+2026-03-06 | tie NF26-9080074 | face D | lip offset 195 cm | repeated sights 4
+2026-03-07 | tie NF26-9080075 | face C | lip offset 76 cm | repeated sights 7
+2026-03-07 | tie NF26-9080076 | face B | lip offset 192 cm | repeated sights 8
+2026-03-08 | tie NF26-9080077 | face D | lip offset 63 cm | repeated sights 4
+2026-03-09 | frame NF26-9080078 | face F | transverse offset 53 cm | resection residual 8 cm
+2026-03-10 | frame NF26-9080079 | face D | transverse offset 84 cm | resection residual 6 cm
+2026-03-11 | tie NF26-9080080 | face D | lip offset 84 cm | repeated sights 2
+2026-03-12 | frame NF26-9080081 | face D | transverse offset 102 cm | resection residual 2 cm
+2026-03-13 | tie NF26-9080082 | face F | lip offset 23 cm | repeated sights 8
+2026-03-13 | frame NF26-9080083 | face A | transverse offset 28 cm | resection residual 3 cm
+2026-03-14 | frame NF26-9080084 | face B | transverse offset 126 cm | resection residual 4 cm
+2026-03-15 | tie NF26-9080085 | face A | lip offset 117 cm | repeated sights 4
+2026-03-16 | frame NF26-9080086 | face C | transverse offset 174 cm | resection residual 6 cm
+2026-03-17 | tie NF26-9080087 | face C | lip offset 134 cm | repeated sights 6
+2026-03-18 | frame NF26-9080088 | face E | transverse offset 172 cm | resection residual 9 cm
+2026-03-19 | frame NF26-9080089 | face E | transverse offset 63 cm | resection residual 1 cm
+2026-03-20 | tie NF26-9080090 | face A | lip offset 128 cm | repeated sights 8
+2026-03-20 | tie NF26-9080091 | face C | lip offset 59 cm | repeated sights 7
+2026-03-21 | frame NF26-9080092 | face F | transverse offset 69 cm | resection residual 7 cm
+2026-03-22 | tie NF26-9080093 | face E | lip offset 37 cm | repeated sights 6
+2026-03-23 | frame NF26-9080094 | face E | transverse offset 172 cm | resection residual 6 cm
+2026-03-24 | tie NF26-9080095 | face B | lip offset 40 cm | repeated sights 9
+2026-03-25 | frame NF26-9080096 | face F | transverse offset 67 cm | resection residual 1 cm
+2026-03-26 | frame NF26-9080097 | face A | transverse offset 38 cm | resection residual 8 cm
+2026-03-26 | tie NF26-9080098 | face B | lip offset 49 cm | repeated sights 2
+2026-03-27 | tie NF26-9080099 | face B | lip offset 75 cm | repeated sights 3
+2026-03-28 | tie NF26-9080100 | face E | lip offset 157 cm | repeated sights 1
+2026-03-29 | tie NF26-9080101 | face D | lip offset 162 cm | repeated sights 9
+2026-03-30 | frame NF26-9080102 | face F | transverse offset 147 cm | resection residual 6 cm
+2026-03-31 | frame NF26-9080103 | face A | transverse offset 45 cm | resection residual 7 cm
+2026-04-01 | frame NF26-9080104 | face A | transverse offset 109 cm | resection residual 7 cm
+2026-04-02 | frame NF26-9080105 | face F | transverse offset 82 cm | resection residual 6 cm
+2026-04-02 | frame NF26-9080106 | face D | transverse offset 44 cm | resection residual 3 cm
+2026-04-03 | frame NF26-9080107 | face D | transverse offset 50 cm | resection residual 4 cm
+2026-04-04 | frame NF26-9080108 | face F | transverse offset 116 cm | resection residual 2 cm
+2026-04-05 | tie NF26-9080109 | face C | lip offset 181 cm | repeated sights 1
+2026-04-06 | frame NF26-9080110 | face E | transverse offset 58 cm | resection residual 8 cm
+2026-04-07 | frame NF26-9080111 | face A | transverse offset 104 cm | resection residual 6 cm
+2026-04-08 | tie NF26-9080112 | face E | lip offset 114 cm | repeated sights 9
+2026-04-08 | tie NF26-9080113 | face F | lip offset 178 cm | repeated sights 9
+2026-04-09 | frame NF26-9080114 | face B | transverse offset 51 cm | resection residual 6 cm
+2026-04-10 | tie NF26-9080115 | face D | lip offset 151 cm | repeated sights 5
+2026-04-11 | frame NF26-9080116 | face E | transverse offset 156 cm | resection residual 8 cm
+2026-04-12 | tie NF26-9080117 | face E | lip offset 168 cm | repeated sights 6
+2026-04-13 | tie NF26-9080118 | face B | lip offset 69 cm | repeated sights 7
+2026-04-14 | frame NF26-9080119 | face F | transverse offset 171 cm | resection residual 5 cm
+2026-04-15 | frame NF26-9080120 | face B | transverse offset 146 cm | resection residual 1 cm
+2026-04-15 | tie NF26-9080121 | face A | lip offset 117 cm | repeated sights 2
+2026-04-16 | frame NF26-9080122 | face A | transverse offset 190 cm | resection residual 1 cm
+2026-04-17 | tie NF26-9080123 | face D | lip offset 40 cm | repeated sights 4
+2026-04-18 | frame NF26-9080124 | face B | transverse offset 176 cm | resection residual 6 cm
+2026-04-19 | tie NF26-9080125 | face F | lip offset 30 cm | repeated sights 8
+2026-04-20 | frame NF26-9080126 | face B | transverse offset 109 cm | resection residual 1 cm
+2026-04-21 | frame NF26-9080127 | face E | transverse offset 168 cm | resection residual 6 cm
+2026-04-21 | frame NF26-9080128 | face A | transverse offset 60 cm | resection residual 2 cm
+2026-04-22 | frame NF26-9080129 | face F | transverse offset 199 cm | resection residual 4 cm
+2026-04-23 | tie NF26-9080130 | face C | lip offset 197 cm | repeated sights 2
+2026-04-24 | frame NF26-9080131 | face D | transverse offset 166 cm | resection residual 1 cm
+2026-04-25 | tie NF26-9080132 | face A | lip offset 149 cm | repeated sights 3
+2026-04-26 | tie NF26-9080133 | face E | lip offset 52 cm | repeated sights 1
+2026-04-27 | tie NF26-9080134 | face A | lip offset 90 cm | repeated sights 3
+2026-04-28 | frame NF26-9080135 | face E | transverse offset 156 cm | resection residual 8 cm
+2026-04-28 | tie NF26-9080136 | face B | lip offset 127 cm | repeated sights 6
+2026-04-29 | tie NF26-9080137 | face A | lip offset 43 cm | repeated sights 8
+2026-04-30 | frame NF26-9080138 | face C | transverse offset 32 cm | resection residual 3 cm
+2026-05-01 | tie NF26-9080139 | face F | lip offset 62 cm | repeated sights 6
+2026-05-02 | tie NF26-9080140 | face F | lip offset 151 cm | repeated sights 7
+2026-05-03 | frame NF26-9080141 | face E | transverse offset 199 cm | resection residual 4 cm
+2026-05-04 | frame NF26-9080142 | face D | transverse offset 183 cm | resection residual 3 cm
+2026-05-04 | frame NF26-9080143 | face C | transverse offset 94 cm | resection residual 3 cm
+2026-05-05 | frame NF26-9080144 | face D | transverse offset 153 cm | resection residual 3 cm
+2026-05-06 | frame NF26-9080145 | face F | transverse offset 186 cm | resection residual 6 cm
+2026-05-07 | tie NF26-9080146 | face A | lip offset 54 cm | repeated sights 9
+2026-05-08 | tie NF26-9080147 | face C | lip offset 93 cm | repeated sights 2
+2026-05-09 | frame NF26-9080148 | face D | transverse offset 100 cm | resection residual 4 cm
+2026-05-10 | frame NF26-9080149 | face D | transverse offset 122 cm | resection residual 5 cm
+2026-05-11 | tie NF26-9080150 | face D | lip offset 97 cm | repeated sights 4
+2026-05-11 | tie NF26-9080151 | face F | lip offset 133 cm | repeated sights 3
+2026-05-12 | frame NF26-9080152 | face D | transverse offset 124 cm | resection residual 3 cm
+2026-05-13 | frame NF26-9080153 | face B | transverse offset 44 cm | resection residual 9 cm
+2026-05-14 | tie NF26-9080154 | face F | lip offset 42 cm | repeated sights 1
+2026-05-15 | frame NF26-9080155 | face E | transverse offset 28 cm | resection residual 3 cm
+2026-05-16 | tie NF26-9080156 | face F | lip offset 132 cm | repeated sights 5
+2026-05-17 | frame NF26-9080157 | face D | transverse offset 106 cm | resection residual 4 cm
+2026-05-17 | frame NF26-9080158 | face E | transverse offset 147 cm | resection residual 7 cm
+2026-05-18 | frame NF26-9080159 | face F | transverse offset 108 cm | resection residual 4 cm
+2026-05-19 | frame NF26-9080160 | face B | transverse offset 38 cm | resection residual 8 cm
+2026-05-20 | tie NF26-9080161 | face D | lip offset 195 cm | repeated sights 3
+2026-05-21 | frame NF26-9080162 | face A | transverse offset 134 cm | resection residual 6 cm
+2026-05-22 | tie NF26-9080163 | face D | lip offset 199 cm | repeated sights 8
+2026-05-23 | tie NF26-9080164 | face E | lip offset 120 cm | repeated sights 1
+2026-05-24 | frame NF26-9080165 | face A | transverse offset 115 cm | resection residual 6 cm
+2026-05-24 | frame NF26-9080166 | face D | transverse offset 65 cm | resection residual 9 cm
+2026-05-25 | tie NF26-9080167 | face C | lip offset 121 cm | repeated sights 5
+2026-05-26 | frame NF26-9080168 | face E | transverse offset 68 cm | resection residual 6 cm
+2026-05-27 | frame NF26-9080169 | face E | transverse offset 177 cm | resection residual 7 cm
+2026-05-28 | tie NF26-9080170 | face B | lip offset 151 cm | repeated sights 7
+2026-05-29 | tie NF26-9080171 | face D | lip offset 194 cm | repeated sights 4
+2026-05-30 | frame NF26-9080172 | face A | transverse offset 155 cm | resection residual 3 cm
+2026-05-30 | tie NF26-9080173 | face A | lip offset 109 cm | repeated sights 4
+2026-05-31 | tie NF26-9080174 | face F | lip offset 35 cm | repeated sights 3
+2026-06-01 | tie NF26-9080175 | face E | lip offset 152 cm | repeated sights 5
+2026-06-02 | frame NF26-9080176 | face E | transverse offset 103 cm | resection residual 2 cm
+2026-06-03 | frame NF26-9080177 | face B | transverse offset 55 cm | resection residual 2 cm
+2026-06-04 | frame NF26-9080178 | face B | transverse offset 120 cm | resection residual 4 cm
+2026-06-05 | tie NF26-9080179 | face D | lip offset 38 cm | repeated sights 6
+2026-06-06 | tie NF26-9080180 | face D | lip offset 196 cm | repeated sights 9
+2026-06-06 | frame NF26-9080181 | face D | transverse offset 27 cm | resection residual 5 cm
+2026-06-07 | tie NF26-9080182 | face D | lip offset 189 cm | repeated sights 4
+2026-06-08 | tie NF26-9080183 | face F | lip offset 98 cm | repeated sights 8
+2026-06-09 | tie NF26-9080184 | face A | lip offset 22 cm | repeated sights 7
+2026-06-10 | frame NF26-9080185 | face F | transverse offset 71 cm | resection residual 2 cm
+2026-06-11 | tie NF26-9080186 | face C | lip offset 49 cm | repeated sights 1
+2026-06-12 | tie NF26-9080187 | face E | lip offset 149 cm | repeated sights 3
+2026-06-12 | frame NF26-9080188 | face D | transverse offset 99 cm | resection residual 4 cm
+2026-06-13 | frame NF26-9080189 | face C | transverse offset 125 cm | resection residual 6 cm
+2026-06-14 | tie NF26-9080190 | face F | lip offset 32 cm | repeated sights 4
+2026-06-15 | frame NF26-9080191 | face E | transverse offset 146 cm | resection residual 6 cm
+2026-06-16 | tie NF26-9080192 | face D | lip offset 155 cm | repeated sights 4
+2026-06-17 | tie NF26-9080193 | face A | lip offset 35 cm | repeated sights 1
+2026-06-18 | frame NF26-9080194 | face C | transverse offset 38 cm | resection residual 3 cm
+2026-06-19 | tie NF26-9080195 | face F | lip offset 64 cm | repeated sights 3
+2026-06-19 | tie NF26-9080196 | face F | lip offset 113 cm | repeated sights 9
+2026-06-20 | frame NF26-9080197 | face A | transverse offset 185 cm | resection residual 8 cm
+2026-06-21 | tie NF26-9080198 | face F | lip offset 75 cm | repeated sights 1
+2026-06-22 | frame NF26-9080199 | face D | transverse offset 178 cm | resection residual 8 cm
+2026-06-23 | tie NF26-9080200 | face B | lip offset 22 cm | repeated sights 1
+2026-06-24 | frame NF26-9080201 | face E | transverse offset 181 cm | resection residual 4 cm
+2026-06-25 | tie NF26-9080202 | face C | lip offset 109 cm | repeated sights 3
+2026-06-25 | frame NF26-9080203 | face F | transverse offset 184 cm | resection residual 7 cm
+2026-06-26 | tie NF26-9080204 | face D | lip offset 181 cm | repeated sights 6
+2026-06-27 | tie NF26-9080205 | face D | lip offset 120 cm | repeated sights 3
+2026-06-28 | tie NF26-9080206 | face A | lip offset 103 cm | repeated sights 4
+2026-06-29 | frame NF26-9080207 | face A | transverse offset 36 cm | resection residual 5 cm
+2026-06-30 | frame NF26-9080208 | face F | transverse offset 143 cm | resection residual 6 cm
+2026-07-01 | tie NF26-9080209 | face A | lip offset 82 cm | repeated sights 8
+2026-07-02 | frame NF26-9080210 | face D | transverse offset 99 cm | resection residual 2 cm
+2026-07-02 | tie NF26-9080211 | face F | lip offset 33 cm | repeated sights 5
+2026-07-03 | tie NF26-9080212 | face E | lip offset 136 cm | repeated sights 9
+2026-07-04 | tie NF26-9080213 | face C | lip offset 69 cm | repeated sights 3
+2026-07-05 | frame NF26-9080214 | face C | transverse offset 130 cm | resection residual 5 cm
+2026-07-06 | frame NF26-9080215 | face B | transverse offset 111 cm | resection residual 6 cm
+2026-07-07 | tie NF26-9080216 | face D | lip offset 103 cm | repeated sights 6
+2026-07-08 | tie NF26-9080217 | face C | lip offset 167 cm | repeated sights 6
+2026-07-08 | frame NF26-9080218 | face F | transverse offset 151 cm | resection residual 8 cm
+2026-07-09 | frame NF26-9080219 | face C | transverse offset 34 cm | resection residual 9 cm
+2026-07-10 | tie NF26-9080220 | face D | lip offset 148 cm | repeated sights 6
+2026-07-11 | tie NF26-9080221 | face D | lip offset 184 cm | repeated sights 3
+2026-07-12 | frame NF26-9080222 | face E | transverse offset 102 cm | resection residual 9 cm
+2026-07-13 | tie NF26-9080223 | face A | lip offset 186 cm | repeated sights 7
+2026-07-14 | tie NF26-9080224 | face F | lip offset 77 cm | repeated sights 9
+2026-07-15 | frame NF26-9080225 | face A | transverse offset 28 cm | resection residual 6 cm
+2026-07-15 | tie NF26-9080226 | face F | lip offset 150 cm | repeated sights 8
+2026-07-16 | tie NF26-9080227 | face D | lip offset 88 cm | repeated sights 6
+2026-07-17 | tie NF26-9080228 | face E | lip offset 121 cm | repeated sights 7
+2026-07-18 | frame NF26-9080229 | face A | transverse offset 188 cm | resection residual 4 cm
+2026-07-19 | frame NF26-9080230 | face A | transverse offset 131 cm | resection residual 6 cm
+2026-07-20 | tie NF26-9080231 | face A | lip offset 105 cm | repeated sights 4
+2026-07-21 | tie NF26-9080232 | face C | lip offset 108 cm | repeated sights 9
+2026-07-21 | tie NF26-9080233 | face F | lip offset 35 cm | repeated sights 7
+2026-07-22 | frame NF26-9080234 | face E | transverse offset 83 cm | resection residual 4 cm
+2026-07-23 | frame NF26-9080235 | face A | transverse offset 183 cm | resection residual 6 cm
+2026-07-24 | frame NF26-9080236 | face A | transverse offset 79 cm | resection residual 9 cm
+2026-07-25 | tie NF26-9080237 | face A | lip offset 169 cm | repeated sights 1
+2026-07-26 | tie NF26-9080238 | face F | lip offset 192 cm | repeated sights 1
+2026-07-27 | tie NF26-9080239 | face E | lip offset 96 cm | repeated sights 3
+2026-07-28 | frame NF26-9080240 | face A | transverse offset 36 cm | resection residual 6 cm
+2026-07-28 | tie NF26-9080241 | face A | lip offset 150 cm | repeated sights 5
+2026-07-29 | frame NF26-9080242 | face B | transverse offset 27 cm | resection residual 9 cm
+2026-07-30 | frame NF26-9080243 | face B | transverse offset 44 cm | resection residual 1 cm
+2026-07-31 | tie NF26-9080244 | face A | lip offset 185 cm | repeated sights 6
+2026-08-01 | tie NF26-9080245 | face E | lip offset 44 cm | repeated sights 5
+2026-08-02 | frame NF26-9080246 | face A | transverse offset 176 cm | resection residual 2 cm
+2026-08-03 | frame NF26-9080247 | face E | transverse offset 88 cm | resection residual 7 cm
+2026-08-03 | tie NF26-9080248 | face D | lip offset 171 cm | repeated sights 8
+2026-08-04 | frame NF26-9080249 | face F | transverse offset 112 cm | resection residual 3 cm
+2026-08-05 | frame NF26-9080250 | face E | transverse offset 111 cm | resection residual 8 cm
+2026-08-06 | frame NF26-9080251 | face F | transverse offset 198 cm | resection residual 1 cm
+2026-08-07 | tie NF26-9080252 | face C | lip offset 42 cm | repeated sights 5
+2026-08-08 | tie NF26-9080253 | face B | lip offset 97 cm | repeated sights 7
+2026-08-09 | frame NF26-9080254 | face E | transverse offset 35 cm | resection residual 2 cm
+2026-08-10 | tie NF26-9080255 | face C | lip offset 137 cm | repeated sights 4
+2026-08-10 | frame NF26-9080256 | face D | transverse offset 155 cm | resection residual 6 cm
+2026-08-11 | tie NF26-9080257 | face F | lip offset 28 cm | repeated sights 5
+2026-08-12 | tie NF26-9080258 | face D | lip offset 72 cm | repeated sights 4
+2026-08-13 | tie NF26-9080259 | face F | lip offset 147 cm | repeated sights 1
+2026-08-14 | tie NF26-9080260 | face E | lip offset 121 cm | repeated sights 9
+2026-08-15 | frame NF26-9080261 | face F | transverse offset 31 cm | resection residual 9 cm
+2026-08-16 | frame NF26-9080262 | face C | transverse offset 128 cm | resection residual 8 cm
+2026-08-16 | frame NF26-9080263 | face D | transverse offset 29 cm | resection residual 5 cm
+2026-08-17 | frame NF26-9080264 | face D | transverse offset 138 cm | resection residual 5 cm
+2026-08-18 | frame NF26-9080265 | face F | transverse offset 82 cm | resection residual 6 cm
+2026-08-19 | frame NF26-9080266 | face D | transverse offset 126 cm | resection residual 5 cm
+2026-08-20 | frame NF26-9080267 | face A | transverse offset 159 cm | resection residual 9 cm
+2026-08-21 | tie NF26-9080268 | face D | lip offset 22 cm | repeated sights 3
+2026-08-22 | frame NF26-9080269 | face E | transverse offset 94 cm | resection residual 9 cm
+2026-08-23 | tie NF26-9080270 | face D | lip offset 134 cm | repeated sights 1
+2026-08-23 | tie NF26-9080271 | face A | lip offset 27 cm | repeated sights 3
+2026-08-24 | frame NF26-9080272 | face A | transverse offset 69 cm | resection residual 9 cm
+2026-08-25 | tie NF26-9080273 | face B | lip offset 189 cm | repeated sights 9
+2026-08-26 | frame NF26-9080274 | face C | transverse offset 67 cm | resection residual 4 cm
+2026-08-27 | frame NF26-9080275 | face F | transverse offset 84 cm | resection residual 3 cm
+2026-08-28 | tie NF26-9080276 | face D | lip offset 188 cm | repeated sights 9
+2026-08-29 | frame NF26-9080277 | face E | transverse offset 193 cm | resection residual 8 cm
+2026-08-29 | tie NF26-9080278 | face F | lip offset 113 cm | repeated sights 6
+2026-08-30 | tie NF26-9080279 | face F | lip offset 131 cm | repeated sights 3
+2026-08-31 | tie NF26-9080280 | face D | lip offset 183 cm | repeated sights 7
+2026-09-01 | frame NF26-9080281 | face B | transverse offset 66 cm | resection residual 8 cm
+2026-09-02 | tie NF26-9080282 | face D | lip offset 40 cm | repeated sights 7
+2026-09-03 | frame NF26-9080283 | face F | transverse offset 198 cm | resection residual 9 cm
+2026-09-04 | tie NF26-9080284 | face D | lip offset 96 cm | repeated sights 6
+2026-09-05 | frame NF26-9080285 | face E | transverse offset 45 cm | resection residual 2 cm
+2026-09-05 | frame NF26-9080286 | face F | transverse offset 30 cm | resection residual 6 cm
+2026-09-06 | tie NF26-9080287 | face E | lip offset 60 cm | repeated sights 4
+2026-09-07 | tie NF26-9080288 | face B | lip offset 185 cm | repeated sights 9
+2026-09-08 | frame NF26-9080289 | face A | transverse offset 159 cm | resection residual 9 cm
+2026-09-09 | tie NF26-9080290 | face F | lip offset 100 cm | repeated sights 4
+2026-09-10 | tie NF26-9080291 | face A | lip offset 47 cm | repeated sights 5
+2026-09-11 | frame NF26-9080292 | face A | transverse offset 103 cm | resection residual 1 cm
+2026-09-11 | frame NF26-9080293 | face C | transverse offset 175 cm | resection residual 7 cm
+2026-09-12 | frame NF26-9080294 | face B | transverse offset 93 cm | resection residual 2 cm
+2026-09-13 | tie NF26-9080295 | face D | lip offset 123 cm | repeated sights 2
+2026-09-14 | tie NF26-9080296 | face A | lip offset 159 cm | repeated sights 4
+2026-09-15 | tie NF26-9080297 | face C | lip offset 59 cm | repeated sights 3
+2026-09-16 | frame NF26-9080298 | face F | transverse offset 167 cm | resection residual 9 cm
+2026-09-17 | frame NF26-9080299 | face F | transverse offset 190 cm | resection residual 4 cm
+2026-09-18 | tie NF26-9080300 | face D | lip offset 103 cm | repeated sights 6
+2026-09-18 | tie NF26-9080301 | face A | lip offset 90 cm | repeated sights 3
+2026-09-19 | frame NF26-9080302 | face F | transverse offset 111 cm | resection residual 2 cm
+2026-09-20 | tie NF26-9080303 | face D | lip offset 87 cm | repeated sights 1
+2026-09-21 | tie NF26-9080304 | face C | lip offset 157 cm | repeated sights 8
+2026-09-22 | tie NF26-9080305 | face E | lip offset 103 cm | repeated sights 3
+2026-09-23 | tie NF26-9080306 | face F | lip offset 162 cm | repeated sights 1
+2026-09-24 | frame NF26-9080307 | face A | transverse offset 119 cm | resection residual 1 cm
+2026-09-24 | frame NF26-9080308 | face E | transverse offset 46 cm | resection residual 3 cm
+2026-09-25 | frame NF26-9080309 | face F | transverse offset 31 cm | resection residual 7 cm
+2026-09-26 | frame NF26-9080310 | face A | transverse offset 183 cm | resection residual 6 cm
+2026-09-27 | frame NF26-9080311 | face C | transverse offset 171 cm | resection residual 8 cm
+2026-09-28 | frame NF26-9080312 | face C | transverse offset 56 cm | resection residual 5 cm
+2026-09-29 | frame NF26-9080313 | face D | transverse offset 164 cm | resection residual 1 cm
+2026-09-30 | frame NF26-9080314 | face B | transverse offset 132 cm | resection residual 4 cm
+2026-10-01 | tie NF26-9080315 | face C | lip offset 106 cm | repeated sights 1
+2026-10-01 | frame NF26-9080316 | face A | transverse offset 169 cm | resection residual 6 cm
+2026-10-02 | tie NF26-9080317 | face F | lip offset 53 cm | repeated sights 8
+2026-10-03 | frame NF26-9080318 | face F | transverse offset 54 cm | resection residual 5 cm
+2026-10-04 | tie NF26-9080319 | face F | lip offset 27 cm | repeated sights 6
+2026-10-05 | frame NF26-9080320 | face C | transverse offset 183 cm | resection residual 5 cm
+2026-10-06 | frame NF26-9080321 | face F | transverse offset 161 cm | resection residual 3 cm
+2026-10-07 | tie NF26-9080322 | face D | lip offset 64 cm | repeated sights 6
+2026-10-07 | frame NF26-9080323 | face C | transverse offset 114 cm | resection residual 5 cm
+2026-10-08 | tie NF26-9080324 | face C | lip offset 188 cm | repeated sights 9
+2026-10-09 | frame NF26-9080325 | face B | transverse offset 46 cm | resection residual 4 cm
+2026-10-10 | frame NF26-9080326 | face A | transverse offset 89 cm | resection residual 8 cm
+2026-10-11 | frame NF26-9080327 | face B | transverse offset 151 cm | resection residual 9 cm
+2026-10-12 | frame NF26-9080328 | face F | transverse offset 187 cm | resection residual 9 cm
+2026-10-13 | frame NF26-9080329 | face F | transverse offset 30 cm | resection residual 7 cm
+2026-10-14 | tie NF26-9080330 | face A | lip offset 38 cm | repeated sights 5
+2026-10-14 | tie NF26-9080331 | face B | lip offset 104 cm | repeated sights 3
+2026-10-15 | tie NF26-9080332 | face C | lip offset 101 cm | repeated sights 6
+2026-10-16 | frame NF26-9080333 | face F | transverse offset 181 cm | resection residual 7 cm
+2026-10-17 | frame NF26-9080334 | face D | transverse offset 161 cm | resection residual 1 cm
+2026-10-18 | tie NF26-9080335 | face B | lip offset 54 cm | repeated sights 8
+2026-10-19 | frame NF26-9080336 | face D | transverse offset 103 cm | resection residual 9 cm
+2026-10-20 | tie NF26-9080337 | face A | lip offset 30 cm | repeated sights 1
+2026-10-20 | tie NF26-9080338 | face A | lip offset 41 cm | repeated sights 3
+2026-10-21 | frame NF26-9080339 | face B | transverse offset 51 cm | resection residual 3 cm
+2026-10-22 | tie NF26-9080340 | face C | lip offset 155 cm | repeated sights 6
+2026-10-23 | frame NF26-9080341 | face F | transverse offset 22 cm | resection residual 9 cm
+2026-10-24 | tie NF26-9080342 | face C | lip offset 130 cm | repeated sights 4
+2026-10-25 | tie NF26-9080343 | face C | lip offset 148 cm | repeated sights 7
+2026-10-26 | frame NF26-9080344 | face B | transverse offset 86 cm | resection residual 1 cm
+2026-10-27 | tie NF26-9080345 | face C | lip offset 38 cm | repeated sights 2
+2026-10-27 | frame NF26-9080346 | face A | transverse offset 87 cm | resection residual 3 cm
+2026-10-28 | tie NF26-9080347 | face C | lip offset 88 cm | repeated sights 5
+2026-10-29 | tie NF26-9080348 | face D | lip offset 112 cm | repeated sights 3
+2026-10-30 | tie NF26-9080349 | face D | lip offset 54 cm | repeated sights 5
+2026-10-31 | tie NF26-9080350 | face E | lip offset 181 cm | repeated sights 7
+2026-11-01 | tie NF26-9080351 | face D | lip offset 90 cm | repeated sights 7
+2026-11-02 | frame NF26-9080352 | face A | transverse offset 56 cm | resection residual 7 cm
+2026-11-02 | tie NF26-9080353 | face B | lip offset 147 cm | repeated sights 1
+2026-11-03 | tie NF26-9080354 | face B | lip offset 34 cm | repeated sights 8
+2026-11-04 | frame NF26-9080355 | face A | transverse offset 159 cm | resection residual 5 cm
+2026-11-05 | tie NF26-9080356 | face E | lip offset 156 cm | repeated sights 2
+2026-11-06 | frame NF26-9080357 | face C | transverse offset 58 cm | resection residual 3 cm
+2026-11-07 | frame NF26-9080358 | face C | transverse offset 141 cm | resection residual 5 cm
+N240 | East shoe | 87 | 118 | 9 | both measured | verified
+N241 | West shoe | 135 | 81 | 8 | both measured | verified
+N242 | Ramp shoe | 66 | - | 7 | ramp seam covered by temporary mat | unverified, residual from a constrained fit
+N243 | East shoe | 87 | 118 | 9 | both measured | verified
+2026-11-08 | tie NF26-9080359 | face A | lip offset 71 cm | repeated sights 4
+2026-11-09 | frame NF26-9080360 | face F | transverse offset 119 cm | resection residual 8 cm
+2026-11-09 | tie NF26-9080361 | face A | lip offset 24 cm | repeated sights 1
+2026-11-10 | frame NF26-9080362 | face E | transverse offset 50 cm | resection residual 4 cm
+2026-11-11 | frame NF26-9080363 | face B | transverse offset 25 cm | resection residual 7 cm
+2026-11-12 | frame NF26-9080364 | face A | transverse offset 77 cm | resection residual 4 cm
+2026-11-13 | frame NF26-9080365 | face B | transverse offset 165 cm | resection residual 6 cm
+2026-11-14 | frame NF26-9080366 | face C | transverse offset 93 cm | resection residual 6 cm
+2026-11-15 | tie NF26-9080367 | face D | lip offset 165 cm | repeated sights 7
+2026-11-15 | tie NF26-9080368 | face D | lip offset 38 cm | repeated sights 8
+2026-11-16 | frame NF26-9080369 | face E | transverse offset 64 cm | resection residual 4 cm
+2026-11-17 | tie NF26-9080370 | face D | lip offset 159 cm | repeated sights 7
+2026-11-18 | tie NF26-9080371 | face E | lip offset 114 cm | repeated sights 9
+2026-11-19 | frame NF26-9080372 | face E | transverse offset 125 cm | resection residual 1 cm
+2026-11-20 | tie NF26-9080373 | face C | lip offset 32 cm | repeated sights 5
+2026-11-21 | tie NF26-9080374 | face D | lip offset 77 cm | repeated sights 8
+2026-11-22 | tie NF26-9080375 | face B | lip offset 49 cm | repeated sights 9
+2026-11-22 | tie NF26-9080376 | face A | lip offset 39 cm | repeated sights 6
+2026-11-23 | frame NF26-9080377 | face F | transverse offset 121 cm | resection residual 2 cm
+2026-11-24 | frame NF26-9080378 | face D | transverse offset 168 cm | resection residual 1 cm
+2026-11-25 | tie NF26-9080379 | face B | lip offset 37 cm | repeated sights 7
+2026-11-26 | frame NF26-9080380 | face B | transverse offset 134 cm | resection residual 7 cm
+2026-11-27 | tie NF26-9080381 | face D | lip offset 149 cm | repeated sights 6
+2026-11-28 | tie NF26-9080382 | face A | lip offset 68 cm | repeated sights 9
+2026-11-28 | frame NF26-9080383 | face A | transverse offset 34 cm | resection residual 5 cm
+2026-11-29 | frame NF26-9080384 | face B | transverse offset 199 cm | resection residual 5 cm
+2026-11-30 | tie NF26-9080385 | face F | lip offset 39 cm | repeated sights 9
+2026-12-01 | frame NF26-9080386 | face A | transverse offset 163 cm | resection residual 8 cm
+2026-12-02 | tie NF26-9080387 | face F | lip offset 143 cm | repeated sights 1
+2026-12-03 | frame NF26-9080388 | face D | transverse offset 77 cm | resection residual 6 cm
+2026-12-04 | frame NF26-9080389 | face E | transverse offset 165 cm | resection residual 6 cm
+2026-12-05 | tie NF26-9080390 | face D | lip offset 150 cm | repeated sights 6
+2026-12-05 | frame NF26-9080391 | face A | transverse offset 78 cm | resection residual 7 cm
+2026-12-06 | tie NF26-9080392 | face A | lip offset 192 cm | repeated sights 7
+2026-12-07 | frame NF26-9080393 | face C | transverse offset 52 cm | resection residual 3 cm
+2026-12-08 | frame NF26-9080394 | face D | transverse offset 92 cm | resection residual 7 cm
+2026-12-09 | tie NF26-9080395 | face C | lip offset 175 cm | repeated sights 9
+2026-12-10 | frame NF26-9080396 | face D | transverse offset 46 cm | resection residual 4 cm
+2026-12-11 | frame NF26-9080397 | face D | transverse offset 32 cm | resection residual 3 cm
+2026-12-11 | frame NF26-9080398 | face C | transverse offset 144 cm | resection residual 2 cm
+2026-12-12 | tie NF26-9080399 | face B | lip offset 91 cm | repeated sights 8
+2026-12-13 | frame NF26-9080400 | face F | transverse offset 91 cm | resection residual 2 cm
+2026-12-14 | tie NF26-9080401 | face E | lip offset 85 cm | repeated sights 5
+2026-12-15 | tie NF26-9080402 | face B | lip offset 36 cm | repeated sights 3
+2026-12-16 | frame NF26-9080403 | face A | transverse offset 51 cm | resection residual 4 cm
+2026-12-17 | frame NF26-9080404 | face F | transverse offset 61 cm | resection residual 8 cm
+2026-12-18 | frame NF26-9080405 | face F | transverse offset 35 cm | resection residual 3 cm
+2026-12-18 | frame NF26-9080406 | face F | transverse offset 146 cm | resection residual 1 cm
+2026-12-19 | frame NF26-9080407 | face D | transverse offset 194 cm | resection residual 6 cm
+2026-12-20 | tie NF26-9080408 | face C | lip offset 187 cm | repeated sights 2
+2026-12-21 | frame NF26-9080409 | face D | transverse offset 161 cm | resection residual 7 cm
+2026-12-22 | frame NF26-9080410 | face E | transverse offset 167 cm | resection residual 3 cm
+2026-12-23 | frame NF26-9080411 | face E | transverse offset 94 cm | resection residual 7 cm
+2026-12-24 | frame NF26-9080412 | face B | transverse offset 51 cm | resection residual 3 cm
+2026-12-24 | frame NF26-9080413 | face A | transverse offset 90 cm | resection residual 4 cm
+2026-12-25 | tie NF26-9080414 | face D | lip offset 179 cm | repeated sights 1
+2026-12-26 | tie NF26-9080415 | face D | lip offset 140 cm | repeated sights 1
+2026-12-27 | tie NF26-9080416 | face D | lip offset 31 cm | repeated sights 9
+2026-12-28 | frame NF26-9080417 | face A | transverse offset 182 cm | resection residual 5 cm
+2026-12-29 | frame NF26-9080418 | face B | transverse offset 151 cm | resection residual 2 cm
+2026-12-30 | frame NF26-9080419 | face D | transverse offset 37 cm | resection residual 9 cm
+The PM-E repeat is close to one old setup on both axes. The Ramp reduction has a numerical residual but lacks independent verification.
+
+$ surveyctl report --epoch 2026 --type frame-inspection --area plaitmere
+Frame inspection with baseline references from the original image headers
+Frame | plot | season | height (cm) | yaw (deg) | obscured crown boundary (%) | radiometric reference
+Obscuration is scored along the traced crown boundary.
+2026-01-01 | frame NF26-9090000 | lens group F | camera height 138 cm | obscured boundary 5%
+2026-01-01 | frame NF26-9090001 | reference patch E | mean patch level 68 DN | bracket 6
+2026-01-02 | frame NF26-9090002 | lens group E | camera height 174 cm | obscured boundary 4%
+2026-01-03 | frame NF26-9090003 | lens group A | camera height 142 cm | obscured boundary 1%
+2026-01-04 | frame NF26-9090004 | reference patch B | mean patch level 68 DN | bracket 6
+2026-01-05 | frame NF26-9090005 | lens group D | camera height 193 cm | obscured boundary 1%
+2026-01-06 | frame NF26-9090006 | lens group A | camera height 111 cm | obscured boundary 1%
+2026-01-07 | frame NF26-9090007 | reference patch D | mean patch level 193 DN | bracket 9
+2026-01-08 | frame NF26-9090008 | reference patch B | mean patch level 190 DN | bracket 7
+2026-01-09 | frame NF26-9090009 | lens group C | camera height 50 cm | obscured boundary 1%
+2026-01-10 | frame NF26-9090010 | lens group F | camera height 80 cm | obscured boundary 7%
+2026-01-11 | frame NF26-9090011 | reference patch D | mean patch level 55 DN | bracket 6
+2026-01-12 | frame NF26-9090012 | reference patch A | mean patch level 28 DN | bracket 3
+2026-01-13 | frame NF26-9090013 | reference patch F | mean patch level 46 DN | bracket 3
+2026-01-14 | frame NF26-9090014 | reference patch B | mean patch level 183 DN | bracket 7
+2026-01-15 | frame NF26-9090015 | reference patch F | mean patch level 92 DN | bracket 3
+2026-01-16 | frame NF26-9090016 | reference patch E | mean patch level 188 DN | bracket 6
+2026-01-17 | frame NF26-9090017 | lens group C | camera height 42 cm | obscured boundary 8%
+2026-01-18 | frame NF26-9090018 | lens group D | camera height 42 cm | obscured boundary 4%
+2026-01-19 | frame NF26-9090019 | lens group A | camera height 169 cm | obscured boundary 2%
+2026-01-20 | frame NF26-9090020 | lens group E | camera height 45 cm | obscured boundary 9%
+2026-01-21 | frame NF26-9090021 | lens group E | camera height 123 cm | obscured boundary 4%
+2026-01-22 | frame NF26-9090022 | reference patch F | mean patch level 25 DN | bracket 6
+2026-01-23 | frame NF26-9090023 | reference patch C | mean patch level 50 DN | bracket 2
+2026-01-24 | frame NF26-9090024 | reference patch E | mean patch level 165 DN | bracket 8
+2026-01-25 | frame NF26-9090025 | lens group A | camera height 63 cm | obscured boundary 7%
+2026-01-26 | frame NF26-9090026 | reference patch B | mean patch level 31 DN | bracket 7
+2026-01-27 | frame NF26-9090027 | reference patch A | mean patch level 79 DN | bracket 6
+2026-01-27 | frame NF26-9090028 | reference patch A | mean patch level 165 DN | bracket 8
+2026-01-28 | frame NF26-9090029 | reference patch E | mean patch level 120 DN | bracket 9
+2026-01-29 | frame NF26-9090030 | reference patch C | mean patch level 129 DN | bracket 4
+2026-01-30 | frame NF26-9090031 | reference patch C | mean patch level 22 DN | bracket 5
+2026-01-31 | frame NF26-9090032 | lens group F | camera height 138 cm | obscured boundary 8%
+2026-02-01 | frame NF26-9090033 | lens group F | camera height 128 cm | obscured boundary 9%
+2026-02-02 | frame NF26-9090034 | reference patch E | mean patch level 91 DN | bracket 1
+2026-02-03 | frame NF26-9090035 | reference patch C | mean patch level 123 DN | bracket 4
+2026-02-04 | frame NF26-9090036 | reference patch D | mean patch level 80 DN | bracket 6
+2026-02-05 | frame NF26-9090037 | lens group F | camera height 157 cm | obscured boundary 3%
+2026-02-06 | frame NF26-9090038 | reference patch A | mean patch level 22 DN | bracket 6
+2026-02-07 | frame NF26-9090039 | lens group F | camera height 133 cm | obscured boundary 3%
+2026-02-08 | frame NF26-9090040 | reference patch D | mean patch level 114 DN | bracket 7
+2026-02-09 | frame NF26-9090041 | lens group A | camera height 59 cm | obscured boundary 7%
+2026-02-10 | frame NF26-9090042 | reference patch D | mean patch level 114 DN | bracket 6
+2026-02-11 | frame NF26-9090043 | reference patch D | mean patch level 33 DN | bracket 6
+2026-02-12 | frame NF26-9090044 | reference patch C | mean patch level 187 DN | bracket 3
+2026-02-13 | frame NF26-9090045 | reference patch C | mean patch level 147 DN | bracket 6
+2026-02-14 | frame NF26-9090046 | reference patch D | mean patch level 44 DN | bracket 1
+2026-02-15 | frame NF26-9090047 | reference patch E | mean patch level 192 DN | bracket 2
+2026-02-16 | frame NF26-9090048 | reference patch A | mean patch level 128 DN | bracket 7
+2026-02-17 | frame NF26-9090049 | lens group C | camera height 63 cm | obscured boundary 8%
+2026-02-18 | frame NF26-9090050 | lens group D | camera height 150 cm | obscured boundary 8%
+2026-02-19 | frame NF26-9090051 | reference patch E | mean patch level 147 DN | bracket 9
+2026-02-20 | frame NF26-9090052 | lens group F | camera height 24 cm | obscured boundary 7%
+2026-02-21 | frame NF26-9090053 | lens group C | camera height 145 cm | obscured boundary 4%
+2026-02-22 | frame NF26-9090054 | lens group D | camera height 102 cm | obscured boundary 4%
+2026-02-22 | frame NF26-9090055 | lens group C | camera height 89 cm | obscured boundary 4%
+2026-02-23 | frame NF26-9090056 | lens group B | camera height 157 cm | obscured boundary 5%
+2026-02-24 | frame NF26-9090057 | lens group A | camera height 193 cm | obscured boundary 6%
+2026-02-25 | frame NF26-9090058 | reference patch F | mean patch level 78 DN | bracket 7
+2026-02-26 | frame NF26-9090059 | lens group F | camera height 102 cm | obscured boundary 5%
+2026-02-27 | frame NF26-9090060 | lens group D | camera height 82 cm | obscured boundary 1%
+2026-02-28 | frame NF26-9090061 | lens group B | camera height 123 cm | obscured boundary 8%
+2026-03-01 | frame NF26-9090062 | lens group B | camera height 26 cm | obscured boundary 1%
+2026-03-02 | frame NF26-9090063 | reference patch C | mean patch level 182 DN | bracket 9
+2026-03-03 | frame NF26-9090064 | lens group B | camera height 80 cm | obscured boundary 5%
+2026-03-04 | frame NF26-9090065 | lens group B | camera height 99 cm | obscured boundary 2%
+2026-03-05 | frame NF26-9090066 | reference patch E | mean patch level 116 DN | bracket 5
+2026-03-06 | frame NF26-9090067 | reference patch E | mean patch level 194 DN | bracket 4
+2026-03-07 | frame NF26-9090068 | lens group D | camera height 150 cm | obscured boundary 4%
+2026-03-08 | frame NF26-9090069 | reference patch B | mean patch level 133 DN | bracket 5
+2026-03-09 | frame NF26-9090070 | lens group D | camera height 166 cm | obscured boundary 8%
+O611 | PM-E | leaf-on | 146 | 359 | 2 | present
+O612 | PM-W | leaf-on | 146 | 44 | 3 | present
+O613 | PM-R | leaf-on | 149 | 76 | 2 | present
+N240 | PM-E | leaf-on | 150 | 2 | 7 | present
+N241 | PM-W | leaf-on | 148 | 45 | 11 | present
+N242 | PM-R | leaf-on | 149 | 77 | 4 | present
+N243 | PM-E | leaf-on | 150 | 2 | 9 | present
+N241 boundary note: pale banner enters the upper crown outline. N243 boundary note: passing lift arm crosses the outer leaves.
+2026-03-10 | frame NF26-9090071 | reference patch F | mean patch level 130 DN | bracket 1
+2026-03-11 | frame NF26-9090072 | lens group C | camera height 67 cm | obscured boundary 5%
+2026-03-12 | frame NF26-9090073 | reference patch A | mean patch level 72 DN | bracket 8
+2026-03-13 | frame NF26-9090074 | lens group E | camera height 118 cm | obscured boundary 6%
+2026-03-14 | frame NF26-9090075 | lens group E | camera height 57 cm | obscured boundary 7%
+2026-03-15 | frame NF26-9090076 | reference patch A | mean patch level 60 DN | bracket 8
+2026-03-16 | frame NF26-9090077 | reference patch D | mean patch level 62 DN | bracket 7
+2026-03-17 | frame NF26-9090078 | lens group B | camera height 64 cm | obscured boundary 5%
+2026-03-18 | frame NF26-9090079 | lens group C | camera height 153 cm | obscured boundary 7%
+2026-03-19 | frame NF26-9090080 | lens group E | camera height 129 cm | obscured boundary 6%
+2026-03-20 | frame NF26-9090081 | reference patch E | mean patch level 88 DN | bracket 6
+2026-03-20 | frame NF26-9090082 | lens group B | camera height 53 cm | obscured boundary 3%
+2026-03-21 | frame NF26-9090083 | reference patch E | mean patch level 121 DN | bracket 2
+2026-03-22 | frame NF26-9090084 | lens group D | camera height 157 cm | obscured boundary 7%
+2026-03-23 | frame NF26-9090085 | reference patch F | mean patch level 120 DN | bracket 2
+2026-03-24 | frame NF26-9090086 | reference patch F | mean patch level 104 DN | bracket 8
+2026-03-25 | frame NF26-9090087 | reference patch F | mean patch level 118 DN | bracket 9
+2026-03-26 | frame NF26-9090088 | lens group A | camera height 175 cm | obscured boundary 7%
+2026-03-27 | frame NF26-9090089 | reference patch C | mean patch level 52 DN | bracket 8
+2026-03-28 | frame NF26-9090090 | lens group D | camera height 95 cm | obscured boundary 7%
+2026-03-29 | frame NF26-9090091 | reference patch D | mean patch level 59 DN | bracket 8
+2026-03-30 | frame NF26-9090092 | lens group A | camera height 68 cm | obscured boundary 7%
+2026-03-31 | frame NF26-9090093 | reference patch A | mean patch level 195 DN | bracket 3
+2026-04-01 | frame NF26-9090094 | reference patch D | mean patch level 48 DN | bracket 8
+2026-04-02 | frame NF26-9090095 | lens group C | camera height 114 cm | obscured boundary 4%
+2026-04-03 | frame NF26-9090096 | reference patch E | mean patch level 73 DN | bracket 3
+2026-04-04 | frame NF26-9090097 | lens group A | camera height 166 cm | obscured boundary 4%
+2026-04-05 | frame NF26-9090098 | lens group D | camera height 164 cm | obscured boundary 5%
+2026-04-06 | frame NF26-9090099 | reference patch C | mean patch level 74 DN | bracket 4
+2026-04-07 | frame NF26-9090100 | reference patch D | mean patch level 170 DN | bracket 6
+2026-04-08 | frame NF26-9090101 | lens group B | camera height 82 cm | obscured boundary 2%
+2026-04-09 | frame NF26-9090102 | reference patch A | mean patch level 116 DN | bracket 5
+2026-04-10 | frame NF26-9090103 | lens group C | camera height 65 cm | obscured boundary 1%
+2026-04-11 | frame NF26-9090104 | reference patch D | mean patch level 184 DN | bracket 6
+2026-04-12 | frame NF26-9090105 | lens group F | camera height 31 cm | obscured boundary 9%
+2026-04-13 | frame NF26-9090106 | reference patch A | mean patch level 138 DN | bracket 5
+2026-04-14 | frame NF26-9090107 | lens group B | camera height 115 cm | obscured boundary 9%
+2026-04-15 | frame NF26-9090108 | reference patch D | mean patch level 83 DN | bracket 8
+2026-04-15 | frame NF26-9090109 | lens group E | camera height 89 cm | obscured boundary 8%
+2026-04-16 | frame NF26-9090110 | lens group B | camera height 58 cm | obscured boundary 1%
+2026-04-17 | frame NF26-9090111 | lens group C | camera height 120 cm | obscured boundary 3%
+2026-04-18 | frame NF26-9090112 | lens group A | camera height 35 cm | obscured boundary 4%
+2026-04-19 | frame NF26-9090113 | lens group B | camera height 151 cm | obscured boundary 1%
+2026-04-20 | frame NF26-9090114 | reference patch C | mean patch level 167 DN | bracket 5
+2026-04-21 | frame NF26-9090115 | lens group E | camera height 120 cm | obscured boundary 8%
+2026-04-22 | frame NF26-9090116 | reference patch E | mean patch level 130 DN | bracket 5
+2026-04-23 | frame NF26-9090117 | lens group A | camera height 75 cm | obscured boundary 4%
+2026-04-24 | frame NF26-9090118 | reference patch F | mean patch level 180 DN | bracket 8
+2026-04-25 | frame NF26-9090119 | lens group D | camera height 122 cm | obscured boundary 3%
+2026-04-26 | frame NF26-9090120 | lens group D | camera height 157 cm | obscured boundary 9%
+2026-04-27 | frame NF26-9090121 | reference patch B | mean patch level 59 DN | bracket 2
+2026-04-28 | frame NF26-9090122 | reference patch B | mean patch level 60 DN | bracket 3
+2026-04-29 | frame NF26-9090123 | lens group D | camera height 49 cm | obscured boundary 5%
+2026-04-30 | frame NF26-9090124 | lens group A | camera height 171 cm | obscured boundary 7%
+2026-05-01 | frame NF26-9090125 | reference patch B | mean patch level 54 DN | bracket 5
+2026-05-02 | frame NF26-9090126 | lens group A | camera height 27 cm | obscured boundary 6%
+2026-05-03 | frame NF26-9090127 | lens group C | camera height 137 cm | obscured boundary 2%
+2026-05-04 | frame NF26-9090128 | reference patch C | mean patch level 140 DN | bracket 7
+2026-05-05 | frame NF26-9090129 | lens group E | camera height 173 cm | obscured boundary 5%
+2026-05-06 | frame NF26-9090130 | reference patch B | mean patch level 169 DN | bracket 1
+2026-05-07 | frame NF26-9090131 | reference patch A | mean patch level 135 DN | bracket 1
+2026-05-08 | frame NF26-9090132 | reference patch D | mean patch level 107 DN | bracket 8
+2026-05-09 | frame NF26-9090133 | lens group C | camera height 137 cm | obscured boundary 3%
+2026-05-10 | frame NF26-9090134 | reference patch F | mean patch level 120 DN | bracket 1
+2026-05-11 | frame NF26-9090135 | reference patch B | mean patch level 65 DN | bracket 2
+2026-05-11 | frame NF26-9090136 | lens group D | camera height 113 cm | obscured boundary 6%
+2026-05-12 | frame NF26-9090137 | reference patch F | mean patch level 179 DN | bracket 4
+2026-05-13 | frame NF26-9090138 | reference patch E | mean patch level 147 DN | bracket 7
+2026-05-14 | frame NF26-9090139 | reference patch E | mean patch level 104 DN | bracket 7
+2026-05-15 | frame NF26-9090140 | reference patch C | mean patch level 120 DN | bracket 6
+2026-05-16 | frame NF26-9090141 | reference patch C | mean patch level 132 DN | bracket 3
+2026-05-17 | frame NF26-9090142 | lens group D | camera height 134 cm | obscured boundary 8%
+2026-05-18 | frame NF26-9090143 | lens group E | camera height 186 cm | obscured boundary 5%
+2026-05-19 | frame NF26-9090144 | lens group D | camera height 20 cm | obscured boundary 8%
+2026-05-20 | frame NF26-9090145 | lens group A | camera height 122 cm | obscured boundary 4%
+2026-05-21 | frame NF26-9090146 | lens group B | camera height 50 cm | obscured boundary 4%
+2026-05-22 | frame NF26-9090147 | reference patch E | mean patch level 99 DN | bracket 5
+2026-05-23 | frame NF26-9090148 | reference patch C | mean patch level 165 DN | bracket 9
+2026-05-24 | frame NF26-9090149 | reference patch E | mean patch level 179 DN | bracket 6
+2026-05-25 | frame NF26-9090150 | reference patch C | mean patch level 153 DN | bracket 7
+2026-05-26 | frame NF26-9090151 | reference patch B | mean patch level 38 DN | bracket 3
+2026-05-27 | frame NF26-9090152 | lens group D | camera height 146 cm | obscured boundary 6%
+2026-05-28 | frame NF26-9090153 | lens group A | camera height 92 cm | obscured boundary 1%
+2026-05-29 | frame NF26-9090154 | lens group D | camera height 22 cm | obscured boundary 3%
+2026-05-30 | frame NF26-9090155 | lens group C | camera height 71 cm | obscured boundary 7%
+2026-05-31 | frame NF26-9090156 | reference patch A | mean patch level 147 DN | bracket 2
+2026-06-01 | frame NF26-9090157 | reference patch B | mean patch level 110 DN | bracket 3
+2026-06-02 | frame NF26-9090158 | lens group E | camera height 176 cm | obscured boundary 4%
+2026-06-03 | frame NF26-9090159 | lens group D | camera height 63 cm | obscured boundary 2%
+2026-06-04 | frame NF26-9090160 | reference patch C | mean patch level 87 DN | bracket 4
+2026-06-05 | frame NF26-9090161 | lens group B | camera height 163 cm | obscured boundary 7%
+2026-06-06 | frame NF26-9090162 | reference patch F | mean patch level 178 DN | bracket 2
+2026-06-06 | frame NF26-9090163 | reference patch C | mean patch level 155 DN | bracket 8
+2026-06-07 | frame NF26-9090164 | lens group F | camera height 108 cm | obscured boundary 6%
+2026-06-08 | frame NF26-9090165 | reference patch E | mean patch level 30 DN | bracket 5
+2026-06-09 | frame NF26-9090166 | reference patch A | mean patch level 182 DN | bracket 7
+2026-06-10 | frame NF26-9090167 | lens group C | camera height 96 cm | obscured boundary 4%
+2026-06-11 | frame NF26-9090168 | reference patch F | mean patch level 169 DN | bracket 7
+2026-06-12 | frame NF26-9090169 | lens group B | camera height 64 cm | obscured boundary 3%
+2026-06-13 | frame NF26-9090170 | lens group D | camera height 24 cm | obscured boundary 5%
+2026-06-14 | frame NF26-9090171 | reference patch B | mean patch level 140 DN | bracket 3
+2026-06-15 | frame NF26-9090172 | reference patch A | mean patch level 178 DN | bracket 1
+2026-06-16 | frame NF26-9090173 | reference patch C | mean patch level 31 DN | bracket 6
+2026-06-17 | frame NF26-9090174 | lens group D | camera height 97 cm | obscured boundary 8%
+2026-06-18 | frame NF26-9090175 | reference patch A | mean patch level 197 DN | bracket 4
+2026-06-19 | frame NF26-9090176 | lens group D | camera height 155 cm | obscured boundary 8%
+2026-06-20 | frame NF26-9090177 | lens group E | camera height 133 cm | obscured boundary 4%
+2026-06-21 | frame NF26-9090178 | reference patch F | mean patch level 62 DN | bracket 5
+2026-06-22 | frame NF26-9090179 | lens group E | camera height 195 cm | obscured boundary 6%
+2026-06-23 | frame NF26-9090180 | reference patch E | mean patch level 50 DN | bracket 2
+2026-06-24 | frame NF26-9090181 | lens group B | camera height 58 cm | obscured boundary 2%
+2026-06-25 | frame NF26-9090182 | lens group F | camera height 76 cm | obscured boundary 4%
+2026-06-26 | frame NF26-9090183 | lens group C | camera height 28 cm | obscured boundary 5%
+2026-06-27 | frame NF26-9090184 | reference patch B | mean patch level 171 DN | bracket 6
+2026-06-28 | frame NF26-9090185 | reference patch F | mean patch level 133 DN | bracket 8
+2026-06-29 | frame NF26-9090186 | reference patch F | mean patch level 172 DN | bracket 4
+2026-06-30 | frame NF26-9090187 | lens group B | camera height 67 cm | obscured boundary 2%
+2026-07-01 | frame NF26-9090188 | reference patch C | mean patch level 109 DN | bracket 5
+2026-07-02 | frame NF26-9090189 | reference patch F | mean patch level 188 DN | bracket 6
+2026-07-02 | frame NF26-9090190 | lens group B | camera height 72 cm | obscured boundary 5%
+2026-07-03 | frame NF26-9090191 | reference patch A | mean patch level 42 DN | bracket 1
+2026-07-04 | frame NF26-9090192 | reference patch C | mean patch level 186 DN | bracket 7
+2026-07-05 | frame NF26-9090193 | lens group B | camera height 47 cm | obscured boundary 6%
+2026-07-06 | frame NF26-9090194 | lens group B | camera height 164 cm | obscured boundary 5%
+2026-07-07 | frame NF26-9090195 | lens group D | camera height 125 cm | obscured boundary 2%
+2026-07-08 | frame NF26-9090196 | reference patch E | mean patch level 51 DN | bracket 6
+2026-07-09 | frame NF26-9090197 | lens group C | camera height 173 cm | obscured boundary 2%
+2026-07-10 | frame NF26-9090198 | reference patch E | mean patch level 157 DN | bracket 2
+2026-07-11 | frame NF26-9090199 | reference patch E | mean patch level 138 DN | bracket 2
+2026-07-12 | frame NF26-9090200 | lens group E | camera height 197 cm | obscured boundary 1%
+2026-07-13 | frame NF26-9090201 | lens group B | camera height 75 cm | obscured boundary 4%
+2026-07-14 | frame NF26-9090202 | lens group A | camera height 196 cm | obscured boundary 6%
+2026-07-15 | frame NF26-9090203 | lens group C | camera height 81 cm | obscured boundary 7%
+2026-07-16 | frame NF26-9090204 | reference patch D | mean patch level 132 DN | bracket 8
+2026-07-17 | frame NF26-9090205 | reference patch E | mean patch level 24 DN | bracket 6
+2026-07-18 | frame NF26-9090206 | reference patch D | mean patch level 130 DN | bracket 3
+2026-07-19 | frame NF26-9090207 | reference patch A | mean patch level 173 DN | bracket 5
+2026-07-20 | frame NF26-9090208 | lens group B | camera height 144 cm | obscured boundary 6%
+2026-07-21 | frame NF26-9090209 | reference patch C | mean patch level 168 DN | bracket 6
+2026-07-22 | frame NF26-9090210 | reference patch C | mean patch level 193 DN | bracket 8
+2026-07-23 | frame NF26-9090211 | lens group B | camera height 189 cm | obscured boundary 7%
+2026-07-24 | frame NF26-9090212 | lens group B | camera height 75 cm | obscured boundary 9%
+2026-07-25 | frame NF26-9090213 | reference patch F | mean patch level 139 DN | bracket 1
+2026-07-26 | frame NF26-9090214 | lens group A | camera height 25 cm | obscured boundary 2%
+2026-07-27 | frame NF26-9090215 | reference patch E | mean patch level 128 DN | bracket 1
+2026-07-28 | frame NF26-9090216 | reference patch E | mean patch level 139 DN | bracket 5
+2026-07-28 | frame NF26-9090217 | lens group D | camera height 197 cm | obscured boundary 7%
+2026-07-29 | frame NF26-9090218 | lens group B | camera height 81 cm | obscured boundary 2%
+2026-07-30 | frame NF26-9090219 | lens group D | camera height 58 cm | obscured boundary 6%
+2026-07-31 | frame NF26-9090220 | reference patch B | mean patch level 194 DN | bracket 3
+2026-08-01 | frame NF26-9090221 | reference patch E | mean patch level 104 DN | bracket 4
+2026-08-02 | frame NF26-9090222 | lens group E | camera height 109 cm | obscured boundary 3%
+2026-08-03 | frame NF26-9090223 | reference patch C | mean patch level 195 DN | bracket 7
+2026-08-04 | frame NF26-9090224 | reference patch E | mean patch level 79 DN | bracket 2
+2026-08-05 | frame NF26-9090225 | reference patch D | mean patch level 73 DN | bracket 5
+2026-08-06 | frame NF26-9090226 | reference patch E | mean patch level 23 DN | bracket 7
+2026-08-07 | frame NF26-9090227 | reference patch C | mean patch level 103 DN | bracket 5
+2026-08-08 | frame NF26-9090228 | lens group D | camera height 177 cm | obscured boundary 2%
+2026-08-09 | frame NF26-9090229 | lens group C | camera height 178 cm | obscured boundary 3%
+2026-08-10 | frame NF26-9090230 | reference patch D | mean patch level 138 DN | bracket 8
+2026-08-11 | frame NF26-9090231 | lens group E | camera height 182 cm | obscured boundary 7%
+2026-08-12 | frame NF26-9090232 | lens group D | camera height 154 cm | obscured boundary 2%
+2026-08-13 | frame NF26-9090233 | reference patch E | mean patch level 32 DN | bracket 9
+2026-08-14 | frame NF26-9090234 | reference patch B | mean patch level 24 DN | bracket 1
+2026-08-15 | frame NF26-9090235 | lens group C | camera height 47 cm | obscured boundary 9%
+2026-08-16 | frame NF26-9090236 | reference patch F | mean patch level 149 DN | bracket 6
+2026-08-17 | frame NF26-9090237 | reference patch A | mean patch level 189 DN | bracket 6
+2026-08-18 | frame NF26-9090238 | lens group F | camera height 41 cm | obscured boundary 8%
+2026-08-19 | frame NF26-9090239 | reference patch E | mean patch level 49 DN | bracket 4
+2026-08-20 | frame NF26-9090240 | lens group B | camera height 57 cm | obscured boundary 4%
+2026-08-21 | frame NF26-9090241 | lens group C | camera height 180 cm | obscured boundary 8%
+2026-08-22 | frame NF26-9090242 | reference patch F | mean patch level 109 DN | bracket 2
+2026-08-23 | frame NF26-9090243 | reference patch B | mean patch level 64 DN | bracket 5
+2026-08-23 | frame NF26-9090244 | reference patch F | mean patch level 125 DN | bracket 4
+2026-08-24 | frame NF26-9090245 | lens group B | camera height 124 cm | obscured boundary 1%
+2026-08-25 | frame NF26-9090246 | lens group F | camera height 144 cm | obscured boundary 4%
+2026-08-26 | frame NF26-9090247 | reference patch C | mean patch level 176 DN | bracket 2
+2026-08-27 | frame NF26-9090248 | lens group C | camera height 97 cm | obscured boundary 4%
+2026-08-28 | frame NF26-9090249 | reference patch C | mean patch level 161 DN | bracket 2
+2026-08-29 | frame NF26-9090250 | reference patch E | mean patch level 94 DN | bracket 3
+2026-08-30 | frame NF26-9090251 | reference patch B | mean patch level 29 DN | bracket 5
+2026-08-31 | frame NF26-9090252 | reference patch A | mean patch level 131 DN | bracket 8
+2026-09-01 | frame NF26-9090253 | reference patch C | mean patch level 93 DN | bracket 5
+2026-09-02 | frame NF26-9090254 | reference patch F | mean patch level 62 DN | bracket 2
+2026-09-03 | frame NF26-9090255 | lens group B | camera height 179 cm | obscured boundary 6%
+2026-09-04 | frame NF26-9090256 | reference patch F | mean patch level 43 DN | bracket 6
+2026-09-05 | frame NF26-9090257 | lens group C | camera height 180 cm | obscured boundary 9%
+2026-09-06 | frame NF26-9090258 | lens group D | camera height 183 cm | obscured boundary 7%
+2026-09-07 | frame NF26-9090259 | lens group D | camera height 145 cm | obscured boundary 9%
+2026-09-08 | frame NF26-9090260 | reference patch A | mean patch level 92 DN | bracket 8
+2026-09-09 | frame NF26-9090261 | reference patch E | mean patch level 60 DN | bracket 7
+2026-09-10 | frame NF26-9090262 | lens group B | camera height 21 cm | obscured boundary 1%
+2026-09-11 | frame NF26-9090263 | reference patch D | mean patch level 147 DN | bracket 4
+2026-09-12 | frame NF26-9090264 | reference patch A | mean patch level 75 DN | bracket 8
+2026-09-13 | frame NF26-9090265 | reference patch A | mean patch level 183 DN | bracket 9
+2026-09-14 | frame NF26-9090266 | lens group B | camera height 125 cm | obscured boundary 6%
+2026-09-15 | frame NF26-9090267 | lens group D | camera height 180 cm | obscured boundary 6%
+2026-09-16 | frame NF26-9090268 | lens group F | camera height 72 cm | obscured boundary 2%
+2026-09-17 | frame NF26-9090269 | lens group D | camera height 41 cm | obscured boundary 2%
+2026-09-18 | frame NF26-9090270 | reference patch F | mean patch level 150 DN | bracket 9
+2026-09-18 | frame NF26-9090271 | lens group D | camera height 33 cm | obscured boundary 4%
+2026-09-19 | frame NF26-9090272 | reference patch E | mean patch level 44 DN | bracket 5
+2026-09-20 | frame NF26-9090273 | lens group F | camera height 126 cm | obscured boundary 1%
+2026-09-21 | frame NF26-9090274 | reference patch C | mean patch level 88 DN | bracket 7
+2026-09-22 | frame NF26-9090275 | reference patch B | mean patch level 135 DN | bracket 7
+2026-09-23 | frame NF26-9090276 | reference patch A | mean patch level 72 DN | bracket 2
+2026-09-24 | frame NF26-9090277 | reference patch A | mean patch level 57 DN | bracket 2
+2026-09-25 | frame NF26-9090278 | reference patch C | mean patch level 119 DN | bracket 1
+2026-09-26 | frame NF26-9090279 | reference patch C | mean patch level 186 DN | bracket 4
+2026-09-27 | frame NF26-9090280 | lens group D | camera height 178 cm | obscured boundary 1%
+2026-09-28 | frame NF26-9090281 | lens group F | camera height 99 cm | obscured boundary 7%
+2026-09-29 | frame NF26-9090282 | lens group E | camera height 95 cm | obscured boundary 4%
+2026-09-30 | frame NF26-9090283 | lens group F | camera height 168 cm | obscured boundary 5%
+2026-10-01 | frame NF26-9090284 | reference patch E | mean patch level 140 DN | bracket 3
+2026-10-02 | frame NF26-9090285 | reference patch C | mean patch level 175 DN | bracket 1
+2026-10-03 | frame NF26-9090286 | lens group E | camera height 161 cm | obscured boundary 5%
+2026-10-04 | frame NF26-9090287 | reference patch C | mean patch level 124 DN | bracket 4
+2026-10-05 | frame NF26-9090288 | lens group A | camera height 117 cm | obscured boundary 3%
+2026-10-06 | frame NF26-9090289 | lens group D | camera height 197 cm | obscured boundary 5%
+2026-10-07 | frame NF26-9090290 | reference patch C | mean patch level 33 DN | bracket 1
+2026-10-08 | frame NF26-9090291 | reference patch C | mean patch level 154 DN | bracket 5
+2026-10-09 | frame NF26-9090292 | lens group E | camera height 51 cm | obscured boundary 8%
+2026-10-10 | frame NF26-9090293 | reference patch D | mean patch level 167 DN | bracket 8
+2026-10-11 | frame NF26-9090294 | lens group A | camera height 164 cm | obscured boundary 2%
+2026-10-12 | frame NF26-9090295 | lens group C | camera height 124 cm | obscured boundary 6%
+2026-10-13 | frame NF26-9090296 | reference patch D | mean patch level 98 DN | bracket 7
+2026-10-14 | frame NF26-9090297 | reference patch A | mean patch level 111 DN | bracket 5
+2026-10-14 | frame NF26-9090298 | reference patch A | mean patch level 114 DN | bracket 1
+2026-10-15 | frame NF26-9090299 | reference patch B | mean patch level 142 DN | bracket 4
+2026-10-16 | frame NF26-9090300 | lens group B | camera height 116 cm | obscured boundary 7%
+2026-10-17 | frame NF26-9090301 | lens group D | camera height 94 cm | obscured boundary 4%
+2026-10-18 | frame NF26-9090302 | reference patch E | mean patch level 160 DN | bracket 1
+2026-10-19 | frame NF26-9090303 | lens group D | camera height 177 cm | obscured boundary 4%
+2026-10-20 | frame NF26-9090304 | reference patch F | mean patch level 25 DN | bracket 1
+2026-10-21 | frame NF26-9090305 | lens group A | camera height 94 cm | obscured boundary 5%
+2026-10-22 | frame NF26-9090306 | reference patch A | mean patch level 33 DN | bracket 9
+2026-10-23 | frame NF26-9090307 | reference patch B | mean patch level 134 DN | bracket 3
+2026-10-24 | frame NF26-9090308 | reference patch E | mean patch level 49 DN | bracket 7
+2026-10-25 | frame NF26-9090309 | reference patch D | mean patch level 171 DN | bracket 7
+2026-10-26 | frame NF26-9090310 | reference patch A | mean patch level 55 DN | bracket 8
+2026-10-27 | frame NF26-9090311 | reference patch F | mean patch level 194 DN | bracket 4
+2026-10-28 | frame NF26-9090312 | lens group A | camera height 179 cm | obscured boundary 5%
+2026-10-29 | frame NF26-9090313 | reference patch D | mean patch level 173 DN | bracket 4
+2026-10-30 | frame NF26-9090314 | lens group C | camera height 52 cm | obscured boundary 4%
+2026-10-31 | frame NF26-9090315 | reference patch A | mean patch level 100 DN | bracket 6
+2026-11-01 | frame NF26-9090316 | reference patch E | mean patch level 120 DN | bracket 2
+2026-11-02 | frame NF26-9090317 | lens group B | camera height 73 cm | obscured boundary 7%
+2026-11-03 | frame NF26-9090318 | lens group A | camera height 173 cm | obscured boundary 4%
+2026-11-04 | frame NF26-9090319 | lens group F | camera height 100 cm | obscured boundary 6%
+2026-11-05 | frame NF26-9090320 | reference patch F | mean patch level 139 DN | bracket 6
+2026-11-06 | frame NF26-9090321 | lens group B | camera height 20 cm | obscured boundary 8%
+2026-11-07 | frame NF26-9090322 | lens group C | camera height 127 cm | obscured boundary 7%
+2026-11-08 | frame NF26-9090323 | lens group E | camera height 30 cm | obscured boundary 7%
+2026-11-09 | frame NF26-9090324 | reference patch E | mean patch level 138 DN | bracket 2
+2026-11-09 | frame NF26-9090325 | reference patch E | mean patch level 24 DN | bracket 1
+2026-11-10 | frame NF26-9090326 | lens group B | camera height 93 cm | obscured boundary 9%
+2026-11-11 | frame NF26-9090327 | lens group F | camera height 58 cm | obscured boundary 2%
+2026-11-12 | frame NF26-9090328 | reference patch D | mean patch level 63 DN | bracket 5
+2026-11-13 | frame NF26-9090329 | lens group D | camera height 122 cm | obscured boundary 4%
+2026-11-14 | frame NF26-9090330 | reference patch A | mean patch level 92 DN | bracket 3
+2026-11-15 | frame NF26-9090331 | lens group E | camera height 188 cm | obscured boundary 5%
+2026-11-16 | frame NF26-9090332 | lens group E | camera height 119 cm | obscured boundary 3%
+2026-11-17 | frame NF26-9090333 | lens group C | camera height 152 cm | obscured boundary 3%
+2026-11-18 | frame NF26-9090334 | lens group D | camera height 90 cm | obscured boundary 5%
+2026-11-19 | frame NF26-9090335 | reference patch C | mean patch level 134 DN | bracket 8
+2026-11-20 | frame NF26-9090336 | reference patch C | mean patch level 58 DN | bracket 2
+2026-11-21 | frame NF26-9090337 | lens group C | camera height 180 cm | obscured boundary 2%
+2026-11-22 | frame NF26-9090338 | lens group D | camera height 73 cm | obscured boundary 5%
+2026-11-23 | frame NF26-9090339 | lens group A | camera height 100 cm | obscured boundary 4%
+2026-11-24 | frame NF26-9090340 | lens group A | camera height 121 cm | obscured boundary 6%
+2026-11-25 | frame NF26-9090341 | reference patch F | mean patch level 192 DN | bracket 6
+2026-11-26 | frame NF26-9090342 | reference patch A | mean patch level 153 DN | bracket 9
+2026-11-27 | frame NF26-9090343 | reference patch A | mean patch level 140 DN | bracket 3
+2026-11-28 | frame NF26-9090344 | reference patch F | mean patch level 194 DN | bracket 5
+2026-11-29 | frame NF26-9090345 | reference patch F | mean patch level 151 DN | bracket 1
+2026-11-30 | frame NF26-9090346 | reference patch F | mean patch level 131 DN | bracket 8
+2026-12-01 | frame NF26-9090347 | reference patch E | mean patch level 120 DN | bracket 6
+2026-12-02 | frame NF26-9090348 | lens group B | camera height 104 cm | obscured boundary 6%
+2026-12-03 | frame NF26-9090349 | lens group C | camera height 150 cm | obscured boundary 6%
+2026-12-04 | frame NF26-9090350 | lens group E | camera height 111 cm | obscured boundary 3%
+2026-12-05 | frame NF26-9090351 | reference patch F | mean patch level 149 DN | bracket 2
+2026-12-05 | frame NF26-9090352 | reference patch C | mean patch level 21 DN | bracket 7
+2026-12-06 | frame NF26-9090353 | lens group D | camera height 86 cm | obscured boundary 6%
+2026-12-07 | frame NF26-9090354 | lens group A | camera height 98 cm | obscured boundary 7%
+2026-12-08 | frame NF26-9090355 | lens group D | camera height 68 cm | obscured boundary 2%
+2026-12-09 | frame NF26-9090356 | lens group C | camera height 74 cm | obscured boundary 3%
+2026-12-10 | frame NF26-9090357 | lens group B | camera height 187 cm | obscured boundary 9%
+2026-12-11 | frame NF26-9090358 | lens group A | camera height 63 cm | obscured boundary 3%
+2026-12-12 | frame NF26-9090359 | lens group F | camera height 91 cm | obscured boundary 2%
+2026-12-13 | frame NF26-9090360 | reference patch F | mean patch level 53 DN | bracket 7
+2026-12-14 | frame NF26-9090361 | lens group D | camera height 110 cm | obscured boundary 3%
+2026-12-15 | frame NF26-9090362 | lens group A | camera height 101 cm | obscured boundary 9%
+2026-12-16 | frame NF26-9090363 | lens group D | camera height 69 cm | obscured boundary 2%
+2026-12-17 | frame NF26-9090364 | reference patch D | mean patch level 45 DN | bracket 7
+2026-12-18 | frame NF26-9090365 | reference patch F | mean patch level 83 DN | bracket 8
+2026-12-19 | frame NF26-9090366 | lens group A | camera height 87 cm | obscured boundary 1%
+2026-12-20 | frame NF26-9090367 | reference patch C | mean patch level 187 DN | bracket 8
+2026-12-21 | frame NF26-9090368 | lens group D | camera height 35 cm | obscured boundary 8%
+2026-12-22 | frame NF26-9090369 | reference patch A | mean patch level 188 DN | bracket 6
+2026-12-23 | frame NF26-9090370 | lens group E | camera height 186 cm | obscured boundary 1%
+2026-12-24 | frame NF26-9090371 | lens group E | camera height 195 cm | obscured boundary 2%
+2026-12-25 | frame NF26-9090372 | lens group A | camera height 165 cm | obscured boundary 4%
+2026-12-26 | frame NF26-9090373 | lens group E | camera height 188 cm | obscured boundary 7%
+2026-12-27 | frame NF26-9090374 | reference patch C | mean patch level 183 DN | bracket 2
+2026-12-28 | frame NF26-9090375 | lens group C | camera height 152 cm | obscured boundary 9%
+2026-12-29 | frame NF26-9090376 | lens group E | camera height 34 cm | obscured boundary 9%
+2026-12-30 | frame NF26-9090377 | lens group D | camera height 67 cm | obscured boundary 6%
+Use the obscuration figure for the candidate frame itself. The ramp mat masks a ground witness and does not contribute to crown obscuration.
+
+$ cat intake/rotation-conventions.txt
+Image-header yaw is the clockwise lens-axis angle around north. Compute the shortest circular separation for pair checks.
+The 2017 witness-book compass bearing is the direction from the occupied shoe to the first witness. Use it to interpret the witness sketch.
+Reference patches support radiometric calibration only.
+The East witness bearing of 031 degrees and the baseline yaw of 359 degrees describe different directions.
+
+$ surveyctl report --epoch 2026 --type field-open-items --area plaitmere
+Crew closeout and obstruction journal, export 2026-06-26
+Item | location | field observation | ticket state
+Closure timestamps are provided only for resolved items.
+2026-01-01 | issue NF26-9110000 | approach B | obstruction clearance 105 cm | visits 1
+2026-01-03 | revisit NF26-9110001 | route E | walk-in distance 75 m | crew slots 5
+2026-01-05 | issue NF26-9110002 | approach E | obstruction clearance 53 cm | visits 1
+2026-01-07 | revisit NF26-9110003 | route E | walk-in distance 33 m | crew slots 8
+2026-01-09 | issue NF26-9110004 | approach A | obstruction clearance 162 cm | visits 6
+2026-01-11 | revisit NF26-9110005 | route E | walk-in distance 91 m | crew slots 7
+2026-01-14 | issue NF26-9110006 | approach B | obstruction clearance 124 cm | visits 7
+2026-01-16 | revisit NF26-9110007 | route D | walk-in distance 146 m | crew slots 2
+2026-01-18 | revisit NF26-9110008 | route F | walk-in distance 102 m | crew slots 4
+2026-01-20 | revisit NF26-9110009 | route C | walk-in distance 49 m | crew slots 6
+2026-01-22 | revisit NF26-9110010 | route B | walk-in distance 161 m | crew slots 7
+2026-01-24 | issue NF26-9110011 | approach D | obstruction clearance 57 cm | visits 9
+2026-01-27 | revisit NF26-9110012 | route C | walk-in distance 180 m | crew slots 8
+2026-01-29 | revisit NF26-9110013 | route F | walk-in distance 96 m | crew slots 9
+2026-01-31 | revisit NF26-9110014 | route F | walk-in distance 47 m | crew slots 3
+2026-02-02 | revisit NF26-9110015 | route F | walk-in distance 150 m | crew slots 3
+2026-02-04 | revisit NF26-9110016 | route B | walk-in distance 129 m | crew slots 5
+2026-02-06 | issue NF26-9110017 | approach C | obstruction clearance 132 cm | visits 3
+2026-02-09 | revisit NF26-9110018 | route F | walk-in distance 158 m | crew slots 2
+2026-02-11 | revisit NF26-9110019 | route A | walk-in distance 105 m | crew slots 9
+2026-02-13 | revisit NF26-9110020 | route B | walk-in distance 38 m | crew slots 1
+2026-02-15 | issue NF26-9110021 | approach E | obstruction clearance 186 cm | visits 4
+2026-02-17 | issue NF26-9110022 | approach B | obstruction clearance 136 cm | visits 9
+2026-02-19 | issue NF26-9110023 | approach F | obstruction clearance 184 cm | visits 1
+2026-02-22 | revisit NF26-9110024 | route F | walk-in distance 175 m | crew slots 3
+2026-02-24 | revisit NF26-9110025 | route E | walk-in distance 33 m | crew slots 1
+2026-02-26 | issue NF26-9110026 | approach F | obstruction clearance 70 cm | visits 5
+2026-02-28 | issue NF26-9110027 | approach C | obstruction clearance 117 cm | visits 5
+2026-03-02 | revisit NF26-9110028 | route B | walk-in distance 137 m | crew slots 5
+2026-03-04 | revisit NF26-9110029 | route C | walk-in distance 102 m | crew slots 3
+2026-03-07 | issue NF26-9110030 | approach F | obstruction clearance 63 cm | visits 1
+2026-03-09 | issue NF26-9110031 | approach B | obstruction clearance 79 cm | visits 5
+2026-03-11 | revisit NF26-9110032 | route C | walk-in distance 185 m | crew slots 7
+2026-03-13 | issue NF26-9110033 | approach D | obstruction clearance 118 cm | visits 6
+2026-03-15 | issue NF26-9110034 | approach A | obstruction clearance 100 cm | visits 7
+2026-03-17 | revisit NF26-9110035 | route B | walk-in distance 161 m | crew slots 2
+2026-03-20 | issue NF26-9110036 | approach A | obstruction clearance 71 cm | visits 7
+2026-03-22 | revisit NF26-9110037 | route A | walk-in distance 102 m | crew slots 4
+2026-03-24 | issue NF26-9110038 | approach D | obstruction clearance 126 cm | visits 4
+2026-03-26 | issue NF26-9110039 | approach A | obstruction clearance 51 cm | visits 9
+2026-03-28 | issue NF26-9110040 | approach F | obstruction clearance 119 cm | visits 8
+2026-03-30 | revisit NF26-9110041 | route A | walk-in distance 53 m | crew slots 4
+2026-04-02 | issue NF26-9110042 | approach F | obstruction clearance 137 cm | visits 2
+2026-04-04 | issue NF26-9110043 | approach E | obstruction clearance 193 cm | visits 1
+2026-04-06 | revisit NF26-9110044 | route A | walk-in distance 192 m | crew slots 7
+2026-04-08 | revisit NF26-9110045 | route F | walk-in distance 44 m | crew slots 4
+2026-04-10 | issue NF26-9110046 | approach F | obstruction clearance 78 cm | visits 4
+2026-04-12 | revisit NF26-9110047 | route F | walk-in distance 175 m | crew slots 4
+2026-04-15 | issue NF26-9110048 | approach C | obstruction clearance 147 cm | visits 5
+R-28 | PM-R | temporary mat covers lower ramp seam; ask site custodian to clear access before re-survey | open, clearance date not recorded
+W-19 | PM-W | portable banner cuts across N241 crown boundary; no alternate West exposure found in this batch | open
+E-12 | PM-E | N243 taken during a passing lift movement; N240 is clear of the lift | closed 2026-06-25 14:10
+N242 operator entry: blank. Original capture export contains no operator field.
+2026-04-17 | revisit NF26-9110049 | route A | walk-in distance 93 m | crew slots 4
+2026-04-19 | issue NF26-9110050 | approach C | obstruction clearance 33 cm | visits 7
+2026-04-21 | revisit NF26-9110051 | route A | walk-in distance 85 m | crew slots 3
+2026-04-23 | revisit NF26-9110052 | route B | walk-in distance 36 m | crew slots 5
+2026-04-25 | revisit NF26-9110053 | route B | walk-in distance 61 m | crew slots 6
+2026-04-28 | issue NF26-9110054 | approach F | obstruction clearance 163 cm | visits 4
+2026-04-30 | issue NF26-9110055 | approach A | obstruction clearance 136 cm | visits 5
+2026-05-02 | issue NF26-9110056 | approach D | obstruction clearance 51 cm | visits 6
+2026-05-04 | revisit NF26-9110057 | route C | walk-in distance 119 m | crew slots 4
+2026-05-06 | issue NF26-9110058 | approach D | obstruction clearance 187 cm | visits 2
+2026-05-08 | issue NF26-9110059 | approach D | obstruction clearance 139 cm | visits 4
+2026-05-11 | revisit NF26-9110060 | route D | walk-in distance 176 m | crew slots 9
+2026-05-13 | revisit NF26-9110061 | route E | walk-in distance 177 m | crew slots 7
+2026-05-15 | issue NF26-9110062 | approach D | obstruction clearance 161 cm | visits 1
+2026-05-17 | issue NF26-9110063 | approach C | obstruction clearance 171 cm | visits 3
+2026-05-19 | issue NF26-9110064 | approach D | obstruction clearance 192 cm | visits 2
+2026-05-21 | revisit NF26-9110065 | route F | walk-in distance 89 m | crew slots 3
+2026-05-24 | revisit NF26-9110066 | route F | walk-in distance 69 m | crew slots 6
+2026-05-26 | revisit NF26-9110067 | route A | walk-in distance 60 m | crew slots 6
+2026-05-28 | issue NF26-9110068 | approach A | obstruction clearance 120 cm | visits 4
+2026-05-30 | revisit NF26-9110069 | route D | walk-in distance 188 m | crew slots 3
+2026-06-01 | issue NF26-9110070 | approach D | obstruction clearance 101 cm | visits 8
+2026-06-03 | issue NF26-9110071 | approach D | obstruction clearance 29 cm | visits 6
+2026-06-06 | revisit NF26-9110072 | route C | walk-in distance 21 m | crew slots 7
+2026-06-08 | issue NF26-9110073 | approach B | obstruction clearance 58 cm | visits 5
+2026-06-10 | issue NF26-9110074 | approach A | obstruction clearance 32 cm | visits 5
+2026-06-12 | issue NF26-9110075 | approach E | obstruction clearance 77 cm | visits 2
+2026-06-14 | issue NF26-9110076 | approach B | obstruction clearance 88 cm | visits 4
+2026-06-16 | revisit NF26-9110077 | route E | walk-in distance 195 m | crew slots 7
+2026-06-19 | revisit NF26-9110078 | route E | walk-in distance 154 m | crew slots 8
+2026-06-21 | revisit NF26-9110079 | route B | walk-in distance 188 m | crew slots 7
+2026-06-23 | revisit NF26-9110080 | route A | walk-in distance 99 m | crew slots 4
+2026-06-25 | issue NF26-9110081 | approach E | obstruction clearance 133 cm | visits 5
+2026-06-27 | revisit NF26-9110082 | route D | walk-in distance 23 m | crew slots 3
+2026-06-29 | revisit NF26-9110083 | route E | walk-in distance 91 m | crew slots 2
+2026-07-02 | revisit NF26-9110084 | route B | walk-in distance 36 m | crew slots 2
+2026-07-04 | issue NF26-9110085 | approach E | obstruction clearance 166 cm | visits 3
+2026-07-06 | issue NF26-9110086 | approach C | obstruction clearance 198 cm | visits 7
+2026-07-08 | revisit NF26-9110087 | route E | walk-in distance 190 m | crew slots 4
+2026-07-10 | issue NF26-9110088 | approach C | obstruction clearance 97 cm | visits 7
+2026-07-12 | revisit NF26-9110089 | route A | walk-in distance 67 m | crew slots 8
+2026-07-15 | revisit NF26-9110090 | route A | walk-in distance 166 m | crew slots 2
+2026-07-17 | revisit NF26-9110091 | route F | walk-in distance 171 m | crew slots 8
+2026-07-19 | issue NF26-9110092 | approach A | obstruction clearance 28 cm | visits 4
+2026-07-21 | issue NF26-9110093 | approach B | obstruction clearance 175 cm | visits 4
+2026-07-23 | revisit NF26-9110094 | route E | walk-in distance 73 m | crew slots 4
+2026-07-25 | revisit NF26-9110095 | route A | walk-in distance 164 m | crew slots 4
+2026-07-28 | issue NF26-9110096 | approach E | obstruction clearance 110 cm | visits 7
+2026-07-30 | revisit NF26-9110097 | route C | walk-in distance 158 m | crew slots 5
+2026-08-01 | issue NF26-9110098 | approach A | obstruction clearance 33 cm | visits 8
+2026-08-03 | revisit NF26-9110099 | route D | walk-in distance 97 m | crew slots 3
+2026-08-05 | revisit NF26-9110100 | route D | walk-in distance 125 m | crew slots 9
+2026-08-07 | revisit NF26-9110101 | route B | walk-in distance 91 m | crew slots 5
+2026-08-10 | revisit NF26-9110102 | route B | walk-in distance 159 m | crew slots 8
+2026-08-12 | issue NF26-9110103 | approach F | obstruction clearance 107 cm | visits 9
+2026-08-14 | issue NF26-9110104 | approach A | obstruction clearance 55 cm | visits 2
+2026-08-16 | revisit NF26-9110105 | route B | walk-in distance 101 m | crew slots 1
+2026-08-18 | issue NF26-9110106 | approach B | obstruction clearance 20 cm | visits 8
+2026-08-20 | revisit NF26-9110107 | route D | walk-in distance 31 m | crew slots 7
+2026-08-23 | revisit NF26-9110108 | route E | walk-in distance 145 m | crew slots 2
+2026-08-25 | issue NF26-9110109 | approach B | obstruction clearance 157 cm | visits 4
+2026-08-27 | revisit NF26-9110110 | route A | walk-in distance 194 m | crew slots 8
+2026-08-29 | issue NF26-9110111 | approach E | obstruction clearance 58 cm | visits 5
+2026-08-31 | issue NF26-9110112 | approach B | obstruction clearance 166 cm | visits 6
+2026-09-02 | revisit NF26-9110113 | route C | walk-in distance 53 m | crew slots 9
+2026-09-05 | revisit NF26-9110114 | route C | walk-in distance 102 m | crew slots 4
+2026-09-07 | issue NF26-9110115 | approach B | obstruction clearance 166 cm | visits 6
+2026-09-09 | revisit NF26-9110116 | route E | walk-in distance 144 m | crew slots 9
+2026-09-11 | revisit NF26-9110117 | route E | walk-in distance 145 m | crew slots 5
+2026-09-13 | revisit NF26-9110118 | route E | walk-in distance 47 m | crew slots 1
+2026-09-15 | issue NF26-9110119 | approach F | obstruction clearance 195 cm | visits 3
+2026-09-18 | revisit NF26-9110120 | route B | walk-in distance 35 m | crew slots 3
+2026-09-20 | revisit NF26-9110121 | route A | walk-in distance 68 m | crew slots 1
+2026-09-22 | revisit NF26-9110122 | route A | walk-in distance 78 m | crew slots 3
+2026-09-24 | revisit NF26-9110123 | route D | walk-in distance 75 m | crew slots 1
+2026-09-26 | revisit NF26-9110124 | route D | walk-in distance 154 m | crew slots 4
+2026-09-28 | issue NF26-9110125 | approach F | obstruction clearance 119 cm | visits 7
+2026-10-01 | issue NF26-9110126 | approach D | obstruction clearance 80 cm | visits 3
+2026-10-03 | revisit NF26-9110127 | route C | walk-in distance 80 m | crew slots 1
+2026-10-05 | revisit NF26-9110128 | route F | walk-in distance 45 m | crew slots 7
+2026-10-07 | revisit NF26-9110129 | route C | walk-in distance 37 m | crew slots 8
+2026-10-09 | issue NF26-9110130 | approach D | obstruction clearance 152 cm | visits 1
+2026-10-11 | issue NF26-9110131 | approach C | obstruction clearance 142 cm | visits 6
+2026-10-14 | revisit NF26-9110132 | route B | walk-in distance 175 m | crew slots 3
+2026-10-16 | issue NF26-9110133 | approach A | obstruction clearance 82 cm | visits 2
+2026-10-18 | revisit NF26-9110134 | route A | walk-in distance 39 m | crew slots 1
+2026-10-20 | issue NF26-9110135 | approach C | obstruction clearance 136 cm | visits 9
+2026-10-22 | revisit NF26-9110136 | route C | walk-in distance 78 m | crew slots 9
+2026-10-24 | revisit NF26-9110137 | route E | walk-in distance 129 m | crew slots 1
+2026-10-27 | issue NF26-9110138 | approach D | obstruction clearance 139 cm | visits 6
+2026-10-29 | revisit NF26-9110139 | route A | walk-in distance 92 m | crew slots 6
+2026-10-31 | issue NF26-9110140 | approach B | obstruction clearance 118 cm | visits 1
+2026-11-02 | revisit NF26-9110141 | route F | walk-in distance 140 m | crew slots 3
+2026-11-04 | revisit NF26-9110142 | route E | walk-in distance 143 m | crew slots 8
+2026-11-06 | issue NF26-9110143 | approach B | obstruction clearance 168 cm | visits 5
+2026-11-09 | revisit NF26-9110144 | route D | walk-in distance 115 m | crew slots 1
+2026-11-11 | issue NF26-9110145 | approach A | obstruction clearance 36 cm | visits 9
+2026-11-13 | revisit NF26-9110146 | route C | walk-in distance 169 m | crew slots 6
+2026-11-15 | issue NF26-9110147 | approach D | obstruction clearance 144 cm | visits 8
+2026-11-17 | revisit NF26-9110148 | route D | walk-in distance 69 m | crew slots 2
+2026-11-19 | issue NF26-9110149 | approach B | obstruction clearance 160 cm | visits 5
+2026-11-22 | issue NF26-9110150 | approach F | obstruction clearance 163 cm | visits 2
+2026-11-24 | revisit NF26-9110151 | route E | walk-in distance 161 m | crew slots 5
+2026-11-26 | revisit NF26-9110152 | route D | walk-in distance 110 m | crew slots 1
+2026-11-28 | revisit NF26-9110153 | route B | walk-in distance 69 m | crew slots 3
+2026-11-30 | revisit NF26-9110154 | route A | walk-in distance 125 m | crew slots 6
+2026-12-02 | issue NF26-9110155 | approach F | obstruction clearance 136 cm | visits 3
+2026-12-05 | issue NF26-9110156 | approach D | obstruction clearance 167 cm | visits 3
+2026-12-07 | issue NF26-9110157 | approach C | obstruction clearance 190 cm | visits 2
+2026-12-09 | revisit NF26-9110158 | route D | walk-in distance 53 m | crew slots 6
+2026-12-11 | issue NF26-9110159 | approach F | obstruction clearance 120 cm | visits 6
+2026-12-13 | revisit NF26-9110160 | route C | walk-in distance 117 m | crew slots 2
+2026-12-15 | issue NF26-9110161 | approach C | obstruction clearance 105 cm | visits 7
+2026-12-18 | issue NF26-9110162 | approach C | obstruction clearance 63 cm | visits 7
+2026-12-20 | issue NF26-9110163 | approach F | obstruction clearance 73 cm | visits 7
+2026-12-22 | issue NF26-9110164 | approach E | obstruction clearance 46 cm | visits 6
+2026-12-24 | revisit NF26-9110165 | route C | walk-in distance 123 m | crew slots 6
+2026-12-26 | revisit NF26-9110166 | route B | walk-in distance 172 m | crew slots 5
+2026-12-28 | issue NF26-9110167 | approach D | obstruction clearance 102 cm | visits 2
+The Ramp crew needs a sightline to the seam before it can finish the existing station check.
+
+$ pairdesk draft --pilot plaitmere --write scratch/plaitmere-pairs.csv
+plot,baseline,repeat,pairing,comparison,reason
+PM-E,O611,N240,accepted,eligible,verified_view_and_comparison_gates_pass
+PM-W,O612,N241,accepted,excluded,crown_boundary_obscured_11_pct
+PM-R,O613,N242,provisional,pending,second_witness_unmeasured
+Saved scratch/plaitmere-pairs.csv
+Use one repeat per baseline. A provisional row preserves the candidate without releasing it for measurement.
+
+$ cat scratch/plaitmere-exceptions.json
+[
+  {"plot":"PM-E","frame":"N243","type":"alternate_repeat","detail":"9% crown-boundary obscuration","disposition":"omit from pairing table"},
+  {"plot":"PM-W","frame":"N241","type":"comparison_exclusion","detail":"banner obscures 11% of crown boundary","disposition":"retain pair; draft unobstructed recapture"},
+  {"plot":"PM-R","frame":"N242","type":"viewpoint_unverified","detail":"ramp seam concealed by temporary mat","disposition":"draft request to clear access and repeat both witness sights and resection"}
+]
+
+$ cat scratch/plaitmere-methods.md
+# Plaitmere pilot methods
+
+The 2017 ledger supplies the primary baseline frame per plot. We compare both same-feature witness distances before accepting a verified resection. Plate text is descriptive metadata.
+
+Quantitative comparison additionally requires two leaf-on frames, radiometric references, at most 5 cm height difference, at most 3 degrees shortest yaw separation and at most 8% obscured crown boundary per frame.
+
+A 2026 service sketch illustrates the marker relocation. Its survey author is unrecorded and its scale is nominal. The sketch supplies no quantitative input.
+
+$ pairdesk check --pilot plaitmere --read-only scratch
+pairing CSV parsed; unique plot and unique selected repeat per row
+exceptions JSON parsed; frame references resolve to inspection records
+methods Markdown opened; gate values agree with the pilot rule set
+eligible rows exported to shared registry: 0; registry write disabled
+local follow-up ticket: no draft present
+The exceptions identify field work, but there is no local follow-up draft for review.

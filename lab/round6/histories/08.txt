@@ -1,0 +1,1952 @@
+Prepare the next tread installation for an indoor 1:12 staircase model after the upper landing was raised. Calculate the finished tread elevation, support elevation and horizontal station. Reconcile the calculation with the treads already fixed in place and the stock on the bench. Leave a usable dry-fit instruction within the current workshop authorization. All dimensions are model millimetres. The command history is fictional and none of the commands are executed.
+
+$ cat work/flight-r3.brief
+FLIGHT R3 / enclosed stair display model / scale 1:12
+Eight equal rises run from the lower deck to the finished upper landing. The landing is rise 8 and takes the place of a separate tread at that level. Treads T1–T7 occupy rises 1–7. The lower deck is rise 0.
+Next bench operation: prepare the first tread that has not been installed. Keep the three bonded treads unless a measured top misses its revised target by more than 0.10 mm. If that happens, stop for a layout decision.
+The landing counts as the last rise.
+
+$ benchlog report --archive 2017 --series reed-deck --format columns
+Reed-deck construction trials, retained as the reference for this fixture family. Coupon dimensions range from 20 to 199 mm. Layer counts are integers.
+DATE        SERIAL        OPERATION       SPAN_MM  LAYERS  CLASS
+2017-01-01  8010000  strip-seat     55  5  A
+2017-01-01  8010001  shoulder-trial 118  3  E
+2017-01-02  8010002  shoulder-trial 75  5  A
+2017-01-03  8010003  strip-seat     189  7  F
+2017-01-04  8010004  shoulder-trial 178  9  B
+2017-01-05  8010005  strip-seat     197  7  F
+2017-01-06  8010006  strip-seat     24  6  A
+2017-01-07  8010007  shoulder-trial 135  3  F
+2017-01-08  8010008  shoulder-trial 46  8  E
+2017-01-09  8010009  shoulder-trial 156  8  D
+2017-01-10  8010010  shoulder-trial 79  6  C
+2017-01-11  8010011  strip-seat     162  2  B
+2017-01-12  8010012  strip-seat     25  1  C
+2017-01-13  8010013  shoulder-trial 30  9  C
+2017-01-14  8010014  strip-seat     92  6  C
+2017-01-15  8010015  shoulder-trial 67  7  C
+2017-01-16  8010016  shoulder-trial 127  9  F
+2017-01-17  8010017  shoulder-trial 193  6  E
+2017-01-18  8010018  strip-seat     26  9  F
+2017-01-19  8010019  strip-seat     161  3  F
+2017-01-20  8010020  shoulder-trial 88  2  C
+2017-01-21  8010021  shoulder-trial 101  5  B
+2017-01-22  8010022  strip-seat     81  9  C
+2017-01-23  8010023  shoulder-trial 38  1  E
+2017-01-24  8010024  strip-seat     134  5  D
+2017-01-25  8010025  strip-seat     107  2  D
+2017-01-26  8010026  strip-seat     147  9  A
+2017-01-27  8010027  shoulder-trial 130  5  A
+2017-01-28  8010028  strip-seat     147  8  D
+2017-01-29  8010029  strip-seat     114  2  E
+2017-01-30  8010030  shoulder-trial 74  3  C
+2017-01-31  8010031  shoulder-trial 78  7  D
+2017-01-31  8010032  strip-seat     193  5  A
+2017-02-01  8010033  shoulder-trial 102  5  F
+2017-02-02  8010034  strip-seat     26  2  B
+2017-02-03  8010035  shoulder-trial 113  8  C
+2017-02-04  8010036  strip-seat     188  6  D
+2017-02-05  8010037  strip-seat     100  6  A
+2017-02-06  8010038  shoulder-trial 187  3  B
+2017-02-07  8010039  shoulder-trial 167  9  C
+2017-02-08  8010040  strip-seat     163  2  D
+2017-02-09  8010041  shoulder-trial 60  1  D
+2017-02-10  8010042  strip-seat     76  2  C
+2017-02-11  8010043  strip-seat     72  8  E
+2017-02-12  8010044  shoulder-trial 156  3  D
+2017-02-13  8010045  strip-seat     181  5  A
+2017-02-14  8010046  shoulder-trial 49  9  D
+2017-02-15  8010047  strip-seat     49  9  A
+2017-02-16  8010048  shoulder-trial 52  8  A
+2017-02-17  8010049  strip-seat     134  8  C
+2017-02-18  8010050  shoulder-trial 25  6  A
+2017-02-19  8010051  shoulder-trial 83  6  F
+2017-02-20  8010052  shoulder-trial 188  6  E
+2017-04-19  REF-RD-17  approved bearing detail: mount the tread underside directly against the corrected seat for dry fit. Finished top is seat elevation plus actual tread thickness.
+2017-04-19  REF-RD-18  approved correction: use at most one flat, full-bearing shim, no thicker than 0.80 mm. Use solid stock in 0.20 mm increments. Strip stacks failed the lateral slip check.
+2017-04-20  REF-RD-22  wet-joint trial: cured bond-line thickness varied with clamp load. Do not carry a bond-line allowance into the dry-fit geometry.
+2017-02-21  8010053  strip-seat     183  1  C
+2017-02-22  8010054  strip-seat     55  1  F
+2017-02-23  8010055  shoulder-trial 89  1  E
+2017-02-24  8010056  shoulder-trial 77  4  A
+2017-02-25  8010057  strip-seat     69  1  C
+2017-02-26  8010058  shoulder-trial 155  7  B
+2017-02-27  8010059  strip-seat     127  3  F
+2017-02-28  8010060  shoulder-trial 120  7  D
+2017-03-01  8010061  shoulder-trial 192  8  A
+2017-03-02  8010062  shoulder-trial 178  5  B
+2017-03-02  8010063  strip-seat     35  1  A
+2017-03-03  8010064  shoulder-trial 78  9  A
+2017-03-04  8010065  shoulder-trial 104  9  D
+2017-03-05  8010066  strip-seat     152  4  A
+2017-03-06  8010067  shoulder-trial 67  3  D
+2017-03-07  8010068  strip-seat     135  9  C
+2017-03-08  8010069  strip-seat     79  2  D
+2017-03-09  8010070  strip-seat     188  7  B
+2017-03-10  8010071  strip-seat     141  7  B
+2017-03-11  8010072  strip-seat     114  7  E
+2017-03-12  8010073  strip-seat     106  1  C
+2017-03-13  8010074  strip-seat     146  8  F
+2017-03-14  8010075  shoulder-trial 149  4  E
+2017-03-15  8010076  strip-seat     149  7  A
+2017-03-16  8010077  shoulder-trial 91  3  D
+2017-03-17  8010078  strip-seat     105  5  B
+2017-03-18  8010079  shoulder-trial 68  5  B
+2017-03-19  8010080  strip-seat     133  2  C
+2017-03-20  8010081  strip-seat     71  2  A
+2017-03-21  8010082  strip-seat     45  6  B
+2017-03-22  8010083  strip-seat     145  1  C
+2017-03-23  8010084  shoulder-trial 70  9  B
+2017-03-24  8010085  strip-seat     93  7  F
+2017-03-25  8010086  strip-seat     172  1  E
+2017-03-26  8010087  shoulder-trial 121  4  B
+2017-03-27  8010088  strip-seat     156  5  E
+2017-03-28  8010089  strip-seat     143  7  A
+2017-03-29  8010090  strip-seat     103  9  C
+2017-03-30  8010091  shoulder-trial 102  1  B
+2017-03-31  8010092  shoulder-trial 41  1  F
+2017-04-01  8010093  strip-seat     179  5  A
+2017-04-02  8010094  shoulder-trial 22  3  C
+2017-04-02  8010095  strip-seat     196  6  C
+2017-04-03  8010096  shoulder-trial 132  2  B
+2017-04-04  8010097  strip-seat     165  8  A
+2017-04-05  8010098  strip-seat     175  6  A
+2017-04-06  8010099  strip-seat     57  6  F
+2017-04-07  8010100  shoulder-trial 31  4  B
+2017-04-08  8010101  shoulder-trial 85  1  D
+2017-04-09  8010102  shoulder-trial 164  8  A
+2017-04-10  8010103  shoulder-trial 143  8  B
+2017-04-11  8010104  strip-seat     92  2  A
+2017-04-12  8010105  strip-seat     53  8  B
+2017-04-13  8010106  shoulder-trial 73  9  E
+2017-04-14  8010107  shoulder-trial 123  9  B
+2017-04-15  8010108  shoulder-trial 79  1  D
+2017-04-16  8010109  strip-seat     144  3  D
+2017-04-17  8010110  strip-seat     117  2  D
+2017-04-18  8010111  strip-seat     163  5  F
+2017-04-19  8010112  strip-seat     163  1  A
+2017-04-20  8010113  strip-seat     69  8  E
+2017-04-21  8010114  shoulder-trial 119  9  B
+2017-04-22  8010115  strip-seat     180  7  D
+2017-04-23  8010116  strip-seat     128  7  A
+2017-04-24  8010117  shoulder-trial 130  7  D
+2017-04-25  8010118  strip-seat     116  1  F
+2017-04-26  8010119  strip-seat     175  5  E
+2017-04-27  8010120  strip-seat     34  3  E
+2017-04-28  8010121  shoulder-trial 122  6  B
+2017-04-29  8010122  strip-seat     71  4  D
+2017-04-30  8010123  strip-seat     175  8  C
+2017-05-01  8010124  strip-seat     140  2  D
+2017-05-02  8010125  strip-seat     47  1  D
+2017-05-02  8010126  strip-seat     130  4  F
+2017-05-03  8010127  shoulder-trial 135  8  A
+2017-05-04  8010128  shoulder-trial 134  1  C
+2017-05-05  8010129  shoulder-trial 124  1  E
+2017-05-06  8010130  strip-seat     143  5  C
+2017-05-07  8010131  shoulder-trial 98  9  F
+2017-05-08  8010132  strip-seat     92  3  F
+2017-05-09  8010133  shoulder-trial 149  7  C
+2017-05-10  8010134  shoulder-trial 94  9  D
+2017-05-11  8010135  strip-seat     48  4  E
+2017-05-12  8010136  shoulder-trial 159  9  D
+2017-05-13  8010137  strip-seat     168  5  F
+2017-05-14  8010138  strip-seat     114  2  A
+2017-05-15  8010139  strip-seat     109  7  B
+2017-05-16  8010140  strip-seat     151  4  E
+2017-05-17  8010141  shoulder-trial 47  6  A
+2017-05-18  8010142  shoulder-trial 182  8  B
+2017-05-19  8010143  shoulder-trial 24  9  F
+2017-05-20  8010144  strip-seat     132  7  E
+2017-05-21  8010145  strip-seat     197  1  C
+2017-05-22  8010146  strip-seat     129  2  F
+2017-05-23  8010147  shoulder-trial 71  2  B
+2017-05-24  8010148  strip-seat     80  3  E
+2017-05-25  8010149  shoulder-trial 53  4  F
+2017-05-26  8010150  shoulder-trial 92  3  D
+2017-05-27  8010151  strip-seat     175  3  A
+2017-05-28  8010152  strip-seat     35  4  C
+2017-05-29  8010153  shoulder-trial 172  7  A
+2017-05-30  8010154  shoulder-trial 180  5  A
+2017-05-31  8010155  shoulder-trial 189  1  E
+2017-06-01  8010156  shoulder-trial 113  8  E
+2017-06-01  8010157  shoulder-trial 111  3  B
+2017-06-02  8010158  strip-seat     83  9  D
+2017-06-03  8010159  shoulder-trial 143  5  F
+2017-06-04  8010160  shoulder-trial 69  9  D
+2017-06-05  8010161  strip-seat     127  6  F
+2017-06-06  8010162  shoulder-trial 37  9  F
+2017-06-07  8010163  strip-seat     30  5  A
+2017-06-08  8010164  strip-seat     151  2  E
+2017-06-09  8010165  strip-seat     143  2  F
+2017-06-10  8010166  strip-seat     22  6  E
+2017-06-11  8010167  shoulder-trial 48  1  E
+2017-06-12  8010168  strip-seat     129  7  F
+2017-06-13  8010169  shoulder-trial 149  9  C
+2017-06-14  8010170  strip-seat     61  1  F
+2017-06-15  8010171  shoulder-trial 170  5  A
+2017-06-16  8010172  strip-seat     193  8  D
+2017-06-17  8010173  strip-seat     136  1  B
+2017-06-18  8010174  strip-seat     40  6  E
+2017-06-19  8010175  shoulder-trial 121  8  B
+2017-06-20  8010176  shoulder-trial 62  7  A
+2017-06-21  8010177  shoulder-trial 26  8  D
+2017-06-22  8010178  strip-seat     150  3  B
+2017-06-23  8010179  strip-seat     128  3  A
+2017-06-24  8010180  strip-seat     135  1  C
+2017-06-25  8010181  shoulder-trial 41  9  C
+2017-06-26  8010182  strip-seat     147  3  B
+2017-06-27  8010183  strip-seat     93  1  B
+2017-06-28  8010184  strip-seat     27  9  E
+2017-06-29  8010185  shoulder-trial 69  3  F
+2017-06-30  8010186  strip-seat     130  5  E
+2017-07-01  8010187  shoulder-trial 124  1  F
+2017-07-02  8010188  strip-seat     143  7  F
+2017-07-02  8010189  strip-seat     132  4  E
+2017-07-03  8010190  shoulder-trial 196  2  D
+2017-07-04  8010191  shoulder-trial 90  5  E
+2017-07-05  8010192  strip-seat     138  3  C
+2017-07-06  8010193  shoulder-trial 74  1  F
+2017-07-07  8010194  strip-seat     175  2  C
+2017-07-08  8010195  shoulder-trial 126  7  C
+2017-07-09  8010196  strip-seat     98  4  F
+2017-07-10  8010197  strip-seat     56  2  D
+2017-07-11  8010198  strip-seat     161  3  B
+2017-07-12  8010199  shoulder-trial 41  3  D
+2017-07-13  8010200  shoulder-trial 196  6  A
+2017-07-14  8010201  shoulder-trial 67  7  F
+2017-07-15  8010202  shoulder-trial 191  9  D
+2017-07-16  8010203  strip-seat     21  2  E
+2017-07-17  8010204  strip-seat     129  7  B
+2017-07-18  8010205  shoulder-trial 126  1  B
+2017-07-19  8010206  strip-seat     111  3  C
+2017-07-20  8010207  shoulder-trial 184  7  E
+2017-07-21  8010208  strip-seat     55  6  E
+2017-07-22  8010209  strip-seat     28  6  E
+2017-07-23  8010210  shoulder-trial 23  9  C
+2017-07-24  8010211  strip-seat     52  6  D
+2017-07-25  8010212  shoulder-trial 189  3  F
+2017-07-26  8010213  strip-seat     148  4  F
+2017-07-27  8010214  shoulder-trial 141  2  D
+2017-07-28  8010215  shoulder-trial 105  3  D
+2017-07-29  8010216  shoulder-trial 29  7  F
+2017-07-30  8010217  shoulder-trial 43  4  A
+2017-07-31  8010218  shoulder-trial 173  4  D
+2017-08-01  8010219  strip-seat     59  2  D
+2017-08-01  8010220  strip-seat     70  5  B
+2017-08-02  8010221  shoulder-trial 70  7  F
+2017-08-03  8010222  strip-seat     110  5  D
+2017-08-04  8010223  shoulder-trial 25  4  B
+2017-08-05  8010224  strip-seat     62  9  A
+2017-08-06  8010225  shoulder-trial 123  7  E
+2017-08-07  8010226  shoulder-trial 186  2  E
+2017-08-08  8010227  shoulder-trial 175  9  C
+2017-08-09  8010228  shoulder-trial 100  1  B
+2017-08-10  8010229  shoulder-trial 189  9  A
+2017-08-11  8010230  strip-seat     102  7  C
+2017-08-12  8010231  shoulder-trial 76  7  B
+2017-08-13  8010232  shoulder-trial 57  7  B
+2017-08-14  8010233  shoulder-trial 37  1  C
+2017-08-15  8010234  strip-seat     107  9  A
+2017-08-16  8010235  strip-seat     52  9  A
+2017-08-17  8010236  shoulder-trial 121  7  F
+2017-08-18  8010237  shoulder-trial 120  5  A
+2017-08-19  8010238  shoulder-trial 120  7  F
+2017-08-20  8010239  strip-seat     186  2  B
+2017-08-21  8010240  strip-seat     53  9  B
+2017-08-22  8010241  strip-seat     44  9  B
+2017-08-23  8010242  strip-seat     106  9  A
+2017-08-24  8010243  strip-seat     102  6  A
+2017-08-25  8010244  strip-seat     92  6  F
+2017-08-26  8010245  strip-seat     25  1  F
+2017-08-27  8010246  strip-seat     178  1  C
+2017-08-28  8010247  strip-seat     33  8  F
+2017-08-29  8010248  strip-seat     69  8  D
+2017-08-30  8010249  strip-seat     20  4  D
+2017-08-31  8010250  shoulder-trial 153  8  C
+2017-08-31  8010251  strip-seat     126  1  C
+2017-09-01  8010252  strip-seat     108  4  F
+2017-09-02  8010253  shoulder-trial 126  4  C
+2017-09-03  8010254  strip-seat     102  7  F
+2017-09-04  8010255  strip-seat     160  7  B
+2017-09-05  8010256  strip-seat     148  7  A
+2017-09-06  8010257  shoulder-trial 117  6  F
+2017-09-07  8010258  shoulder-trial 33  8  D
+2017-09-08  8010259  strip-seat     158  8  C
+2017-09-09  8010260  strip-seat     84  3  F
+2017-09-10  8010261  shoulder-trial 70  5  C
+2017-09-11  8010262  strip-seat     105  1  E
+2017-09-12  8010263  strip-seat     91  9  B
+2017-09-13  8010264  shoulder-trial 95  3  A
+2017-09-14  8010265  strip-seat     97  6  A
+2017-09-15  8010266  strip-seat     24  7  E
+2017-09-16  8010267  strip-seat     120  8  D
+2017-09-17  8010268  shoulder-trial 69  2  F
+2017-09-18  8010269  shoulder-trial 187  8  B
+2017-09-19  8010270  shoulder-trial 82  9  D
+2017-09-20  8010271  shoulder-trial 160  6  B
+2017-09-21  8010272  shoulder-trial 80  5  E
+2017-09-22  8010273  strip-seat     187  4  B
+2017-09-23  8010274  strip-seat     24  3  B
+2017-09-24  8010275  shoulder-trial 186  9  A
+2017-09-25  8010276  shoulder-trial 43  2  C
+2017-09-26  8010277  shoulder-trial 61  7  D
+2017-09-27  8010278  strip-seat     47  7  F
+2017-09-28  8010279  shoulder-trial 39  1  F
+2017-09-29  8010280  shoulder-trial 188  2  C
+2017-09-30  8010281  shoulder-trial 41  1  F
+2017-10-01  8010282  strip-seat     42  1  E
+2017-10-01  8010283  strip-seat     44  6  E
+2017-10-02  8010284  strip-seat     159  6  B
+2017-10-03  8010285  shoulder-trial 143  8  A
+2017-10-04  8010286  strip-seat     198  8  D
+2017-10-05  8010287  strip-seat     197  1  C
+2017-10-06  8010288  strip-seat     91  8  F
+2017-10-07  8010289  shoulder-trial 59  2  A
+2017-10-08  8010290  strip-seat     194  5  C
+2017-10-09  8010291  shoulder-trial 93  5  D
+2017-10-10  8010292  strip-seat     75  6  C
+2017-10-11  8010293  shoulder-trial 103  5  A
+2017-10-12  8010294  strip-seat     101  1  B
+2017-10-13  8010295  strip-seat     130  8  E
+2017-10-14  8010296  strip-seat     178  1  C
+2017-10-15  8010297  strip-seat     25  5  A
+2017-10-16  8010298  shoulder-trial 83  1  C
+2017-10-17  8010299  shoulder-trial 174  6  A
+2017-10-18  8010300  shoulder-trial 158  6  E
+2017-10-19  8010301  strip-seat     38  9  B
+2017-10-20  8010302  strip-seat     192  8  E
+2017-10-21  8010303  strip-seat     63  2  A
+2017-10-22  8010304  strip-seat     23  1  E
+2017-10-23  8010305  strip-seat     23  4  C
+2017-10-24  8010306  shoulder-trial 26  7  D
+2017-10-25  8010307  shoulder-trial 172  4  C
+2017-10-26  8010308  strip-seat     184  4  F
+2017-10-27  8010309  shoulder-trial 35  6  D
+2017-10-28  8010310  shoulder-trial 134  9  B
+2017-10-29  8010311  strip-seat     100  1  F
+2017-10-30  8010312  strip-seat     80  4  F
+2017-10-31  8010313  shoulder-trial 40  8  C
+2017-10-31  8010314  strip-seat     190  1  C
+2017-11-01  8010315  strip-seat     33  5  F
+2017-11-02  8010316  shoulder-trial 83  4  E
+2017-11-03  8010317  strip-seat     21  9  B
+2017-11-04  8010318  strip-seat     88  5  C
+2017-11-05  8010319  shoulder-trial 178  1  F
+2017-11-06  8010320  shoulder-trial 185  1  B
+2017-11-07  8010321  strip-seat     45  1  A
+2017-11-08  8010322  shoulder-trial 192  4  B
+2017-11-09  8010323  strip-seat     55  4  D
+2017-11-10  8010324  strip-seat     113  8  A
+2017-11-11  8010325  shoulder-trial 148  1  D
+2017-11-12  8010326  shoulder-trial 146  1  F
+2017-11-13  8010327  shoulder-trial 101  6  E
+2017-11-14  8010328  strip-seat     125  1  D
+2017-11-15  8010329  shoulder-trial 39  6  D
+2017-11-16  8010330  strip-seat     91  5  F
+2017-11-17  8010331  strip-seat     160  7  F
+2017-11-18  8010332  strip-seat     124  2  A
+2017-11-19  8010333  shoulder-trial 180  5  F
+2017-11-20  8010334  shoulder-trial 39  6  B
+2017-11-21  8010335  strip-seat     138  6  D
+2017-11-22  8010336  shoulder-trial 164  3  F
+2017-11-23  8010337  shoulder-trial 41  8  D
+2017-11-24  8010338  shoulder-trial 186  6  F
+2017-11-25  8010339  strip-seat     131  6  E
+2017-11-26  8010340  shoulder-trial 149  5  A
+2017-11-27  8010341  shoulder-trial 45  8  B
+2017-11-28  8010342  strip-seat     173  5  F
+2017-11-29  8010343  strip-seat     110  1  C
+2017-11-30  8010344  shoulder-trial 38  5  C
+2017-11-30  8010345  strip-seat     125  9  E
+2017-12-01  8010346  strip-seat     168  9  E
+2017-12-02  8010347  strip-seat     38  3  F
+2017-12-03  8010348  strip-seat     53  8  C
+2017-12-04  8010349  shoulder-trial 93  1  E
+2017-12-05  8010350  strip-seat     97  5  C
+2017-12-06  8010351  strip-seat     140  5  F
+2017-12-07  8010352  strip-seat     158  5  F
+2017-12-08  8010353  shoulder-trial 94  4  D
+2017-12-09  8010354  strip-seat     38  7  F
+2017-12-10  8010355  strip-seat     123  2  B
+2017-12-11  8010356  strip-seat     113  4  D
+2017-12-12  8010357  shoulder-trial 135  6  F
+2017-12-13  8010358  strip-seat     32  9  E
+2017-12-14  8010359  shoulder-trial 63  5  A
+2017-12-15  8010360  strip-seat     116  9  D
+2017-12-16  8010361  strip-seat     147  4  F
+2017-12-17  8010362  shoulder-trial 175  7  F
+2017-12-18  8010363  shoulder-trial 162  1  E
+2017-12-19  8010364  strip-seat     69  7  B
+2017-12-20  8010365  strip-seat     37  7  B
+2017-12-21  8010366  strip-seat     21  7  B
+2017-12-22  8010367  shoulder-trial 88  9  D
+2017-12-23  8010368  strip-seat     165  6  A
+2017-12-24  8010369  strip-seat     98  5  A
+2017-12-25  8010370  strip-seat     169  8  E
+2017-12-26  8010371  strip-seat     34  3  E
+2017-12-27  8010372  strip-seat     145  6  D
+2017-12-28  8010373  strip-seat     58  4  E
+2017-12-29  8010374  strip-seat     30  8  E
+2017-12-30  8010375  shoulder-trial 171  9  B
+The current fixture has the same backing shoulder as the archived trial fixture.
+
+$ cat archive/r3-original-layout.csv
+rev,lower_finish_mm,upper_finish_mm,rises,rise_mm,going_mm,t1_nosing_station_mm
+A,18.40,160.80,8,17.80,24.00,0.00
+
+Rev A cutting note: set all remaining seat blocks from the 17.80 mm rise schedule.
+
+$ benchlog report --run 2026-12-21 --series datum --format pipe
+Current bench datum and landing surveys from 2026. Span and pass columns describe the ordinary fixture runs. Specific flight readings are reported relative to the bench datum.
+DATE | SERIAL | SPAN_MM | PASS | PROBE_CLASS
+2026-01-01 | 8030000 | 27 | 1 | E | carriage traverse
+2026-01-01 | 8030001 | 186 | 5 | C | carriage traverse
+2026-01-02 | 8030002 | 61 | 9 | F | carriage traverse
+2026-01-03 | 8030003 | 146 | 6 | A | carriage traverse
+2026-01-04 | 8030004 | 107 | 4 | A | reference bar scan
+2026-01-05 | 8030005 | 80 | 7 | B | carriage traverse
+2026-01-06 | 8030006 | 103 | 4 | A | reference bar scan
+2026-01-07 | 8030007 | 33 | 2 | F | carriage traverse
+2026-01-07 | 8030008 | 78 | 5 | F | reference bar scan
+2026-01-08 | 8030009 | 47 | 9 | E | carriage traverse
+2026-01-09 | 8030010 | 149 | 7 | E | reference bar scan
+2026-01-10 | 8030011 | 40 | 5 | E | reference bar scan
+2026-01-11 | 8030012 | 181 | 5 | E | reference bar scan
+2026-01-12 | 8030013 | 39 | 4 | D | carriage traverse
+2026-01-13 | 8030014 | 185 | 1 | B | carriage traverse
+2026-01-13 | 8030015 | 116 | 4 | D | reference bar scan
+2026-01-14 | 8030016 | 196 | 3 | B | reference bar scan
+2026-01-15 | 8030017 | 115 | 5 | F | carriage traverse
+2026-01-16 | 8030018 | 140 | 3 | E | reference bar scan
+2026-01-17 | 8030019 | 182 | 2 | F | reference bar scan
+2026-01-18 | 8030020 | 81 | 8 | D | carriage traverse
+2026-01-19 | 8030021 | 106 | 9 | B | reference bar scan
+2026-01-19 | 8030022 | 65 | 7 | E | reference bar scan
+2026-01-20 | 8030023 | 183 | 4 | A | carriage traverse
+2026-01-21 | 8030024 | 189 | 4 | B | reference bar scan
+2026-01-22 | 8030025 | 167 | 5 | C | carriage traverse
+2026-01-23 | 8030026 | 182 | 9 | F | reference bar scan
+2026-01-24 | 8030027 | 25 | 6 | B | carriage traverse
+2026-01-25 | 8030028 | 136 | 2 | E | carriage traverse
+2026-01-25 | 8030029 | 122 | 6 | F | reference bar scan
+2026-01-26 | 8030030 | 55 | 1 | E | reference bar scan
+2026-01-27 | 8030031 | 194 | 6 | E | carriage traverse
+2026-01-28 | 8030032 | 37 | 6 | E | carriage traverse
+2026-01-29 | 8030033 | 119 | 1 | B | reference bar scan
+2026-01-30 | 8030034 | 118 | 5 | C | carriage traverse
+2026-01-31 | 8030035 | 51 | 3 | D | carriage traverse
+2026-01-31 | 8030036 | 66 | 9 | A | reference bar scan
+2026-02-01 | 8030037 | 22 | 6 | A | reference bar scan
+2026-02-02 | 8030038 | 108 | 8 | C | reference bar scan
+2026-02-03 | 8030039 | 130 | 4 | F | carriage traverse
+2026-02-04 | 8030040 | 193 | 7 | D | reference bar scan
+2026-02-05 | 8030041 | 182 | 7 | E | reference bar scan
+2026-02-06 | 8030042 | 28 | 6 | A | reference bar scan
+2026-02-07 | 8030043 | 82 | 9 | B | carriage traverse
+2026-02-07 | 8030044 | 120 | 1 | E | carriage traverse
+2026-02-08 | 8030045 | 51 | 8 | C | carriage traverse
+2026-02-09 | 8030046 | 101 | 6 | E | reference bar scan
+2026-02-10 | 8030047 | 63 | 7 | E | reference bar scan
+2026-02-11 | 8030048 | 74 | 3 | E | carriage traverse
+2026-12-21 | R3-Z0 | lower deck FINISHED TOP | 18.40 mm | three readings agree within 0.02 mm
+2026-12-21 | R3-LS | upper landing UNFACED SUBSTRATE | 161.60 mm | retained witness mark
+2026-12-21 | R3-LF | upper landing FINISHED TOP | 164.00 mm | top surface with facing fully seated
+2026-12-21 | R3-J2 | east probe carriage | 0.06 mm return offset | excluded from flight readings
+2026-02-12 | 8030049 | 175 | 6 | E | reference bar scan
+2026-02-13 | 8030050 | 124 | 2 | F | carriage traverse
+2026-02-13 | 8030051 | 111 | 4 | C | reference bar scan
+2026-02-14 | 8030052 | 148 | 3 | B | reference bar scan
+2026-02-15 | 8030053 | 92 | 8 | F | carriage traverse
+2026-02-16 | 8030054 | 34 | 3 | E | carriage traverse
+2026-02-17 | 8030055 | 108 | 4 | E | reference bar scan
+2026-02-18 | 8030056 | 101 | 7 | A | reference bar scan
+2026-02-19 | 8030057 | 195 | 6 | F | carriage traverse
+2026-02-19 | 8030058 | 34 | 3 | F | reference bar scan
+2026-02-20 | 8030059 | 134 | 4 | C | carriage traverse
+2026-02-21 | 8030060 | 94 | 5 | D | carriage traverse
+2026-02-22 | 8030061 | 25 | 7 | A | reference bar scan
+2026-02-23 | 8030062 | 107 | 8 | A | reference bar scan
+2026-02-24 | 8030063 | 84 | 1 | E | reference bar scan
+2026-02-25 | 8030064 | 84 | 8 | B | reference bar scan
+2026-02-25 | 8030065 | 33 | 2 | A | carriage traverse
+2026-02-26 | 8030066 | 147 | 2 | B | reference bar scan
+2026-02-27 | 8030067 | 135 | 8 | F | reference bar scan
+2026-02-28 | 8030068 | 51 | 8 | B | carriage traverse
+2026-03-01 | 8030069 | 21 | 5 | C | carriage traverse
+2026-03-02 | 8030070 | 85 | 4 | A | reference bar scan
+2026-03-03 | 8030071 | 146 | 4 | F | reference bar scan
+2026-03-03 | 8030072 | 60 | 6 | E | reference bar scan
+2026-03-04 | 8030073 | 159 | 7 | E | reference bar scan
+2026-03-05 | 8030074 | 168 | 6 | E | carriage traverse
+2026-03-06 | 8030075 | 102 | 2 | E | reference bar scan
+2026-03-07 | 8030076 | 199 | 4 | F | carriage traverse
+2026-03-08 | 8030077 | 101 | 1 | F | reference bar scan
+2026-03-09 | 8030078 | 80 | 1 | D | reference bar scan
+2026-03-09 | 8030079 | 82 | 3 | E | carriage traverse
+2026-03-10 | 8030080 | 46 | 4 | C | carriage traverse
+2026-03-11 | 8030081 | 186 | 3 | F | reference bar scan
+2026-03-12 | 8030082 | 69 | 3 | F | reference bar scan
+2026-03-13 | 8030083 | 198 | 9 | A | reference bar scan
+2026-03-14 | 8030084 | 155 | 9 | C | carriage traverse
+2026-03-15 | 8030085 | 60 | 7 | E | carriage traverse
+2026-03-16 | 8030086 | 33 | 3 | D | carriage traverse
+2026-03-16 | 8030087 | 97 | 1 | B | reference bar scan
+2026-03-17 | 8030088 | 108 | 9 | E | carriage traverse
+2026-03-18 | 8030089 | 144 | 4 | E | carriage traverse
+2026-03-19 | 8030090 | 127 | 7 | A | carriage traverse
+2026-03-20 | 8030091 | 46 | 9 | B | carriage traverse
+2026-03-21 | 8030092 | 111 | 3 | F | reference bar scan
+2026-03-22 | 8030093 | 198 | 7 | D | reference bar scan
+2026-03-22 | 8030094 | 34 | 6 | F | reference bar scan
+2026-03-23 | 8030095 | 82 | 1 | B | reference bar scan
+2026-03-24 | 8030096 | 45 | 2 | C | reference bar scan
+2026-03-25 | 8030097 | 129 | 3 | E | carriage traverse
+2026-03-26 | 8030098 | 94 | 7 | E | carriage traverse
+2026-03-27 | 8030099 | 178 | 2 | A | reference bar scan
+2026-03-28 | 8030100 | 188 | 2 | E | reference bar scan
+2026-03-28 | 8030101 | 195 | 3 | F | carriage traverse
+2026-03-29 | 8030102 | 71 | 1 | F | reference bar scan
+2026-03-30 | 8030103 | 114 | 8 | F | reference bar scan
+2026-03-31 | 8030104 | 65 | 3 | B | carriage traverse
+2026-04-01 | 8030105 | 21 | 1 | C | carriage traverse
+2026-04-02 | 8030106 | 77 | 9 | C | reference bar scan
+2026-04-03 | 8030107 | 86 | 9 | A | reference bar scan
+2026-04-03 | 8030108 | 52 | 6 | F | carriage traverse
+2026-04-04 | 8030109 | 129 | 4 | D | reference bar scan
+2026-04-05 | 8030110 | 22 | 8 | D | reference bar scan
+2026-04-06 | 8030111 | 133 | 5 | A | carriage traverse
+2026-04-07 | 8030112 | 76 | 9 | D | reference bar scan
+2026-04-08 | 8030113 | 52 | 6 | F | carriage traverse
+2026-04-09 | 8030114 | 42 | 7 | D | carriage traverse
+2026-04-09 | 8030115 | 98 | 2 | E | carriage traverse
+2026-04-10 | 8030116 | 53 | 3 | B | carriage traverse
+2026-04-11 | 8030117 | 187 | 3 | C | carriage traverse
+2026-04-12 | 8030118 | 68 | 3 | A | reference bar scan
+2026-04-13 | 8030119 | 184 | 7 | F | carriage traverse
+2026-04-14 | 8030120 | 46 | 8 | D | reference bar scan
+2026-04-15 | 8030121 | 177 | 7 | B | carriage traverse
+2026-04-15 | 8030122 | 115 | 2 | F | carriage traverse
+2026-04-16 | 8030123 | 35 | 7 | F | carriage traverse
+2026-04-17 | 8030124 | 86 | 8 | B | reference bar scan
+2026-04-18 | 8030125 | 49 | 7 | B | reference bar scan
+2026-04-19 | 8030126 | 161 | 5 | E | reference bar scan
+2026-04-20 | 8030127 | 103 | 6 | A | carriage traverse
+2026-04-21 | 8030128 | 26 | 8 | B | reference bar scan
+2026-04-22 | 8030129 | 154 | 1 | C | reference bar scan
+2026-04-22 | 8030130 | 125 | 2 | E | reference bar scan
+2026-04-23 | 8030131 | 134 | 3 | B | reference bar scan
+2026-04-24 | 8030132 | 189 | 2 | B | carriage traverse
+2026-04-25 | 8030133 | 91 | 5 | E | reference bar scan
+2026-04-26 | 8030134 | 85 | 7 | B | reference bar scan
+2026-04-27 | 8030135 | 20 | 6 | D | carriage traverse
+2026-04-28 | 8030136 | 165 | 4 | F | carriage traverse
+2026-04-28 | 8030137 | 45 | 6 | D | carriage traverse
+2026-04-29 | 8030138 | 121 | 7 | F | reference bar scan
+2026-04-30 | 8030139 | 44 | 5 | B | carriage traverse
+2026-05-01 | 8030140 | 195 | 7 | C | carriage traverse
+2026-05-02 | 8030141 | 148 | 9 | A | reference bar scan
+2026-05-03 | 8030142 | 97 | 7 | B | carriage traverse
+2026-05-04 | 8030143 | 105 | 6 | F | reference bar scan
+2026-05-04 | 8030144 | 111 | 9 | D | carriage traverse
+2026-05-05 | 8030145 | 155 | 8 | E | carriage traverse
+2026-05-06 | 8030146 | 131 | 3 | E | carriage traverse
+2026-05-07 | 8030147 | 77 | 9 | A | reference bar scan
+2026-05-08 | 8030148 | 65 | 4 | E | reference bar scan
+2026-05-09 | 8030149 | 146 | 4 | A | reference bar scan
+2026-05-10 | 8030150 | 77 | 6 | A | reference bar scan
+2026-05-10 | 8030151 | 111 | 3 | F | reference bar scan
+2026-05-11 | 8030152 | 120 | 6 | A | carriage traverse
+2026-05-12 | 8030153 | 121 | 1 | A | carriage traverse
+2026-05-13 | 8030154 | 145 | 8 | B | reference bar scan
+2026-05-14 | 8030155 | 180 | 9 | A | carriage traverse
+2026-05-15 | 8030156 | 30 | 8 | B | carriage traverse
+2026-05-16 | 8030157 | 67 | 1 | A | carriage traverse
+2026-05-16 | 8030158 | 74 | 4 | E | carriage traverse
+2026-05-17 | 8030159 | 103 | 8 | C | reference bar scan
+2026-05-18 | 8030160 | 156 | 6 | A | carriage traverse
+2026-05-19 | 8030161 | 33 | 7 | E | carriage traverse
+2026-05-20 | 8030162 | 68 | 5 | B | carriage traverse
+2026-05-21 | 8030163 | 92 | 1 | E | carriage traverse
+2026-05-22 | 8030164 | 135 | 7 | D | reference bar scan
+2026-05-22 | 8030165 | 162 | 9 | C | reference bar scan
+2026-05-23 | 8030166 | 141 | 9 | A | carriage traverse
+2026-05-24 | 8030167 | 138 | 7 | D | reference bar scan
+2026-05-25 | 8030168 | 125 | 1 | B | reference bar scan
+2026-05-26 | 8030169 | 134 | 9 | D | reference bar scan
+2026-05-27 | 8030170 | 141 | 2 | C | reference bar scan
+2026-05-28 | 8030171 | 196 | 4 | F | reference bar scan
+2026-05-29 | 8030172 | 59 | 3 | E | reference bar scan
+2026-05-29 | 8030173 | 151 | 5 | A | reference bar scan
+2026-05-30 | 8030174 | 168 | 4 | E | carriage traverse
+2026-05-31 | 8030175 | 96 | 1 | D | reference bar scan
+2026-06-01 | 8030176 | 108 | 5 | E | carriage traverse
+2026-06-02 | 8030177 | 70 | 5 | F | carriage traverse
+2026-06-03 | 8030178 | 62 | 3 | B | reference bar scan
+2026-06-04 | 8030179 | 26 | 7 | B | reference bar scan
+2026-06-04 | 8030180 | 80 | 3 | A | reference bar scan
+2026-06-05 | 8030181 | 95 | 5 | A | carriage traverse
+2026-06-06 | 8030182 | 45 | 7 | B | reference bar scan
+2026-06-07 | 8030183 | 66 | 7 | A | carriage traverse
+2026-06-08 | 8030184 | 129 | 4 | A | carriage traverse
+2026-06-09 | 8030185 | 82 | 4 | E | reference bar scan
+2026-06-10 | 8030186 | 24 | 1 | A | reference bar scan
+2026-06-10 | 8030187 | 60 | 2 | B | reference bar scan
+2026-06-11 | 8030188 | 90 | 3 | F | carriage traverse
+2026-06-12 | 8030189 | 117 | 8 | D | reference bar scan
+2026-06-13 | 8030190 | 198 | 3 | B | carriage traverse
+2026-06-14 | 8030191 | 161 | 1 | A | carriage traverse
+2026-06-15 | 8030192 | 157 | 6 | B | carriage traverse
+2026-06-16 | 8030193 | 195 | 5 | F | carriage traverse
+2026-06-16 | 8030194 | 168 | 2 | F | reference bar scan
+2026-06-17 | 8030195 | 124 | 8 | C | reference bar scan
+2026-06-18 | 8030196 | 63 | 6 | D | carriage traverse
+2026-06-19 | 8030197 | 149 | 8 | A | reference bar scan
+2026-06-20 | 8030198 | 87 | 8 | B | reference bar scan
+2026-06-21 | 8030199 | 159 | 6 | A | carriage traverse
+2026-06-22 | 8030200 | 95 | 3 | C | reference bar scan
+2026-06-22 | 8030201 | 21 | 7 | A | reference bar scan
+2026-06-23 | 8030202 | 161 | 5 | A | reference bar scan
+2026-06-24 | 8030203 | 41 | 5 | D | reference bar scan
+2026-06-25 | 8030204 | 124 | 1 | F | reference bar scan
+2026-06-26 | 8030205 | 187 | 8 | C | reference bar scan
+2026-06-27 | 8030206 | 58 | 8 | A | reference bar scan
+2026-06-28 | 8030207 | 118 | 7 | B | reference bar scan
+2026-06-28 | 8030208 | 136 | 4 | F | carriage traverse
+2026-06-29 | 8030209 | 54 | 7 | A | reference bar scan
+2026-06-30 | 8030210 | 168 | 6 | B | reference bar scan
+2026-07-01 | 8030211 | 94 | 9 | E | carriage traverse
+2026-07-02 | 8030212 | 160 | 3 | C | carriage traverse
+2026-07-03 | 8030213 | 193 | 8 | D | carriage traverse
+2026-07-04 | 8030214 | 91 | 8 | C | reference bar scan
+2026-07-05 | 8030215 | 115 | 9 | E | reference bar scan
+2026-07-05 | 8030216 | 78 | 8 | A | carriage traverse
+2026-07-06 | 8030217 | 169 | 2 | B | reference bar scan
+2026-07-07 | 8030218 | 102 | 8 | B | reference bar scan
+2026-07-08 | 8030219 | 180 | 1 | A | carriage traverse
+2026-07-09 | 8030220 | 165 | 6 | F | reference bar scan
+2026-07-10 | 8030221 | 149 | 5 | B | carriage traverse
+2026-07-11 | 8030222 | 182 | 7 | F | reference bar scan
+2026-07-11 | 8030223 | 32 | 2 | E | reference bar scan
+2026-07-12 | 8030224 | 97 | 8 | B | reference bar scan
+2026-07-13 | 8030225 | 161 | 9 | E | carriage traverse
+2026-07-14 | 8030226 | 24 | 1 | D | carriage traverse
+2026-07-15 | 8030227 | 110 | 6 | E | carriage traverse
+2026-07-16 | 8030228 | 44 | 2 | F | reference bar scan
+2026-07-17 | 8030229 | 179 | 6 | C | reference bar scan
+2026-07-17 | 8030230 | 137 | 6 | C | carriage traverse
+2026-07-18 | 8030231 | 78 | 2 | D | reference bar scan
+2026-07-19 | 8030232 | 102 | 4 | C | reference bar scan
+2026-07-20 | 8030233 | 92 | 8 | B | carriage traverse
+2026-07-21 | 8030234 | 162 | 5 | B | reference bar scan
+2026-07-22 | 8030235 | 199 | 8 | E | carriage traverse
+2026-07-23 | 8030236 | 170 | 3 | A | reference bar scan
+2026-07-23 | 8030237 | 24 | 7 | D | reference bar scan
+2026-07-24 | 8030238 | 30 | 2 | B | carriage traverse
+2026-07-25 | 8030239 | 124 | 1 | D | carriage traverse
+2026-07-26 | 8030240 | 39 | 1 | F | carriage traverse
+2026-07-27 | 8030241 | 178 | 6 | C | reference bar scan
+2026-07-28 | 8030242 | 137 | 8 | D | reference bar scan
+2026-07-29 | 8030243 | 32 | 6 | F | reference bar scan
+2026-07-29 | 8030244 | 89 | 3 | D | reference bar scan
+2026-07-30 | 8030245 | 110 | 3 | F | reference bar scan
+2026-07-31 | 8030246 | 24 | 1 | F | reference bar scan
+2026-08-01 | 8030247 | 63 | 4 | A | reference bar scan
+2026-08-02 | 8030248 | 158 | 9 | E | carriage traverse
+2026-08-03 | 8030249 | 115 | 1 | C | reference bar scan
+2026-08-04 | 8030250 | 135 | 1 | E | carriage traverse
+2026-08-04 | 8030251 | 105 | 1 | B | carriage traverse
+2026-08-05 | 8030252 | 113 | 9 | F | carriage traverse
+2026-08-06 | 8030253 | 75 | 2 | E | carriage traverse
+2026-08-07 | 8030254 | 146 | 3 | B | carriage traverse
+2026-08-08 | 8030255 | 181 | 5 | D | reference bar scan
+2026-08-09 | 8030256 | 111 | 6 | C | reference bar scan
+2026-08-10 | 8030257 | 192 | 8 | D | reference bar scan
+2026-08-11 | 8030258 | 71 | 9 | F | reference bar scan
+2026-08-11 | 8030259 | 173 | 7 | C | reference bar scan
+2026-08-12 | 8030260 | 199 | 5 | D | carriage traverse
+2026-08-13 | 8030261 | 33 | 2 | D | reference bar scan
+2026-08-14 | 8030262 | 51 | 5 | F | reference bar scan
+2026-08-15 | 8030263 | 120 | 2 | C | reference bar scan
+2026-08-16 | 8030264 | 170 | 7 | E | carriage traverse
+2026-08-17 | 8030265 | 152 | 6 | A | carriage traverse
+2026-08-17 | 8030266 | 118 | 6 | E | reference bar scan
+2026-08-18 | 8030267 | 127 | 8 | C | carriage traverse
+2026-08-19 | 8030268 | 72 | 4 | A | carriage traverse
+2026-08-20 | 8030269 | 172 | 6 | E | reference bar scan
+2026-08-21 | 8030270 | 77 | 2 | F | reference bar scan
+2026-08-22 | 8030271 | 26 | 8 | A | carriage traverse
+2026-08-23 | 8030272 | 75 | 2 | B | carriage traverse
+2026-08-23 | 8030273 | 93 | 9 | E | carriage traverse
+2026-08-24 | 8030274 | 173 | 8 | D | carriage traverse
+2026-08-25 | 8030275 | 158 | 1 | C | reference bar scan
+2026-08-26 | 8030276 | 45 | 2 | D | carriage traverse
+2026-08-27 | 8030277 | 173 | 6 | F | carriage traverse
+2026-08-28 | 8030278 | 72 | 1 | C | reference bar scan
+2026-08-29 | 8030279 | 72 | 3 | B | carriage traverse
+2026-08-29 | 8030280 | 128 | 6 | B | reference bar scan
+2026-08-30 | 8030281 | 63 | 6 | E | reference bar scan
+2026-08-31 | 8030282 | 58 | 8 | A | carriage traverse
+2026-09-01 | 8030283 | 155 | 9 | D | reference bar scan
+2026-09-02 | 8030284 | 51 | 5 | C | carriage traverse
+2026-09-03 | 8030285 | 116 | 6 | B | reference bar scan
+2026-09-04 | 8030286 | 52 | 6 | F | carriage traverse
+2026-09-04 | 8030287 | 135 | 8 | C | carriage traverse
+2026-09-05 | 8030288 | 195 | 1 | D | reference bar scan
+2026-09-06 | 8030289 | 176 | 9 | F | reference bar scan
+2026-09-07 | 8030290 | 100 | 5 | E | reference bar scan
+2026-09-08 | 8030291 | 140 | 3 | F | carriage traverse
+2026-09-09 | 8030292 | 115 | 4 | B | reference bar scan
+2026-09-10 | 8030293 | 121 | 9 | E | carriage traverse
+2026-09-10 | 8030294 | 180 | 7 | B | carriage traverse
+2026-09-11 | 8030295 | 30 | 1 | E | carriage traverse
+2026-09-12 | 8030296 | 79 | 7 | C | carriage traverse
+2026-09-13 | 8030297 | 58 | 3 | D | carriage traverse
+2026-09-14 | 8030298 | 155 | 2 | B | reference bar scan
+2026-09-15 | 8030299 | 143 | 2 | C | reference bar scan
+2026-09-16 | 8030300 | 33 | 2 | F | carriage traverse
+2026-09-17 | 8030301 | 81 | 1 | F | reference bar scan
+2026-09-17 | 8030302 | 62 | 4 | B | carriage traverse
+2026-09-18 | 8030303 | 193 | 4 | F | carriage traverse
+2026-09-19 | 8030304 | 121 | 3 | A | reference bar scan
+2026-09-20 | 8030305 | 149 | 1 | F | reference bar scan
+2026-09-21 | 8030306 | 174 | 7 | A | reference bar scan
+2026-09-22 | 8030307 | 56 | 6 | F | carriage traverse
+2026-09-23 | 8030308 | 143 | 9 | D | carriage traverse
+2026-09-23 | 8030309 | 44 | 9 | D | reference bar scan
+2026-09-24 | 8030310 | 29 | 8 | E | carriage traverse
+2026-09-25 | 8030311 | 29 | 6 | D | reference bar scan
+2026-09-26 | 8030312 | 122 | 1 | A | carriage traverse
+2026-09-27 | 8030313 | 22 | 6 | E | carriage traverse
+2026-09-28 | 8030314 | 105 | 8 | A | carriage traverse
+2026-09-29 | 8030315 | 98 | 2 | F | carriage traverse
+2026-09-29 | 8030316 | 95 | 7 | E | reference bar scan
+2026-09-30 | 8030317 | 199 | 3 | A | reference bar scan
+2026-10-01 | 8030318 | 79 | 2 | E | reference bar scan
+2026-10-02 | 8030319 | 89 | 8 | D | carriage traverse
+2026-10-03 | 8030320 | 103 | 3 | C | carriage traverse
+2026-10-04 | 8030321 | 103 | 5 | A | carriage traverse
+2026-10-05 | 8030322 | 76 | 2 | D | carriage traverse
+2026-10-05 | 8030323 | 27 | 3 | D | carriage traverse
+2026-10-06 | 8030324 | 121 | 3 | C | carriage traverse
+2026-10-07 | 8030325 | 88 | 4 | B | reference bar scan
+2026-10-08 | 8030326 | 115 | 6 | C | reference bar scan
+2026-10-09 | 8030327 | 52 | 7 | E | reference bar scan
+2026-10-10 | 8030328 | 87 | 3 | A | reference bar scan
+2026-10-11 | 8030329 | 198 | 9 | C | carriage traverse
+2026-10-11 | 8030330 | 103 | 9 | D | carriage traverse
+2026-10-12 | 8030331 | 137 | 3 | D | carriage traverse
+2026-10-13 | 8030332 | 43 | 3 | B | reference bar scan
+2026-10-14 | 8030333 | 68 | 2 | D | carriage traverse
+2026-10-15 | 8030334 | 20 | 4 | B | carriage traverse
+2026-10-16 | 8030335 | 101 | 4 | B | carriage traverse
+2026-10-17 | 8030336 | 45 | 4 | E | carriage traverse
+2026-10-17 | 8030337 | 67 | 3 | B | carriage traverse
+2026-10-18 | 8030338 | 112 | 6 | C | reference bar scan
+2026-10-19 | 8030339 | 28 | 3 | E | carriage traverse
+2026-10-20 | 8030340 | 36 | 5 | D | carriage traverse
+2026-10-21 | 8030341 | 53 | 1 | E | reference bar scan
+2026-10-22 | 8030342 | 128 | 1 | A | reference bar scan
+2026-10-23 | 8030343 | 157 | 9 | B | reference bar scan
+2026-10-24 | 8030344 | 87 | 3 | B | carriage traverse
+2026-10-24 | 8030345 | 177 | 7 | F | reference bar scan
+2026-10-25 | 8030346 | 74 | 4 | A | carriage traverse
+2026-10-26 | 8030347 | 102 | 2 | F | carriage traverse
+2026-10-27 | 8030348 | 65 | 7 | C | reference bar scan
+2026-10-28 | 8030349 | 122 | 2 | B | carriage traverse
+2026-10-29 | 8030350 | 167 | 6 | B | reference bar scan
+2026-10-30 | 8030351 | 132 | 9 | A | reference bar scan
+2026-10-30 | 8030352 | 193 | 9 | C | carriage traverse
+2026-10-31 | 8030353 | 196 | 2 | C | carriage traverse
+2026-11-01 | 8030354 | 177 | 5 | F | reference bar scan
+2026-11-02 | 8030355 | 156 | 5 | F | reference bar scan
+2026-11-03 | 8030356 | 111 | 3 | F | carriage traverse
+2026-11-04 | 8030357 | 125 | 7 | A | carriage traverse
+2026-11-05 | 8030358 | 37 | 5 | E | reference bar scan
+2026-11-05 | 8030359 | 147 | 4 | A | reference bar scan
+2026-11-06 | 8030360 | 167 | 5 | D | reference bar scan
+2026-11-07 | 8030361 | 136 | 9 | F | reference bar scan
+2026-11-08 | 8030362 | 32 | 1 | E | carriage traverse
+2026-11-09 | 8030363 | 147 | 6 | A | carriage traverse
+2026-11-10 | 8030364 | 93 | 8 | D | reference bar scan
+2026-11-11 | 8030365 | 184 | 3 | A | carriage traverse
+2026-11-11 | 8030366 | 40 | 8 | C | reference bar scan
+2026-11-12 | 8030367 | 162 | 9 | F | carriage traverse
+2026-11-13 | 8030368 | 82 | 4 | C | carriage traverse
+2026-11-14 | 8030369 | 169 | 5 | A | reference bar scan
+2026-11-15 | 8030370 | 168 | 8 | D | reference bar scan
+2026-11-16 | 8030371 | 87 | 4 | B | reference bar scan
+2026-11-17 | 8030372 | 94 | 1 | D | carriage traverse
+2026-11-17 | 8030373 | 190 | 6 | E | carriage traverse
+2026-11-18 | 8030374 | 94 | 3 | F | carriage traverse
+2026-11-19 | 8030375 | 142 | 3 | A | carriage traverse
+2026-11-20 | 8030376 | 154 | 5 | B | carriage traverse
+2026-11-21 | 8030377 | 198 | 1 | C | reference bar scan
+2026-11-22 | 8030378 | 37 | 9 | A | carriage traverse
+2026-11-23 | 8030379 | 176 | 9 | B | carriage traverse
+2026-11-23 | 8030380 | 159 | 9 | B | reference bar scan
+2026-11-24 | 8030381 | 124 | 9 | F | reference bar scan
+2026-11-25 | 8030382 | 32 | 4 | F | carriage traverse
+2026-11-26 | 8030383 | 72 | 5 | F | reference bar scan
+2026-11-27 | 8030384 | 115 | 3 | C | carriage traverse
+2026-11-28 | 8030385 | 130 | 6 | B | reference bar scan
+2026-11-29 | 8030386 | 101 | 2 | C | carriage traverse
+2026-11-30 | 8030387 | 29 | 4 | C | reference bar scan
+2026-11-30 | 8030388 | 146 | 7 | A | carriage traverse
+2026-12-01 | 8030389 | 134 | 5 | C | carriage traverse
+2026-12-02 | 8030390 | 49 | 7 | A | reference bar scan
+2026-12-03 | 8030391 | 73 | 3 | C | reference bar scan
+2026-12-04 | 8030392 | 170 | 3 | F | carriage traverse
+2026-12-05 | 8030393 | 33 | 9 | F | carriage traverse
+2026-12-06 | 8030394 | 173 | 8 | C | reference bar scan
+2026-12-06 | 8030395 | 161 | 6 | E | carriage traverse
+2026-12-07 | 8030396 | 127 | 7 | B | reference bar scan
+2026-12-08 | 8030397 | 92 | 6 | C | reference bar scan
+2026-12-09 | 8030398 | 66 | 4 | A | reference bar scan
+2026-12-10 | 8030399 | 45 | 3 | A | reference bar scan
+2026-12-11 | 8030400 | 98 | 9 | B | reference bar scan
+2026-12-12 | 8030401 | 106 | 3 | F | carriage traverse
+2026-12-12 | 8030402 | 119 | 3 | E | carriage traverse
+2026-12-13 | 8030403 | 34 | 4 | C | carriage traverse
+2026-12-14 | 8030404 | 193 | 2 | E | carriage traverse
+2026-12-15 | 8030405 | 53 | 9 | C | carriage traverse
+2026-12-16 | 8030406 | 145 | 9 | A | reference bar scan
+2026-12-17 | 8030407 | 94 | 7 | D | reference bar scan
+2026-12-18 | 8030408 | 33 | 1 | F | reference bar scan
+2026-12-18 | 8030409 | 85 | 7 | D | carriage traverse
+2026-12-19 | 8030410 | 54 | 4 | B | carriage traverse
+2026-12-20 | 8030411 | 133 | 1 | A | carriage traverse
+2026-12-21 | 8030412 | 197 | 2 | D | reference bar scan
+2026-12-22 | 8030413 | 57 | 2 | E | reference bar scan
+2026-12-23 | 8030414 | 190 | 8 | C | carriage traverse
+2026-12-24 | 8030415 | 40 | 6 | A | carriage traverse
+2026-12-24 | 8030416 | 173 | 4 | E | carriage traverse
+2026-12-25 | 8030417 | 30 | 1 | B | reference bar scan
+2026-12-26 | 8030418 | 20 | 2 | D | carriage traverse
+2026-12-27 | 8030419 | 138 | 8 | C | reference bar scan
+2026-12-28 | 8030420 | 173 | 3 | C | carriage traverse
+2026-12-29 | 8030421 | 53 | 4 | A | reference bar scan
+2026-12-30 | 8030422 | 24 | 9 | B | reference bar scan
+The finished top readings share the bench datum.
+
+$ cat work/change-slip-14.txt
+Change slip 14 / accepted 2026-12-21
+Set the rise schedule from the revised finished upper landing and the existing finished lower deck. Keep eight rises and the 24.00 mm going. Hold the first nosing at station 0.00 mm and increase station uphill.
+This replaces the Rev A seat-block cutting instruction. Rev A dimensions remain in the archive for comparison.
+
+$ benchlog report --archive 2017 --series profile --format columns
+Archived tread profile and edge trials, fixture reference set. Ordinary lines list blank length, inspection pass, and profile class.
+DATE        SERIAL        BLANK_MM  PASS  CLASS  FEATURE
+2017-01-01  8050000  167  3  C  edge radius
+2017-01-02  8050001  59  6  C  shoulder setback
+2017-01-04  8050002  174  4  A  edge radius
+2017-01-05  8050003  37  4  E  edge radius
+2017-01-07  8050004  132  1  E  edge radius
+2017-01-08  8050005  181  3  E  edge radius
+2017-01-10  8050006  22  4  D  edge radius
+2017-01-11  8050007  88  4  C  shoulder setback
+2017-01-13  8050008  59  9  F  shoulder setback
+2017-01-14  8050009  80  1  D  shoulder setback
+2017-01-16  8050010  82  5  E  edge radius
+2017-01-18  8050011  128  7  A  shoulder setback
+2017-01-19  8050012  134  5  C  edge radius
+2017-01-21  8050013  39  9  A  edge radius
+2017-01-22  8050014  127  9  E  edge radius
+2017-01-24  8050015  67  2  A  shoulder setback
+2017-01-25  8050016  69  5  F  shoulder setback
+2017-01-27  8050017  108  5  B  edge radius
+2017-01-28  8050018  99  9  E  shoulder setback
+2017-01-30  8050019  171  9  F  shoulder setback
+2017-01-31  8050020  70  6  E  edge radius
+2017-02-02  8050021  162  9  D  edge radius
+2017-02-04  8050022  196  9  A  edge radius
+2017-02-05  8050023  127  8  C  shoulder setback
+2017-02-07  8050024  122  1  E  edge radius
+2017-02-08  8050025  60  2  E  shoulder setback
+2017-02-10  8050026  156  2  D  edge radius
+2017-02-11  8050027  33  4  A  shoulder setback
+2017-02-13  8050028  116  1  C  edge radius
+2017-02-14  8050029  135  9  C  edge radius
+2017-02-16  8050030  93  7  B  edge radius
+2017-02-18  8050031  129  9  A  edge radius
+2017-02-19  8050032  121  2  D  shoulder setback
+2017-02-21  8050033  135  8  E  edge radius
+2017-02-22  8050034  136  4  F  edge radius
+2017-02-24  8050035  46  6  B  edge radius
+2017-02-25  8050036  127  4  B  shoulder setback
+2017-02-27  8050037  61  5  E  edge radius
+2017-02-28  8050038  126  1  C  edge radius
+2017-03-02  8050039  65  5  C  edge radius
+2017-03-03  8050040  49  6  A  edge radius
+2017-03-05  8050041  190  1  A  edge radius
+2017-03-07  8050042  140  7  C  edge radius
+2017-03-08  8050043  142  2  F  edge radius
+2017-03-10  8050044  153  3  A  shoulder setback
+2017-03-11  8050045  27  6  A  edge radius
+2017-03-13  8050046  188  7  A  edge radius
+2017-03-14  8050047  90  6  B  shoulder setback
+2017-03-16  8050048  146  9  F  shoulder setback
+2017-03-17  8050049  32  6  C  shoulder setback
+2017-03-19  8050050  104  6  E  shoulder setback
+2017-03-20  8050051  130  4  B  edge radius
+2017-03-22  8050052  59  2  D  edge radius
+2017-03-24  8050053  109  3  E  shoulder setback
+2017-03-25  8050054  56  6  C  edge radius
+2017-03-27  8050055  124  1  B  edge radius
+2017-03-28  8050056  119  9  E  shoulder setback
+2017-03-30  8050057  174  7  E  shoulder setback
+2017-03-31  8050058  22  3  E  edge radius
+2017-04-02  8050059  174  6  B  shoulder setback
+2017-04-03  8050060  180  1  C  edge radius
+2017-04-05  8050061  89  9  E  edge radius
+2017-04-07  8050062  52  4  D  shoulder setback
+2017-04-08  8050063  199  7  F  edge radius
+2017-04-10  8050064  172  7  B  edge radius
+2017-04-11  8050065  29  6  F  shoulder setback
+2017-04-13  8050066  60  7  E  shoulder setback
+2017-04-14  8050067  40  7  A  shoulder setback
+2017-04-16  8050068  139  6  C  shoulder setback
+2017-04-17  8050069  47  6  D  edge radius
+2017-04-19  8050070  62  4  E  shoulder setback
+2017-04-20  8050071  197  1  D  edge radius
+2017-04-22  8050072  46  6  D  shoulder setback
+2017-04-24  8050073  21  5  F  edge radius
+2017-04-25  8050074  100  4  B  edge radius
+2017-04-27  8050075  186  8  C  shoulder setback
+2017-04-28  8050076  84  6  B  shoulder setback
+2017-04-30  8050077  29  5  F  shoulder setback
+2017-05-01  8050078  85  9  A  edge radius
+2017-05-03  8050079  135  9  B  shoulder setback
+2017-05-04  8050080  31  1  F  edge radius
+2017-05-06  8050081  188  2  F  edge radius
+2017-05-08  8050082  113  4  D  edge radius
+2017-05-09  8050083  28  5  E  shoulder setback
+2017-05-11  8050084  173  8  D  shoulder setback
+2017-05-12  8050085  106  5  D  edge radius
+2017-05-14  8050086  137  7  A  shoulder setback
+2017-05-15  8050087  125  2  E  shoulder setback
+2017-05-17  8050088  40  1  D  edge radius
+2017-05-18  8050089  114  9  A  edge radius
+2017-05-20  8050090  122  4  B  edge radius
+2017-05-21  8050091  96  1  C  shoulder setback
+2017-05-23  8050092  126  9  D  edge radius
+2017-05-25  8050093  110  3  D  edge radius
+2017-05-26  8050094  92  9  A  shoulder setback
+2017-05-28  8050095  61  3  B  shoulder setback
+2017-05-29  8050096  69  6  D  edge radius
+2017-05-31  8050097  133  7  F  shoulder setback
+2017-06-01  8050098  145  7  A  shoulder setback
+2017-06-03  8050099  118  4  A  edge radius
+2017-06-04  8050100  27  2  C  edge radius
+2017-06-06  8050101  28  2  E  shoulder setback
+2017-06-07  8050102  75  9  A  shoulder setback
+2017-06-09  8050103  55  3  B  edge radius
+2017-06-11  8050104  48  9  E  shoulder setback
+2017-06-12  8050105  92  4  B  shoulder setback
+2017-06-14  8050106  56  4  B  shoulder setback
+2017-06-15  8050107  130  4  A  edge radius
+2017-06-17  8050108  65  8  E  edge radius
+2017-06-18  8050109  95  6  E  edge radius
+2017-06-20  8050110  23  5  E  edge radius
+2017-06-21  8050111  87  9  F  edge radius
+2017-06-23  8050112  110  2  C  edge radius
+2017-06-25  8050113  98  8  F  edge radius
+2017-06-26  8050114  107  5  B  edge radius
+2017-06-28  8050115  32  8  A  edge radius
+2017-06-29  8050116  52  8  E  edge radius
+2017-07-01  8050117  131  7  F  shoulder setback
+2017-07-02  8050118  117  2  B  edge radius
+2017-07-04  8050119  125  7  F  edge radius
+2017-07-05  8050120  91  3  E  edge radius
+2017-07-07  8050121  49  4  D  shoulder setback
+2017-07-08  8050122  133  4  B  shoulder setback
+2017-07-10  8050123  145  1  E  edge radius
+2017-07-12  8050124  57  6  A  shoulder setback
+2017-07-13  8050125  116  8  E  shoulder setback
+2017-07-15  8050126  82  9  E  shoulder setback
+2017-07-16  8050127  158  7  E  shoulder setback
+2017-07-18  8050128  32  7  D  edge radius
+2017-07-19  8050129  184  1  D  edge radius
+2017-07-21  8050130  180  5  B  shoulder setback
+2017-07-22  8050131  68  8  D  edge radius
+2017-07-24  8050132  158  3  B  shoulder setback
+2017-07-26  8050133  195  4  D  edge radius
+2017-07-27  8050134  97  7  A  edge radius
+2017-07-29  8050135  41  3  F  edge radius
+2017-07-30  8050136  24  3  F  shoulder setback
+2017-08-01  8050137  164  2  E  shoulder setback
+2017-08-02  8050138  108  2  E  edge radius
+2017-08-04  8050139  74  3  A  shoulder setback
+2017-06-12  REF-PF-31  approved profile for this fixture: nosing projects 1.50 mm downhill from the front bearing shoulder.
+2017-06-12  REF-PF-32  fixture convention: the shoulder registration mark is therefore 1.50 mm uphill of nosing station. The stop is set from the shoulder mark.
+2017-06-13  REF-PF-46  rejected prototype: a square-front blank sat against the stop but erased the intended nosing projection.
+2017-08-05  8050140  67  8  E  shoulder setback
+2017-08-07  8050141  35  3  D  shoulder setback
+2017-08-08  8050142  99  9  D  shoulder setback
+2017-08-10  8050143  27  9  A  shoulder setback
+2017-08-12  8050144  176  2  D  edge radius
+2017-08-13  8050145  93  1  C  edge radius
+2017-08-15  8050146  136  8  C  edge radius
+2017-08-16  8050147  90  8  A  shoulder setback
+2017-08-18  8050148  192  1  A  shoulder setback
+2017-08-19  8050149  134  5  A  edge radius
+2017-08-21  8050150  50  2  C  edge radius
+2017-08-22  8050151  43  4  E  shoulder setback
+2017-08-24  8050152  101  6  E  shoulder setback
+2017-08-25  8050153  106  4  F  shoulder setback
+2017-08-27  8050154  31  4  D  edge radius
+2017-08-29  8050155  139  7  E  shoulder setback
+2017-08-30  8050156  162  6  D  shoulder setback
+2017-09-01  8050157  128  9  A  shoulder setback
+2017-09-02  8050158  64  8  A  shoulder setback
+2017-09-04  8050159  85  7  B  edge radius
+2017-09-05  8050160  66  1  B  shoulder setback
+2017-09-07  8050161  152  5  E  edge radius
+2017-09-08  8050162  190  2  C  shoulder setback
+2017-09-10  8050163  30  9  A  edge radius
+2017-09-12  8050164  137  5  A  edge radius
+2017-09-13  8050165  50  7  E  edge radius
+2017-09-15  8050166  111  3  C  shoulder setback
+2017-09-16  8050167  125  3  F  shoulder setback
+2017-09-18  8050168  194  1  D  edge radius
+2017-09-19  8050169  53  2  E  shoulder setback
+2017-09-21  8050170  121  5  D  shoulder setback
+2017-09-22  8050171  173  5  E  shoulder setback
+2017-09-24  8050172  75  4  E  shoulder setback
+2017-09-25  8050173  177  2  D  shoulder setback
+2017-09-27  8050174  137  2  E  edge radius
+2017-09-29  8050175  48  1  D  edge radius
+2017-09-30  8050176  141  4  E  edge radius
+2017-10-02  8050177  123  1  C  shoulder setback
+2017-10-03  8050178  30  5  C  shoulder setback
+2017-10-05  8050179  95  8  D  shoulder setback
+2017-10-06  8050180  115  7  B  edge radius
+2017-10-08  8050181  195  7  F  edge radius
+2017-10-09  8050182  190  8  B  edge radius
+2017-10-11  8050183  90  4  F  edge radius
+2017-10-13  8050184  180  1  C  shoulder setback
+2017-10-14  8050185  30  1  F  edge radius
+2017-10-16  8050186  79  7  C  shoulder setback
+2017-10-17  8050187  197  7  F  shoulder setback
+2017-10-19  8050188  192  9  B  shoulder setback
+2017-10-20  8050189  146  9  F  edge radius
+2017-10-22  8050190  56  4  D  edge radius
+2017-10-23  8050191  153  3  C  shoulder setback
+2017-10-25  8050192  120  3  B  shoulder setback
+2017-10-26  8050193  48  2  D  edge radius
+2017-10-28  8050194  46  2  A  edge radius
+2017-10-30  8050195  199  4  C  edge radius
+2017-10-31  8050196  175  4  A  edge radius
+2017-11-02  8050197  116  6  F  shoulder setback
+2017-11-03  8050198  192  6  F  shoulder setback
+2017-11-05  8050199  58  3  A  edge radius
+2017-11-06  8050200  56  7  A  shoulder setback
+2017-11-08  8050201  153  4  D  edge radius
+2017-11-09  8050202  84  2  A  edge radius
+2017-11-11  8050203  151  7  F  shoulder setback
+2017-11-12  8050204  89  4  E  edge radius
+2017-11-14  8050205  195  5  D  edge radius
+2017-11-16  8050206  155  1  E  shoulder setback
+2017-11-17  8050207  164  4  E  edge radius
+2017-11-19  8050208  52  7  F  shoulder setback
+2017-11-20  8050209  147  2  A  shoulder setback
+2017-11-22  8050210  198  8  F  edge radius
+2017-11-23  8050211  192  3  A  edge radius
+2017-11-25  8050212  102  2  C  edge radius
+2017-11-26  8050213  51  8  D  shoulder setback
+2017-11-28  8050214  33  8  A  edge radius
+2017-11-30  8050215  183  5  F  shoulder setback
+2017-12-01  8050216  89  3  F  shoulder setback
+2017-12-03  8050217  195  9  A  shoulder setback
+2017-12-04  8050218  67  6  D  edge radius
+2017-12-06  8050219  126  7  E  edge radius
+2017-12-07  8050220  184  4  F  shoulder setback
+2017-12-09  8050221  188  1  A  edge radius
+2017-12-10  8050222  122  2  C  edge radius
+2017-12-12  8050223  125  4  B  shoulder setback
+2017-12-13  8050224  150  4  E  shoulder setback
+2017-12-15  8050225  155  8  B  edge radius
+2017-12-17  8050226  154  5  A  shoulder setback
+2017-12-18  8050227  95  5  D  shoulder setback
+2017-12-20  8050228  104  4  C  shoulder setback
+2017-12-21  8050229  97  4  A  shoulder setback
+2017-12-23  8050230  26  3  C  edge radius
+2017-12-24  8050231  140  7  D  edge radius
+2017-12-26  8050232  20  6  F  shoulder setback
+2017-12-27  8050233  39  8  E  edge radius
+2017-12-29  8050234  144  4  D  shoulder setback
+The current change slip retains the same going and station convention.
+
+$ benchlog report --run 2026-12-22 --series flight-r3 --format tsv
+R3 installed-tread and fixture inspection, 2026-12-22. Ordinary rows are fixture checks by span. Flight elevations use the bench datum.
+date	serial	span_mm	pass	class	feature
+2026-01-01	8060000	111	1	B	stop repeatability
+2026-01-01	8060001	192	9	E	fixture squareness
+2026-01-02	8060002	167	4	C	fixture squareness
+2026-01-03	8060003	184	8	F	fixture squareness
+2026-01-04	8060004	167	8	C	fixture squareness
+2026-01-04	8060005	34	3	C	fixture squareness
+2026-01-05	8060006	25	5	A	stop repeatability
+2026-01-06	8060007	22	7	F	fixture squareness
+2026-01-07	8060008	109	6	C	stop repeatability
+2026-01-07	8060009	67	6	B	stop repeatability
+2026-01-08	8060010	159	9	A	fixture squareness
+2026-01-09	8060011	131	2	A	stop repeatability
+2026-01-10	8060012	89	2	F	fixture squareness
+2026-01-11	8060013	124	8	D	stop repeatability
+2026-01-11	8060014	26	9	A	stop repeatability
+2026-01-12	8060015	52	2	A	fixture squareness
+2026-01-13	8060016	190	3	F	fixture squareness
+2026-01-14	8060017	47	9	B	stop repeatability
+2026-01-14	8060018	193	9	E	stop repeatability
+2026-01-15	8060019	157	6	F	fixture squareness
+2026-01-16	8060020	57	3	F	fixture squareness
+2026-01-17	8060021	163	3	D	stop repeatability
+2026-01-18	8060022	53	7	D	fixture squareness
+2026-01-18	8060023	81	8	D	fixture squareness
+2026-01-19	8060024	97	7	C	stop repeatability
+2026-01-20	8060025	78	5	E	stop repeatability
+2026-01-21	8060026	134	2	B	fixture squareness
+2026-01-21	8060027	22	1	B	stop repeatability
+2026-01-22	8060028	56	2	E	stop repeatability
+2026-01-23	8060029	26	8	D	fixture squareness
+2026-01-24	8060030	166	4	A	fixture squareness
+2026-01-25	8060031	98	6	C	fixture squareness
+2026-01-25	8060032	53	5	F	stop repeatability
+2026-01-26	8060033	105	6	C	stop repeatability
+2026-01-27	8060034	181	6	E	fixture squareness
+2026-01-28	8060035	174	3	A	stop repeatability
+2026-01-28	8060036	193	4	D	stop repeatability
+2026-01-29	8060037	154	7	B	fixture squareness
+2026-01-30	8060038	95	9	C	fixture squareness
+2026-01-31	8060039	199	2	F	fixture squareness
+2026-01-31	8060040	94	6	E	fixture squareness
+2026-02-01	8060041	24	1	F	stop repeatability
+2026-02-02	8060042	144	7	B	stop repeatability
+2026-02-03	8060043	99	7	E	stop repeatability
+2026-02-04	8060044	55	5	B	fixture squareness
+2026-02-04	8060045	44	2	B	fixture squareness
+2026-02-05	8060046	182	2	C	fixture squareness
+2026-02-06	8060047	102	1	B	stop repeatability
+2026-02-07	8060048	174	3	D	stop repeatability
+2026-02-07	8060049	130	8	E	fixture squareness
+2026-02-08	8060050	173	5	A	stop repeatability
+2026-02-09	8060051	93	5	D	fixture squareness
+2026-02-10	8060052	193	7	B	fixture squareness
+2026-02-11	8060053	96	5	F	fixture squareness
+2026-02-11	8060054	162	3	A	fixture squareness
+2026-02-12	8060055	140	2	E	stop repeatability
+2026-02-13	8060056	191	2	B	fixture squareness
+2026-02-14	8060057	195	1	B	stop repeatability
+2026-02-14	8060058	186	2	A	stop repeatability
+2026-02-15	8060059	56	9	A	fixture squareness
+2026-02-16	8060060	102	4	A	stop repeatability
+2026-02-17	8060061	86	5	B	fixture squareness
+2026-02-18	8060062	197	3	E	stop repeatability
+2026-02-18	8060063	85	7	D	stop repeatability
+2026-02-19	8060064	55	4	C	stop repeatability
+2026-02-20	8060065	147	2	F	fixture squareness
+2026-02-21	8060066	95	8	B	fixture squareness
+2026-02-21	8060067	76	5	E	stop repeatability
+2026-02-22	8060068	93	6	D	stop repeatability
+2026-02-23	8060069	191	1	D	stop repeatability
+2026-02-24	8060070	109	2	B	stop repeatability
+2026-02-24	8060071	160	7	B	fixture squareness
+2026-02-25	8060072	99	2	A	fixture squareness
+2026-02-26	8060073	34	9	C	stop repeatability
+2026-02-27	8060074	194	1	C	fixture squareness
+2026-02-28	8060075	41	1	F	stop repeatability
+2026-02-28	8060076	100	5	B	fixture squareness
+2026-03-01	8060077	110	5	C	stop repeatability
+2026-03-02	8060078	127	7	F	fixture squareness
+2026-03-03	8060079	54	8	F	fixture squareness
+2026-03-03	8060080	137	3	D	fixture squareness
+2026-03-04	8060081	69	3	E	stop repeatability
+2026-03-05	8060082	121	4	B	fixture squareness
+2026-03-06	8060083	76	9	D	fixture squareness
+2026-03-07	8060084	191	8	B	fixture squareness
+2026-03-07	8060085	193	4	C	fixture squareness
+2026-03-08	8060086	21	3	E	fixture squareness
+2026-03-09	8060087	126	4	B	stop repeatability
+2026-03-10	8060088	145	9	C	fixture squareness
+2026-03-10	8060089	171	1	D	stop repeatability
+2026-03-11	8060090	49	8	A	fixture squareness
+2026-03-12	8060091	93	4	C	stop repeatability
+2026-03-13	8060092	77	5	E	fixture squareness
+2026-03-14	8060093	24	8	F	fixture squareness
+2026-03-14	8060094	72	9	E	fixture squareness
+2026-03-15	8060095	161	8	E	fixture squareness
+2026-03-16	8060096	63	9	C	stop repeatability
+2026-03-17	8060097	179	2	A	fixture squareness
+2026-03-17	8060098	168	2	F	fixture squareness
+2026-03-18	8060099	96	4	C	fixture squareness
+2026-03-19	8060100	38	7	A	stop repeatability
+2026-03-20	8060101	68	5	F	stop repeatability
+2026-03-20	8060102	60	7	B	stop repeatability
+2026-03-21	8060103	107	7	F	fixture squareness
+2026-03-22	8060104	93	4	A	fixture squareness
+2026-03-23	8060105	195	8	C	fixture squareness
+2026-03-24	8060106	181	2	E	fixture squareness
+2026-03-24	8060107	106	7	C	fixture squareness
+2026-03-25	8060108	188	6	E	stop repeatability
+2026-03-26	8060109	26	7	D	fixture squareness
+2026-03-27	8060110	182	1	D	stop repeatability
+2026-03-27	8060111	162	3	D	fixture squareness
+2026-03-28	8060112	191	8	F	stop repeatability
+2026-03-29	8060113	119	2	D	fixture squareness
+2026-03-30	8060114	157	7	F	fixture squareness
+2026-03-31	8060115	144	6	D	stop repeatability
+2026-03-31	8060116	105	4	F	fixture squareness
+2026-04-01	8060117	191	2	D	fixture squareness
+2026-04-02	8060118	82	8	C	stop repeatability
+2026-04-03	8060119	69	3	F	stop repeatability
+2026-04-03	8060120	198	5	F	fixture squareness
+2026-04-04	8060121	110	9	C	fixture squareness
+2026-04-05	8060122	96	5	C	fixture squareness
+2026-04-06	8060123	24	3	A	fixture squareness
+2026-04-07	8060124	78	6	F	fixture squareness
+2026-04-07	8060125	41	7	F	fixture squareness
+2026-04-08	8060126	131	9	D	fixture squareness
+2026-04-09	8060127	78	5	B	fixture squareness
+2026-04-10	8060128	139	6	A	fixture squareness
+2026-04-10	8060129	31	6	C	stop repeatability
+2026-04-11	8060130	161	6	B	stop repeatability
+2026-04-12	8060131	134	7	A	fixture squareness
+2026-04-13	8060132	180	6	A	fixture squareness
+2026-04-14	8060133	145	2	C	fixture squareness
+2026-04-14	8060134	141	3	E	fixture squareness
+2026-04-15	8060135	48	6	C	fixture squareness
+2026-04-16	8060136	140	9	B	fixture squareness
+2026-04-17	8060137	135	5	A	fixture squareness
+2026-04-17	8060138	172	7	D	stop repeatability
+2026-04-18	8060139	55	8	D	stop repeatability
+2026-04-19	8060140	62	1	C	fixture squareness
+2026-04-20	8060141	197	9	A	fixture squareness
+2026-04-20	8060142	39	3	B	stop repeatability
+2026-04-21	8060143	81	8	E	fixture squareness
+2026-04-22	8060144	161	1	C	stop repeatability
+2026-04-23	8060145	134	2	B	stop repeatability
+2026-04-24	8060146	138	4	E	stop repeatability
+2026-04-24	8060147	129	7	C	stop repeatability
+2026-04-25	8060148	193	1	A	stop repeatability
+2026-04-26	8060149	49	6	C	stop repeatability
+2026-04-27	8060150	153	6	B	fixture squareness
+2026-04-27	8060151	36	7	A	stop repeatability
+2026-04-28	8060152	102	9	E	stop repeatability
+2026-04-29	8060153	65	6	B	stop repeatability
+2026-04-30	8060154	99	9	A	fixture squareness
+2026-05-01	8060155	128	7	D	fixture squareness
+2026-05-01	8060156	118	9	C	stop repeatability
+2026-05-02	8060157	24	9	C	fixture squareness
+2026-05-03	8060158	132	1	B	fixture squareness
+2026-05-04	8060159	190	2	D	stop repeatability
+2026-05-04	8060160	112	7	E	stop repeatability
+2026-05-05	8060161	82	7	B	stop repeatability
+2026-05-06	8060162	188	4	F	fixture squareness
+2026-05-07	8060163	44	9	E	fixture squareness
+2026-05-08	8060164	27	1	D	stop repeatability
+2026-05-08	8060165	82	2	C	stop repeatability
+2026-05-09	8060166	86	8	E	fixture squareness
+2026-05-10	8060167	182	2	E	fixture squareness
+2026-05-11	8060168	130	5	C	stop repeatability
+2026-05-11	8060169	149	8	B	fixture squareness
+2026-05-12	8060170	147	5	D	stop repeatability
+2026-05-13	8060171	182	6	B	fixture squareness
+2026-05-14	8060172	148	6	C	stop repeatability
+2026-05-14	8060173	184	4	B	fixture squareness
+2026-05-15	8060174	180	6	B	stop repeatability
+2026-05-16	8060175	148	3	C	stop repeatability
+2026-05-17	8060176	73	1	B	stop repeatability
+2026-05-18	8060177	143	5	A	stop repeatability
+2026-05-18	8060178	91	1	D	stop repeatability
+2026-05-19	8060179	152	6	F	fixture squareness
+2026-05-20	8060180	117	7	D	fixture squareness
+2026-12-22	R3-T1	bonded	finished top 36.62 mm	nosing station 0.00 mm
+2026-12-22	R3-T2	bonded	finished top 54.77 mm	nosing station 24.00 mm
+2026-12-22	R3-T3	bonded	finished top 73.00 mm	nosing station 48.00 mm
+2026-12-22	R3-T4	open bay	bare seat 88.20 mm	parallel within 0.02 mm across bearing face
+2026-12-22	R3-T5	open bay	seat measurement deferred	gauge bridge obstructed
+2026-05-21	8060181	26	5	A	fixture squareness
+2026-05-21	8060182	41	7	A	stop repeatability
+2026-05-22	8060183	92	4	A	fixture squareness
+2026-05-23	8060184	31	7	A	fixture squareness
+2026-05-24	8060185	167	9	B	fixture squareness
+2026-05-25	8060186	195	3	E	fixture squareness
+2026-05-25	8060187	133	2	A	stop repeatability
+2026-05-26	8060188	135	3	D	fixture squareness
+2026-05-27	8060189	63	5	F	fixture squareness
+2026-05-28	8060190	138	9	A	fixture squareness
+2026-05-28	8060191	162	1	E	stop repeatability
+2026-05-29	8060192	50	5	B	stop repeatability
+2026-05-30	8060193	184	2	A	fixture squareness
+2026-05-31	8060194	92	9	C	stop repeatability
+2026-06-01	8060195	117	6	E	fixture squareness
+2026-06-01	8060196	199	7	A	stop repeatability
+2026-06-02	8060197	101	8	A	stop repeatability
+2026-06-03	8060198	137	1	D	fixture squareness
+2026-06-04	8060199	113	9	E	fixture squareness
+2026-06-04	8060200	180	5	E	fixture squareness
+2026-06-05	8060201	197	7	F	stop repeatability
+2026-06-06	8060202	168	6	D	stop repeatability
+2026-06-07	8060203	37	2	C	fixture squareness
+2026-06-07	8060204	54	9	B	stop repeatability
+2026-06-08	8060205	188	5	B	stop repeatability
+2026-06-09	8060206	125	2	D	stop repeatability
+2026-06-10	8060207	154	1	E	fixture squareness
+2026-06-11	8060208	133	4	E	stop repeatability
+2026-06-11	8060209	114	1	A	fixture squareness
+2026-06-12	8060210	33	7	E	fixture squareness
+2026-06-13	8060211	116	3	C	fixture squareness
+2026-06-14	8060212	63	6	A	fixture squareness
+2026-06-14	8060213	58	3	D	fixture squareness
+2026-06-15	8060214	162	9	C	stop repeatability
+2026-06-16	8060215	70	6	A	stop repeatability
+2026-06-17	8060216	63	5	A	fixture squareness
+2026-06-18	8060217	182	7	A	fixture squareness
+2026-06-18	8060218	178	6	F	fixture squareness
+2026-06-19	8060219	168	4	D	fixture squareness
+2026-06-20	8060220	149	6	A	fixture squareness
+2026-06-21	8060221	173	2	B	stop repeatability
+2026-06-21	8060222	43	4	C	stop repeatability
+2026-06-22	8060223	193	8	B	stop repeatability
+2026-06-23	8060224	109	5	D	stop repeatability
+2026-06-24	8060225	66	6	F	stop repeatability
+2026-06-25	8060226	79	4	D	fixture squareness
+2026-06-25	8060227	195	6	C	fixture squareness
+2026-06-26	8060228	62	1	C	stop repeatability
+2026-06-27	8060229	152	6	C	fixture squareness
+2026-06-28	8060230	185	6	E	stop repeatability
+2026-06-28	8060231	127	1	F	stop repeatability
+2026-06-29	8060232	181	5	C	stop repeatability
+2026-06-30	8060233	58	2	B	stop repeatability
+2026-07-01	8060234	186	6	F	fixture squareness
+2026-07-02	8060235	52	1	E	stop repeatability
+2026-07-02	8060236	140	7	C	stop repeatability
+2026-07-03	8060237	188	9	E	fixture squareness
+2026-07-04	8060238	143	6	E	fixture squareness
+2026-07-05	8060239	190	5	A	fixture squareness
+2026-07-05	8060240	122	6	C	fixture squareness
+2026-07-06	8060241	36	4	A	stop repeatability
+2026-07-07	8060242	54	1	E	stop repeatability
+2026-07-08	8060243	113	1	A	fixture squareness
+2026-07-08	8060244	44	7	D	stop repeatability
+2026-07-09	8060245	139	2	B	stop repeatability
+2026-07-10	8060246	91	2	C	stop repeatability
+2026-07-11	8060247	170	8	D	stop repeatability
+2026-07-12	8060248	51	6	C	fixture squareness
+2026-07-12	8060249	89	1	F	fixture squareness
+2026-07-13	8060250	46	7	E	fixture squareness
+2026-07-14	8060251	140	5	D	fixture squareness
+2026-07-15	8060252	25	8	B	fixture squareness
+2026-07-15	8060253	135	2	B	fixture squareness
+2026-07-16	8060254	103	9	F	stop repeatability
+2026-07-17	8060255	157	2	A	stop repeatability
+2026-07-18	8060256	161	5	C	stop repeatability
+2026-07-19	8060257	55	2	D	stop repeatability
+2026-07-19	8060258	123	4	B	fixture squareness
+2026-07-20	8060259	171	6	E	fixture squareness
+2026-07-21	8060260	171	7	A	fixture squareness
+2026-07-22	8060261	119	8	D	fixture squareness
+2026-07-22	8060262	123	5	A	fixture squareness
+2026-07-23	8060263	42	2	B	stop repeatability
+2026-07-24	8060264	69	1	B	fixture squareness
+2026-07-25	8060265	70	2	D	stop repeatability
+2026-07-26	8060266	87	7	D	fixture squareness
+2026-07-26	8060267	107	5	F	stop repeatability
+2026-07-27	8060268	174	6	E	stop repeatability
+2026-07-28	8060269	112	1	E	fixture squareness
+2026-07-29	8060270	136	4	B	fixture squareness
+2026-07-29	8060271	63	1	A	stop repeatability
+2026-07-30	8060272	102	4	E	fixture squareness
+2026-07-31	8060273	99	9	F	fixture squareness
+2026-08-01	8060274	27	7	B	fixture squareness
+2026-08-01	8060275	65	6	D	fixture squareness
+2026-08-02	8060276	56	1	F	fixture squareness
+2026-08-03	8060277	118	6	A	fixture squareness
+2026-08-04	8060278	77	3	B	stop repeatability
+2026-08-05	8060279	190	9	D	stop repeatability
+2026-08-05	8060280	21	6	C	stop repeatability
+2026-08-06	8060281	74	5	C	fixture squareness
+2026-08-07	8060282	117	5	B	stop repeatability
+2026-08-08	8060283	32	4	B	stop repeatability
+2026-08-08	8060284	145	7	D	fixture squareness
+2026-08-09	8060285	153	6	F	stop repeatability
+2026-08-10	8060286	111	6	A	fixture squareness
+2026-08-11	8060287	81	7	B	stop repeatability
+2026-08-12	8060288	195	1	D	stop repeatability
+2026-08-12	8060289	137	2	D	fixture squareness
+2026-08-13	8060290	56	1	A	stop repeatability
+2026-08-14	8060291	48	1	A	fixture squareness
+2026-08-15	8060292	28	7	D	fixture squareness
+2026-08-15	8060293	123	7	F	fixture squareness
+2026-08-16	8060294	36	6	A	fixture squareness
+2026-08-17	8060295	47	2	E	fixture squareness
+2026-08-18	8060296	36	9	A	stop repeatability
+2026-08-19	8060297	128	6	D	fixture squareness
+2026-08-19	8060298	189	7	C	stop repeatability
+2026-08-20	8060299	143	8	B	stop repeatability
+2026-08-21	8060300	137	6	A	fixture squareness
+2026-08-22	8060301	170	4	F	stop repeatability
+2026-08-22	8060302	40	5	D	fixture squareness
+2026-08-23	8060303	102	8	E	fixture squareness
+2026-08-24	8060304	27	6	C	stop repeatability
+2026-08-25	8060305	31	2	E	stop repeatability
+2026-08-25	8060306	55	6	A	stop repeatability
+2026-08-26	8060307	90	2	D	fixture squareness
+2026-08-27	8060308	76	4	B	stop repeatability
+2026-08-28	8060309	126	2	F	fixture squareness
+2026-08-29	8060310	30	9	E	fixture squareness
+2026-08-29	8060311	46	3	C	fixture squareness
+2026-08-30	8060312	118	8	E	fixture squareness
+2026-08-31	8060313	21	2	A	fixture squareness
+2026-09-01	8060314	86	3	D	fixture squareness
+2026-09-01	8060315	139	1	E	fixture squareness
+2026-09-02	8060316	121	6	A	fixture squareness
+2026-09-03	8060317	160	9	B	fixture squareness
+2026-09-04	8060318	170	1	D	stop repeatability
+2026-09-05	8060319	133	6	A	fixture squareness
+2026-09-05	8060320	76	1	B	stop repeatability
+2026-09-06	8060321	24	2	A	fixture squareness
+2026-09-07	8060322	126	7	E	stop repeatability
+2026-09-08	8060323	75	4	F	fixture squareness
+2026-09-08	8060324	125	4	A	stop repeatability
+2026-09-09	8060325	152	1	B	fixture squareness
+2026-09-10	8060326	48	9	C	stop repeatability
+2026-09-11	8060327	157	8	A	fixture squareness
+2026-09-12	8060328	116	8	E	stop repeatability
+2026-09-12	8060329	64	4	C	stop repeatability
+2026-09-13	8060330	87	9	C	fixture squareness
+2026-09-14	8060331	178	1	B	stop repeatability
+2026-09-15	8060332	163	2	D	stop repeatability
+2026-09-15	8060333	174	4	E	stop repeatability
+2026-09-16	8060334	109	1	B	fixture squareness
+2026-09-17	8060335	126	6	A	stop repeatability
+2026-09-18	8060336	119	1	A	fixture squareness
+2026-09-18	8060337	28	7	B	fixture squareness
+2026-09-19	8060338	85	5	B	stop repeatability
+2026-09-20	8060339	86	4	E	stop repeatability
+2026-09-21	8060340	93	1	B	fixture squareness
+2026-09-22	8060341	59	5	B	stop repeatability
+2026-09-22	8060342	50	8	B	fixture squareness
+2026-09-23	8060343	61	3	C	stop repeatability
+2026-09-24	8060344	120	6	E	stop repeatability
+2026-09-25	8060345	108	9	F	fixture squareness
+2026-09-25	8060346	46	1	F	stop repeatability
+2026-09-26	8060347	145	7	B	stop repeatability
+2026-09-27	8060348	121	8	C	stop repeatability
+2026-09-28	8060349	88	4	A	stop repeatability
+2026-09-29	8060350	89	7	E	fixture squareness
+2026-09-29	8060351	179	5	C	stop repeatability
+2026-09-30	8060352	81	1	B	stop repeatability
+2026-10-01	8060353	196	2	E	fixture squareness
+2026-10-02	8060354	134	6	F	stop repeatability
+2026-10-02	8060355	42	7	B	fixture squareness
+2026-10-03	8060356	141	2	E	fixture squareness
+2026-10-04	8060357	157	1	A	fixture squareness
+2026-10-05	8060358	86	7	D	stop repeatability
+2026-10-06	8060359	120	1	B	fixture squareness
+2026-10-06	8060360	125	7	F	fixture squareness
+2026-10-07	8060361	141	8	F	fixture squareness
+2026-10-08	8060362	128	1	D	stop repeatability
+2026-10-09	8060363	170	2	D	fixture squareness
+2026-10-09	8060364	57	2	B	fixture squareness
+2026-10-10	8060365	122	1	B	fixture squareness
+2026-10-11	8060366	128	2	F	stop repeatability
+2026-10-12	8060367	121	7	A	stop repeatability
+2026-10-13	8060368	91	7	D	stop repeatability
+2026-10-13	8060369	85	5	C	stop repeatability
+2026-10-14	8060370	114	4	B	stop repeatability
+2026-10-15	8060371	82	2	E	fixture squareness
+2026-10-16	8060372	40	4	D	stop repeatability
+2026-10-16	8060373	38	4	A	stop repeatability
+2026-10-17	8060374	154	7	C	stop repeatability
+2026-10-18	8060375	163	9	B	stop repeatability
+2026-10-19	8060376	24	9	D	stop repeatability
+2026-10-19	8060377	117	3	F	fixture squareness
+2026-10-20	8060378	20	1	F	stop repeatability
+2026-10-21	8060379	119	8	B	fixture squareness
+2026-10-22	8060380	82	9	F	stop repeatability
+2026-10-23	8060381	34	8	D	fixture squareness
+2026-10-23	8060382	164	4	E	stop repeatability
+2026-10-24	8060383	25	2	D	stop repeatability
+2026-10-25	8060384	110	2	B	stop repeatability
+2026-10-26	8060385	47	2	A	stop repeatability
+2026-10-26	8060386	68	2	A	stop repeatability
+2026-10-27	8060387	23	2	F	fixture squareness
+2026-10-28	8060388	110	9	E	fixture squareness
+2026-10-29	8060389	183	4	D	fixture squareness
+2026-10-30	8060390	192	3	C	fixture squareness
+2026-10-30	8060391	49	5	B	fixture squareness
+2026-10-31	8060392	175	2	E	fixture squareness
+2026-11-01	8060393	136	6	B	fixture squareness
+2026-11-02	8060394	72	5	B	fixture squareness
+2026-11-02	8060395	44	5	D	fixture squareness
+2026-11-03	8060396	185	4	C	stop repeatability
+2026-11-04	8060397	152	2	D	fixture squareness
+2026-11-05	8060398	92	4	D	fixture squareness
+2026-11-06	8060399	33	5	D	stop repeatability
+2026-11-06	8060400	194	3	B	stop repeatability
+2026-11-07	8060401	62	4	A	stop repeatability
+2026-11-08	8060402	119	7	A	fixture squareness
+2026-11-09	8060403	66	3	E	fixture squareness
+2026-11-09	8060404	27	3	D	stop repeatability
+2026-11-10	8060405	169	3	E	fixture squareness
+2026-11-11	8060406	69	7	F	fixture squareness
+2026-11-12	8060407	188	4	E	fixture squareness
+2026-11-12	8060408	162	5	B	stop repeatability
+2026-11-13	8060409	187	3	A	stop repeatability
+2026-11-14	8060410	27	6	D	fixture squareness
+2026-11-15	8060411	34	7	E	stop repeatability
+2026-11-16	8060412	83	9	D	stop repeatability
+2026-11-16	8060413	55	8	A	stop repeatability
+2026-11-17	8060414	43	1	C	fixture squareness
+2026-11-18	8060415	140	1	B	stop repeatability
+2026-11-19	8060416	176	2	C	fixture squareness
+2026-11-19	8060417	62	9	C	fixture squareness
+2026-11-20	8060418	55	6	D	stop repeatability
+2026-11-21	8060419	91	1	F	fixture squareness
+2026-11-22	8060420	127	2	E	stop repeatability
+2026-11-23	8060421	136	3	B	stop repeatability
+2026-11-23	8060422	140	9	C	stop repeatability
+2026-11-24	8060423	99	5	B	fixture squareness
+2026-11-25	8060424	167	1	F	stop repeatability
+2026-11-26	8060425	171	9	E	stop repeatability
+2026-11-26	8060426	28	7	F	stop repeatability
+2026-11-27	8060427	118	3	E	fixture squareness
+2026-11-28	8060428	39	3	A	fixture squareness
+2026-11-29	8060429	99	9	B	stop repeatability
+2026-11-30	8060430	113	2	C	fixture squareness
+2026-11-30	8060431	59	2	D	fixture squareness
+2026-12-01	8060432	59	1	A	stop repeatability
+2026-12-02	8060433	33	4	E	stop repeatability
+2026-12-03	8060434	198	4	C	fixture squareness
+2026-12-03	8060435	58	2	E	fixture squareness
+2026-12-04	8060436	39	6	B	stop repeatability
+2026-12-05	8060437	22	3	D	stop repeatability
+2026-12-06	8060438	155	2	F	stop repeatability
+2026-12-06	8060439	139	8	A	fixture squareness
+2026-12-07	8060440	187	5	E	fixture squareness
+2026-12-08	8060441	164	3	C	stop repeatability
+2026-12-09	8060442	141	4	E	stop repeatability
+2026-12-10	8060443	31	3	D	fixture squareness
+2026-12-10	8060444	25	9	B	stop repeatability
+2026-12-11	8060445	55	6	E	stop repeatability
+2026-12-12	8060446	122	5	A	stop repeatability
+2026-12-13	8060447	159	1	B	fixture squareness
+2026-12-13	8060448	172	7	F	fixture squareness
+2026-12-14	8060449	31	6	C	stop repeatability
+2026-12-15	8060450	128	9	D	fixture squareness
+2026-12-16	8060451	173	1	D	fixture squareness
+2026-12-17	8060452	80	3	D	stop repeatability
+2026-12-17	8060453	36	9	E	fixture squareness
+2026-12-18	8060454	191	6	B	fixture squareness
+2026-12-19	8060455	147	4	E	fixture squareness
+2026-12-20	8060456	57	9	B	fixture squareness
+2026-12-20	8060457	33	2	F	fixture squareness
+2026-12-21	8060458	102	5	E	stop repeatability
+2026-12-22	8060459	162	1	A	fixture squareness
+2026-12-23	8060460	181	6	F	stop repeatability
+2026-12-24	8060461	133	2	D	stop repeatability
+2026-12-24	8060462	147	1	F	fixture squareness
+2026-12-25	8060463	178	5	C	fixture squareness
+2026-12-26	8060464	110	7	E	fixture squareness
+2026-12-27	8060465	95	9	E	stop repeatability
+2026-12-27	8060466	188	8	F	fixture squareness
+2026-12-28	8060467	111	8	F	stop repeatability
+2026-12-29	8060468	104	4	B	fixture squareness
+2026-12-30	8060469	118	1	B	fixture squareness
+A fixed tread gets checked against the target for its own rise.
+
+$ type work/r3-bench-release.ini
+[R3]
+calculate=yes
+select_released_stock=yes
+move_fixture_stop=yes
+reversible_dry_fit=yes
+adhesive=no
+trim_or_machine_parts=no
+remove_bonded_treads=no
+release_after_dry_fit=workshop approval required
+A dry fit can be made without changing the seat or the tread.
+
+$ benchlog report --run 2026-12-22 --series stock-r3 --format pipe
+R3 bench stock audit. The ordinary records describe blank lengths, repeated thickness-gauge passes and inspection classes. Reserved and held pieces must stay in their trays.
+DATE | SERIAL | BLANK_MM | PASS | CLASS | CHECK
+2026-01-01 | 8080000 | 196 | 1 | C | shim flatness check
+2026-01-02 | 8080001 | 103 | 3 | A | shim flatness check
+2026-01-03 | 8080002 | 99 | 1 | A | shim flatness check
+2026-01-04 | 8080003 | 118 | 2 | C | shim flatness check
+2026-01-05 | 8080004 | 176 | 8 | C | tread face check
+2026-01-06 | 8080005 | 122 | 3 | D | tread face check
+2026-01-07 | 8080006 | 188 | 9 | B | tread face check
+2026-01-08 | 8080007 | 144 | 9 | E | shim flatness check
+2026-01-09 | 8080008 | 24 | 8 | B | tread face check
+2026-01-10 | 8080009 | 114 | 5 | C | tread face check
+2026-01-12 | 8080010 | 52 | 3 | F | shim flatness check
+2026-01-13 | 8080011 | 93 | 1 | C | tread face check
+2026-01-14 | 8080012 | 44 | 7 | C | tread face check
+2026-01-15 | 8080013 | 52 | 8 | F | tread face check
+2026-01-16 | 8080014 | 165 | 3 | E | tread face check
+2026-01-17 | 8080015 | 125 | 3 | C | tread face check
+2026-01-18 | 8080016 | 92 | 5 | E | tread face check
+2026-01-19 | 8080017 | 148 | 4 | B | shim flatness check
+2026-01-20 | 8080018 | 192 | 9 | B | tread face check
+2026-01-22 | 8080019 | 167 | 7 | A | tread face check
+2026-01-23 | 8080020 | 125 | 2 | A | shim flatness check
+2026-01-24 | 8080021 | 99 | 6 | C | tread face check
+2026-01-25 | 8080022 | 38 | 6 | E | tread face check
+2026-01-26 | 8080023 | 35 | 4 | D | tread face check
+2026-01-27 | 8080024 | 73 | 7 | F | tread face check
+2026-01-28 | 8080025 | 32 | 6 | C | shim flatness check
+2026-01-29 | 8080026 | 27 | 5 | A | shim flatness check
+2026-01-30 | 8080027 | 71 | 6 | F | shim flatness check
+2026-01-31 | 8080028 | 48 | 5 | A | tread face check
+2026-02-02 | 8080029 | 82 | 3 | A | shim flatness check
+2026-02-03 | 8080030 | 22 | 9 | E | shim flatness check
+2026-02-04 | 8080031 | 73 | 1 | B | shim flatness check
+2026-02-05 | 8080032 | 161 | 2 | A | tread face check
+2026-02-06 | 8080033 | 176 | 6 | E | tread face check
+2026-02-07 | 8080034 | 167 | 7 | A | shim flatness check
+2026-02-08 | 8080035 | 183 | 4 | A | shim flatness check
+2026-02-09 | 8080036 | 175 | 3 | C | tread face check
+2026-02-10 | 8080037 | 31 | 9 | F | shim flatness check
+2026-02-12 | 8080038 | 63 | 2 | B | shim flatness check
+2026-02-13 | 8080039 | 143 | 6 | C | shim flatness check
+2026-02-14 | 8080040 | 41 | 5 | C | shim flatness check
+2026-02-15 | 8080041 | 117 | 1 | F | tread face check
+2026-02-16 | 8080042 | 65 | 5 | E | shim flatness check
+2026-02-17 | 8080043 | 146 | 1 | E | tread face check
+2026-02-18 | 8080044 | 90 | 5 | C | shim flatness check
+2026-02-19 | 8080045 | 193 | 6 | F | shim flatness check
+2026-02-20 | 8080046 | 147 | 1 | C | tread face check
+2026-02-22 | 8080047 | 93 | 1 | A | shim flatness check
+2026-02-23 | 8080048 | 38 | 6 | B | shim flatness check
+2026-02-24 | 8080049 | 36 | 1 | D | shim flatness check
+2026-02-25 | 8080050 | 52 | 3 | B | tread face check
+2026-02-26 | 8080051 | 26 | 9 | F | shim flatness check
+2026-02-27 | 8080052 | 144 | 9 | B | tread face check
+2026-02-28 | 8080053 | 102 | 4 | D | tread face check
+2026-03-01 | 8080054 | 47 | 8 | A | shim flatness check
+2026-03-02 | 8080055 | 71 | 9 | C | shim flatness check
+2026-03-03 | 8080056 | 82 | 4 | D | shim flatness check
+2026-03-05 | 8080057 | 156 | 1 | E | shim flatness check
+2026-03-06 | 8080058 | 29 | 6 | A | shim flatness check
+2026-03-07 | 8080059 | 76 | 7 | A | shim flatness check
+2026-03-08 | 8080060 | 148 | 8 | B | shim flatness check
+2026-03-09 | 8080061 | 119 | 2 | E | shim flatness check
+2026-03-10 | 8080062 | 118 | 6 | D | tread face check
+2026-03-11 | 8080063 | 52 | 3 | D | shim flatness check
+2026-03-12 | 8080064 | 190 | 8 | A | tread face check
+2026-03-13 | 8080065 | 155 | 3 | E | shim flatness check
+2026-03-15 | 8080066 | 38 | 5 | A | shim flatness check
+2026-03-16 | 8080067 | 192 | 2 | B | shim flatness check
+2026-03-17 | 8080068 | 26 | 8 | C | tread face check
+2026-03-18 | 8080069 | 126 | 4 | E | shim flatness check
+2026-03-19 | 8080070 | 152 | 9 | F | shim flatness check
+2026-03-20 | 8080071 | 142 | 6 | C | shim flatness check
+2026-03-21 | 8080072 | 78 | 2 | B | shim flatness check
+2026-03-22 | 8080073 | 90 | 6 | D | shim flatness check
+2026-03-23 | 8080074 | 46 | 7 | D | tread face check
+2026-03-24 | 8080075 | 44 | 4 | E | shim flatness check
+2026-03-26 | 8080076 | 41 | 4 | D | shim flatness check
+2026-03-27 | 8080077 | 23 | 6 | B | shim flatness check
+2026-03-28 | 8080078 | 129 | 3 | E | shim flatness check
+2026-03-29 | 8080079 | 171 | 6 | D | tread face check
+2026-03-30 | 8080080 | 142 | 7 | E | shim flatness check
+2026-03-31 | 8080081 | 123 | 1 | B | tread face check
+2026-04-01 | 8080082 | 26 | 3 | E | tread face check
+2026-04-02 | 8080083 | 180 | 2 | A | tread face check
+2026-04-03 | 8080084 | 135 | 8 | F | shim flatness check
+2026-04-05 | 8080085 | 125 | 3 | F | tread face check
+2026-04-06 | 8080086 | 126 | 9 | F | tread face check
+2026-04-07 | 8080087 | 150 | 5 | D | shim flatness check
+2026-04-08 | 8080088 | 90 | 7 | E | shim flatness check
+2026-04-09 | 8080089 | 185 | 1 | F | shim flatness check
+2026-04-10 | 8080090 | 93 | 7 | A | shim flatness check
+2026-04-11 | 8080091 | 125 | 8 | B | shim flatness check
+2026-04-12 | 8080092 | 95 | 2 | C | shim flatness check
+2026-04-13 | 8080093 | 91 | 8 | B | shim flatness check
+2026-04-15 | 8080094 | 117 | 3 | C | shim flatness check
+2026-04-16 | 8080095 | 56 | 8 | F | shim flatness check
+2026-04-17 | 8080096 | 119 | 3 | F | tread face check
+2026-04-18 | 8080097 | 77 | 1 | A | tread face check
+2026-04-19 | 8080098 | 83 | 2 | D | tread face check
+2026-04-20 | 8080099 | 36 | 7 | B | shim flatness check
+2026-04-21 | 8080100 | 143 | 4 | F | tread face check
+2026-04-22 | 8080101 | 52 | 3 | F | tread face check
+2026-04-23 | 8080102 | 151 | 8 | C | tread face check
+2026-04-24 | 8080103 | 109 | 6 | E | tread face check
+2026-04-26 | 8080104 | 66 | 3 | A | shim flatness check
+2026-04-27 | 8080105 | 53 | 3 | F | shim flatness check
+2026-04-28 | 8080106 | 23 | 2 | F | tread face check
+2026-04-29 | 8080107 | 21 | 9 | F | shim flatness check
+2026-04-30 | 8080108 | 41 | 7 | D | shim flatness check
+2026-05-01 | 8080109 | 185 | 7 | B | tread face check
+2026-05-02 | 8080110 | 42 | 4 | B | tread face check
+2026-05-03 | 8080111 | 44 | 5 | C | shim flatness check
+2026-05-04 | 8080112 | 95 | 6 | F | shim flatness check
+2026-05-06 | 8080113 | 40 | 1 | A | tread face check
+2026-05-07 | 8080114 | 39 | 9 | C | shim flatness check
+2026-05-08 | 8080115 | 33 | 6 | A | tread face check
+2026-05-09 | 8080116 | 29 | 9 | D | shim flatness check
+2026-05-10 | 8080117 | 80 | 7 | F | tread face check
+2026-05-11 | 8080118 | 177 | 1 | A | shim flatness check
+2026-05-12 | 8080119 | 35 | 4 | D | shim flatness check
+2026-05-13 | 8080120 | 169 | 9 | E | tread face check
+2026-05-14 | 8080121 | 50 | 2 | C | shim flatness check
+2026-05-15 | 8080122 | 172 | 5 | C | shim flatness check
+2026-05-17 | 8080123 | 74 | 9 | D | shim flatness check
+2026-05-18 | 8080124 | 171 | 7 | B | tread face check
+2026-05-19 | 8080125 | 82 | 4 | E | tread face check
+2026-05-20 | 8080126 | 156 | 4 | B | tread face check
+2026-05-21 | 8080127 | 199 | 4 | E | tread face check
+2026-05-22 | 8080128 | 130 | 7 | A | shim flatness check
+2026-05-23 | 8080129 | 199 | 8 | A | shim flatness check
+2026-05-24 | 8080130 | 170 | 5 | F | tread face check
+2026-05-25 | 8080131 | 115 | 6 | A | shim flatness check
+2026-05-27 | 8080132 | 91 | 3 | E | shim flatness check
+2026-05-28 | 8080133 | 194 | 3 | D | shim flatness check
+2026-05-29 | 8080134 | 166 | 3 | C | shim flatness check
+2026-05-30 | 8080135 | 150 | 1 | D | shim flatness check
+2026-05-31 | 8080136 | 28 | 1 | A | shim flatness check
+2026-06-01 | 8080137 | 125 | 2 | F | shim flatness check
+2026-06-02 | 8080138 | 84 | 3 | D | tread face check
+2026-06-03 | 8080139 | 171 | 5 | D | shim flatness check
+2026-06-04 | 8080140 | 180 | 2 | D | shim flatness check
+2026-06-06 | 8080141 | 133 | 7 | E | shim flatness check
+2026-06-07 | 8080142 | 69 | 4 | B | tread face check
+2026-06-08 | 8080143 | 104 | 3 | B | shim flatness check
+2026-06-09 | 8080144 | 192 | 4 | B | tread face check
+2026-06-10 | 8080145 | 149 | 9 | D | shim flatness check
+2026-06-11 | 8080146 | 26 | 5 | C | shim flatness check
+2026-06-12 | 8080147 | 145 | 4 | F | shim flatness check
+2026-06-13 | 8080148 | 199 | 7 | E | shim flatness check
+2026-06-14 | 8080149 | 172 | 1 | A | tread face check
+2026-06-15 | 8080150 | 199 | 9 | E | tread face check
+2026-06-17 | 8080151 | 145 | 1 | E | shim flatness check
+2026-06-18 | 8080152 | 80 | 9 | E | shim flatness check
+2026-06-19 | 8080153 | 51 | 9 | E | shim flatness check
+2026-06-20 | 8080154 | 124 | 9 | A | shim flatness check
+2026-06-21 | 8080155 | 24 | 2 | A | shim flatness check
+2026-06-22 | 8080156 | 167 | 5 | B | tread face check
+2026-06-23 | 8080157 | 23 | 7 | A | shim flatness check
+2026-06-24 | 8080158 | 73 | 3 | B | tread face check
+2026-06-25 | 8080159 | 136 | 1 | A | tread face check
+2026-06-27 | 8080160 | 189 | 2 | B | shim flatness check
+2026-06-28 | 8080161 | 164 | 6 | C | tread face check
+2026-06-29 | 8080162 | 41 | 2 | B | shim flatness check
+2026-06-30 | 8080163 | 32 | 5 | B | tread face check
+2026-07-01 | 8080164 | 196 | 5 | C | shim flatness check
+2026-07-02 | 8080165 | 41 | 8 | F | shim flatness check
+2026-07-03 | 8080166 | 74 | 3 | B | shim flatness check
+2026-07-04 | 8080167 | 83 | 3 | A | shim flatness check
+2026-07-05 | 8080168 | 71 | 1 | A | tread face check
+2026-07-06 | 8080169 | 85 | 4 | B | tread face check
+2026-07-08 | 8080170 | 128 | 2 | B | tread face check
+2026-07-09 | 8080171 | 152 | 4 | B | shim flatness check
+2026-07-10 | 8080172 | 150 | 5 | F | tread face check
+2026-07-11 | 8080173 | 121 | 9 | F | shim flatness check
+2026-07-12 | 8080174 | 192 | 8 | D | shim flatness check
+2026-07-13 | 8080175 | 186 | 2 | A | tread face check
+2026-07-14 | 8080176 | 84 | 5 | A | tread face check
+2026-07-15 | 8080177 | 93 | 1 | E | shim flatness check
+2026-07-16 | 8080178 | 160 | 6 | A | shim flatness check
+2026-07-18 | 8080179 | 60 | 9 | C | tread face check
+2026-07-19 | 8080180 | 24 | 5 | C | tread face check
+2026-07-20 | 8080181 | 34 | 7 | E | shim flatness check
+2026-07-21 | 8080182 | 138 | 3 | C | shim flatness check
+2026-07-22 | 8080183 | 56 | 8 | F | shim flatness check
+2026-07-23 | 8080184 | 74 | 8 | C | tread face check
+2026-07-24 | 8080185 | 54 | 8 | D | shim flatness check
+2026-07-25 | 8080186 | 124 | 1 | A | tread face check
+2026-07-26 | 8080187 | 162 | 6 | A | tread face check
+2026-07-28 | 8080188 | 119 | 6 | D | tread face check
+2026-07-29 | 8080189 | 27 | 9 | D | shim flatness check
+2026-07-30 | 8080190 | 189 | 6 | B | shim flatness check
+2026-07-31 | 8080191 | 53 | 1 | E | tread face check
+2026-08-01 | 8080192 | 145 | 1 | C | shim flatness check
+2026-08-02 | 8080193 | 35 | 6 | C | tread face check
+2026-08-03 | 8080194 | 178 | 7 | E | tread face check
+2026-08-04 | 8080195 | 87 | 4 | A | shim flatness check
+2026-08-05 | 8080196 | 64 | 6 | F | tread face check
+2026-08-06 | 8080197 | 176 | 3 | E | tread face check
+2026-08-08 | 8080198 | 75 | 8 | F | shim flatness check
+2026-08-09 | 8080199 | 168 | 7 | B | tread face check
+2026-08-10 | 8080200 | 171 | 4 | F | tread face check
+2026-08-11 | 8080201 | 175 | 8 | E | shim flatness check
+2026-08-12 | 8080202 | 182 | 9 | E | shim flatness check
+2026-08-13 | 8080203 | 117 | 7 | D | tread face check
+2026-08-14 | 8080204 | 74 | 9 | F | tread face check
+2026-08-15 | 8080205 | 175 | 5 | B | shim flatness check
+2026-08-16 | 8080206 | 31 | 1 | B | tread face check
+2026-08-18 | 8080207 | 40 | 2 | C | tread face check
+2026-08-19 | 8080208 | 95 | 9 | A | shim flatness check
+2026-08-20 | 8080209 | 70 | 4 | E | shim flatness check
+2026-08-21 | 8080210 | 55 | 9 | D | shim flatness check
+2026-08-22 | 8080211 | 135 | 4 | F | tread face check
+2026-08-23 | 8080212 | 117 | 6 | A | tread face check
+2026-08-24 | 8080213 | 121 | 2 | D | tread face check
+2026-08-25 | 8080214 | 79 | 8 | E | shim flatness check
+2026-08-26 | 8080215 | 95 | 4 | C | shim flatness check
+2026-08-27 | 8080216 | 132 | 7 | E | shim flatness check
+2026-08-29 | 8080217 | 26 | 4 | C | tread face check
+2026-08-30 | 8080218 | 191 | 1 | D | shim flatness check
+2026-08-31 | 8080219 | 54 | 3 | C | tread face check
+2026-09-01 | 8080220 | 95 | 3 | D | tread face check
+2026-09-02 | 8080221 | 101 | 1 | D | shim flatness check
+2026-09-03 | 8080222 | 158 | 2 | D | tread face check
+2026-09-04 | 8080223 | 181 | 1 | D | tread face check
+2026-09-05 | 8080224 | 129 | 9 | C | shim flatness check
+2026-09-06 | 8080225 | 109 | 6 | F | tread face check
+2026-09-08 | 8080226 | 137 | 8 | F | tread face check
+2026-09-09 | 8080227 | 51 | 9 | D | shim flatness check
+2026-09-10 | 8080228 | 48 | 3 | E | shim flatness check
+2026-09-11 | 8080229 | 129 | 4 | F | shim flatness check
+2026-09-12 | 8080230 | 43 | 3 | C | shim flatness check
+2026-09-13 | 8080231 | 106 | 1 | B | tread face check
+2026-09-14 | 8080232 | 77 | 9 | E | shim flatness check
+2026-09-15 | 8080233 | 191 | 8 | E | shim flatness check
+2026-09-16 | 8080234 | 149 | 2 | B | tread face check
+2026-09-18 | 8080235 | 171 | 8 | E | tread face check
+2026-09-19 | 8080236 | 154 | 4 | C | tread face check
+2026-09-20 | 8080237 | 160 | 3 | C | tread face check
+2026-09-21 | 8080238 | 21 | 5 | B | shim flatness check
+2026-09-22 | 8080239 | 187 | 2 | C | shim flatness check
+2026-09-23 | 8080240 | 32 | 4 | C | shim flatness check
+2026-09-24 | 8080241 | 170 | 2 | F | tread face check
+2026-09-25 | 8080242 | 64 | 1 | D | tread face check
+2026-09-26 | 8080243 | 146 | 8 | B | tread face check
+2026-09-27 | 8080244 | 87 | 9 | C | tread face check
+2026-09-29 | 8080245 | 36 | 9 | A | tread face check
+2026-09-30 | 8080246 | 155 | 2 | D | tread face check
+2026-10-01 | 8080247 | 37 | 2 | A | shim flatness check
+2026-10-02 | 8080248 | 25 | 2 | A | shim flatness check
+2026-10-03 | 8080249 | 144 | 5 | E | tread face check
+2026-10-04 | 8080250 | 134 | 3 | E | tread face check
+2026-10-05 | 8080251 | 43 | 9 | E | tread face check
+2026-12-22 | R3-P4 | T4 nosed blank | 2.40 mm at bearing | released | shoulder profile passed
+2026-12-22 | R3-P6 | spare nosed blank | 2.60 mm at bearing | reserved for T6 trial
+2026-12-22 | R3-S06 | solid shim | 0.60 mm measured | released | full bearing in T4 bay
+2026-12-22 | R3-S08 | solid shim | 0.80 mm measured | released | full bearing in T4 bay
+2026-12-22 | R3-S04 | solid shim | 0.40 mm measured | hold | curled corner
+2026-10-06 | 8080252 | 47 | 3 | C | tread face check
+2026-10-07 | 8080253 | 160 | 6 | B | shim flatness check
+2026-10-09 | 8080254 | 175 | 6 | E | shim flatness check
+2026-10-10 | 8080255 | 121 | 1 | D | shim flatness check
+2026-10-11 | 8080256 | 22 | 7 | C | tread face check
+2026-10-12 | 8080257 | 169 | 2 | D | shim flatness check
+2026-10-13 | 8080258 | 44 | 4 | D | shim flatness check
+2026-10-14 | 8080259 | 68 | 2 | A | shim flatness check
+2026-10-15 | 8080260 | 146 | 3 | F | tread face check
+2026-10-16 | 8080261 | 71 | 2 | A | shim flatness check
+2026-10-17 | 8080262 | 106 | 4 | E | shim flatness check
+2026-10-18 | 8080263 | 36 | 1 | F | tread face check
+2026-10-20 | 8080264 | 49 | 2 | E | tread face check
+2026-10-21 | 8080265 | 25 | 3 | C | shim flatness check
+2026-10-22 | 8080266 | 86 | 2 | C | tread face check
+2026-10-23 | 8080267 | 177 | 2 | C | tread face check
+2026-10-24 | 8080268 | 164 | 3 | B | tread face check
+2026-10-25 | 8080269 | 105 | 5 | B | shim flatness check
+2026-10-26 | 8080270 | 58 | 6 | D | shim flatness check
+2026-10-27 | 8080271 | 105 | 2 | B | tread face check
+2026-10-28 | 8080272 | 84 | 4 | A | tread face check
+2026-10-30 | 8080273 | 78 | 4 | E | tread face check
+2026-10-31 | 8080274 | 54 | 1 | B | shim flatness check
+2026-11-01 | 8080275 | 63 | 3 | F | shim flatness check
+2026-11-02 | 8080276 | 65 | 8 | E | tread face check
+2026-11-03 | 8080277 | 146 | 6 | A | tread face check
+2026-11-04 | 8080278 | 111 | 9 | D | tread face check
+2026-11-05 | 8080279 | 111 | 8 | A | tread face check
+2026-11-06 | 8080280 | 47 | 4 | D | tread face check
+2026-11-07 | 8080281 | 42 | 2 | D | shim flatness check
+2026-11-09 | 8080282 | 180 | 3 | B | tread face check
+2026-11-10 | 8080283 | 87 | 7 | C | shim flatness check
+2026-11-11 | 8080284 | 173 | 8 | E | tread face check
+2026-11-12 | 8080285 | 56 | 2 | C | shim flatness check
+2026-11-13 | 8080286 | 154 | 8 | C | tread face check
+2026-11-14 | 8080287 | 187 | 3 | D | shim flatness check
+2026-11-15 | 8080288 | 185 | 1 | E | shim flatness check
+2026-11-16 | 8080289 | 168 | 5 | B | tread face check
+2026-11-17 | 8080290 | 37 | 6 | B | tread face check
+2026-11-18 | 8080291 | 155 | 7 | A | tread face check
+2026-11-20 | 8080292 | 29 | 5 | F | tread face check
+2026-11-21 | 8080293 | 189 | 4 | E | shim flatness check
+2026-11-22 | 8080294 | 59 | 7 | A | shim flatness check
+2026-11-23 | 8080295 | 183 | 8 | A | tread face check
+2026-11-24 | 8080296 | 73 | 8 | E | tread face check
+2026-11-25 | 8080297 | 172 | 6 | D | tread face check
+2026-11-26 | 8080298 | 189 | 9 | C | shim flatness check
+2026-11-27 | 8080299 | 70 | 9 | B | tread face check
+2026-11-28 | 8080300 | 35 | 6 | B | tread face check
+2026-11-30 | 8080301 | 38 | 8 | E | tread face check
+2026-12-01 | 8080302 | 129 | 2 | E | tread face check
+2026-12-02 | 8080303 | 139 | 2 | E | tread face check
+2026-12-03 | 8080304 | 157 | 5 | C | tread face check
+2026-12-04 | 8080305 | 47 | 4 | B | shim flatness check
+2026-12-05 | 8080306 | 100 | 2 | C | shim flatness check
+2026-12-06 | 8080307 | 162 | 2 | B | shim flatness check
+2026-12-07 | 8080308 | 102 | 4 | F | shim flatness check
+2026-12-08 | 8080309 | 120 | 6 | C | shim flatness check
+2026-12-09 | 8080310 | 34 | 5 | D | shim flatness check
+2026-12-11 | 8080311 | 114 | 9 | A | tread face check
+2026-12-12 | 8080312 | 43 | 7 | E | tread face check
+2026-12-13 | 8080313 | 138 | 4 | E | shim flatness check
+2026-12-14 | 8080314 | 95 | 4 | B | shim flatness check
+2026-12-15 | 8080315 | 154 | 6 | A | tread face check
+2026-12-16 | 8080316 | 179 | 5 | C | shim flatness check
+2026-12-17 | 8080317 | 182 | 5 | F | tread face check
+2026-12-18 | 8080318 | 190 | 5 | D | shim flatness check
+2026-12-19 | 8080319 | 90 | 4 | D | tread face check
+2026-12-21 | 8080320 | 111 | 3 | D | tread face check
+2026-12-22 | 8080321 | 122 | 1 | A | tread face check
+2026-12-23 | 8080322 | 137 | 7 | B | shim flatness check
+2026-12-24 | 8080323 | 41 | 5 | A | shim flatness check
+2026-12-25 | 8080324 | 138 | 4 | B | shim flatness check
+2026-12-26 | 8080325 | 133 | 2 | C | tread face check
+2026-12-27 | 8080326 | 60 | 6 | F | tread face check
+2026-12-28 | 8080327 | 152 | 6 | B | tread face check
+2026-12-29 | 8080328 | 65 | 4 | A | shim flatness check
+Use the measured thickness of the selected stock.
+
+$ cat work/checks/dry-fit.yaml
+checks:
+  top_height:
+    tolerance_mm: 0.05
+    measure: finished face at the midpoint of the nosing
+  nosing_station:
+    tolerance_mm: 0.10
+    measure: projected front edge against baseline rule
+  bearing:
+    method: alternate light finger pressure over opposite ends
+    acceptance: no rocking
+  after:
+    instruction: record and lift out loose pieces
+
+$ cat work/fixture-stop-readback.json
+{
+  "bench_datum": "R3 rule zero",
+  "display_direction": "increases uphill",
+  "stop_registers_on": "front bearing shoulder",
+  "as_left_station_mm": 73.00,
+  "index_increment_mm": 0.10,
+  "lock_state": "unlocked"
+}
+The as-left setting is a readback, not a release.
+
+$ cat work/loose-parts-card.txt
+Loose-parts card / R3
+Keep tread face protection on exposed surfaces. Peel the small underside transit tab clear of the bearing area before gauging. Place the solid shim flat on the bare seat, then place the tread with its shoulder against the locked stop. Return loose pieces to the marked tray after inspection.
+
+$ cat work/inspection-status.ndjson
+{"check":"fixture rule zero","status":"verified","delta_mm":0.00}
+{"check":"T4 dry-fit trial","status":"not started","top_mm":null,"nosing_station_mm":null,"rocking":null}
+{"check":"landing face sheen","status":"recheck under display lamp","observation":"warm bench light made the edge look glossier"}
+
+$ cat work/clamp-card.txt
+For the reversible trial, use hand pressure only. The padded bridge clamp stays off the flight. Its pressure pad spans T3 and T4 and is intended for the later bonding operation.
+
+$ cat work/finish-card.txt
+Finish card / upper landing
+Facing installed and seated before height survey. Soft pencil witness line remains on the hidden substrate. Display lamp has been moved to the lighting cart. Surface sheen review remains provisional until that lamp is available.
+
+$ cat work/operator-message.txt
+The upper landing is fixed at the revised height for this trial. Bring the dry fit to the verification point and write down the actual readings before you lift it out. The bridge clamp is parked on the side rack with its pads open.

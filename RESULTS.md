@@ -7,6 +7,10 @@ See [trials](TRIALS.md) for controls and [contributing](CONTRIBUTING.md) to add 
 
 | Date | By | Suite | Program | Reader | Count | Tokens | Kept | Right | Grade | Cost | Replies |
 |---|---|---|---|---|---|---:|---:|---|---|---|---|
+| [2026-12-28](results/r6-exchange-audit-sol.json) | Bobby Wu | R6-exchange | Audit R6-exchange | Sol | exchange · o200k_base | 418,884 → 60,607 | 14.47% | 195 → 194 / 200 | blind judge | 23.206 → 6.026 credits | [data](lab/round6/answers) |
+| [2026-12-28](results/r6-exchange-audit-astra.json) | Bobby Wu | R6-exchange | Audit R6-exchange | Astra | exchange · o200k_base | 417,956 → 58,794 | 14.07% | 198 → 193 / 200 | blind judge | 113.017 → 40.957 credits | [data](lab/round6/answers) |
+| [2026-12-28](results/r6-client-audit-sol.json) | Bobby Wu | R6-client | Audit R6-client | Sol | client · CLI | 647,240 → 334,969 | 51.75% | 195 → 194 / 200 | blind judge | 23.206 → 6.026 credits | [data](lab/round6/answers) |
+| [2026-12-28](results/r6-client-audit-astra.json) | Bobby Wu | R6-client | Audit R6-client | Astra | client · CLI | 626,908 → 267,752 | 42.71% | 198 → 193 / 200 | blind judge | 113.017 → 40.957 credits | [data](lab/round6/answers) |
 | [2026-12-28](results/r5b-exchange-ledger-sol.json) | Bobby Wu | R5b-exchange | Ledger R5b-exchange | Sol | exchange · o200k_base | 441,897 → 43,500 | 9.84% | 196 → 185 / 200 | blind judge | 23.571 → 5.481 credits | [data](lab/round5/second/answers) |
 | [2026-12-28](results/r5b-exchange-ledger-astra.json) | Bobby Wu | R5b-exchange | Ledger R5b-exchange | Astra | exchange · o200k_base | 441,052 → 42,799 | 9.70% | 199 → 192 / 200 | blind judge | 118.256 → 37.249 credits | [data](lab/round5/second/answers) |
 | [2026-12-28](results/r5b-client-ledger-sol.json) | Bobby Wu | R5b-client | Ledger R5b-client | Sol | client · CLI | 670,257 → 271,939 | 40.57% | 196 → 185 / 200 | blind judge | 23.571 → 5.481 credits | [data](lab/round5/second/answers) |

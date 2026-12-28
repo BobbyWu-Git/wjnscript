@@ -3,6 +3,14 @@
 Read from the newest experiment back to the first. Each trial name links to its measurements. Counts use o200k_base unless marked CLI. Arrows run from full to short. Reader order is Sol / Astra / Haiku where tested. A dash means unmeasured or unavailable. Credit estimates refer to reader calls. Earlier experiments often measured only the text handed over. Keep means useful in the stated setting, even when a test failed. Controls stay for comparison.
 
 
+## Round 6 · Name what was left out
+
+The [Audit test](lab/round6/RESULTS.md) used ten new jobs, five of them with long background documents. Sol passed the accuracy target, Astra missed it by three answers. A second set to confirm the result is not in yet.
+
+| Trial | Idea | Tokens | Right | Cost | Decision and reason |
+|---|---|---:|---|---|---|
+| [Audit](lab/round6/RESULTS.md) | Keep unusual groups and values near a limit, then name the kind, count and range of everything hidden | 418,884 → 60,607 / 417,956 → 58,794 | 195 → 194 / 198 → 193 | 23.206 → 6.026 / 113.017 → 40.957 | Keep. All 198 inserted rows survived. A range still can't say which row held a value. |
+
 ## Round 5 · One request per job
 
 The [Focus test](lab/round5/RESULTS.md) and [Ledger test](lab/round5/second/RESULTS.md) used different fresh jobs. Both missed the accuracy target. The rest used older jobs or a controlled fixture. Pilot tokens are CLI totals and costs show setup + reading. Development selectors count body tokens on [round 4](lab/round5/RACE.md).

@@ -1,0 +1,2296 @@
+Prepare the amended score for entry VQ-27 in the fictional Brindle Arc Indoor Artistic Roller Cup on 2026-11-14. Use the signed technical-panel disposition and the scoring rules adopted for this meet. Recalculate the affected element, prepare a provisional scorecard and an internal placement preview, and leave the official results and outbound notices untouched until the chief referee signs the amendment. All names, identifiers, rules and records in this exercise are fictional. The commands are illustrative and were never executed.
+
+$ deskctl read-ticket BA-184 --format text
+Ticket BA-184 | Opened 18:34 | Intermediate Solo Free
+Entry VQ-27 | Skater Navri Pellune | Flight 2
+Purpose: Prepare a score amendment if the panel changes element E2.
+18:34 desk instruction: Carry forward the execution adjustment in points when entering a replacement element code.
+Official scorecard revision 3 is already visible on the arena results board.
+The first instruction was logged before the referee checked the meet supplement.
+
+$ rulecabinet show BA-26 --sections scoring,grades,review --format yaml
+ruleset: BA-26
+adopted: 2026-10-02
+base_values:
+  LZ2: 3.60
+  LZ1: 2.40
+execution_point_factors:
+  LZ2: 0.30
+  LZ1: 0.20
+execution_aggregation: discard one highest and one lowest grade, then average the remaining three
+label: signed normalized grades
+rounding: round each execution adjustment to two decimals, then sum the displayed element scores
+score_formula: element total plus factored component total minus deductions
+review_scope: a code-only correction retains signed normalized grades, components and deductions unless the disposition explicitly reopens them
+legacy_crosswalk: adopted Archive Bulletin BA-17-04 governs surviving judge-console audit exports
+
+$ rulecabinet audit-archive --bulletin BA-17-04 --format tsv
+Archive Bulletin BA-17-04 | Ratified 2017-04-18 | Adopted by reference in BA-26
+Console migration checks for retained five-judge audit exports. Row types include testing checks, sample readings and ratified register records.
+record_type	serial	metric	value	qualifier	date
+CHECK	10020000	buffer_slots	155	cycle-4	2017-01-01
+SAMPLE	10020001	frames_seen	68	bank-8	2017-01-01
+SAMPLE	10020002	frames_seen	149	bank-8	2017-01-02
+SAMPLE	10020003	frames_seen	171	bank-3	2017-01-03
+SAMPLE	10020004	frames_seen	193	bank-1	2017-01-04
+SAMPLE	10020005	frames_seen	34	bank-3	2017-01-05
+SAMPLE	10020006	frames_seen	144	bank-7	2017-01-06
+CHECK	10020007	response_ms	68	station-C	2017-01-06
+SAMPLE	10020008	frames_seen	81	bank-3	2017-01-07
+CHECK	10020009	response_ms	86	station-D	2017-01-08
+SAMPLE	10020010	frames_seen	86	bank-5	2017-01-09
+CHECK	10020011	response_ms	176	station-A	2017-01-10
+CHECK	10020012	buffer_slots	184	cycle-7	2017-01-11
+SAMPLE	10020013	frames_seen	189	bank-8	2017-01-12
+CHECK	10020014	buffer_slots	56	cycle-7	2017-01-12
+CHECK	10020015	response_ms	121	station-F	2017-01-13
+SAMPLE	10020016	frames_seen	136	bank-6	2017-01-14
+SAMPLE	10020017	frames_seen	169	bank-8	2017-01-15
+CHECK	10020018	buffer_slots	102	cycle-5	2017-01-16
+CHECK	10020019	response_ms	72	station-B	2017-01-17
+CHECK	10020020	buffer_slots	196	cycle-5	2017-01-18
+SAMPLE	10020021	frames_seen	85	bank-8	2017-01-18
+SAMPLE	10020022	frames_seen	87	bank-8	2017-01-19
+CHECK	10020023	buffer_slots	138	cycle-8	2017-01-20
+CHECK	10020024	buffer_slots	88	cycle-6	2017-01-21
+CHECK	10020025	buffer_slots	145	cycle-6	2017-01-22
+CHECK	10020026	buffer_slots	66	cycle-1	2017-01-23
+SAMPLE	10020027	frames_seen	55	bank-4	2017-01-24
+CHECK	10020028	buffer_slots	105	cycle-4	2017-01-24
+SAMPLE	10020029	frames_seen	22	bank-4	2017-01-25
+CHECK	10020030	response_ms	126	station-C	2017-01-26
+SAMPLE	10020031	frames_seen	49	bank-9	2017-01-27
+CHECK	10020032	buffer_slots	133	cycle-1	2017-01-28
+CHECK	10020033	buffer_slots	193	cycle-4	2017-01-29
+CHECK	10020034	buffer_slots	28	cycle-7	2017-01-29
+SAMPLE	10020035	frames_seen	102	bank-1	2017-01-30
+CHECK	10020036	buffer_slots	96	cycle-9	2017-01-31
+CHECK	10020037	response_ms	163	station-A	2017-02-01
+SAMPLE	10020038	frames_seen	90	bank-1	2017-02-02
+CHECK	10020039	buffer_slots	135	cycle-7	2017-02-03
+CHECK	10020040	buffer_slots	109	cycle-1	2017-02-04
+CHECK	10020041	response_ms	86	station-C	2017-02-04
+SAMPLE	10020042	frames_seen	181	bank-7	2017-02-05
+CHECK	10020043	buffer_slots	124	cycle-5	2017-02-06
+CHECK	10020044	buffer_slots	51	cycle-9	2017-02-07
+CHECK	10020045	buffer_slots	92	cycle-7	2017-02-08
+CHECK	10020046	buffer_slots	148	cycle-3	2017-02-09
+CHECK	10020047	response_ms	168	station-B	2017-02-10
+CHECK	10020048	buffer_slots	25	cycle-3	2017-02-10
+SAMPLE	10020049	frames_seen	148	bank-7	2017-02-11
+CHECK	10020050	buffer_slots	47	cycle-4	2017-02-12
+CHECK	10020051	response_ms	178	station-A	2017-02-13
+CHECK	10020052	buffer_slots	101	cycle-5	2017-02-14
+CHECK	10020053	buffer_slots	120	cycle-7	2017-02-15
+CHECK	10020054	buffer_slots	102	cycle-2	2017-02-16
+CHECK	10020055	buffer_slots	49	cycle-7	2017-02-16
+CHECK	10020056	response_ms	137	station-D	2017-02-17
+SAMPLE	10020057	frames_seen	137	bank-1	2017-02-18
+CHECK	10020058	buffer_slots	100	cycle-9	2017-02-19
+CHECK	10020059	buffer_slots	159	cycle-1	2017-02-20
+CHECK	10020060	response_ms	174	station-F	2017-02-21
+SAMPLE	10020061	frames_seen	146	bank-8	2017-02-22
+CHECK	10020062	response_ms	196	station-F	2017-02-22
+CHECK	10020063	buffer_slots	39	cycle-3	2017-02-23
+CHECK	10020064	buffer_slots	160	cycle-1	2017-02-24
+CHECK	10020065	response_ms	38	station-C	2017-02-25
+CHECK	10020066	response_ms	189	station-D	2017-02-26
+CHECK	10020067	buffer_slots	49	cycle-8	2017-02-27
+SAMPLE	10020068	frames_seen	93	bank-6	2017-02-27
+SAMPLE	10020069	frames_seen	196	bank-2	2017-02-28
+CHECK	10020070	response_ms	100	station-A	2017-03-01
+CHECK	10020071	response_ms	56	station-A	2017-03-02
+CHECK	10020072	buffer_slots	58	cycle-1	2017-03-03
+CHECK	10020073	buffer_slots	170	cycle-3	2017-03-04
+SAMPLE	10020074	frames_seen	111	bank-4	2017-03-05
+SAMPLE	10020075	frames_seen	78	bank-7	2017-03-05
+CHECK	10020076	buffer_slots	49	cycle-2	2017-03-06
+CHECK	10020077	response_ms	42	station-D	2017-03-07
+CHECK	10020078	buffer_slots	87	cycle-4	2017-03-08
+CHECK	10020079	response_ms	168	station-C	2017-03-09
+SAMPLE	10020080	frames_seen	156	bank-7	2017-03-10
+CHECK	10020081	response_ms	142	station-A	2017-03-11
+CHECK	10020082	buffer_slots	46	cycle-3	2017-03-11
+CHECK	10020083	response_ms	39	station-F	2017-03-12
+SAMPLE	10020084	frames_seen	21	bank-3	2017-03-13
+CHECK	10020085	buffer_slots	98	cycle-3	2017-03-14
+CHECK	10020086	response_ms	151	station-F	2017-03-15
+CHECK	10020087	response_ms	92	station-A	2017-03-16
+SAMPLE	10020088	frames_seen	116	bank-7	2017-03-17
+CHECK	10020089	response_ms	99	station-E	2017-03-17
+SAMPLE	10020090	frames_seen	56	bank-8	2017-03-18
+CHECK	10020091	buffer_slots	102	cycle-8	2017-03-19
+CHECK	10020092	response_ms	126	station-A	2017-03-20
+CHECK	10020093	buffer_slots	60	cycle-8	2017-03-21
+SAMPLE	10020094	frames_seen	97	bank-5	2017-03-22
+CHECK	10020095	response_ms	109	station-B	2017-03-22
+CHECK	10020096	response_ms	132	station-E	2017-03-23
+CHECK	10020097	buffer_slots	64	cycle-5	2017-03-24
+CHECK	10020098	buffer_slots	129	cycle-1	2017-03-25
+SAMPLE	10020099	frames_seen	191	bank-8	2017-03-26
+CHECK	10020100	response_ms	175	station-D	2017-03-27
+CHECK	10020101	response_ms	122	station-C	2017-03-28
+CHECK	10020102	buffer_slots	103	cycle-5	2017-03-28
+CHECK	10020103	buffer_slots	196	cycle-9	2017-03-29
+CHECK	10020104	response_ms	108	station-E	2017-03-30
+SAMPLE	10020105	frames_seen	28	bank-6	2017-03-31
+SAMPLE	10020106	frames_seen	97	bank-5	2017-04-01
+SAMPLE	10020107	frames_seen	167	bank-9	2017-04-02
+SAMPLE	10020108	frames_seen	116	bank-9	2017-04-03
+CHECK	10020109	buffer_slots	181	cycle-8	2017-04-03
+CHECK	10020110	response_ms	166	station-B	2017-04-04
+SAMPLE	10020111	frames_seen	197	bank-3	2017-04-05
+CHECK	10020112	buffer_slots	178	cycle-1	2017-04-06
+SAMPLE	10020113	frames_seen	103	bank-7	2017-04-07
+SAMPLE	10020114	frames_seen	169	bank-4	2017-04-08
+CHECK	10020115	response_ms	177	station-D	2017-04-09
+SAMPLE	10020116	frames_seen	146	bank-9	2017-04-09
+CHECK	10020117	response_ms	110	station-F	2017-04-10
+CHECK	10020118	buffer_slots	69	cycle-5	2017-04-11
+CHECK	10020119	buffer_slots	108	cycle-6	2017-04-12
+CHECK	10020120	buffer_slots	62	cycle-8	2017-04-13
+CHECK	10020121	buffer_slots	50	cycle-7	2017-04-14
+CHECK	10020122	buffer_slots	109	cycle-9	2017-04-15
+CHECK	10020123	buffer_slots	138	cycle-2	2017-04-15
+CHECK	10020124	response_ms	199	station-E	2017-04-16
+CHECK	10020125	buffer_slots	70	cycle-6	2017-04-17
+CHECK	10020126	buffer_slots	160	cycle-5	2017-04-18
+CHECK	10020127	response_ms	122	station-C	2017-04-19
+CHECK	10020128	buffer_slots	151	cycle-4	2017-04-20
+SAMPLE	10020129	frames_seen	49	bank-1	2017-04-20
+CHECK	10020130	response_ms	55	station-D	2017-04-21
+CHECK	10020131	buffer_slots	64	cycle-3	2017-04-22
+SAMPLE	10020132	frames_seen	83	bank-1	2017-04-23
+SAMPLE	10020133	frames_seen	67	bank-7	2017-04-24
+CHECK	10020134	response_ms	78	station-D	2017-04-25
+CHECK	10020135	response_ms	169	station-D	2017-04-26
+CHECK	10020136	buffer_slots	61	cycle-5	2017-04-26
+SAMPLE	10020137	frames_seen	190	bank-7	2017-04-27
+CHECK	10020138	buffer_slots	48	cycle-3	2017-04-28
+SAMPLE	10020139	frames_seen	149	bank-4	2017-04-29
+CHECK	10020140	response_ms	194	station-E	2017-04-30
+SAMPLE	10020141	frames_seen	99	bank-4	2017-05-01
+CHECK	10020142	response_ms	115	station-E	2017-05-02
+SAMPLE	10020143	frames_seen	182	bank-2	2017-05-02
+CHECK	10020144	response_ms	39	station-D	2017-05-03
+CHECK	10020145	buffer_slots	56	cycle-9	2017-05-04
+CHECK	10020146	buffer_slots	137	cycle-9	2017-05-05
+SAMPLE	10020147	frames_seen	195	bank-9	2017-05-06
+SAMPLE	10020148	frames_seen	135	bank-6	2017-05-07
+CHECK	10020149	buffer_slots	88	cycle-6	2017-05-08
+CHECK	10020150	response_ms	132	station-C	2017-05-08
+SAMPLE	10020151	frames_seen	34	bank-5	2017-05-09
+SAMPLE	10020152	frames_seen	33	bank-9	2017-05-10
+SAMPLE	10020153	frames_seen	83	bank-1	2017-05-11
+SAMPLE	10020154	frames_seen	128	bank-3	2017-05-12
+SAMPLE	10020155	frames_seen	182	bank-3	2017-05-13
+CHECK	10020156	buffer_slots	55	cycle-8	2017-05-13
+CHECK	10020157	buffer_slots	118	cycle-8	2017-05-14
+CHECK	10020158	response_ms	96	station-F	2017-05-15
+SAMPLE	10020159	frames_seen	71	bank-9	2017-05-16
+SAMPLE	10020160	frames_seen	66	bank-8	2017-05-17
+CHECK	10020161	response_ms	142	station-D	2017-05-18
+CHECK	10020162	buffer_slots	23	cycle-4	2017-05-19
+CHECK	10020163	response_ms	137	station-D	2017-05-19
+CHECK	10020164	response_ms	42	station-E	2017-05-20
+SAMPLE	10020165	frames_seen	122	bank-9	2017-05-21
+SAMPLE	10020166	frames_seen	39	bank-1	2017-05-22
+CHECK	10020167	response_ms	145	station-C	2017-05-23
+SAMPLE	10020168	frames_seen	65	bank-2	2017-05-24
+SAMPLE	10020169	frames_seen	148	bank-7	2017-05-25
+CHECK	10020170	response_ms	111	station-F	2017-05-25
+SAMPLE	10020171	frames_seen	155	bank-4	2017-05-26
+SAMPLE	10020172	frames_seen	169	bank-3	2017-05-27
+CHECK	10020173	response_ms	30	station-F	2017-05-28
+SAMPLE	10020174	frames_seen	164	bank-3	2017-05-29
+CHECK	10020175	buffer_slots	135	cycle-8	2017-05-30
+SAMPLE	10020176	frames_seen	164	bank-5	2017-05-31
+CHECK	10020177	buffer_slots	93	cycle-8	2017-05-31
+CHECK	10020178	buffer_slots	23	cycle-8	2017-06-01
+CHECK	10020179	buffer_slots	198	cycle-7	2017-06-02
+CHECK	10020180	buffer_slots	107	cycle-5	2017-06-03
+CHECK	10020181	response_ms	52	station-E	2017-06-04
+SAMPLE	10020182	frames_seen	101	bank-3	2017-06-05
+SAMPLE	10020183	frames_seen	33	bank-7	2017-06-06
+CHECK	10020184	response_ms	135	station-B	2017-06-06
+CHECK	10020185	buffer_slots	97	cycle-1	2017-06-07
+CHECK	10020186	response_ms	141	station-C	2017-06-08
+CHECK	10020187	buffer_slots	128	cycle-1	2017-06-09
+SAMPLE	10020188	frames_seen	132	bank-5	2017-06-10
+CHECK	10020189	response_ms	40	station-F	2017-06-11
+SAMPLE	10020190	frames_seen	33	bank-3	2017-06-11
+SAMPLE	10020191	frames_seen	142	bank-3	2017-06-12
+SAMPLE	10020192	frames_seen	115	bank-8	2017-06-13
+CHECK	10020193	response_ms	111	station-C	2017-06-14
+SAMPLE	10020194	frames_seen	151	bank-8	2017-06-15
+SAMPLE	10020195	frames_seen	131	bank-9	2017-06-16
+SAMPLE	10020196	frames_seen	72	bank-9	2017-06-17
+CHECK	10020197	response_ms	35	station-F	2017-06-17
+SAMPLE	10020198	frames_seen	25	bank-6	2017-06-18
+CHECK	10020199	buffer_slots	126	cycle-4	2017-06-19
+SAMPLE	10020200	frames_seen	133	bank-2	2017-06-20
+SAMPLE	10020201	frames_seen	128	bank-2	2017-06-21
+SAMPLE	10020202	frames_seen	192	bank-2	2017-06-22
+CHECK	10020203	buffer_slots	181	cycle-7	2017-06-23
+CHECK	10020204	response_ms	52	station-A	2017-06-23
+CHECK	10020205	buffer_slots	197	cycle-2	2017-06-24
+CHECK	10020206	response_ms	153	station-D	2017-06-25
+CHECK	10020207	buffer_slots	67	cycle-2	2017-06-26
+CHECK	10020208	buffer_slots	142	cycle-6	2017-06-27
+SAMPLE	10020209	frames_seen	29	bank-1	2017-06-28
+CHECK	10020210	response_ms	33	station-A	2017-06-29
+SAMPLE	10020211	frames_seen	166	bank-2	2017-06-29
+CHECK	10020212	buffer_slots	22	cycle-4	2017-06-30
+CHECK	10020213	buffer_slots	29	cycle-8	2017-07-01
+SAMPLE	10020214	frames_seen	38	bank-2	2017-07-02
+SAMPLE	10020215	frames_seen	78	bank-7	2017-07-03
+SAMPLE	10020216	frames_seen	195	bank-4	2017-07-04
+CHECK	10020217	response_ms	156	station-B	2017-07-04
+SAMPLE	10020218	frames_seen	149	bank-1	2017-07-05
+CHECK	10020219	response_ms	101	station-B	2017-07-06
+CHECK	10020220	response_ms	79	station-E	2017-07-07
+SAMPLE	10020221	frames_seen	113	bank-7	2017-07-08
+CHECK	10020222	buffer_slots	159	cycle-7	2017-07-09
+SAMPLE	10020223	frames_seen	124	bank-4	2017-07-10
+SAMPLE	10020224	frames_seen	166	bank-7	2017-07-10
+SAMPLE	10020225	frames_seen	23	bank-5	2017-07-11
+CHECK	10020226	response_ms	189	station-F	2017-07-12
+SAMPLE	10020227	frames_seen	141	bank-6	2017-07-13
+SAMPLE	10020228	frames_seen	82	bank-2	2017-07-14
+CHECK	10020229	response_ms	77	station-C	2017-07-15
+CHECK	10020230	buffer_slots	136	cycle-4	2017-07-16
+SAMPLE	10020231	frames_seen	141	bank-6	2017-07-16
+CHECK	10020232	response_ms	198	station-A	2017-07-17
+CHECK	10020233	response_ms	179	station-F	2017-07-18
+SAMPLE	10020234	frames_seen	148	bank-5	2017-07-19
+CHECK	10020235	buffer_slots	116	cycle-3	2017-07-20
+SAMPLE	10020236	frames_seen	124	bank-2	2017-07-21
+CHECK	10020237	buffer_slots	59	cycle-2	2017-07-22
+SAMPLE	10020238	frames_seen	41	bank-8	2017-07-22
+SAMPLE	10020239	frames_seen	38	bank-2	2017-07-23
+CHECK	10020240	buffer_slots	160	cycle-4	2017-07-24
+CHECK	10020241	response_ms	103	station-C	2017-07-25
+CHECK	10020242	buffer_slots	46	cycle-2	2017-07-26
+CHECK	10020243	response_ms	143	station-D	2017-07-27
+CHECK	10020244	buffer_slots	53	cycle-8	2017-07-28
+CHECK	10020245	response_ms	38	station-F	2017-07-28
+CHECK	10020246	response_ms	61	station-F	2017-07-29
+SAMPLE	10020247	frames_seen	77	bank-9	2017-07-30
+CHECK	10020248	buffer_slots	26	cycle-3	2017-07-31
+CHECK	10020249	response_ms	39	station-B	2017-08-01
+CHECK	10020250	response_ms	183	station-F	2017-08-02
+CHECK	10020251	response_ms	164	station-B	2017-08-02
+SAMPLE	10020252	frames_seen	190	bank-2	2017-08-03
+CHECK	10020253	response_ms	68	station-A	2017-08-04
+CHECK	10020254	response_ms	80	station-E	2017-08-05
+SAMPLE	10020255	frames_seen	159	bank-7	2017-08-06
+SAMPLE	10020256	frames_seen	129	bank-3	2017-08-07
+CHECK	10020257	response_ms	52	station-F	2017-08-08
+CHECK	10020258	buffer_slots	147	cycle-1	2017-08-08
+CHECK	10020259	response_ms	159	station-D	2017-08-09
+CHECK	10020260	buffer_slots	91	cycle-7	2017-08-10
+CHECK	10020261	buffer_slots	113	cycle-7	2017-08-11
+CHECK	10020262	buffer_slots	121	cycle-7	2017-08-12
+CHECK	10020263	buffer_slots	47	cycle-5	2017-08-13
+CHECK	10020264	response_ms	97	station-A	2017-08-14
+CHECK	10020265	buffer_slots	35	cycle-5	2017-08-14
+SAMPLE	10020266	frames_seen	195	bank-9	2017-08-15
+CHECK	10020267	buffer_slots	137	cycle-1	2017-08-16
+CHECK	10020268	buffer_slots	91	cycle-1	2017-08-17
+SAMPLE	10020269	frames_seen	26	bank-4	2017-08-18
+CHECK	10020270	buffer_slots	41	cycle-2	2017-08-19
+SAMPLE	10020271	frames_seen	185	bank-6	2017-08-20
+SAMPLE	10020272	frames_seen	157	bank-7	2017-08-20
+CHECK	10020273	response_ms	192	station-F	2017-08-21
+CHECK	10020274	buffer_slots	153	cycle-2	2017-08-22
+CHECK	10020275	response_ms	158	station-C	2017-08-23
+SAMPLE	10020276	frames_seen	81	bank-4	2017-08-24
+SAMPLE	10020277	frames_seen	47	bank-2	2017-08-25
+CHECK	10020278	response_ms	32	station-C	2017-08-25
+SAMPLE	10020279	frames_seen	54	bank-8	2017-08-26
+CHECK	10020280	response_ms	30	station-B	2017-08-27
+SAMPLE	10020281	frames_seen	150	bank-1	2017-08-28
+SAMPLE	10020282	frames_seen	141	bank-4	2017-08-29
+SAMPLE	10020283	frames_seen	53	bank-8	2017-08-30
+SAMPLE	10020284	frames_seen	181	bank-9	2017-08-31
+SAMPLE	10020285	frames_seen	194	bank-9	2017-08-31
+SAMPLE	10020286	frames_seen	69	bank-3	2017-09-01
+CHECK	10020287	buffer_slots	111	cycle-9	2017-09-02
+CHECK	10020288	response_ms	80	station-D	2017-09-03
+SAMPLE	10020289	frames_seen	198	bank-7	2017-09-04
+CHECK	10020290	buffer_slots	28	cycle-1	2017-09-05
+CHECK	10020291	response_ms	196	station-F	2017-09-06
+SAMPLE	10020292	frames_seen	164	bank-3	2017-09-06
+SAMPLE	10020293	frames_seen	113	bank-6	2017-09-07
+SAMPLE	10020294	frames_seen	161	bank-6	2017-09-08
+CHECK	10020295	response_ms	168	station-D	2017-09-09
+SAMPLE	10020296	frames_seen	100	bank-2	2017-09-10
+SAMPLE	10020297	frames_seen	101	bank-8	2017-09-11
+CHECK	10020298	response_ms	110	station-C	2017-09-12
+SAMPLE	10020299	frames_seen	93	bank-3	2017-09-12
+CHECK	10020300	buffer_slots	157	cycle-7	2017-09-13
+CHECK	10020301	response_ms	122	station-C	2017-09-14
+CHECK	10020302	response_ms	138	station-F	2017-09-15
+RATIFIED	170418604219	console_family	R7	grades exported with a bias of +3	2017-04-18
+RATIFIED	170418604223	R7 decoding	normalized grade = export value minus 3	apply before trimming	2017-04-18
+RATIFIED	170418604228	R7 missing value	0	blank-equivalent, never a grade	2017-04-18
+CHECK	10020303	buffer_slots	125	cycle-9	2017-09-16
+SAMPLE	10020304	frames_seen	196	bank-2	2017-09-17
+SAMPLE	10020305	frames_seen	156	bank-3	2017-09-18
+CHECK	10020306	response_ms	124	station-F	2017-09-18
+CHECK	10020307	response_ms	107	station-E	2017-09-19
+CHECK	10020308	buffer_slots	89	cycle-7	2017-09-20
+SAMPLE	10020309	frames_seen	24	bank-3	2017-09-21
+SAMPLE	10020310	frames_seen	113	bank-3	2017-09-22
+SAMPLE	10020311	frames_seen	128	bank-6	2017-09-23
+SAMPLE	10020312	frames_seen	89	bank-6	2017-09-23
+SAMPLE	10020313	frames_seen	118	bank-3	2017-09-24
+CHECK	10020314	response_ms	118	station-E	2017-09-25
+SAMPLE	10020315	frames_seen	168	bank-2	2017-09-26
+SAMPLE	10020316	frames_seen	199	bank-8	2017-09-27
+SAMPLE	10020317	frames_seen	194	bank-7	2017-09-28
+SAMPLE	10020318	frames_seen	126	bank-4	2017-09-29
+CHECK	10020319	buffer_slots	119	cycle-2	2017-09-29
+CHECK	10020320	response_ms	45	station-E	2017-09-30
+SAMPLE	10020321	frames_seen	56	bank-7	2017-10-01
+CHECK	10020322	response_ms	82	station-B	2017-10-02
+CHECK	10020323	buffer_slots	34	cycle-9	2017-10-03
+CHECK	10020324	buffer_slots	93	cycle-3	2017-10-04
+CHECK	10020325	response_ms	164	station-C	2017-10-05
+CHECK	10020326	response_ms	45	station-F	2017-10-05
+CHECK	10020327	buffer_slots	21	cycle-7	2017-10-06
+CHECK	10020328	response_ms	75	station-C	2017-10-07
+SAMPLE	10020329	frames_seen	74	bank-1	2017-10-08
+CHECK	10020330	buffer_slots	168	cycle-4	2017-10-09
+CHECK	10020331	response_ms	148	station-F	2017-10-10
+SAMPLE	10020332	frames_seen	119	bank-5	2017-10-11
+CHECK	10020333	response_ms	199	station-E	2017-10-11
+SAMPLE	10020334	frames_seen	110	bank-9	2017-10-12
+CHECK	10020335	response_ms	50	station-B	2017-10-13
+CHECK	10020336	buffer_slots	143	cycle-5	2017-10-14
+CHECK	10020337	response_ms	118	station-B	2017-10-15
+CHECK	10020338	buffer_slots	143	cycle-9	2017-10-16
+CHECK	10020339	buffer_slots	98	cycle-7	2017-10-16
+CHECK	10020340	response_ms	20	station-D	2017-10-17
+CHECK	10020341	buffer_slots	136	cycle-5	2017-10-18
+CHECK	10020342	buffer_slots	128	cycle-4	2017-10-19
+SAMPLE	10020343	frames_seen	116	bank-9	2017-10-20
+CHECK	10020344	buffer_slots	127	cycle-7	2017-10-21
+SAMPLE	10020345	frames_seen	128	bank-6	2017-10-22
+CHECK	10020346	buffer_slots	110	cycle-2	2017-10-22
+SAMPLE	10020347	frames_seen	117	bank-7	2017-10-23
+CHECK	10020348	response_ms	121	station-A	2017-10-24
+CHECK	10020349	buffer_slots	191	cycle-9	2017-10-25
+CHECK	10020350	buffer_slots	144	cycle-9	2017-10-26
+CHECK	10020351	response_ms	191	station-F	2017-10-27
+SAMPLE	10020352	frames_seen	175	bank-5	2017-10-28
+SAMPLE	10020353	frames_seen	29	bank-4	2017-10-28
+SAMPLE	10020354	frames_seen	179	bank-1	2017-10-29
+CHECK	10020355	response_ms	137	station-D	2017-10-30
+CHECK	10020356	buffer_slots	194	cycle-4	2017-10-31
+CHECK	10020357	buffer_slots	154	cycle-8	2017-11-01
+CHECK	10020358	response_ms	197	station-D	2017-11-02
+CHECK	10020359	buffer_slots	127	cycle-2	2017-11-03
+CHECK	10020360	buffer_slots	121	cycle-4	2017-11-03
+SAMPLE	10020361	frames_seen	146	bank-8	2017-11-04
+SAMPLE	10020362	frames_seen	153	bank-4	2017-11-05
+CHECK	10020363	response_ms	154	station-B	2017-11-06
+CHECK	10020364	response_ms	163	station-C	2017-11-07
+SAMPLE	10020365	frames_seen	109	bank-1	2017-11-08
+SAMPLE	10020366	frames_seen	121	bank-7	2017-11-09
+CHECK	10020367	buffer_slots	60	cycle-7	2017-11-09
+SAMPLE	10020368	frames_seen	181	bank-4	2017-11-10
+CHECK	10020369	buffer_slots	149	cycle-4	2017-11-11
+CHECK	10020370	buffer_slots	142	cycle-5	2017-11-12
+CHECK	10020371	response_ms	100	station-E	2017-11-13
+CHECK	10020372	response_ms	137	station-B	2017-11-14
+SAMPLE	10020373	frames_seen	35	bank-8	2017-11-14
+SAMPLE	10020374	frames_seen	32	bank-3	2017-11-15
+SAMPLE	10020375	frames_seen	105	bank-3	2017-11-16
+SAMPLE	10020376	frames_seen	93	bank-6	2017-11-17
+SAMPLE	10020377	frames_seen	180	bank-2	2017-11-18
+SAMPLE	10020378	frames_seen	153	bank-5	2017-11-19
+CHECK	10020379	response_ms	118	station-F	2017-11-20
+CHECK	10020380	response_ms	142	station-D	2017-11-20
+CHECK	10020381	response_ms	110	station-D	2017-11-21
+CHECK	10020382	response_ms	72	station-E	2017-11-22
+CHECK	10020383	response_ms	97	station-F	2017-11-23
+SAMPLE	10020384	frames_seen	80	bank-1	2017-11-24
+CHECK	10020385	response_ms	102	station-D	2017-11-25
+CHECK	10020386	buffer_slots	73	cycle-5	2017-11-26
+CHECK	10020387	buffer_slots	136	cycle-7	2017-11-26
+CHECK	10020388	response_ms	142	station-B	2017-11-27
+CHECK	10020389	buffer_slots	129	cycle-7	2017-11-28
+CHECK	10020390	buffer_slots	72	cycle-2	2017-11-29
+CHECK	10020391	buffer_slots	106	cycle-8	2017-11-30
+SAMPLE	10020392	frames_seen	92	bank-1	2017-12-01
+SAMPLE	10020393	frames_seen	52	bank-8	2017-12-02
+SAMPLE	10020394	frames_seen	35	bank-6	2017-12-02
+CHECK	10020395	buffer_slots	180	cycle-3	2017-12-03
+CHECK	10020396	response_ms	69	station-A	2017-12-04
+SAMPLE	10020397	frames_seen	49	bank-1	2017-12-05
+CHECK	10020398	response_ms	25	station-F	2017-12-06
+SAMPLE	10020399	frames_seen	107	bank-1	2017-12-07
+SAMPLE	10020400	frames_seen	152	bank-1	2017-12-07
+SAMPLE	10020401	frames_seen	141	bank-1	2017-12-08
+SAMPLE	10020402	frames_seen	116	bank-1	2017-12-09
+CHECK	10020403	response_ms	164	station-B	2017-12-10
+CHECK	10020404	response_ms	77	station-B	2017-12-11
+SAMPLE	10020405	frames_seen	189	bank-4	2017-12-12
+SAMPLE	10020406	frames_seen	89	bank-2	2017-12-13
+CHECK	10020407	buffer_slots	119	cycle-2	2017-12-13
+CHECK	10020408	response_ms	193	station-D	2017-12-14
+CHECK	10020409	response_ms	169	station-D	2017-12-15
+CHECK	10020410	buffer_slots	131	cycle-4	2017-12-16
+CHECK	10020411	buffer_slots	85	cycle-8	2017-12-17
+CHECK	10020412	response_ms	33	station-F	2017-12-18
+SAMPLE	10020413	frames_seen	95	bank-6	2017-12-19
+CHECK	10020414	response_ms	146	station-B	2017-12-19
+SAMPLE	10020415	frames_seen	89	bank-5	2017-12-20
+CHECK	10020416	response_ms	98	station-D	2017-12-21
+CHECK	10020417	response_ms	188	station-F	2017-12-22
+CHECK	10020418	response_ms	34	station-F	2017-12-23
+CHECK	10020419	buffer_slots	116	cycle-2	2017-12-24
+CHECK	10020420	response_ms	36	station-C	2017-12-25
+SAMPLE	10020421	frames_seen	51	bank-6	2017-12-25
+CHECK	10020422	response_ms	64	station-C	2017-12-26
+CHECK	10020423	buffer_slots	23	cycle-4	2017-12-27
+SAMPLE	10020424	frames_seen	189	bank-3	2017-12-28
+CHECK	10020425	response_ms	157	station-C	2017-12-29
+CHECK	10020426	response_ms	25	station-F	2017-12-30
+The archive distinguishes console display values from normalized grades.
+
+$ scoredesk show-card VQ-27 --revision 3 --format csv
+element,code,base,execution,net
+E1,AXM,4.80,0.60,5.40
+E2,LZ2,3.60,0.30,3.90
+E3,SPL,3.20,-0.20,3.00
+E4,STB,2.80,0.40,3.20
+E5,CSP,4.00,0.50,4.50
+
+metric,value
+element_total,20.00
+factored_component_total,21.75
+deduction_total,0.50
+segment_score,41.25
+Revision 3 is the official baseline.
+
+$ rinktrace export --entry VQ-27 --flight 2 --format ndjson
+Flight 2 timing and camera audit | 2026-11-14 | Media ingest complete
+One JSON object per line. Event rows carry entry and element tags for selected observations. Camera sampling latency and measurement confidence are recorded separately.
+{"serial":10040000,"type":"sample","camera":"E","latency_ms":51,"date":"2026-01-01"}
+{"serial":10040001,"type":"sample","camera":"C","latency_ms":33,"date":"2026-01-01"}
+{"serial":10040002,"type":"check","channel":8,"buffer_frames":117,"date":"2026-01-02"}
+{"serial":10040003,"type":"sample","camera":"D","latency_ms":125,"date":"2026-01-02"}
+{"serial":10040004,"type":"check","channel":6,"buffer_frames":199,"date":"2026-01-03"}
+{"serial":10040005,"type":"check","channel":3,"buffer_frames":90,"date":"2026-01-04"}
+{"serial":10040006,"type":"check","channel":7,"buffer_frames":49,"date":"2026-01-04"}
+{"serial":10040007,"type":"check","channel":2,"buffer_frames":140,"date":"2026-01-05"}
+{"serial":10040008,"type":"sample","camera":"E","latency_ms":129,"date":"2026-01-06"}
+{"serial":10040009,"type":"check","channel":9,"buffer_frames":194,"date":"2026-01-06"}
+{"serial":10040010,"type":"check","channel":6,"buffer_frames":78,"date":"2026-01-07"}
+{"serial":10040011,"type":"sample","camera":"D","latency_ms":57,"date":"2026-01-08"}
+{"serial":10040012,"type":"check","channel":5,"buffer_frames":152,"date":"2026-01-08"}
+{"serial":10040013,"type":"sample","camera":"F","latency_ms":136,"date":"2026-01-09"}
+{"serial":10040014,"type":"sample","camera":"E","latency_ms":167,"date":"2026-01-10"}
+{"serial":10040015,"type":"sample","camera":"B","latency_ms":108,"date":"2026-01-10"}
+{"serial":10040016,"type":"sample","camera":"C","latency_ms":119,"date":"2026-01-11"}
+{"serial":10040017,"type":"sample","camera":"A","latency_ms":52,"date":"2026-01-12"}
+{"serial":10040018,"type":"sample","camera":"C","latency_ms":69,"date":"2026-01-12"}
+{"serial":10040019,"type":"sample","camera":"C","latency_ms":144,"date":"2026-01-13"}
+{"serial":10040020,"type":"sample","camera":"C","latency_ms":161,"date":"2026-01-14"}
+{"serial":10040021,"type":"sample","camera":"F","latency_ms":46,"date":"2026-01-14"}
+{"serial":10040022,"type":"check","channel":5,"buffer_frames":148,"date":"2026-01-15"}
+{"serial":10040023,"type":"sample","camera":"B","latency_ms":75,"date":"2026-01-16"}
+{"serial":10040024,"type":"sample","camera":"C","latency_ms":51,"date":"2026-01-16"}
+{"serial":10040025,"type":"sample","camera":"E","latency_ms":117,"date":"2026-01-17"}
+{"serial":10040026,"type":"sample","camera":"C","latency_ms":188,"date":"2026-01-18"}
+{"serial":10040027,"type":"check","channel":1,"buffer_frames":142,"date":"2026-01-18"}
+{"serial":10040028,"type":"sample","camera":"F","latency_ms":41,"date":"2026-01-19"}
+{"serial":10040029,"type":"check","channel":2,"buffer_frames":176,"date":"2026-01-20"}
+{"serial":10040030,"type":"check","channel":7,"buffer_frames":179,"date":"2026-01-20"}
+{"serial":10040031,"type":"sample","camera":"F","latency_ms":170,"date":"2026-01-21"}
+{"serial":10040032,"type":"check","channel":8,"buffer_frames":102,"date":"2026-01-22"}
+{"serial":10040033,"type":"check","channel":6,"buffer_frames":169,"date":"2026-01-22"}
+{"serial":10040034,"type":"sample","camera":"D","latency_ms":52,"date":"2026-01-23"}
+{"serial":10040035,"type":"check","channel":4,"buffer_frames":156,"date":"2026-01-24"}
+{"serial":10040036,"type":"check","channel":1,"buffer_frames":63,"date":"2026-01-24"}
+{"serial":10040037,"type":"sample","camera":"F","latency_ms":107,"date":"2026-01-25"}
+{"serial":10040038,"type":"sample","camera":"E","latency_ms":173,"date":"2026-01-26"}
+{"serial":10040039,"type":"check","channel":1,"buffer_frames":76,"date":"2026-01-26"}
+{"serial":10040040,"type":"sample","camera":"E","latency_ms":73,"date":"2026-01-27"}
+{"serial":10040041,"type":"sample","camera":"D","latency_ms":134,"date":"2026-01-28"}
+{"serial":10040042,"type":"sample","camera":"F","latency_ms":148,"date":"2026-01-28"}
+{"serial":10040043,"type":"sample","camera":"D","latency_ms":120,"date":"2026-01-29"}
+{"serial":10040044,"type":"check","channel":4,"buffer_frames":175,"date":"2026-01-30"}
+{"serial":10040045,"type":"check","channel":2,"buffer_frames":163,"date":"2026-01-30"}
+{"serial":10040046,"type":"sample","camera":"E","latency_ms":45,"date":"2026-01-31"}
+{"serial":10040047,"type":"sample","camera":"F","latency_ms":183,"date":"2026-02-01"}
+{"serial":10040048,"type":"sample","camera":"E","latency_ms":197,"date":"2026-02-01"}
+{"serial":10040049,"type":"sample","camera":"B","latency_ms":97,"date":"2026-02-02"}
+{"serial":10040050,"type":"check","channel":3,"buffer_frames":87,"date":"2026-02-03"}
+{"serial":10040051,"type":"sample","camera":"B","latency_ms":158,"date":"2026-02-03"}
+{"serial":10040052,"type":"check","channel":5,"buffer_frames":28,"date":"2026-02-04"}
+{"serial":10040053,"type":"sample","camera":"A","latency_ms":100,"date":"2026-02-05"}
+{"serial":10040054,"type":"check","channel":8,"buffer_frames":46,"date":"2026-02-05"}
+{"serial":10040055,"type":"check","channel":8,"buffer_frames":110,"date":"2026-02-06"}
+{"serial":10040056,"type":"sample","camera":"F","latency_ms":167,"date":"2026-02-07"}
+{"serial":10040057,"type":"check","channel":7,"buffer_frames":46,"date":"2026-02-07"}
+{"serial":10040058,"type":"check","channel":5,"buffer_frames":159,"date":"2026-02-08"}
+{"serial":10040059,"type":"check","channel":3,"buffer_frames":33,"date":"2026-02-09"}
+{"serial":10040060,"type":"sample","camera":"B","latency_ms":158,"date":"2026-02-09"}
+{"serial":10040061,"type":"check","channel":6,"buffer_frames":185,"date":"2026-02-10"}
+{"serial":10040062,"type":"sample","camera":"D","latency_ms":90,"date":"2026-02-11"}
+{"serial":10040063,"type":"check","channel":7,"buffer_frames":138,"date":"2026-02-11"}
+{"serial":10040064,"type":"check","channel":9,"buffer_frames":93,"date":"2026-02-12"}
+{"serial":10040065,"type":"check","channel":3,"buffer_frames":150,"date":"2026-02-13"}
+{"serial":10040066,"type":"check","channel":9,"buffer_frames":75,"date":"2026-02-13"}
+{"serial":10040067,"type":"check","channel":6,"buffer_frames":46,"date":"2026-02-14"}
+{"serial":10040068,"type":"sample","camera":"A","latency_ms":120,"date":"2026-02-15"}
+{"serial":10040069,"type":"check","channel":3,"buffer_frames":108,"date":"2026-02-15"}
+{"serial":10040070,"type":"check","channel":9,"buffer_frames":78,"date":"2026-02-16"}
+{"serial":10040071,"type":"check","channel":3,"buffer_frames":186,"date":"2026-02-17"}
+{"serial":10040072,"type":"check","channel":5,"buffer_frames":34,"date":"2026-02-17"}
+{"serial":10040073,"type":"check","channel":8,"buffer_frames":48,"date":"2026-02-18"}
+{"serial":10040074,"type":"check","channel":3,"buffer_frames":173,"date":"2026-02-19"}
+{"serial":10040075,"type":"sample","camera":"C","latency_ms":172,"date":"2026-02-19"}
+{"serial":10040076,"type":"check","channel":8,"buffer_frames":91,"date":"2026-02-20"}
+{"serial":10040077,"type":"sample","camera":"B","latency_ms":47,"date":"2026-02-21"}
+{"serial":10040078,"type":"sample","camera":"B","latency_ms":184,"date":"2026-02-21"}
+{"serial":10040079,"type":"sample","camera":"B","latency_ms":93,"date":"2026-02-22"}
+{"serial":10040080,"type":"sample","camera":"F","latency_ms":158,"date":"2026-02-23"}
+{"serial":10040081,"type":"check","channel":8,"buffer_frames":196,"date":"2026-02-23"}
+{"serial":10040082,"type":"check","channel":4,"buffer_frames":64,"date":"2026-02-24"}
+{"serial":10040083,"type":"sample","camera":"C","latency_ms":153,"date":"2026-02-25"}
+{"serial":10040084,"type":"check","channel":8,"buffer_frames":60,"date":"2026-02-25"}
+{"serial":10040085,"type":"check","channel":9,"buffer_frames":56,"date":"2026-02-26"}
+{"serial":10040086,"type":"check","channel":9,"buffer_frames":126,"date":"2026-02-27"}
+{"serial":10040087,"type":"sample","camera":"D","latency_ms":188,"date":"2026-02-27"}
+{"serial":10040088,"type":"sample","camera":"F","latency_ms":110,"date":"2026-02-28"}
+{"serial":10040089,"type":"check","channel":8,"buffer_frames":66,"date":"2026-03-01"}
+{"serial":10040090,"type":"check","channel":9,"buffer_frames":85,"date":"2026-03-01"}
+{"serial":10040091,"type":"sample","camera":"A","latency_ms":143,"date":"2026-03-02"}
+{"serial":10040092,"type":"sample","camera":"D","latency_ms":192,"date":"2026-03-02"}
+{"serial":10040093,"type":"check","channel":9,"buffer_frames":60,"date":"2026-03-03"}
+{"serial":10040094,"type":"check","channel":6,"buffer_frames":87,"date":"2026-03-04"}
+{"serial":10040095,"type":"sample","camera":"E","latency_ms":138,"date":"2026-03-04"}
+{"serial":10040096,"type":"check","channel":2,"buffer_frames":144,"date":"2026-03-05"}
+{"serial":10040097,"type":"sample","camera":"E","latency_ms":120,"date":"2026-03-06"}
+{"serial":10040098,"type":"sample","camera":"A","latency_ms":93,"date":"2026-03-06"}
+{"serial":10040099,"type":"check","channel":4,"buffer_frames":50,"date":"2026-03-07"}
+{"serial":10040100,"type":"sample","camera":"D","latency_ms":88,"date":"2026-03-08"}
+{"serial":10040101,"type":"sample","camera":"E","latency_ms":157,"date":"2026-03-08"}
+{"serial":10040102,"type":"sample","camera":"E","latency_ms":71,"date":"2026-03-09"}
+{"serial":10040103,"type":"check","channel":9,"buffer_frames":182,"date":"2026-03-10"}
+{"serial":10040104,"type":"sample","camera":"F","latency_ms":20,"date":"2026-03-10"}
+{"serial":10040105,"type":"sample","camera":"C","latency_ms":174,"date":"2026-03-11"}
+{"serial":10040106,"type":"check","channel":7,"buffer_frames":94,"date":"2026-03-12"}
+{"serial":10040107,"type":"sample","camera":"F","latency_ms":26,"date":"2026-03-12"}
+{"serial":10040108,"type":"sample","camera":"C","latency_ms":177,"date":"2026-03-13"}
+{"serial":10040109,"type":"check","channel":9,"buffer_frames":183,"date":"2026-03-14"}
+{"serial":10040110,"type":"sample","camera":"B","latency_ms":54,"date":"2026-03-14"}
+{"serial":10040111,"type":"check","channel":3,"buffer_frames":87,"date":"2026-03-15"}
+{"serial":10040112,"type":"check","channel":3,"buffer_frames":73,"date":"2026-03-16"}
+{"serial":10040113,"type":"sample","camera":"F","latency_ms":180,"date":"2026-03-16"}
+{"serial":10040114,"type":"sample","camera":"D","latency_ms":42,"date":"2026-03-17"}
+{"serial":10040115,"type":"check","channel":9,"buffer_frames":152,"date":"2026-03-18"}
+{"serial":10040116,"type":"check","channel":3,"buffer_frames":33,"date":"2026-03-18"}
+{"serial":10040117,"type":"check","channel":5,"buffer_frames":151,"date":"2026-03-19"}
+{"serial":10040118,"type":"check","channel":8,"buffer_frames":31,"date":"2026-03-20"}
+{"serial":10040119,"type":"sample","camera":"C","latency_ms":66,"date":"2026-03-20"}
+{"serial":10040120,"type":"sample","camera":"F","latency_ms":53,"date":"2026-03-21"}
+{"serial":10040121,"type":"sample","camera":"A","latency_ms":178,"date":"2026-03-22"}
+{"serial":10040122,"type":"check","channel":3,"buffer_frames":166,"date":"2026-03-22"}
+{"serial":10040123,"type":"check","channel":5,"buffer_frames":178,"date":"2026-03-23"}
+{"serial":10040124,"type":"check","channel":8,"buffer_frames":192,"date":"2026-03-24"}
+{"serial":10040125,"type":"sample","camera":"C","latency_ms":45,"date":"2026-03-24"}
+{"serial":10040126,"type":"sample","camera":"A","latency_ms":57,"date":"2026-03-25"}
+{"serial":10040127,"type":"check","channel":4,"buffer_frames":183,"date":"2026-03-26"}
+{"serial":10040128,"type":"check","channel":9,"buffer_frames":108,"date":"2026-03-26"}
+{"serial":10040129,"type":"check","channel":2,"buffer_frames":75,"date":"2026-03-27"}
+{"serial":10040130,"type":"sample","camera":"B","latency_ms":30,"date":"2026-03-28"}
+{"serial":10040131,"type":"check","channel":3,"buffer_frames":170,"date":"2026-03-28"}
+{"serial":10040132,"type":"check","channel":6,"buffer_frames":189,"date":"2026-03-29"}
+{"serial":10040133,"type":"check","channel":4,"buffer_frames":148,"date":"2026-03-30"}
+{"serial":10040134,"type":"sample","camera":"B","latency_ms":127,"date":"2026-03-30"}
+{"serial":10040135,"type":"check","channel":4,"buffer_frames":177,"date":"2026-03-31"}
+{"serial":10040136,"type":"check","channel":6,"buffer_frames":104,"date":"2026-04-01"}
+{"serial":10040137,"type":"sample","camera":"D","latency_ms":185,"date":"2026-04-01"}
+{"serial":10040138,"type":"sample","camera":"D","latency_ms":111,"date":"2026-04-02"}
+{"serial":10040139,"type":"sample","camera":"F","latency_ms":104,"date":"2026-04-03"}
+{"serial":10040140,"type":"sample","camera":"B","latency_ms":192,"date":"2026-04-03"}
+{"serial":10040141,"type":"sample","camera":"D","latency_ms":186,"date":"2026-04-04"}
+{"serial":10040142,"type":"check","channel":4,"buffer_frames":114,"date":"2026-04-05"}
+{"serial":10040143,"type":"sample","camera":"C","latency_ms":163,"date":"2026-04-05"}
+{"serial":10040144,"type":"sample","camera":"F","latency_ms":76,"date":"2026-04-06"}
+{"serial":10040145,"type":"sample","camera":"D","latency_ms":62,"date":"2026-04-07"}
+{"serial":10040146,"type":"check","channel":5,"buffer_frames":39,"date":"2026-04-07"}
+{"serial":10040147,"type":"sample","camera":"E","latency_ms":56,"date":"2026-04-08"}
+{"serial":10040148,"type":"sample","camera":"F","latency_ms":23,"date":"2026-04-09"}
+{"serial":10040149,"type":"sample","camera":"E","latency_ms":111,"date":"2026-04-09"}
+{"serial":10040150,"type":"sample","camera":"A","latency_ms":77,"date":"2026-04-10"}
+{"serial":10040151,"type":"sample","camera":"B","latency_ms":56,"date":"2026-04-11"}
+{"serial":10040152,"type":"sample","camera":"A","latency_ms":184,"date":"2026-04-11"}
+{"serial":10040153,"type":"sample","camera":"B","latency_ms":189,"date":"2026-04-12"}
+{"serial":10040154,"type":"check","channel":8,"buffer_frames":129,"date":"2026-04-13"}
+{"serial":10040155,"type":"check","channel":5,"buffer_frames":58,"date":"2026-04-13"}
+{"serial":10040156,"type":"check","channel":9,"buffer_frames":57,"date":"2026-04-14"}
+{"serial":10040157,"type":"check","channel":8,"buffer_frames":151,"date":"2026-04-15"}
+{"serial":10040158,"type":"check","channel":4,"buffer_frames":163,"date":"2026-04-15"}
+{"serial":10040159,"type":"check","channel":9,"buffer_frames":96,"date":"2026-04-16"}
+{"serial":10040160,"type":"check","channel":5,"buffer_frames":37,"date":"2026-04-17"}
+{"serial":10040161,"type":"check","channel":1,"buffer_frames":184,"date":"2026-04-17"}
+{"serial":10040162,"type":"check","channel":5,"buffer_frames":49,"date":"2026-04-18"}
+{"serial":10040163,"type":"sample","camera":"D","latency_ms":102,"date":"2026-04-19"}
+{"serial":10040164,"type":"check","channel":6,"buffer_frames":197,"date":"2026-04-19"}
+{"serial":10040165,"type":"sample","camera":"A","latency_ms":146,"date":"2026-04-20"}
+{"serial":10040166,"type":"sample","camera":"B","latency_ms":66,"date":"2026-04-21"}
+{"serial":10040167,"type":"sample","camera":"B","latency_ms":139,"date":"2026-04-21"}
+{"serial":10040168,"type":"sample","camera":"F","latency_ms":141,"date":"2026-04-22"}
+{"serial":10040169,"type":"sample","camera":"F","latency_ms":56,"date":"2026-04-23"}
+{"serial":10040170,"type":"check","channel":5,"buffer_frames":88,"date":"2026-04-23"}
+{"serial":10040171,"type":"sample","camera":"D","latency_ms":23,"date":"2026-04-24"}
+{"serial":10040172,"type":"sample","camera":"F","latency_ms":194,"date":"2026-04-25"}
+{"serial":10040173,"type":"check","channel":9,"buffer_frames":109,"date":"2026-04-25"}
+{"serial":10040174,"type":"check","channel":1,"buffer_frames":141,"date":"2026-04-26"}
+{"serial":10040175,"type":"sample","camera":"F","latency_ms":122,"date":"2026-04-27"}
+{"serial":10040176,"type":"sample","camera":"E","latency_ms":125,"date":"2026-04-27"}
+{"serial":10040177,"type":"check","channel":3,"buffer_frames":68,"date":"2026-04-28"}
+{"serial":10040178,"type":"sample","camera":"D","latency_ms":150,"date":"2026-04-29"}
+{"serial":10040179,"type":"sample","camera":"C","latency_ms":192,"date":"2026-04-29"}
+{"serial":10040180,"type":"check","channel":5,"buffer_frames":119,"date":"2026-04-30"}
+{"serial":10040181,"type":"check","channel":2,"buffer_frames":68,"date":"2026-05-01"}
+{"serial":10040182,"type":"sample","camera":"B","latency_ms":194,"date":"2026-05-01"}
+{"serial":10040183,"type":"sample","camera":"E","latency_ms":58,"date":"2026-05-02"}
+{"serial":10040184,"type":"sample","camera":"F","latency_ms":193,"date":"2026-05-02"}
+{"serial":10040185,"type":"sample","camera":"C","latency_ms":164,"date":"2026-05-03"}
+{"serial":10040186,"type":"sample","camera":"B","latency_ms":74,"date":"2026-05-04"}
+{"serial":10040187,"type":"sample","camera":"F","latency_ms":37,"date":"2026-05-04"}
+{"serial":10040188,"type":"check","channel":2,"buffer_frames":112,"date":"2026-05-05"}
+{"serial":10040189,"type":"sample","camera":"D","latency_ms":108,"date":"2026-05-06"}
+{"serial":10040190,"type":"check","channel":2,"buffer_frames":97,"date":"2026-05-06"}
+{"serial":10040191,"type":"check","channel":1,"buffer_frames":98,"date":"2026-05-07"}
+{"serial":10040192,"type":"sample","camera":"A","latency_ms":133,"date":"2026-05-08"}
+{"serial":10040193,"type":"check","channel":1,"buffer_frames":162,"date":"2026-05-08"}
+{"serial":10040194,"type":"sample","camera":"F","latency_ms":52,"date":"2026-05-09"}
+{"serial":10040195,"type":"sample","camera":"A","latency_ms":165,"date":"2026-05-10"}
+{"serial":10040196,"type":"check","channel":1,"buffer_frames":185,"date":"2026-05-10"}
+{"serial":10040197,"type":"check","channel":6,"buffer_frames":70,"date":"2026-05-11"}
+{"serial":10040198,"type":"sample","camera":"E","latency_ms":181,"date":"2026-05-12"}
+{"serial":10040199,"type":"check","channel":8,"buffer_frames":152,"date":"2026-05-12"}
+{"serial":10040200,"type":"check","channel":3,"buffer_frames":97,"date":"2026-05-13"}
+{"serial":10040201,"type":"check","channel":8,"buffer_frames":75,"date":"2026-05-14"}
+{"serial":10040202,"type":"check","channel":5,"buffer_frames":176,"date":"2026-05-14"}
+{"serial":10040203,"type":"sample","camera":"F","latency_ms":29,"date":"2026-05-15"}
+{"serial":10040204,"type":"check","channel":9,"buffer_frames":42,"date":"2026-05-16"}
+{"serial":10040205,"type":"check","channel":9,"buffer_frames":97,"date":"2026-05-16"}
+{"serial":10040206,"type":"check","channel":9,"buffer_frames":103,"date":"2026-05-17"}
+{"serial":10040207,"type":"check","channel":8,"buffer_frames":74,"date":"2026-05-18"}
+{"serial":10040208,"type":"sample","camera":"C","latency_ms":163,"date":"2026-05-18"}
+{"serial":10040209,"type":"check","channel":9,"buffer_frames":158,"date":"2026-05-19"}
+{"serial":10040210,"type":"check","channel":1,"buffer_frames":103,"date":"2026-05-20"}
+{"serial":10040211,"type":"check","channel":9,"buffer_frames":25,"date":"2026-05-20"}
+{"serial":10040212,"type":"check","channel":7,"buffer_frames":118,"date":"2026-05-21"}
+{"serial":10040213,"type":"sample","camera":"A","latency_ms":180,"date":"2026-05-22"}
+{"serial":10040214,"type":"sample","camera":"E","latency_ms":188,"date":"2026-05-22"}
+{"serial":10040215,"type":"check","channel":9,"buffer_frames":140,"date":"2026-05-23"}
+{"serial":10040216,"type":"sample","camera":"B","latency_ms":121,"date":"2026-05-24"}
+{"serial":10040217,"type":"check","channel":4,"buffer_frames":176,"date":"2026-05-24"}
+{"serial":10040218,"type":"check","channel":2,"buffer_frames":135,"date":"2026-05-25"}
+{"serial":10040219,"type":"sample","camera":"F","latency_ms":63,"date":"2026-05-26"}
+{"serial":10040220,"type":"sample","camera":"E","latency_ms":23,"date":"2026-05-26"}
+{"serial":10040221,"type":"check","channel":4,"buffer_frames":102,"date":"2026-05-27"}
+{"serial":10040222,"type":"sample","camera":"A","latency_ms":32,"date":"2026-05-28"}
+{"serial":10040223,"type":"sample","camera":"E","latency_ms":156,"date":"2026-05-28"}
+{"serial":10040224,"type":"check","channel":2,"buffer_frames":181,"date":"2026-05-29"}
+{"serial":10040225,"type":"check","channel":6,"buffer_frames":20,"date":"2026-05-30"}
+{"serial":10040226,"type":"sample","camera":"F","latency_ms":168,"date":"2026-05-30"}
+{"serial":10040227,"type":"sample","camera":"C","latency_ms":56,"date":"2026-05-31"}
+{"serial":10040228,"type":"check","channel":6,"buffer_frames":98,"date":"2026-06-01"}
+{"serial":10040229,"type":"sample","camera":"A","latency_ms":103,"date":"2026-06-01"}
+{"serial":10040230,"type":"check","channel":1,"buffer_frames":42,"date":"2026-06-02"}
+{"serial":10040231,"type":"sample","camera":"A","latency_ms":147,"date":"2026-06-03"}
+{"serial":10040232,"type":"sample","camera":"B","latency_ms":156,"date":"2026-06-03"}
+{"serial":10040233,"type":"sample","camera":"F","latency_ms":191,"date":"2026-06-04"}
+{"serial":10040234,"type":"sample","camera":"B","latency_ms":34,"date":"2026-06-05"}
+{"serial":10040235,"type":"check","channel":8,"buffer_frames":96,"date":"2026-06-05"}
+{"serial":10040236,"type":"sample","camera":"E","latency_ms":121,"date":"2026-06-06"}
+{"serial":10040237,"type":"sample","camera":"D","latency_ms":95,"date":"2026-06-07"}
+{"serial":10040238,"type":"sample","camera":"D","latency_ms":92,"date":"2026-06-07"}
+{"serial":10040239,"type":"sample","camera":"E","latency_ms":165,"date":"2026-06-08"}
+{"serial":10040240,"type":"sample","camera":"B","latency_ms":158,"date":"2026-06-09"}
+{"serial":10040241,"type":"sample","camera":"D","latency_ms":152,"date":"2026-06-09"}
+{"serial":10040242,"type":"sample","camera":"A","latency_ms":68,"date":"2026-06-10"}
+{"serial":10040243,"type":"check","channel":6,"buffer_frames":160,"date":"2026-06-11"}
+{"serial":10040244,"type":"sample","camera":"B","latency_ms":128,"date":"2026-06-11"}
+{"serial":10040245,"type":"sample","camera":"A","latency_ms":91,"date":"2026-06-12"}
+{"serial":10040246,"type":"sample","camera":"A","latency_ms":126,"date":"2026-06-13"}
+{"serial":10040247,"type":"check","channel":6,"buffer_frames":26,"date":"2026-06-13"}
+{"serial":10040248,"type":"check","channel":2,"buffer_frames":114,"date":"2026-06-14"}
+{"serial":10040249,"type":"check","channel":5,"buffer_frames":67,"date":"2026-06-15"}
+{"serial":10040250,"type":"sample","camera":"F","latency_ms":57,"date":"2026-06-15"}
+{"serial":10040251,"type":"sample","camera":"F","latency_ms":109,"date":"2026-06-16"}
+{"serial":10040252,"type":"sample","camera":"E","latency_ms":93,"date":"2026-06-17"}
+{"serial":10040253,"type":"sample","camera":"B","latency_ms":170,"date":"2026-06-17"}
+{"serial":10040254,"type":"check","channel":5,"buffer_frames":91,"date":"2026-06-18"}
+{"serial":10040255,"type":"check","channel":9,"buffer_frames":47,"date":"2026-06-19"}
+{"serial":10040256,"type":"sample","camera":"A","latency_ms":137,"date":"2026-06-19"}
+{"serial":10040257,"type":"sample","camera":"E","latency_ms":71,"date":"2026-06-20"}
+{"serial":10040258,"type":"check","channel":5,"buffer_frames":107,"date":"2026-06-21"}
+{"serial":10040259,"type":"sample","camera":"C","latency_ms":66,"date":"2026-06-21"}
+{"serial":10040260,"type":"sample","camera":"A","latency_ms":132,"date":"2026-06-22"}
+{"serial":10040261,"type":"check","channel":5,"buffer_frames":163,"date":"2026-06-23"}
+{"serial":10040262,"type":"check","channel":7,"buffer_frames":195,"date":"2026-06-23"}
+{"serial":10040263,"type":"sample","camera":"E","latency_ms":42,"date":"2026-06-24"}
+{"serial":10040264,"type":"sample","camera":"F","latency_ms":144,"date":"2026-06-25"}
+{"serial":10040265,"type":"check","channel":5,"buffer_frames":98,"date":"2026-06-25"}
+{"serial":10040266,"type":"check","channel":6,"buffer_frames":61,"date":"2026-06-26"}
+{"serial":10040267,"type":"sample","camera":"E","latency_ms":110,"date":"2026-06-27"}
+{"serial":10040268,"type":"check","channel":9,"buffer_frames":35,"date":"2026-06-27"}
+{"serial":10040269,"type":"sample","camera":"E","latency_ms":24,"date":"2026-06-28"}
+{"serial":10040270,"type":"check","channel":1,"buffer_frames":31,"date":"2026-06-29"}
+{"serial":10040271,"type":"sample","camera":"E","latency_ms":147,"date":"2026-06-29"}
+{"serial":10040272,"type":"check","channel":9,"buffer_frames":45,"date":"2026-06-30"}
+{"serial":10040273,"type":"check","channel":4,"buffer_frames":188,"date":"2026-07-01"}
+{"serial":10040274,"type":"check","channel":8,"buffer_frames":146,"date":"2026-07-01"}
+{"serial":10040275,"type":"sample","camera":"E","latency_ms":116,"date":"2026-07-02"}
+{"serial":10040276,"type":"sample","camera":"D","latency_ms":108,"date":"2026-07-02"}
+{"serial":10040277,"type":"check","channel":8,"buffer_frames":102,"date":"2026-07-03"}
+{"serial":10040278,"type":"sample","camera":"F","latency_ms":139,"date":"2026-07-04"}
+{"serial":10040279,"type":"sample","camera":"B","latency_ms":76,"date":"2026-07-04"}
+{"serial":10040280,"type":"sample","camera":"D","latency_ms":76,"date":"2026-07-05"}
+{"serial":10040281,"type":"sample","camera":"B","latency_ms":37,"date":"2026-07-06"}
+{"serial":10040282,"type":"sample","camera":"A","latency_ms":158,"date":"2026-07-06"}
+{"serial":10040283,"type":"sample","camera":"E","latency_ms":198,"date":"2026-07-07"}
+{"serial":10040284,"type":"check","channel":6,"buffer_frames":119,"date":"2026-07-08"}
+{"serial":10040285,"type":"sample","camera":"A","latency_ms":197,"date":"2026-07-08"}
+{"serial":10040286,"type":"sample","camera":"A","latency_ms":42,"date":"2026-07-09"}
+{"serial":10040287,"type":"sample","camera":"E","latency_ms":160,"date":"2026-07-10"}
+{"serial":10040288,"type":"sample","camera":"D","latency_ms":52,"date":"2026-07-10"}
+{"serial":10040289,"type":"check","channel":8,"buffer_frames":186,"date":"2026-07-11"}
+{"serial":10040290,"type":"check","channel":3,"buffer_frames":130,"date":"2026-07-12"}
+{"serial":10040291,"type":"sample","camera":"F","latency_ms":130,"date":"2026-07-12"}
+{"serial":10040292,"type":"check","channel":5,"buffer_frames":143,"date":"2026-07-13"}
+{"serial":10040293,"type":"check","channel":5,"buffer_frames":176,"date":"2026-07-14"}
+{"serial":10040294,"type":"sample","camera":"B","latency_ms":115,"date":"2026-07-14"}
+{"serial":10040295,"type":"check","channel":4,"buffer_frames":187,"date":"2026-07-15"}
+{"serial":10040296,"type":"check","channel":1,"buffer_frames":24,"date":"2026-07-16"}
+{"serial":10040297,"type":"sample","camera":"A","latency_ms":149,"date":"2026-07-16"}
+{"serial":10040298,"type":"sample","camera":"A","latency_ms":130,"date":"2026-07-17"}
+{"serial":10040299,"type":"sample","camera":"C","latency_ms":63,"date":"2026-07-18"}
+{"serial":10040300,"type":"sample","camera":"D","latency_ms":60,"date":"2026-07-18"}
+{"serial":10040301,"type":"check","channel":1,"buffer_frames":33,"date":"2026-07-19"}
+{"serial":10040302,"type":"sample","camera":"A","latency_ms":64,"date":"2026-07-20"}
+{"serial":10040303,"type":"check","channel":7,"buffer_frames":126,"date":"2026-07-20"}
+{"serial":10040304,"type":"sample","camera":"D","latency_ms":50,"date":"2026-07-21"}
+{"serial":10040305,"type":"check","channel":3,"buffer_frames":122,"date":"2026-07-22"}
+{"serial":10040306,"type":"sample","camera":"C","latency_ms":24,"date":"2026-07-22"}
+{"serial":10040307,"type":"check","channel":3,"buffer_frames":175,"date":"2026-07-23"}
+{"serial":10040308,"type":"check","channel":6,"buffer_frames":90,"date":"2026-07-24"}
+{"serial":10040309,"type":"check","channel":4,"buffer_frames":169,"date":"2026-07-24"}
+{"serial":10040310,"type":"sample","camera":"C","latency_ms":149,"date":"2026-07-25"}
+{"serial":10040311,"type":"sample","camera":"D","latency_ms":32,"date":"2026-07-26"}
+{"serial":10040312,"type":"check","channel":5,"buffer_frames":154,"date":"2026-07-26"}
+{"serial":10040313,"type":"check","channel":7,"buffer_frames":119,"date":"2026-07-27"}
+{"serial":10040314,"type":"sample","camera":"B","latency_ms":147,"date":"2026-07-28"}
+{"serial":10040315,"type":"sample","camera":"E","latency_ms":166,"date":"2026-07-28"}
+{"serial":10040316,"type":"check","channel":6,"buffer_frames":93,"date":"2026-07-29"}
+{"serial":10040317,"type":"check","channel":3,"buffer_frames":143,"date":"2026-07-30"}
+{"serial":10040318,"type":"sample","camera":"F","latency_ms":192,"date":"2026-07-30"}
+{"serial":10040319,"type":"sample","camera":"E","latency_ms":34,"date":"2026-07-31"}
+{"serial":10040320,"type":"check","channel":4,"buffer_frames":108,"date":"2026-08-01"}
+{"serial":10040321,"type":"check","channel":2,"buffer_frames":148,"date":"2026-08-01"}
+{"serial":10040322,"type":"sample","camera":"C","latency_ms":53,"date":"2026-08-02"}
+{"serial":10040323,"type":"sample","camera":"B","latency_ms":25,"date":"2026-08-03"}
+{"serial":10040324,"type":"check","channel":3,"buffer_frames":137,"date":"2026-08-03"}
+{"serial":10040325,"type":"sample","camera":"E","latency_ms":31,"date":"2026-08-04"}
+{"serial":10040326,"type":"sample","camera":"A","latency_ms":58,"date":"2026-08-05"}
+{"serial":10040327,"type":"check","channel":5,"buffer_frames":36,"date":"2026-08-05"}
+{"serial":10040328,"type":"sample","camera":"A","latency_ms":81,"date":"2026-08-06"}
+{"serial":10040329,"type":"sample","camera":"D","latency_ms":98,"date":"2026-08-07"}
+{"serial":10040330,"type":"sample","camera":"B","latency_ms":77,"date":"2026-08-07"}
+{"serial":10040331,"type":"sample","camera":"E","latency_ms":25,"date":"2026-08-08"}
+{"serial":10040332,"type":"sample","camera":"D","latency_ms":70,"date":"2026-08-09"}
+{"serial":10040333,"type":"sample","camera":"A","latency_ms":137,"date":"2026-08-09"}
+{"serial":10040334,"type":"sample","camera":"F","latency_ms":40,"date":"2026-08-10"}
+{"serial":10040335,"type":"check","channel":3,"buffer_frames":102,"date":"2026-08-11"}
+{"serial":10040336,"type":"sample","camera":"A","latency_ms":37,"date":"2026-08-11"}
+{"serial":10040337,"type":"check","channel":1,"buffer_frames":70,"date":"2026-08-12"}
+{"serial":10040338,"type":"check","channel":3,"buffer_frames":27,"date":"2026-08-13"}
+{"serial":10040339,"type":"check","channel":2,"buffer_frames":158,"date":"2026-08-13"}
+{"serial":10040340,"type":"sample","camera":"F","latency_ms":189,"date":"2026-08-14"}
+{"serial":10040341,"type":"check","channel":9,"buffer_frames":21,"date":"2026-08-15"}
+{"serial":10040342,"type":"sample","camera":"B","latency_ms":133,"date":"2026-08-15"}
+{"serial":10040343,"type":"sample","camera":"A","latency_ms":34,"date":"2026-08-16"}
+{"serial":10040344,"type":"sample","camera":"B","latency_ms":47,"date":"2026-08-17"}
+{"serial":10040345,"type":"check","channel":7,"buffer_frames":35,"date":"2026-08-17"}
+{"serial":10040346,"type":"check","channel":4,"buffer_frames":118,"date":"2026-08-18"}
+{"serial":10040347,"type":"check","channel":7,"buffer_frames":41,"date":"2026-08-19"}
+{"serial":10040348,"type":"check","channel":8,"buffer_frames":172,"date":"2026-08-19"}
+{"serial":10040349,"type":"check","channel":9,"buffer_frames":157,"date":"2026-08-20"}
+{"serial":10040350,"type":"sample","camera":"F","latency_ms":139,"date":"2026-08-21"}
+{"serial":10040351,"type":"check","channel":6,"buffer_frames":51,"date":"2026-08-21"}
+{"serial":10040352,"type":"check","channel":1,"buffer_frames":31,"date":"2026-08-22"}
+{"serial":10040353,"type":"sample","camera":"A","latency_ms":175,"date":"2026-08-23"}
+{"serial":10040354,"type":"sample","camera":"C","latency_ms":80,"date":"2026-08-23"}
+{"serial":10040355,"type":"check","channel":2,"buffer_frames":113,"date":"2026-08-24"}
+{"serial":10040356,"type":"sample","camera":"E","latency_ms":39,"date":"2026-08-25"}
+{"serial":10040357,"type":"check","channel":8,"buffer_frames":194,"date":"2026-08-25"}
+{"serial":10040358,"type":"sample","camera":"A","latency_ms":142,"date":"2026-08-26"}
+{"serial":10040359,"type":"check","channel":2,"buffer_frames":28,"date":"2026-08-27"}
+{"serial":10040360,"type":"check","channel":6,"buffer_frames":82,"date":"2026-08-27"}
+{"serial":10040361,"type":"sample","camera":"B","latency_ms":82,"date":"2026-08-28"}
+{"serial":10040362,"type":"check","channel":7,"buffer_frames":147,"date":"2026-08-29"}
+{"serial":10040363,"type":"sample","camera":"F","latency_ms":161,"date":"2026-08-29"}
+{"serial":10040364,"type":"check","channel":5,"buffer_frames":44,"date":"2026-08-30"}
+{"serial":10040365,"type":"check","channel":5,"buffer_frames":56,"date":"2026-08-31"}
+{"serial":10040366,"type":"sample","camera":"F","latency_ms":172,"date":"2026-08-31"}
+{"serial":10040367,"type":"check","channel":3,"buffer_frames":51,"date":"2026-09-01"}
+{"serial":261114702341,"type":"event","entry":"VQ-27","element":"E2","event":"takeoff","camera":"B","routine_ms":41820,"edge":"outside","confidence_pct":92}
+{"serial":261114702342,"type":"event","entry":"VQ-27","element":"E2","event":"landing","camera":"B","routine_ms":42310,"occluded_frames":4,"missing_rotation_estimate_deg":128,"uncertainty_deg":19}
+{"serial":261114702346,"type":"event","entry":"VQ-27","element":"E2","event":"landing","camera":"D","routine_ms":42310,"view":"occluded by rail post"}
+{"serial":10040368,"type":"sample","camera":"E","latency_ms":181,"date":"2026-09-01"}
+{"serial":10040369,"type":"sample","camera":"A","latency_ms":53,"date":"2026-09-02"}
+{"serial":10040370,"type":"check","channel":1,"buffer_frames":190,"date":"2026-09-03"}
+{"serial":10040371,"type":"sample","camera":"C","latency_ms":183,"date":"2026-09-03"}
+{"serial":10040372,"type":"sample","camera":"B","latency_ms":180,"date":"2026-09-04"}
+{"serial":10040373,"type":"check","channel":2,"buffer_frames":73,"date":"2026-09-05"}
+{"serial":10040374,"type":"check","channel":2,"buffer_frames":38,"date":"2026-09-05"}
+{"serial":10040375,"type":"check","channel":2,"buffer_frames":75,"date":"2026-09-06"}
+{"serial":10040376,"type":"sample","camera":"E","latency_ms":109,"date":"2026-09-07"}
+{"serial":10040377,"type":"sample","camera":"E","latency_ms":194,"date":"2026-09-07"}
+{"serial":10040378,"type":"sample","camera":"E","latency_ms":95,"date":"2026-09-08"}
+{"serial":10040379,"type":"check","channel":8,"buffer_frames":185,"date":"2026-09-09"}
+{"serial":10040380,"type":"check","channel":8,"buffer_frames":139,"date":"2026-09-09"}
+{"serial":10040381,"type":"check","channel":8,"buffer_frames":164,"date":"2026-09-10"}
+{"serial":10040382,"type":"check","channel":2,"buffer_frames":96,"date":"2026-09-11"}
+{"serial":10040383,"type":"sample","camera":"D","latency_ms":142,"date":"2026-09-11"}
+{"serial":10040384,"type":"check","channel":6,"buffer_frames":42,"date":"2026-09-12"}
+{"serial":10040385,"type":"sample","camera":"E","latency_ms":153,"date":"2026-09-13"}
+{"serial":10040386,"type":"check","channel":3,"buffer_frames":125,"date":"2026-09-13"}
+{"serial":10040387,"type":"check","channel":3,"buffer_frames":199,"date":"2026-09-14"}
+{"serial":10040388,"type":"check","channel":3,"buffer_frames":94,"date":"2026-09-15"}
+{"serial":10040389,"type":"check","channel":9,"buffer_frames":31,"date":"2026-09-15"}
+{"serial":10040390,"type":"sample","camera":"A","latency_ms":105,"date":"2026-09-16"}
+{"serial":10040391,"type":"sample","camera":"D","latency_ms":195,"date":"2026-09-17"}
+{"serial":10040392,"type":"check","channel":4,"buffer_frames":52,"date":"2026-09-17"}
+{"serial":10040393,"type":"sample","camera":"B","latency_ms":58,"date":"2026-09-18"}
+{"serial":10040394,"type":"sample","camera":"A","latency_ms":20,"date":"2026-09-19"}
+{"serial":10040395,"type":"check","channel":5,"buffer_frames":28,"date":"2026-09-19"}
+{"serial":10040396,"type":"sample","camera":"E","latency_ms":43,"date":"2026-09-20"}
+{"serial":10040397,"type":"sample","camera":"B","latency_ms":99,"date":"2026-09-21"}
+{"serial":10040398,"type":"check","channel":3,"buffer_frames":20,"date":"2026-09-21"}
+{"serial":10040399,"type":"sample","camera":"A","latency_ms":89,"date":"2026-09-22"}
+{"serial":10040400,"type":"check","channel":9,"buffer_frames":159,"date":"2026-09-23"}
+{"serial":10040401,"type":"sample","camera":"F","latency_ms":153,"date":"2026-09-23"}
+{"serial":10040402,"type":"sample","camera":"D","latency_ms":150,"date":"2026-09-24"}
+{"serial":10040403,"type":"check","channel":7,"buffer_frames":138,"date":"2026-09-25"}
+{"serial":10040404,"type":"check","channel":6,"buffer_frames":20,"date":"2026-09-25"}
+{"serial":10040405,"type":"check","channel":5,"buffer_frames":106,"date":"2026-09-26"}
+{"serial":10040406,"type":"check","channel":5,"buffer_frames":66,"date":"2026-09-27"}
+{"serial":10040407,"type":"sample","camera":"F","latency_ms":31,"date":"2026-09-27"}
+{"serial":10040408,"type":"sample","camera":"D","latency_ms":43,"date":"2026-09-28"}
+{"serial":10040409,"type":"check","channel":3,"buffer_frames":177,"date":"2026-09-29"}
+{"serial":10040410,"type":"sample","camera":"B","latency_ms":92,"date":"2026-09-29"}
+{"serial":10040411,"type":"sample","camera":"F","latency_ms":171,"date":"2026-09-30"}
+{"serial":10040412,"type":"check","channel":6,"buffer_frames":152,"date":"2026-10-01"}
+{"serial":10040413,"type":"check","channel":5,"buffer_frames":145,"date":"2026-10-01"}
+{"serial":10040414,"type":"sample","camera":"F","latency_ms":123,"date":"2026-10-02"}
+{"serial":10040415,"type":"check","channel":7,"buffer_frames":163,"date":"2026-10-03"}
+{"serial":10040416,"type":"sample","camera":"C","latency_ms":109,"date":"2026-10-03"}
+{"serial":10040417,"type":"sample","camera":"D","latency_ms":197,"date":"2026-10-04"}
+{"serial":10040418,"type":"sample","camera":"C","latency_ms":48,"date":"2026-10-05"}
+{"serial":10040419,"type":"sample","camera":"C","latency_ms":26,"date":"2026-10-05"}
+{"serial":10040420,"type":"sample","camera":"A","latency_ms":193,"date":"2026-10-06"}
+{"serial":10040421,"type":"sample","camera":"A","latency_ms":96,"date":"2026-10-07"}
+{"serial":10040422,"type":"sample","camera":"B","latency_ms":38,"date":"2026-10-07"}
+{"serial":10040423,"type":"check","channel":5,"buffer_frames":114,"date":"2026-10-08"}
+{"serial":10040424,"type":"sample","camera":"B","latency_ms":122,"date":"2026-10-09"}
+{"serial":10040425,"type":"sample","camera":"F","latency_ms":114,"date":"2026-10-09"}
+{"serial":10040426,"type":"check","channel":5,"buffer_frames":155,"date":"2026-10-10"}
+{"serial":10040427,"type":"check","channel":7,"buffer_frames":136,"date":"2026-10-11"}
+{"serial":10040428,"type":"sample","camera":"F","latency_ms":116,"date":"2026-10-11"}
+{"serial":10040429,"type":"sample","camera":"E","latency_ms":173,"date":"2026-10-12"}
+{"serial":10040430,"type":"check","channel":8,"buffer_frames":168,"date":"2026-10-13"}
+{"serial":10040431,"type":"check","channel":4,"buffer_frames":40,"date":"2026-10-13"}
+{"serial":10040432,"type":"check","channel":5,"buffer_frames":54,"date":"2026-10-14"}
+{"serial":10040433,"type":"check","channel":1,"buffer_frames":118,"date":"2026-10-15"}
+{"serial":10040434,"type":"sample","camera":"F","latency_ms":125,"date":"2026-10-15"}
+{"serial":10040435,"type":"check","channel":6,"buffer_frames":155,"date":"2026-10-16"}
+{"serial":10040436,"type":"check","channel":9,"buffer_frames":121,"date":"2026-10-17"}
+{"serial":10040437,"type":"sample","camera":"E","latency_ms":155,"date":"2026-10-17"}
+{"serial":10040438,"type":"check","channel":2,"buffer_frames":158,"date":"2026-10-18"}
+{"serial":10040439,"type":"sample","camera":"D","latency_ms":81,"date":"2026-10-19"}
+{"serial":10040440,"type":"check","channel":2,"buffer_frames":73,"date":"2026-10-19"}
+{"serial":10040441,"type":"check","channel":4,"buffer_frames":55,"date":"2026-10-20"}
+{"serial":10040442,"type":"sample","camera":"F","latency_ms":117,"date":"2026-10-21"}
+{"serial":10040443,"type":"check","channel":7,"buffer_frames":193,"date":"2026-10-21"}
+{"serial":10040444,"type":"check","channel":5,"buffer_frames":103,"date":"2026-10-22"}
+{"serial":10040445,"type":"sample","camera":"C","latency_ms":59,"date":"2026-10-23"}
+{"serial":10040446,"type":"sample","camera":"E","latency_ms":34,"date":"2026-10-23"}
+{"serial":10040447,"type":"check","channel":4,"buffer_frames":152,"date":"2026-10-24"}
+{"serial":10040448,"type":"sample","camera":"F","latency_ms":129,"date":"2026-10-25"}
+{"serial":10040449,"type":"check","channel":6,"buffer_frames":28,"date":"2026-10-25"}
+{"serial":10040450,"type":"sample","camera":"D","latency_ms":69,"date":"2026-10-26"}
+{"serial":10040451,"type":"check","channel":3,"buffer_frames":20,"date":"2026-10-27"}
+{"serial":10040452,"type":"check","channel":1,"buffer_frames":102,"date":"2026-10-27"}
+{"serial":10040453,"type":"check","channel":4,"buffer_frames":113,"date":"2026-10-28"}
+{"serial":10040454,"type":"check","channel":5,"buffer_frames":133,"date":"2026-10-29"}
+{"serial":10040455,"type":"sample","camera":"C","latency_ms":84,"date":"2026-10-29"}
+{"serial":10040456,"type":"check","channel":8,"buffer_frames":107,"date":"2026-10-30"}
+{"serial":10040457,"type":"sample","camera":"D","latency_ms":191,"date":"2026-10-31"}
+{"serial":10040458,"type":"check","channel":1,"buffer_frames":83,"date":"2026-10-31"}
+{"serial":10040459,"type":"sample","camera":"E","latency_ms":196,"date":"2026-11-01"}
+{"serial":10040460,"type":"sample","camera":"D","latency_ms":177,"date":"2026-11-01"}
+{"serial":10040461,"type":"sample","camera":"C","latency_ms":193,"date":"2026-11-02"}
+{"serial":10040462,"type":"sample","camera":"C","latency_ms":175,"date":"2026-11-03"}
+{"serial":10040463,"type":"sample","camera":"E","latency_ms":49,"date":"2026-11-03"}
+{"serial":10040464,"type":"sample","camera":"A","latency_ms":24,"date":"2026-11-04"}
+{"serial":10040465,"type":"sample","camera":"B","latency_ms":162,"date":"2026-11-05"}
+{"serial":10040466,"type":"sample","camera":"C","latency_ms":104,"date":"2026-11-05"}
+{"serial":10040467,"type":"check","channel":9,"buffer_frames":73,"date":"2026-11-06"}
+{"serial":10040468,"type":"check","channel":8,"buffer_frames":27,"date":"2026-11-07"}
+{"serial":10040469,"type":"sample","camera":"E","latency_ms":75,"date":"2026-11-07"}
+{"serial":10040470,"type":"check","channel":6,"buffer_frames":37,"date":"2026-11-08"}
+{"serial":10040471,"type":"check","channel":7,"buffer_frames":78,"date":"2026-11-09"}
+{"serial":10040472,"type":"sample","camera":"B","latency_ms":79,"date":"2026-11-09"}
+{"serial":10040473,"type":"check","channel":9,"buffer_frames":152,"date":"2026-11-10"}
+{"serial":10040474,"type":"sample","camera":"B","latency_ms":115,"date":"2026-11-11"}
+{"serial":10040475,"type":"sample","camera":"D","latency_ms":51,"date":"2026-11-11"}
+{"serial":10040476,"type":"check","channel":5,"buffer_frames":161,"date":"2026-11-12"}
+{"serial":10040477,"type":"check","channel":9,"buffer_frames":191,"date":"2026-11-13"}
+{"serial":10040478,"type":"sample","camera":"F","latency_ms":88,"date":"2026-11-13"}
+{"serial":10040479,"type":"check","channel":8,"buffer_frames":163,"date":"2026-11-14"}
+{"serial":10040480,"type":"sample","camera":"A","latency_ms":105,"date":"2026-11-15"}
+{"serial":10040481,"type":"check","channel":8,"buffer_frames":53,"date":"2026-11-15"}
+{"serial":10040482,"type":"sample","camera":"E","latency_ms":36,"date":"2026-11-16"}
+{"serial":10040483,"type":"sample","camera":"F","latency_ms":29,"date":"2026-11-17"}
+{"serial":10040484,"type":"sample","camera":"B","latency_ms":104,"date":"2026-11-17"}
+{"serial":10040485,"type":"sample","camera":"B","latency_ms":57,"date":"2026-11-18"}
+{"serial":10040486,"type":"check","channel":3,"buffer_frames":118,"date":"2026-11-19"}
+{"serial":10040487,"type":"sample","camera":"D","latency_ms":198,"date":"2026-11-19"}
+{"serial":10040488,"type":"check","channel":4,"buffer_frames":47,"date":"2026-11-20"}
+{"serial":10040489,"type":"sample","camera":"A","latency_ms":45,"date":"2026-11-21"}
+{"serial":10040490,"type":"sample","camera":"D","latency_ms":177,"date":"2026-11-21"}
+{"serial":10040491,"type":"sample","camera":"C","latency_ms":23,"date":"2026-11-22"}
+{"serial":10040492,"type":"check","channel":1,"buffer_frames":94,"date":"2026-11-23"}
+{"serial":10040493,"type":"sample","camera":"C","latency_ms":112,"date":"2026-11-23"}
+{"serial":10040494,"type":"sample","camera":"F","latency_ms":78,"date":"2026-11-24"}
+{"serial":10040495,"type":"sample","camera":"C","latency_ms":147,"date":"2026-11-25"}
+{"serial":10040496,"type":"check","channel":4,"buffer_frames":65,"date":"2026-11-25"}
+{"serial":10040497,"type":"check","channel":6,"buffer_frames":50,"date":"2026-11-26"}
+{"serial":10040498,"type":"sample","camera":"F","latency_ms":73,"date":"2026-11-27"}
+{"serial":10040499,"type":"check","channel":7,"buffer_frames":23,"date":"2026-11-27"}
+{"serial":10040500,"type":"sample","camera":"E","latency_ms":63,"date":"2026-11-28"}
+{"serial":10040501,"type":"check","channel":6,"buffer_frames":182,"date":"2026-11-29"}
+{"serial":10040502,"type":"sample","camera":"A","latency_ms":159,"date":"2026-11-29"}
+{"serial":10040503,"type":"check","channel":5,"buffer_frames":199,"date":"2026-11-30"}
+{"serial":10040504,"type":"check","channel":3,"buffer_frames":171,"date":"2026-12-01"}
+{"serial":10040505,"type":"sample","camera":"D","latency_ms":154,"date":"2026-12-01"}
+{"serial":10040506,"type":"check","channel":4,"buffer_frames":48,"date":"2026-12-02"}
+{"serial":10040507,"type":"check","channel":6,"buffer_frames":116,"date":"2026-12-03"}
+{"serial":10040508,"type":"check","channel":9,"buffer_frames":32,"date":"2026-12-03"}
+{"serial":10040509,"type":"sample","camera":"D","latency_ms":55,"date":"2026-12-04"}
+{"serial":10040510,"type":"sample","camera":"E","latency_ms":131,"date":"2026-12-05"}
+{"serial":10040511,"type":"check","channel":6,"buffer_frames":80,"date":"2026-12-05"}
+{"serial":10040512,"type":"check","channel":2,"buffer_frames":160,"date":"2026-12-06"}
+{"serial":10040513,"type":"check","channel":6,"buffer_frames":52,"date":"2026-12-07"}
+{"serial":10040514,"type":"check","channel":6,"buffer_frames":133,"date":"2026-12-07"}
+{"serial":10040515,"type":"sample","camera":"B","latency_ms":122,"date":"2026-12-08"}
+{"serial":10040516,"type":"check","channel":4,"buffer_frames":100,"date":"2026-12-09"}
+{"serial":10040517,"type":"sample","camera":"B","latency_ms":166,"date":"2026-12-09"}
+{"serial":10040518,"type":"check","channel":3,"buffer_frames":171,"date":"2026-12-10"}
+{"serial":10040519,"type":"check","channel":2,"buffer_frames":176,"date":"2026-12-11"}
+{"serial":10040520,"type":"sample","camera":"F","latency_ms":132,"date":"2026-12-11"}
+{"serial":10040521,"type":"sample","camera":"E","latency_ms":29,"date":"2026-12-12"}
+{"serial":10040522,"type":"sample","camera":"E","latency_ms":75,"date":"2026-12-13"}
+{"serial":10040523,"type":"check","channel":1,"buffer_frames":30,"date":"2026-12-13"}
+{"serial":10040524,"type":"sample","camera":"F","latency_ms":51,"date":"2026-12-14"}
+{"serial":10040525,"type":"sample","camera":"D","latency_ms":115,"date":"2026-12-15"}
+{"serial":10040526,"type":"sample","camera":"A","latency_ms":129,"date":"2026-12-15"}
+{"serial":10040527,"type":"sample","camera":"C","latency_ms":40,"date":"2026-12-16"}
+{"serial":10040528,"type":"check","channel":1,"buffer_frames":180,"date":"2026-12-17"}
+{"serial":10040529,"type":"check","channel":4,"buffer_frames":135,"date":"2026-12-17"}
+{"serial":10040530,"type":"check","channel":2,"buffer_frames":42,"date":"2026-12-18"}
+{"serial":10040531,"type":"sample","camera":"A","latency_ms":142,"date":"2026-12-19"}
+{"serial":10040532,"type":"sample","camera":"E","latency_ms":172,"date":"2026-12-19"}
+{"serial":10040533,"type":"sample","camera":"E","latency_ms":137,"date":"2026-12-20"}
+{"serial":10040534,"type":"sample","camera":"B","latency_ms":171,"date":"2026-12-21"}
+{"serial":10040535,"type":"check","channel":4,"buffer_frames":125,"date":"2026-12-21"}
+{"serial":10040536,"type":"sample","camera":"A","latency_ms":76,"date":"2026-12-22"}
+{"serial":10040537,"type":"check","channel":3,"buffer_frames":44,"date":"2026-12-23"}
+{"serial":10040538,"type":"sample","camera":"C","latency_ms":39,"date":"2026-12-23"}
+{"serial":10040539,"type":"sample","camera":"E","latency_ms":119,"date":"2026-12-24"}
+{"serial":10040540,"type":"sample","camera":"B","latency_ms":125,"date":"2026-12-25"}
+{"serial":10040541,"type":"sample","camera":"F","latency_ms":54,"date":"2026-12-25"}
+{"serial":10040542,"type":"sample","camera":"E","latency_ms":182,"date":"2026-12-26"}
+{"serial":10040543,"type":"check","channel":9,"buffer_frames":44,"date":"2026-12-27"}
+{"serial":10040544,"type":"check","channel":7,"buffer_frames":68,"date":"2026-12-27"}
+{"serial":10040545,"type":"check","channel":9,"buffer_frames":123,"date":"2026-12-28"}
+{"serial":10040546,"type":"check","channel":8,"buffer_frames":37,"date":"2026-12-29"}
+{"serial":10040547,"type":"check","channel":4,"buffer_frames":54,"date":"2026-12-29"}
+{"serial":10040548,"type":"check","channel":4,"buffer_frames":182,"date":"2026-12-30"}
+The measurements are advisory inputs to the panel.
+
+$ judgebar export --entry VQ-27 --mode audit --format csv
+Raw judge-console audit export | Flight 2 | 2026-11-14
+Console family is recorded per selected judge row. transport and poll records are telemetry.
+serial,type,entry,element,seat_or_lane,family_or_metric,value,date
+10050000,poll,,,bank-A,queue_depth,80,2026-01-01
+10050001,poll,,,bank-F,queue_depth,82,2026-01-01
+10050002,poll,,,bank-D,queue_depth,178,2026-01-02
+10050003,poll,,,bank-C,queue_depth,137,2026-01-03
+10050004,transport,,,lane-3,latency_ms,165,2026-01-03
+10050005,transport,,,lane-3,latency_ms,37,2026-01-04
+10050006,poll,,,bank-C,queue_depth,24,2026-01-05
+10050007,transport,,,lane-6,latency_ms,138,2026-01-06
+10050008,poll,,,bank-B,queue_depth,186,2026-01-06
+10050009,transport,,,lane-8,latency_ms,22,2026-01-07
+10050010,transport,,,lane-9,latency_ms,34,2026-01-08
+10050011,transport,,,lane-2,latency_ms,25,2026-01-09
+10050012,poll,,,bank-F,queue_depth,135,2026-01-09
+10050013,poll,,,bank-B,queue_depth,88,2026-01-10
+10050014,poll,,,bank-C,queue_depth,55,2026-01-11
+10050015,transport,,,lane-8,latency_ms,74,2026-01-12
+10050016,poll,,,bank-E,queue_depth,135,2026-01-12
+10050017,transport,,,lane-5,latency_ms,129,2026-01-13
+10050018,transport,,,lane-5,latency_ms,175,2026-01-14
+10050019,poll,,,bank-A,queue_depth,130,2026-01-15
+10050020,poll,,,bank-F,queue_depth,110,2026-01-15
+10050021,transport,,,lane-7,latency_ms,114,2026-01-16
+10050022,poll,,,bank-E,queue_depth,123,2026-01-17
+10050023,transport,,,lane-2,latency_ms,183,2026-01-18
+10050024,poll,,,bank-A,queue_depth,88,2026-01-18
+10050025,transport,,,lane-1,latency_ms,30,2026-01-19
+10050026,poll,,,bank-D,queue_depth,115,2026-01-20
+10050027,transport,,,lane-3,latency_ms,199,2026-01-21
+10050028,poll,,,bank-B,queue_depth,120,2026-01-21
+10050029,poll,,,bank-C,queue_depth,155,2026-01-22
+10050030,transport,,,lane-7,latency_ms,25,2026-01-23
+10050031,transport,,,lane-8,latency_ms,111,2026-01-24
+10050032,poll,,,bank-F,queue_depth,76,2026-01-24
+10050033,poll,,,bank-C,queue_depth,111,2026-01-25
+10050034,transport,,,lane-8,latency_ms,152,2026-01-26
+10050035,transport,,,lane-1,latency_ms,156,2026-01-27
+10050036,transport,,,lane-9,latency_ms,107,2026-01-27
+10050037,transport,,,lane-9,latency_ms,187,2026-01-28
+10050038,transport,,,lane-7,latency_ms,132,2026-01-29
+10050039,transport,,,lane-7,latency_ms,99,2026-01-30
+10050040,poll,,,bank-D,queue_depth,92,2026-01-30
+10050041,transport,,,lane-2,latency_ms,155,2026-01-31
+10050042,poll,,,bank-B,queue_depth,20,2026-02-01
+10050043,transport,,,lane-3,latency_ms,143,2026-02-02
+10050044,transport,,,lane-1,latency_ms,52,2026-02-02
+10050045,poll,,,bank-C,queue_depth,89,2026-02-03
+10050046,poll,,,bank-B,queue_depth,91,2026-02-04
+10050047,poll,,,bank-C,queue_depth,178,2026-02-05
+10050048,poll,,,bank-E,queue_depth,83,2026-02-05
+10050049,transport,,,lane-6,latency_ms,29,2026-02-06
+10050050,transport,,,lane-8,latency_ms,105,2026-02-07
+10050051,poll,,,bank-B,queue_depth,152,2026-02-08
+10050052,poll,,,bank-D,queue_depth,80,2026-02-08
+10050053,transport,,,lane-8,latency_ms,88,2026-02-09
+10050054,poll,,,bank-B,queue_depth,149,2026-02-10
+10050055,transport,,,lane-9,latency_ms,56,2026-02-11
+10050056,transport,,,lane-7,latency_ms,105,2026-02-11
+10050057,poll,,,bank-C,queue_depth,34,2026-02-12
+10050058,poll,,,bank-B,queue_depth,129,2026-02-13
+10050059,transport,,,lane-4,latency_ms,79,2026-02-14
+10050060,poll,,,bank-E,queue_depth,125,2026-02-14
+10050061,transport,,,lane-9,latency_ms,132,2026-02-15
+10050062,poll,,,bank-D,queue_depth,138,2026-02-16
+10050063,poll,,,bank-C,queue_depth,188,2026-02-16
+10050064,transport,,,lane-5,latency_ms,84,2026-02-17
+10050065,poll,,,bank-C,queue_depth,174,2026-02-18
+10050066,poll,,,bank-C,queue_depth,97,2026-02-19
+10050067,poll,,,bank-D,queue_depth,91,2026-02-19
+10050068,transport,,,lane-3,latency_ms,73,2026-02-20
+10050069,poll,,,bank-A,queue_depth,133,2026-02-21
+10050070,transport,,,lane-2,latency_ms,68,2026-02-22
+10050071,transport,,,lane-6,latency_ms,32,2026-02-22
+10050072,transport,,,lane-8,latency_ms,49,2026-02-23
+10050073,poll,,,bank-A,queue_depth,81,2026-02-24
+10050074,transport,,,lane-5,latency_ms,128,2026-02-25
+10050075,transport,,,lane-3,latency_ms,68,2026-02-25
+10050076,poll,,,bank-F,queue_depth,37,2026-02-26
+10050077,poll,,,bank-E,queue_depth,125,2026-02-27
+10050078,transport,,,lane-1,latency_ms,174,2026-02-28
+10050079,transport,,,lane-1,latency_ms,185,2026-02-28
+10050080,poll,,,bank-D,queue_depth,41,2026-03-01
+10050081,poll,,,bank-E,queue_depth,90,2026-03-02
+10050082,transport,,,lane-2,latency_ms,31,2026-03-03
+10050083,transport,,,lane-1,latency_ms,83,2026-03-03
+10050084,poll,,,bank-E,queue_depth,127,2026-03-04
+10050085,transport,,,lane-3,latency_ms,135,2026-03-05
+10050086,transport,,,lane-7,latency_ms,163,2026-03-06
+10050087,transport,,,lane-8,latency_ms,56,2026-03-06
+10050088,poll,,,bank-D,queue_depth,135,2026-03-07
+10050089,transport,,,lane-8,latency_ms,34,2026-03-08
+10050090,poll,,,bank-D,queue_depth,106,2026-03-09
+10050091,poll,,,bank-A,queue_depth,71,2026-03-09
+10050092,transport,,,lane-4,latency_ms,117,2026-03-10
+10050093,poll,,,bank-F,queue_depth,91,2026-03-11
+10050094,poll,,,bank-D,queue_depth,103,2026-03-12
+10050095,poll,,,bank-B,queue_depth,179,2026-03-12
+10050096,transport,,,lane-5,latency_ms,181,2026-03-13
+10050097,poll,,,bank-F,queue_depth,70,2026-03-14
+10050098,transport,,,lane-9,latency_ms,153,2026-03-15
+10050099,transport,,,lane-8,latency_ms,77,2026-03-15
+10050100,transport,,,lane-2,latency_ms,170,2026-03-16
+10050101,transport,,,lane-1,latency_ms,46,2026-03-17
+10050102,poll,,,bank-F,queue_depth,111,2026-03-18
+10050103,poll,,,bank-E,queue_depth,20,2026-03-18
+10050104,poll,,,bank-A,queue_depth,130,2026-03-19
+10050105,poll,,,bank-A,queue_depth,88,2026-03-20
+10050106,transport,,,lane-6,latency_ms,83,2026-03-21
+10050107,transport,,,lane-2,latency_ms,138,2026-03-21
+10050108,transport,,,lane-5,latency_ms,192,2026-03-22
+10050109,transport,,,lane-3,latency_ms,66,2026-03-23
+10050110,poll,,,bank-E,queue_depth,99,2026-03-24
+10050111,transport,,,lane-3,latency_ms,124,2026-03-24
+10050112,transport,,,lane-6,latency_ms,84,2026-03-25
+10050113,transport,,,lane-9,latency_ms,26,2026-03-26
+10050114,poll,,,bank-E,queue_depth,101,2026-03-27
+10050115,transport,,,lane-6,latency_ms,173,2026-03-27
+10050116,transport,,,lane-4,latency_ms,96,2026-03-28
+10050117,poll,,,bank-E,queue_depth,84,2026-03-29
+10050118,poll,,,bank-C,queue_depth,192,2026-03-30
+10050119,transport,,,lane-6,latency_ms,193,2026-03-30
+10050120,transport,,,lane-8,latency_ms,142,2026-03-31
+10050121,transport,,,lane-9,latency_ms,123,2026-04-01
+10050122,poll,,,bank-F,queue_depth,87,2026-04-02
+10050123,transport,,,lane-8,latency_ms,50,2026-04-02
+10050124,poll,,,bank-E,queue_depth,126,2026-04-03
+10050125,poll,,,bank-E,queue_depth,95,2026-04-04
+10050126,poll,,,bank-D,queue_depth,161,2026-04-04
+10050127,transport,,,lane-5,latency_ms,122,2026-04-05
+10050128,transport,,,lane-4,latency_ms,195,2026-04-06
+10050129,poll,,,bank-B,queue_depth,117,2026-04-07
+10050130,poll,,,bank-A,queue_depth,133,2026-04-07
+10050131,poll,,,bank-A,queue_depth,23,2026-04-08
+10050132,transport,,,lane-6,latency_ms,22,2026-04-09
+10050133,transport,,,lane-5,latency_ms,123,2026-04-10
+10050134,transport,,,lane-2,latency_ms,81,2026-04-10
+10050135,transport,,,lane-1,latency_ms,183,2026-04-11
+10050136,poll,,,bank-C,queue_depth,26,2026-04-12
+10050137,poll,,,bank-B,queue_depth,99,2026-04-13
+10050138,transport,,,lane-2,latency_ms,36,2026-04-13
+10050139,poll,,,bank-F,queue_depth,129,2026-04-14
+10050140,poll,,,bank-E,queue_depth,118,2026-04-15
+261114806221,grade,VQ-27,E2,J1,R7,4,2026-11-14
+261114806222,grade,VQ-27,E2,J2,R7,2,2026-11-14
+261114806223,grade,VQ-27,E2,J3,R7,5,2026-11-14
+261114806224,grade,VQ-27,E2,J4,R7,4,2026-11-14
+261114806225,grade,VQ-27,E2,J5,R7,4,2026-11-14
+10050141,poll,,,bank-E,queue_depth,79,2026-04-16
+10050142,poll,,,bank-E,queue_depth,145,2026-04-16
+10050143,transport,,,lane-3,latency_ms,192,2026-04-17
+10050144,poll,,,bank-D,queue_depth,194,2026-04-18
+10050145,poll,,,bank-F,queue_depth,148,2026-04-19
+10050146,transport,,,lane-8,latency_ms,138,2026-04-19
+10050147,poll,,,bank-B,queue_depth,57,2026-04-20
+10050148,poll,,,bank-A,queue_depth,28,2026-04-21
+10050149,transport,,,lane-6,latency_ms,188,2026-04-22
+10050150,transport,,,lane-9,latency_ms,131,2026-04-22
+10050151,poll,,,bank-E,queue_depth,34,2026-04-23
+10050152,transport,,,lane-8,latency_ms,158,2026-04-24
+10050153,transport,,,lane-2,latency_ms,197,2026-04-25
+10050154,poll,,,bank-A,queue_depth,108,2026-04-25
+10050155,poll,,,bank-D,queue_depth,105,2026-04-26
+10050156,transport,,,lane-7,latency_ms,30,2026-04-27
+10050157,poll,,,bank-C,queue_depth,50,2026-04-28
+10050158,transport,,,lane-6,latency_ms,118,2026-04-28
+10050159,poll,,,bank-B,queue_depth,124,2026-04-29
+10050160,transport,,,lane-1,latency_ms,132,2026-04-30
+10050161,transport,,,lane-1,latency_ms,123,2026-05-01
+10050162,transport,,,lane-1,latency_ms,69,2026-05-01
+10050163,transport,,,lane-7,latency_ms,53,2026-05-02
+10050164,poll,,,bank-E,queue_depth,102,2026-05-03
+10050165,transport,,,lane-6,latency_ms,184,2026-05-04
+10050166,transport,,,lane-1,latency_ms,115,2026-05-04
+10050167,transport,,,lane-1,latency_ms,103,2026-05-05
+10050168,transport,,,lane-4,latency_ms,96,2026-05-06
+10050169,transport,,,lane-8,latency_ms,68,2026-05-07
+10050170,poll,,,bank-E,queue_depth,21,2026-05-07
+10050171,poll,,,bank-D,queue_depth,40,2026-05-08
+10050172,poll,,,bank-D,queue_depth,102,2026-05-09
+10050173,transport,,,lane-8,latency_ms,77,2026-05-10
+10050174,transport,,,lane-5,latency_ms,73,2026-05-10
+10050175,poll,,,bank-C,queue_depth,158,2026-05-11
+10050176,transport,,,lane-5,latency_ms,58,2026-05-12
+10050177,transport,,,lane-1,latency_ms,75,2026-05-13
+10050178,transport,,,lane-7,latency_ms,197,2026-05-13
+10050179,transport,,,lane-7,latency_ms,22,2026-05-14
+10050180,transport,,,lane-5,latency_ms,116,2026-05-15
+10050181,transport,,,lane-1,latency_ms,198,2026-05-16
+10050182,poll,,,bank-D,queue_depth,67,2026-05-16
+10050183,transport,,,lane-6,latency_ms,124,2026-05-17
+10050184,transport,,,lane-1,latency_ms,106,2026-05-18
+10050185,poll,,,bank-E,queue_depth,43,2026-05-18
+10050186,poll,,,bank-F,queue_depth,194,2026-05-19
+10050187,poll,,,bank-B,queue_depth,79,2026-05-20
+10050188,poll,,,bank-D,queue_depth,165,2026-05-21
+10050189,transport,,,lane-3,latency_ms,154,2026-05-21
+10050190,transport,,,lane-7,latency_ms,66,2026-05-22
+10050191,poll,,,bank-D,queue_depth,91,2026-05-23
+10050192,transport,,,lane-2,latency_ms,32,2026-05-24
+10050193,poll,,,bank-B,queue_depth,51,2026-05-24
+10050194,poll,,,bank-A,queue_depth,138,2026-05-25
+10050195,poll,,,bank-C,queue_depth,27,2026-05-26
+10050196,transport,,,lane-2,latency_ms,155,2026-05-27
+10050197,transport,,,lane-4,latency_ms,85,2026-05-27
+10050198,transport,,,lane-3,latency_ms,116,2026-05-28
+10050199,transport,,,lane-2,latency_ms,56,2026-05-29
+10050200,transport,,,lane-5,latency_ms,36,2026-05-30
+10050201,poll,,,bank-E,queue_depth,199,2026-05-30
+10050202,poll,,,bank-F,queue_depth,103,2026-05-31
+10050203,poll,,,bank-A,queue_depth,138,2026-06-01
+10050204,transport,,,lane-4,latency_ms,186,2026-06-02
+10050205,transport,,,lane-7,latency_ms,161,2026-06-02
+10050206,poll,,,bank-E,queue_depth,77,2026-06-03
+10050207,poll,,,bank-A,queue_depth,67,2026-06-04
+10050208,poll,,,bank-E,queue_depth,161,2026-06-05
+10050209,transport,,,lane-6,latency_ms,128,2026-06-05
+10050210,transport,,,lane-5,latency_ms,112,2026-06-06
+10050211,poll,,,bank-F,queue_depth,60,2026-06-07
+10050212,transport,,,lane-2,latency_ms,55,2026-06-08
+10050213,poll,,,bank-D,queue_depth,47,2026-06-08
+10050214,poll,,,bank-E,queue_depth,90,2026-06-09
+10050215,transport,,,lane-3,latency_ms,175,2026-06-10
+10050216,poll,,,bank-A,queue_depth,33,2026-06-11
+10050217,poll,,,bank-B,queue_depth,134,2026-06-11
+10050218,poll,,,bank-F,queue_depth,158,2026-06-12
+10050219,transport,,,lane-7,latency_ms,173,2026-06-13
+10050220,poll,,,bank-F,queue_depth,50,2026-06-14
+10050221,transport,,,lane-3,latency_ms,191,2026-06-14
+10050222,transport,,,lane-5,latency_ms,157,2026-06-15
+10050223,transport,,,lane-5,latency_ms,144,2026-06-16
+10050224,poll,,,bank-D,queue_depth,146,2026-06-17
+10050225,transport,,,lane-6,latency_ms,70,2026-06-17
+10050226,poll,,,bank-C,queue_depth,156,2026-06-18
+10050227,poll,,,bank-C,queue_depth,191,2026-06-19
+10050228,poll,,,bank-D,queue_depth,103,2026-06-20
+10050229,poll,,,bank-C,queue_depth,110,2026-06-20
+10050230,poll,,,bank-E,queue_depth,157,2026-06-21
+10050231,poll,,,bank-A,queue_depth,38,2026-06-22
+10050232,poll,,,bank-D,queue_depth,32,2026-06-23
+10050233,poll,,,bank-E,queue_depth,154,2026-06-23
+10050234,transport,,,lane-1,latency_ms,167,2026-06-24
+10050235,transport,,,lane-3,latency_ms,20,2026-06-25
+10050236,poll,,,bank-A,queue_depth,23,2026-06-26
+10050237,poll,,,bank-C,queue_depth,80,2026-06-26
+10050238,poll,,,bank-F,queue_depth,162,2026-06-27
+10050239,transport,,,lane-8,latency_ms,194,2026-06-28
+10050240,transport,,,lane-3,latency_ms,77,2026-06-29
+10050241,transport,,,lane-2,latency_ms,162,2026-06-29
+10050242,transport,,,lane-9,latency_ms,114,2026-06-30
+10050243,transport,,,lane-4,latency_ms,131,2026-07-01
+10050244,transport,,,lane-6,latency_ms,52,2026-07-02
+10050245,poll,,,bank-C,queue_depth,65,2026-07-02
+10050246,poll,,,bank-C,queue_depth,197,2026-07-03
+10050247,poll,,,bank-D,queue_depth,183,2026-07-04
+10050248,transport,,,lane-8,latency_ms,188,2026-07-04
+10050249,transport,,,lane-2,latency_ms,122,2026-07-05
+10050250,poll,,,bank-D,queue_depth,198,2026-07-06
+10050251,poll,,,bank-E,queue_depth,95,2026-07-07
+10050252,poll,,,bank-F,queue_depth,121,2026-07-07
+10050253,transport,,,lane-3,latency_ms,183,2026-07-08
+10050254,poll,,,bank-F,queue_depth,182,2026-07-09
+10050255,transport,,,lane-2,latency_ms,70,2026-07-10
+10050256,transport,,,lane-2,latency_ms,79,2026-07-10
+10050257,poll,,,bank-C,queue_depth,30,2026-07-11
+10050258,poll,,,bank-C,queue_depth,140,2026-07-12
+10050259,poll,,,bank-A,queue_depth,132,2026-07-13
+10050260,transport,,,lane-9,latency_ms,151,2026-07-13
+10050261,poll,,,bank-C,queue_depth,28,2026-07-14
+10050262,transport,,,lane-6,latency_ms,126,2026-07-15
+10050263,poll,,,bank-A,queue_depth,165,2026-07-16
+10050264,poll,,,bank-B,queue_depth,42,2026-07-16
+10050265,transport,,,lane-9,latency_ms,81,2026-07-17
+10050266,transport,,,lane-4,latency_ms,52,2026-07-18
+10050267,poll,,,bank-A,queue_depth,43,2026-07-19
+10050268,poll,,,bank-A,queue_depth,136,2026-07-19
+10050269,transport,,,lane-4,latency_ms,141,2026-07-20
+10050270,poll,,,bank-B,queue_depth,73,2026-07-21
+10050271,transport,,,lane-6,latency_ms,133,2026-07-22
+10050272,poll,,,bank-D,queue_depth,55,2026-07-22
+10050273,transport,,,lane-2,latency_ms,123,2026-07-23
+10050274,transport,,,lane-5,latency_ms,196,2026-07-24
+10050275,poll,,,bank-B,queue_depth,35,2026-07-25
+10050276,poll,,,bank-B,queue_depth,88,2026-07-25
+10050277,poll,,,bank-D,queue_depth,35,2026-07-26
+10050278,poll,,,bank-F,queue_depth,163,2026-07-27
+10050279,transport,,,lane-2,latency_ms,186,2026-07-28
+10050280,poll,,,bank-B,queue_depth,192,2026-07-28
+10050281,transport,,,lane-3,latency_ms,181,2026-07-29
+10050282,poll,,,bank-D,queue_depth,192,2026-07-30
+10050283,transport,,,lane-3,latency_ms,42,2026-07-31
+10050284,poll,,,bank-C,queue_depth,83,2026-07-31
+10050285,poll,,,bank-B,queue_depth,84,2026-08-01
+10050286,poll,,,bank-C,queue_depth,184,2026-08-02
+10050287,poll,,,bank-D,queue_depth,181,2026-08-03
+10050288,transport,,,lane-1,latency_ms,71,2026-08-03
+10050289,poll,,,bank-B,queue_depth,97,2026-08-04
+10050290,poll,,,bank-A,queue_depth,97,2026-08-05
+10050291,transport,,,lane-6,latency_ms,29,2026-08-06
+10050292,transport,,,lane-4,latency_ms,136,2026-08-06
+10050293,transport,,,lane-9,latency_ms,171,2026-08-07
+10050294,poll,,,bank-D,queue_depth,120,2026-08-08
+10050295,poll,,,bank-E,queue_depth,48,2026-08-09
+10050296,transport,,,lane-1,latency_ms,172,2026-08-09
+10050297,transport,,,lane-6,latency_ms,180,2026-08-10
+10050298,transport,,,lane-5,latency_ms,108,2026-08-11
+10050299,transport,,,lane-1,latency_ms,170,2026-08-12
+10050300,transport,,,lane-8,latency_ms,170,2026-08-12
+10050301,poll,,,bank-A,queue_depth,127,2026-08-13
+10050302,transport,,,lane-5,latency_ms,170,2026-08-14
+10050303,poll,,,bank-B,queue_depth,120,2026-08-15
+10050304,transport,,,lane-9,latency_ms,94,2026-08-15
+10050305,poll,,,bank-E,queue_depth,58,2026-08-16
+10050306,poll,,,bank-B,queue_depth,139,2026-08-17
+10050307,poll,,,bank-A,queue_depth,76,2026-08-17
+10050308,transport,,,lane-1,latency_ms,40,2026-08-18
+10050309,poll,,,bank-A,queue_depth,92,2026-08-19
+10050310,poll,,,bank-D,queue_depth,21,2026-08-20
+10050311,transport,,,lane-8,latency_ms,58,2026-08-20
+10050312,poll,,,bank-A,queue_depth,63,2026-08-21
+10050313,transport,,,lane-4,latency_ms,134,2026-08-22
+10050314,poll,,,bank-F,queue_depth,188,2026-08-23
+10050315,poll,,,bank-D,queue_depth,173,2026-08-23
+10050316,transport,,,lane-2,latency_ms,82,2026-08-24
+10050317,poll,,,bank-A,queue_depth,26,2026-08-25
+10050318,transport,,,lane-2,latency_ms,134,2026-08-26
+10050319,transport,,,lane-7,latency_ms,137,2026-08-26
+10050320,transport,,,lane-9,latency_ms,48,2026-08-27
+10050321,poll,,,bank-A,queue_depth,138,2026-08-28
+10050322,transport,,,lane-7,latency_ms,20,2026-08-29
+10050323,poll,,,bank-C,queue_depth,110,2026-08-29
+10050324,transport,,,lane-4,latency_ms,126,2026-08-30
+10050325,poll,,,bank-F,queue_depth,163,2026-08-31
+10050326,poll,,,bank-E,queue_depth,32,2026-09-01
+10050327,poll,,,bank-C,queue_depth,124,2026-09-01
+10050328,poll,,,bank-B,queue_depth,172,2026-09-02
+10050329,transport,,,lane-1,latency_ms,199,2026-09-03
+10050330,poll,,,bank-D,queue_depth,155,2026-09-04
+10050331,poll,,,bank-A,queue_depth,32,2026-09-04
+10050332,transport,,,lane-1,latency_ms,117,2026-09-05
+10050333,transport,,,lane-4,latency_ms,196,2026-09-06
+10050334,transport,,,lane-8,latency_ms,104,2026-09-07
+10050335,poll,,,bank-C,queue_depth,132,2026-09-07
+10050336,poll,,,bank-A,queue_depth,39,2026-09-08
+10050337,transport,,,lane-7,latency_ms,161,2026-09-09
+10050338,transport,,,lane-6,latency_ms,115,2026-09-10
+10050339,transport,,,lane-9,latency_ms,153,2026-09-10
+10050340,poll,,,bank-A,queue_depth,133,2026-09-11
+10050341,transport,,,lane-7,latency_ms,87,2026-09-12
+10050342,transport,,,lane-5,latency_ms,84,2026-09-13
+10050343,transport,,,lane-5,latency_ms,59,2026-09-13
+10050344,transport,,,lane-1,latency_ms,151,2026-09-14
+10050345,poll,,,bank-D,queue_depth,116,2026-09-15
+10050346,transport,,,lane-9,latency_ms,52,2026-09-16
+10050347,transport,,,lane-1,latency_ms,49,2026-09-16
+10050348,transport,,,lane-2,latency_ms,153,2026-09-17
+10050349,poll,,,bank-E,queue_depth,80,2026-09-18
+10050350,transport,,,lane-8,latency_ms,165,2026-09-19
+10050351,transport,,,lane-8,latency_ms,125,2026-09-19
+10050352,transport,,,lane-8,latency_ms,27,2026-09-20
+10050353,poll,,,bank-A,queue_depth,29,2026-09-21
+10050354,transport,,,lane-5,latency_ms,196,2026-09-22
+10050355,poll,,,bank-B,queue_depth,179,2026-09-22
+10050356,transport,,,lane-4,latency_ms,87,2026-09-23
+10050357,transport,,,lane-4,latency_ms,130,2026-09-24
+10050358,poll,,,bank-A,queue_depth,112,2026-09-25
+10050359,poll,,,bank-F,queue_depth,134,2026-09-25
+10050360,transport,,,lane-7,latency_ms,94,2026-09-26
+10050361,transport,,,lane-3,latency_ms,139,2026-09-27
+10050362,transport,,,lane-1,latency_ms,135,2026-09-28
+10050363,poll,,,bank-D,queue_depth,180,2026-09-28
+10050364,transport,,,lane-2,latency_ms,89,2026-09-29
+10050365,poll,,,bank-F,queue_depth,61,2026-09-30
+10050366,poll,,,bank-D,queue_depth,112,2026-10-01
+10050367,transport,,,lane-7,latency_ms,26,2026-10-01
+10050368,transport,,,lane-9,latency_ms,70,2026-10-02
+10050369,transport,,,lane-1,latency_ms,41,2026-10-03
+10050370,poll,,,bank-B,queue_depth,141,2026-10-03
+10050371,transport,,,lane-4,latency_ms,76,2026-10-04
+10050372,poll,,,bank-F,queue_depth,165,2026-10-05
+10050373,poll,,,bank-E,queue_depth,116,2026-10-06
+10050374,transport,,,lane-5,latency_ms,25,2026-10-06
+10050375,transport,,,lane-6,latency_ms,166,2026-10-07
+10050376,transport,,,lane-2,latency_ms,99,2026-10-08
+10050377,poll,,,bank-F,queue_depth,88,2026-10-09
+10050378,poll,,,bank-A,queue_depth,197,2026-10-09
+10050379,transport,,,lane-2,latency_ms,116,2026-10-10
+10050380,transport,,,lane-1,latency_ms,20,2026-10-11
+10050381,poll,,,bank-B,queue_depth,26,2026-10-12
+10050382,transport,,,lane-6,latency_ms,28,2026-10-12
+10050383,transport,,,lane-8,latency_ms,112,2026-10-13
+10050384,poll,,,bank-B,queue_depth,56,2026-10-14
+10050385,poll,,,bank-C,queue_depth,51,2026-10-15
+10050386,transport,,,lane-2,latency_ms,177,2026-10-15
+10050387,transport,,,lane-2,latency_ms,162,2026-10-16
+10050388,transport,,,lane-4,latency_ms,97,2026-10-17
+10050389,poll,,,bank-E,queue_depth,142,2026-10-18
+10050390,transport,,,lane-2,latency_ms,76,2026-10-18
+10050391,transport,,,lane-9,latency_ms,63,2026-10-19
+10050392,transport,,,lane-6,latency_ms,83,2026-10-20
+10050393,poll,,,bank-A,queue_depth,165,2026-10-21
+10050394,poll,,,bank-A,queue_depth,88,2026-10-21
+10050395,poll,,,bank-E,queue_depth,44,2026-10-22
+10050396,poll,,,bank-C,queue_depth,106,2026-10-23
+10050397,transport,,,lane-5,latency_ms,177,2026-10-24
+10050398,transport,,,lane-4,latency_ms,23,2026-10-24
+10050399,transport,,,lane-4,latency_ms,59,2026-10-25
+10050400,poll,,,bank-B,queue_depth,104,2026-10-26
+10050401,transport,,,lane-6,latency_ms,154,2026-10-27
+10050402,transport,,,lane-6,latency_ms,184,2026-10-27
+10050403,poll,,,bank-D,queue_depth,171,2026-10-28
+10050404,poll,,,bank-C,queue_depth,46,2026-10-29
+10050405,poll,,,bank-A,queue_depth,136,2026-10-30
+10050406,transport,,,lane-4,latency_ms,87,2026-10-30
+10050407,poll,,,bank-F,queue_depth,98,2026-10-31
+10050408,transport,,,lane-4,latency_ms,80,2026-11-01
+10050409,transport,,,lane-9,latency_ms,62,2026-11-02
+10050410,transport,,,lane-3,latency_ms,22,2026-11-02
+10050411,transport,,,lane-7,latency_ms,38,2026-11-03
+10050412,poll,,,bank-D,queue_depth,176,2026-11-04
+10050413,transport,,,lane-9,latency_ms,75,2026-11-05
+10050414,poll,,,bank-D,queue_depth,180,2026-11-05
+10050415,transport,,,lane-7,latency_ms,125,2026-11-06
+10050416,poll,,,bank-F,queue_depth,49,2026-11-07
+10050417,transport,,,lane-7,latency_ms,22,2026-11-08
+10050418,transport,,,lane-3,latency_ms,89,2026-11-08
+10050419,poll,,,bank-D,queue_depth,69,2026-11-09
+10050420,poll,,,bank-A,queue_depth,62,2026-11-10
+10050421,poll,,,bank-E,queue_depth,96,2026-11-11
+10050422,poll,,,bank-B,queue_depth,191,2026-11-11
+10050423,poll,,,bank-B,queue_depth,69,2026-11-12
+10050424,transport,,,lane-2,latency_ms,68,2026-11-13
+10050425,transport,,,lane-7,latency_ms,120,2026-11-14
+10050426,transport,,,lane-2,latency_ms,68,2026-11-14
+10050427,transport,,,lane-8,latency_ms,146,2026-11-15
+10050428,transport,,,lane-5,latency_ms,35,2026-11-16
+10050429,transport,,,lane-7,latency_ms,41,2026-11-16
+10050430,poll,,,bank-D,queue_depth,65,2026-11-17
+10050431,poll,,,bank-F,queue_depth,193,2026-11-18
+10050432,poll,,,bank-B,queue_depth,49,2026-11-19
+10050433,poll,,,bank-E,queue_depth,91,2026-11-19
+10050434,poll,,,bank-E,queue_depth,132,2026-11-20
+10050435,transport,,,lane-6,latency_ms,79,2026-11-21
+10050436,transport,,,lane-9,latency_ms,188,2026-11-22
+10050437,poll,,,bank-A,queue_depth,117,2026-11-22
+10050438,poll,,,bank-F,queue_depth,159,2026-11-23
+10050439,transport,,,lane-3,latency_ms,117,2026-11-24
+10050440,poll,,,bank-B,queue_depth,83,2026-11-25
+10050441,transport,,,lane-1,latency_ms,100,2026-11-25
+10050442,poll,,,bank-E,queue_depth,82,2026-11-26
+10050443,transport,,,lane-3,latency_ms,66,2026-11-27
+10050444,poll,,,bank-C,queue_depth,70,2026-11-28
+10050445,poll,,,bank-D,queue_depth,175,2026-11-28
+10050446,poll,,,bank-B,queue_depth,98,2026-11-29
+10050447,poll,,,bank-C,queue_depth,23,2026-11-30
+10050448,poll,,,bank-C,queue_depth,98,2026-12-01
+10050449,transport,,,lane-7,latency_ms,51,2026-12-01
+10050450,poll,,,bank-E,queue_depth,130,2026-12-02
+10050451,poll,,,bank-A,queue_depth,173,2026-12-03
+10050452,poll,,,bank-E,queue_depth,196,2026-12-04
+10050453,poll,,,bank-E,queue_depth,115,2026-12-04
+10050454,transport,,,lane-4,latency_ms,97,2026-12-05
+10050455,transport,,,lane-1,latency_ms,114,2026-12-06
+10050456,transport,,,lane-8,latency_ms,65,2026-12-07
+10050457,transport,,,lane-7,latency_ms,93,2026-12-07
+10050458,transport,,,lane-8,latency_ms,88,2026-12-08
+10050459,transport,,,lane-3,latency_ms,70,2026-12-09
+10050460,transport,,,lane-3,latency_ms,199,2026-12-10
+10050461,poll,,,bank-A,queue_depth,68,2026-12-10
+10050462,poll,,,bank-C,queue_depth,120,2026-12-11
+10050463,poll,,,bank-E,queue_depth,112,2026-12-12
+10050464,transport,,,lane-2,latency_ms,141,2026-12-13
+10050465,poll,,,bank-E,queue_depth,34,2026-12-13
+10050466,poll,,,bank-E,queue_depth,156,2026-12-14
+10050467,transport,,,lane-4,latency_ms,122,2026-12-15
+10050468,poll,,,bank-E,queue_depth,171,2026-12-16
+10050469,poll,,,bank-D,queue_depth,108,2026-12-16
+10050470,transport,,,lane-2,latency_ms,110,2026-12-17
+10050471,poll,,,bank-D,queue_depth,157,2026-12-18
+10050472,transport,,,lane-2,latency_ms,178,2026-12-19
+10050473,transport,,,lane-7,latency_ms,104,2026-12-19
+10050474,poll,,,bank-E,queue_depth,55,2026-12-20
+10050475,poll,,,bank-C,queue_depth,93,2026-12-21
+10050476,poll,,,bank-F,queue_depth,93,2026-12-22
+10050477,poll,,,bank-D,queue_depth,67,2026-12-22
+10050478,transport,,,lane-3,latency_ms,106,2026-12-23
+10050479,poll,,,bank-E,queue_depth,66,2026-12-24
+10050480,poll,,,bank-B,queue_depth,85,2026-12-25
+10050481,transport,,,lane-3,latency_ms,155,2026-12-25
+10050482,poll,,,bank-D,queue_depth,28,2026-12-26
+10050483,poll,,,bank-C,queue_depth,56,2026-12-27
+10050484,transport,,,lane-3,latency_ms,81,2026-12-28
+10050485,poll,,,bank-A,queue_depth,138,2026-12-28
+10050486,transport,,,lane-9,latency_ms,126,2026-12-29
+10050487,transport,,,lane-9,latency_ms,37,2026-12-30
+The five selected rows contain export values, not point adjustments.
+
+$ paneldesk list-dispositions --flight 2 --format tsv
+Technical-panel flight register | 2026-11-14
+Includes scratch review notes, signed dispositions and workstation checks. Only a signed disposition controls the score amendment.
+record_type	serial	subject	decision_or_metric	status_or_value	stamp
+CHECK	10060000	view-D	response_ms	196	2026-01-01
+CHECK	10060001	station-6	buffer_frames	33	2026-01-01
+CHECK	10060002	station-1	buffer_frames	145	2026-01-02
+CHECK	10060003	view-B	response_ms	178	2026-01-03
+CHECK	10060004	station-5	buffer_frames	55	2026-01-04
+CHECK	10060005	view-B	response_ms	156	2026-01-05
+CHECK	10060006	station-2	buffer_frames	36	2026-01-06
+CHECK	10060007	station-6	buffer_frames	97	2026-01-07
+CHECK	10060008	station-3	buffer_frames	98	2026-01-08
+CHECK	10060009	station-6	buffer_frames	151	2026-01-09
+CHECK	10060010	view-F	response_ms	52	2026-01-10
+CHECK	10060011	station-3	buffer_frames	82	2026-01-11
+CHECK	10060012	station-3	buffer_frames	87	2026-01-12
+CHECK	10060013	station-7	buffer_frames	33	2026-01-13
+CHECK	10060014	station-7	buffer_frames	74	2026-01-14
+CHECK	10060015	view-D	response_ms	91	2026-01-15
+CHECK	10060016	view-F	response_ms	58	2026-01-16
+CHECK	10060017	station-1	buffer_frames	69	2026-01-17
+CHECK	10060018	view-E	response_ms	187	2026-01-18
+CHECK	10060019	view-E	response_ms	158	2026-01-19
+CHECK	10060020	station-6	buffer_frames	128	2026-01-20
+CHECK	10060021	station-1	buffer_frames	153	2026-01-21
+CHECK	10060022	station-2	buffer_frames	190	2026-01-22
+CHECK	10060023	view-D	response_ms	184	2026-01-23
+CHECK	10060024	station-8	buffer_frames	163	2026-01-24
+CHECK	10060025	view-D	response_ms	112	2026-01-25
+CHECK	10060026	station-9	buffer_frames	110	2026-01-26
+CHECK	10060027	station-9	buffer_frames	142	2026-01-27
+CHECK	10060028	station-6	buffer_frames	115	2026-01-28
+CHECK	10060029	view-A	response_ms	93	2026-01-29
+CHECK	10060030	station-3	buffer_frames	173	2026-01-30
+CHECK	10060031	view-C	response_ms	59	2026-01-31
+CHECK	10060032	station-5	buffer_frames	195	2026-02-01
+CHECK	10060033	station-8	buffer_frames	114	2026-02-02
+CHECK	10060034	view-F	response_ms	103	2026-02-03
+CHECK	10060035	station-1	buffer_frames	24	2026-02-04
+CHECK	10060036	view-C	response_ms	126	2026-02-05
+CHECK	10060037	view-A	response_ms	56	2026-02-06
+CHECK	10060038	view-B	response_ms	186	2026-02-07
+CHECK	10060039	station-8	buffer_frames	163	2026-02-08
+CHECK	10060040	view-A	response_ms	171	2026-02-09
+CHECK	10060041	view-C	response_ms	96	2026-02-10
+CHECK	10060042	view-B	response_ms	186	2026-02-11
+CHECK	10060043	view-A	response_ms	147	2026-02-12
+CHECK	10060044	view-B	response_ms	159	2026-02-13
+CHECK	10060045	view-A	response_ms	130	2026-02-14
+CHECK	10060046	view-E	response_ms	188	2026-02-15
+CHECK	10060047	station-3	buffer_frames	164	2026-02-16
+CHECK	10060048	station-9	buffer_frames	148	2026-02-17
+CHECK	10060049	view-A	response_ms	179	2026-02-18
+CHECK	10060050	station-8	buffer_frames	153	2026-02-19
+CHECK	10060051	station-2	buffer_frames	117	2026-02-20
+CHECK	10060052	view-C	response_ms	167	2026-02-21
+CHECK	10060053	view-C	response_ms	165	2026-02-22
+CHECK	10060054	view-D	response_ms	183	2026-02-23
+CHECK	10060055	view-F	response_ms	40	2026-02-24
+CHECK	10060056	view-F	response_ms	156	2026-02-25
+CHECK	10060057	station-5	buffer_frames	137	2026-02-26
+CHECK	10060058	station-4	buffer_frames	90	2026-02-27
+CHECK	10060059	station-1	buffer_frames	132	2026-02-28
+CHECK	10060060	station-9	buffer_frames	22	2026-03-01
+CHECK	10060061	view-B	response_ms	24	2026-03-02
+CHECK	10060062	view-C	response_ms	37	2026-03-03
+CHECK	10060063	view-D	response_ms	121	2026-03-04
+CHECK	10060064	view-D	response_ms	126	2026-03-05
+CHECK	10060065	station-9	buffer_frames	82	2026-03-06
+CHECK	10060066	station-5	buffer_frames	111	2026-03-07
+CHECK	10060067	station-9	buffer_frames	170	2026-03-08
+CHECK	10060068	station-6	buffer_frames	49	2026-03-09
+CHECK	10060069	station-7	buffer_frames	149	2026-03-10
+CHECK	10060070	view-D	response_ms	31	2026-03-11
+CHECK	10060071	station-6	buffer_frames	47	2026-03-12
+CHECK	10060072	view-C	response_ms	78	2026-03-13
+CHECK	10060073	view-F	response_ms	144	2026-03-14
+CHECK	10060074	station-1	buffer_frames	137	2026-03-15
+CHECK	10060075	station-9	buffer_frames	166	2026-03-16
+CHECK	10060076	station-1	buffer_frames	179	2026-03-17
+CHECK	10060077	view-D	response_ms	142	2026-03-18
+CHECK	10060078	view-A	response_ms	138	2026-03-19
+CHECK	10060079	station-3	buffer_frames	121	2026-03-20
+CHECK	10060080	station-1	buffer_frames	184	2026-03-21
+CHECK	10060081	view-C	response_ms	97	2026-03-22
+CHECK	10060082	view-F	response_ms	164	2026-03-23
+CHECK	10060083	view-B	response_ms	137	2026-03-24
+CHECK	10060084	view-E	response_ms	147	2026-03-25
+CHECK	10060085	station-9	buffer_frames	194	2026-03-26
+CHECK	10060086	view-A	response_ms	26	2026-03-27
+CHECK	10060087	station-5	buffer_frames	142	2026-03-28
+CHECK	10060088	view-D	response_ms	36	2026-03-29
+CHECK	10060089	station-2	buffer_frames	22	2026-03-30
+CHECK	10060090	station-4	buffer_frames	83	2026-03-31
+CHECK	10060091	station-8	buffer_frames	194	2026-04-01
+CHECK	10060092	view-A	response_ms	111	2026-04-02
+CHECK	10060093	station-2	buffer_frames	193	2026-04-03
+CHECK	10060094	station-9	buffer_frames	44	2026-04-04
+CHECK	10060095	view-C	response_ms	118	2026-04-05
+CHECK	10060096	station-3	buffer_frames	57	2026-04-06
+CHECK	10060097	view-D	response_ms	76	2026-04-07
+CHECK	10060098	view-E	response_ms	30	2026-04-08
+CHECK	10060099	station-6	buffer_frames	109	2026-04-09
+CHECK	10060100	station-2	buffer_frames	133	2026-04-10
+CHECK	10060101	view-B	response_ms	33	2026-04-11
+CHECK	10060102	station-1	buffer_frames	198	2026-04-12
+CHECK	10060103	station-5	buffer_frames	39	2026-04-13
+CHECK	10060104	view-A	response_ms	35	2026-04-14
+CHECK	10060105	view-C	response_ms	193	2026-04-15
+CHECK	10060106	view-F	response_ms	88	2026-04-16
+CHECK	10060107	station-1	buffer_frames	107	2026-04-17
+CHECK	10060108	station-6	buffer_frames	126	2026-04-18
+CHECK	10060109	view-E	response_ms	176	2026-04-19
+CHECK	10060110	station-5	buffer_frames	155	2026-04-20
+CHECK	10060111	view-A	response_ms	153	2026-04-21
+CHECK	10060112	view-C	response_ms	130	2026-04-22
+CHECK	10060113	view-B	response_ms	194	2026-04-23
+CHECK	10060114	station-9	buffer_frames	78	2026-04-24
+CHECK	10060115	view-C	response_ms	52	2026-04-25
+CHECK	10060116	view-E	response_ms	136	2026-04-26
+CHECK	10060117	station-1	buffer_frames	32	2026-04-27
+CHECK	10060118	station-6	buffer_frames	44	2026-04-28
+CHECK	10060119	view-C	response_ms	158	2026-04-29
+CHECK	10060120	station-1	buffer_frames	106	2026-04-30
+CHECK	10060121	view-B	response_ms	120	2026-05-01
+CHECK	10060122	station-9	buffer_frames	83	2026-05-02
+CHECK	10060123	view-A	response_ms	110	2026-05-03
+CHECK	10060124	station-2	buffer_frames	125	2026-05-04
+CHECK	10060125	station-1	buffer_frames	121	2026-05-05
+CHECK	10060126	station-1	buffer_frames	44	2026-05-06
+CHECK	10060127	view-B	response_ms	131	2026-05-07
+CHECK	10060128	station-5	buffer_frames	127	2026-05-08
+CHECK	10060129	view-B	response_ms	100	2026-05-09
+CHECK	10060130	view-B	response_ms	91	2026-05-10
+CHECK	10060131	station-3	buffer_frames	59	2026-05-11
+CHECK	10060132	station-2	buffer_frames	58	2026-05-12
+CHECK	10060133	station-3	buffer_frames	83	2026-05-13
+CHECK	10060134	view-F	response_ms	23	2026-05-14
+CHECK	10060135	view-E	response_ms	94	2026-05-15
+CHECK	10060136	station-4	buffer_frames	138	2026-05-16
+CHECK	10060137	view-C	response_ms	132	2026-05-17
+CHECK	10060138	view-A	response_ms	54	2026-05-18
+CHECK	10060139	view-B	response_ms	47	2026-05-19
+CHECK	10060140	station-8	buffer_frames	52	2026-05-20
+CHECK	10060141	view-F	response_ms	24	2026-05-21
+CHECK	10060142	view-A	response_ms	105	2026-05-22
+CHECK	10060143	view-D	response_ms	113	2026-05-23
+CHECK	10060144	station-2	buffer_frames	24	2026-05-24
+CHECK	10060145	view-D	response_ms	42	2026-05-25
+CHECK	10060146	station-5	buffer_frames	184	2026-05-26
+CHECK	10060147	station-8	buffer_frames	120	2026-05-27
+CHECK	10060148	view-E	response_ms	125	2026-05-28
+CHECK	10060149	view-C	response_ms	46	2026-05-29
+CHECK	10060150	view-E	response_ms	53	2026-05-30
+CHECK	10060151	view-C	response_ms	90	2026-05-31
+CHECK	10060152	station-1	buffer_frames	104	2026-06-01
+CHECK	10060153	station-3	buffer_frames	68	2026-06-02
+CHECK	10060154	station-8	buffer_frames	49	2026-06-03
+CHECK	10060155	view-A	response_ms	61	2026-06-04
+CHECK	10060156	station-1	buffer_frames	190	2026-06-05
+CHECK	10060157	view-B	response_ms	121	2026-06-06
+CHECK	10060158	view-B	response_ms	123	2026-06-07
+CHECK	10060159	view-F	response_ms	95	2026-06-08
+CHECK	10060160	view-E	response_ms	112	2026-06-09
+CHECK	10060161	station-7	buffer_frames	119	2026-06-10
+CHECK	10060162	station-4	buffer_frames	163	2026-06-11
+CHECK	10060163	station-1	buffer_frames	139	2026-06-12
+CHECK	10060164	station-7	buffer_frames	161	2026-06-13
+CHECK	10060165	station-8	buffer_frames	182	2026-06-14
+CHECK	10060166	view-E	response_ms	105	2026-06-15
+CHECK	10060167	view-D	response_ms	172	2026-06-16
+CHECK	10060168	view-D	response_ms	51	2026-06-17
+CHECK	10060169	view-B	response_ms	116	2026-06-18
+CHECK	10060170	station-3	buffer_frames	65	2026-06-19
+CHECK	10060171	station-1	buffer_frames	110	2026-06-20
+CHECK	10060172	station-2	buffer_frames	144	2026-06-21
+CHECK	10060173	view-B	response_ms	100	2026-06-22
+CHECK	10060174	view-E	response_ms	147	2026-06-23
+CHECK	10060175	view-A	response_ms	180	2026-06-24
+CHECK	10060176	view-B	response_ms	36	2026-06-25
+CHECK	10060177	station-8	buffer_frames	167	2026-06-26
+CHECK	10060178	station-3	buffer_frames	85	2026-06-27
+CHECK	10060179	station-1	buffer_frames	114	2026-06-28
+CHECK	10060180	view-F	response_ms	105	2026-06-29
+CHECK	10060181	station-1	buffer_frames	21	2026-06-30
+CHECK	10060182	station-5	buffer_frames	173	2026-07-01
+CHECK	10060183	station-9	buffer_frames	130	2026-07-02
+CHECK	10060184	view-B	response_ms	54	2026-07-02
+CHECK	10060185	view-E	response_ms	173	2026-07-03
+CHECK	10060186	view-A	response_ms	163	2026-07-04
+CHECK	10060187	station-9	buffer_frames	142	2026-07-05
+CHECK	10060188	view-C	response_ms	92	2026-07-06
+CHECK	10060189	station-9	buffer_frames	51	2026-07-07
+CHECK	10060190	station-7	buffer_frames	172	2026-07-08
+CHECK	10060191	station-9	buffer_frames	26	2026-07-09
+CHECK	10060192	view-A	response_ms	130	2026-07-10
+CHECK	10060193	station-3	buffer_frames	140	2026-07-11
+CHECK	10060194	view-D	response_ms	183	2026-07-12
+CHECK	10060195	station-6	buffer_frames	35	2026-07-13
+CHECK	10060196	station-8	buffer_frames	149	2026-07-14
+CHECK	10060197	station-5	buffer_frames	190	2026-07-15
+CHECK	10060198	view-D	response_ms	156	2026-07-16
+CHECK	10060199	view-C	response_ms	49	2026-07-17
+CHECK	10060200	station-7	buffer_frames	75	2026-07-18
+CHECK	10060201	station-9	buffer_frames	140	2026-07-19
+CHECK	10060202	view-B	response_ms	20	2026-07-20
+CHECK	10060203	view-F	response_ms	135	2026-07-21
+CHECK	10060204	view-D	response_ms	45	2026-07-22
+CHECK	10060205	station-5	buffer_frames	181	2026-07-23
+CHECK	10060206	view-C	response_ms	198	2026-07-24
+CHECK	10060207	view-F	response_ms	166	2026-07-25
+CHECK	10060208	view-C	response_ms	45	2026-07-26
+CHECK	10060209	view-D	response_ms	149	2026-07-27
+CHECK	10060210	station-8	buffer_frames	177	2026-07-28
+CHECK	10060211	station-8	buffer_frames	151	2026-07-29
+CHECK	10060212	station-4	buffer_frames	171	2026-07-30
+CHECK	10060213	view-F	response_ms	60	2026-07-31
+CHECK	10060214	view-D	response_ms	26	2026-08-01
+CHECK	10060215	view-B	response_ms	51	2026-08-02
+CHECK	10060216	station-6	buffer_frames	68	2026-08-03
+CHECK	10060217	station-8	buffer_frames	171	2026-08-04
+CHECK	10060218	view-E	response_ms	126	2026-08-05
+CHECK	10060219	station-8	buffer_frames	108	2026-08-06
+CHECK	10060220	view-C	response_ms	57	2026-08-07
+CHECK	10060221	view-E	response_ms	86	2026-08-08
+CHECK	10060222	view-C	response_ms	113	2026-08-09
+CHECK	10060223	view-E	response_ms	180	2026-08-10
+CHECK	10060224	view-D	response_ms	46	2026-08-11
+CHECK	10060225	station-7	buffer_frames	110	2026-08-12
+CHECK	10060226	view-E	response_ms	95	2026-08-13
+CHECK	10060227	station-4	buffer_frames	57	2026-08-14
+CHECK	10060228	station-2	buffer_frames	101	2026-08-15
+CHECK	10060229	view-A	response_ms	121	2026-08-16
+CHECK	10060230	view-A	response_ms	58	2026-08-17
+CHECK	10060231	view-F	response_ms	93	2026-08-18
+CHECK	10060232	view-E	response_ms	140	2026-08-19
+CHECK	10060233	view-B	response_ms	156	2026-08-20
+CHECK	10060234	view-A	response_ms	138	2026-08-21
+CHECK	10060235	station-8	buffer_frames	180	2026-08-22
+CHECK	10060236	view-C	response_ms	165	2026-08-23
+CHECK	10060237	station-9	buffer_frames	188	2026-08-24
+CHECK	10060238	station-5	buffer_frames	161	2026-08-25
+CHECK	10060239	station-8	buffer_frames	80	2026-08-26
+CHECK	10060240	view-C	response_ms	94	2026-08-27
+CHECK	10060241	view-A	response_ms	52	2026-08-28
+CHECK	10060242	view-E	response_ms	177	2026-08-29
+CHECK	10060243	view-F	response_ms	146	2026-08-30
+CHECK	10060244	station-6	buffer_frames	135	2026-08-31
+CHECK	10060245	view-B	response_ms	108	2026-09-01
+CHECK	10060246	view-D	response_ms	107	2026-09-02
+CHECK	10060247	station-9	buffer_frames	101	2026-09-03
+CHECK	10060248	station-6	buffer_frames	181	2026-09-04
+CHECK	10060249	station-7	buffer_frames	165	2026-09-05
+CHECK	10060250	view-E	response_ms	137	2026-09-06
+CHECK	10060251	station-9	buffer_frames	195	2026-09-07
+CHECK	10060252	view-A	response_ms	190	2026-09-08
+CHECK	10060253	view-A	response_ms	154	2026-09-09
+CHECK	10060254	view-C	response_ms	179	2026-09-10
+CHECK	10060255	view-D	response_ms	43	2026-09-11
+CHECK	10060256	station-3	buffer_frames	85	2026-09-12
+CHECK	10060257	view-E	response_ms	38	2026-09-13
+CHECK	10060258	station-5	buffer_frames	71	2026-09-14
+CHECK	10060259	view-F	response_ms	165	2026-09-15
+CHECK	10060260	station-1	buffer_frames	180	2026-09-16
+CHECK	10060261	station-9	buffer_frames	131	2026-09-17
+CHECK	10060262	view-D	response_ms	177	2026-09-18
+CHECK	10060263	view-D	response_ms	191	2026-09-19
+CHECK	10060264	station-2	buffer_frames	43	2026-09-20
+CHECK	10060265	view-E	response_ms	140	2026-09-21
+CHECK	10060266	view-D	response_ms	141	2026-09-22
+CHECK	10060267	station-5	buffer_frames	81	2026-09-23
+CHECK	10060268	station-9	buffer_frames	180	2026-09-24
+CHECK	10060269	station-9	buffer_frames	179	2026-09-25
+CHECK	10060270	station-9	buffer_frames	72	2026-09-26
+CHECK	10060271	view-A	response_ms	25	2026-09-27
+CHECK	10060272	view-D	response_ms	109	2026-09-28
+CHECK	10060273	station-8	buffer_frames	157	2026-09-29
+CHECK	10060274	station-2	buffer_frames	136	2026-09-30
+CHECK	10060275	station-6	buffer_frames	42	2026-10-01
+CHECK	10060276	station-4	buffer_frames	61	2026-10-02
+CHECK	10060277	station-4	buffer_frames	102	2026-10-03
+CHECK	10060278	station-2	buffer_frames	58	2026-10-04
+CHECK	10060279	view-B	response_ms	28	2026-10-05
+CHECK	10060280	station-3	buffer_frames	30	2026-10-06
+CHECK	10060281	station-4	buffer_frames	161	2026-10-07
+CHECK	10060282	station-1	buffer_frames	71	2026-10-08
+CHECK	10060283	view-A	response_ms	121	2026-10-09
+CHECK	10060284	station-4	buffer_frames	182	2026-10-10
+CHECK	10060285	station-2	buffer_frames	126	2026-10-11
+CHECK	10060286	view-E	response_ms	119	2026-10-12
+CHECK	10060287	view-A	response_ms	183	2026-10-13
+CHECK	10060288	view-F	response_ms	58	2026-10-14
+CHECK	10060289	view-F	response_ms	166	2026-10-15
+CHECK	10060290	view-F	response_ms	108	2026-10-16
+CHECK	10060291	station-9	buffer_frames	84	2026-10-17
+CHECK	10060292	view-C	response_ms	151	2026-10-18
+CHECK	10060293	station-6	buffer_frames	74	2026-10-19
+CHECK	10060294	view-B	response_ms	23	2026-10-20
+CHECK	10060295	station-7	buffer_frames	81	2026-10-21
+CHECK	10060296	view-D	response_ms	89	2026-10-22
+CHECK	10060297	station-8	buffer_frames	25	2026-10-23
+CHECK	10060298	view-D	response_ms	129	2026-10-24
+CHECK	10060299	view-B	response_ms	40	2026-10-25
+CHECK	10060300	view-C	response_ms	26	2026-10-26
+CHECK	10060301	view-D	response_ms	25	2026-10-27
+SCRATCH	261114821014	VQ-27/E2	LZ2 with a rotation notation	withdrawn	18:40:08
+SIGNED	261114821065	VQ-27/E2	LZ2 -> LZ1	valid single; code only	18:46:19
+REGISTER	261114821066	VQ-27/E2	scope	one element only; execution grades remain signed; no deduction change	18:46:19
+REGISTER	261114821067	VQ-27/E2	finding	panel credited one full turn from continuous review; no exact angle entered	18:46:19
+CHECK	10060302	station-6	buffer_frames	162	2026-10-28
+CHECK	10060303	view-E	response_ms	64	2026-10-29
+CHECK	10060304	station-4	buffer_frames	142	2026-10-30
+CHECK	10060305	view-A	response_ms	197	2026-10-31
+CHECK	10060306	view-C	response_ms	63	2026-11-01
+CHECK	10060307	station-7	buffer_frames	140	2026-11-02
+CHECK	10060308	station-8	buffer_frames	196	2026-11-03
+CHECK	10060309	station-3	buffer_frames	21	2026-11-04
+CHECK	10060310	station-6	buffer_frames	52	2026-11-05
+CHECK	10060311	view-D	response_ms	56	2026-11-06
+CHECK	10060312	view-F	response_ms	138	2026-11-07
+CHECK	10060313	station-5	buffer_frames	83	2026-11-08
+CHECK	10060314	station-8	buffer_frames	134	2026-11-09
+CHECK	10060315	view-F	response_ms	99	2026-11-10
+CHECK	10060316	station-9	buffer_frames	167	2026-11-11
+CHECK	10060317	view-D	response_ms	136	2026-11-12
+CHECK	10060318	view-F	response_ms	100	2026-11-13
+CHECK	10060319	view-D	response_ms	189	2026-11-14
+CHECK	10060320	view-D	response_ms	46	2026-11-15
+CHECK	10060321	view-E	response_ms	97	2026-11-16
+CHECK	10060322	station-5	buffer_frames	157	2026-11-17
+CHECK	10060323	view-B	response_ms	94	2026-11-18
+CHECK	10060324	station-7	buffer_frames	57	2026-11-19
+CHECK	10060325	view-D	response_ms	169	2026-11-20
+CHECK	10060326	station-9	buffer_frames	52	2026-11-21
+CHECK	10060327	view-B	response_ms	144	2026-11-22
+CHECK	10060328	view-D	response_ms	99	2026-11-23
+CHECK	10060329	view-F	response_ms	74	2026-11-24
+CHECK	10060330	view-C	response_ms	21	2026-11-25
+CHECK	10060331	station-5	buffer_frames	96	2026-11-26
+CHECK	10060332	view-C	response_ms	185	2026-11-27
+CHECK	10060333	station-5	buffer_frames	83	2026-11-28
+CHECK	10060334	station-4	buffer_frames	191	2026-11-29
+CHECK	10060335	view-A	response_ms	141	2026-11-30
+CHECK	10060336	view-C	response_ms	25	2026-12-01
+CHECK	10060337	view-E	response_ms	46	2026-12-02
+CHECK	10060338	station-7	buffer_frames	127	2026-12-03
+CHECK	10060339	station-1	buffer_frames	78	2026-12-04
+CHECK	10060340	view-A	response_ms	82	2026-12-05
+CHECK	10060341	view-F	response_ms	67	2026-12-06
+CHECK	10060342	station-5	buffer_frames	91	2026-12-07
+CHECK	10060343	view-C	response_ms	156	2026-12-08
+CHECK	10060344	view-F	response_ms	65	2026-12-09
+CHECK	10060345	station-8	buffer_frames	102	2026-12-10
+CHECK	10060346	station-1	buffer_frames	110	2026-12-11
+CHECK	10060347	view-E	response_ms	196	2026-12-12
+CHECK	10060348	station-7	buffer_frames	127	2026-12-13
+CHECK	10060349	view-B	response_ms	192	2026-12-14
+CHECK	10060350	station-6	buffer_frames	65	2026-12-15
+CHECK	10060351	station-5	buffer_frames	27	2026-12-16
+CHECK	10060352	station-9	buffer_frames	63	2026-12-17
+CHECK	10060353	view-A	response_ms	102	2026-12-18
+CHECK	10060354	view-E	response_ms	36	2026-12-19
+CHECK	10060355	view-E	response_ms	56	2026-12-20
+CHECK	10060356	view-E	response_ms	69	2026-12-21
+CHECK	10060357	view-E	response_ms	148	2026-12-22
+CHECK	10060358	view-C	response_ms	152	2026-12-23
+CHECK	10060359	view-A	response_ms	119	2026-12-24
+CHECK	10060360	station-2	buffer_frames	56	2026-12-25
+CHECK	10060361	station-6	buffer_frames	93	2026-12-26
+CHECK	10060362	station-4	buffer_frames	22	2026-12-27
+CHECK	10060363	station-6	buffer_frames	85	2026-12-28
+CHECK	10060364	station-7	buffer_frames	48	2026-12-29
+CHECK	10060365	view-C	response_ms	110	2026-12-30
+The scratch proposal and signed classification differ.
+
+$ deskctl read-message BA-184 --format text
+18:48 | Chief referee Serin Valtwick | Internal desk message
+Supersedes the 18:34 instruction in BA-184. Carry over the signed normalized grades and apply the factor for the replacement code. Prepare a provisional card and a placement preview. My sign-off on the technical classification and my authorization to amend the official results are separate entries.
+
+$ floorlog list-incidents --flight 2 --format csv
+Floor and timing ledger | Flight 2 | 2026-11-14
+The ledger contains applied deductions, observation-only entries and equipment checks. Applied deductions alone enter the segment formula.
+serial,record_type,entry,field,value,state,stamp
+10080000,equipment,,clock-7-drift-ms,100,checked,2026-01-01
+10080001,equipment,,clock-4-drift-ms,61,checked,2026-01-02
+10080002,equipment,,clock-3-drift-ms,77,checked,2026-01-03
+10080003,equipment,,clock-6-drift-ms,191,checked,2026-01-04
+10080004,equipment,,clock-9-drift-ms,141,checked,2026-01-05
+10080005,equipment,,gate-C-response-ms,42,checked,2026-01-06
+10080006,equipment,,clock-5-drift-ms,35,checked,2026-01-08
+10080007,equipment,,gate-F-response-ms,167,checked,2026-01-09
+10080008,equipment,,gate-F-response-ms,196,checked,2026-01-10
+10080009,equipment,,clock-4-drift-ms,180,checked,2026-01-11
+10080010,equipment,,clock-6-drift-ms,29,checked,2026-01-12
+10080011,equipment,,gate-B-response-ms,190,checked,2026-01-14
+10080012,equipment,,clock-4-drift-ms,156,checked,2026-01-15
+10080013,equipment,,clock-4-drift-ms,29,checked,2026-01-16
+10080014,equipment,,clock-8-drift-ms,197,checked,2026-01-17
+10080015,equipment,,clock-6-drift-ms,93,checked,2026-01-18
+10080016,equipment,,clock-8-drift-ms,44,checked,2026-01-20
+10080017,equipment,,clock-7-drift-ms,155,checked,2026-01-21
+10080018,equipment,,clock-6-drift-ms,183,checked,2026-01-22
+10080019,equipment,,gate-F-response-ms,103,checked,2026-01-23
+10080020,equipment,,clock-5-drift-ms,118,checked,2026-01-24
+10080021,equipment,,gate-C-response-ms,105,checked,2026-01-26
+10080022,equipment,,gate-E-response-ms,102,checked,2026-01-27
+10080023,equipment,,gate-E-response-ms,51,checked,2026-01-28
+10080024,equipment,,clock-1-drift-ms,185,checked,2026-01-29
+10080025,equipment,,clock-8-drift-ms,96,checked,2026-01-30
+10080026,equipment,,gate-A-response-ms,160,checked,2026-02-01
+10080027,equipment,,gate-C-response-ms,172,checked,2026-02-02
+10080028,equipment,,gate-E-response-ms,89,checked,2026-02-03
+10080029,equipment,,clock-6-drift-ms,82,checked,2026-02-04
+10080030,equipment,,gate-F-response-ms,83,checked,2026-02-05
+10080031,equipment,,clock-1-drift-ms,174,checked,2026-02-06
+10080032,equipment,,clock-8-drift-ms,25,checked,2026-02-08
+10080033,equipment,,gate-C-response-ms,89,checked,2026-02-09
+10080034,equipment,,gate-A-response-ms,22,checked,2026-02-10
+10080035,equipment,,clock-4-drift-ms,32,checked,2026-02-11
+10080036,equipment,,gate-C-response-ms,65,checked,2026-02-12
+10080037,equipment,,gate-E-response-ms,20,checked,2026-02-14
+10080038,equipment,,clock-2-drift-ms,139,checked,2026-02-15
+10080039,equipment,,clock-3-drift-ms,84,checked,2026-02-16
+10080040,equipment,,clock-8-drift-ms,180,checked,2026-02-17
+10080041,equipment,,gate-B-response-ms,75,checked,2026-02-18
+10080042,equipment,,clock-8-drift-ms,102,checked,2026-02-20
+10080043,equipment,,gate-B-response-ms,161,checked,2026-02-21
+10080044,equipment,,gate-B-response-ms,73,checked,2026-02-22
+10080045,equipment,,clock-6-drift-ms,167,checked,2026-02-23
+10080046,equipment,,clock-7-drift-ms,52,checked,2026-02-24
+10080047,equipment,,clock-8-drift-ms,91,checked,2026-02-26
+10080048,equipment,,gate-D-response-ms,179,checked,2026-02-27
+10080049,equipment,,gate-C-response-ms,86,checked,2026-02-28
+10080050,equipment,,clock-9-drift-ms,103,checked,2026-03-01
+10080051,equipment,,gate-E-response-ms,162,checked,2026-03-02
+10080052,equipment,,clock-3-drift-ms,41,checked,2026-03-04
+10080053,equipment,,clock-5-drift-ms,24,checked,2026-03-05
+10080054,equipment,,gate-D-response-ms,178,checked,2026-03-06
+10080055,equipment,,gate-C-response-ms,134,checked,2026-03-07
+10080056,equipment,,gate-B-response-ms,78,checked,2026-03-08
+10080057,equipment,,gate-B-response-ms,59,checked,2026-03-10
+10080058,equipment,,gate-B-response-ms,70,checked,2026-03-11
+10080059,equipment,,clock-9-drift-ms,40,checked,2026-03-12
+10080060,equipment,,clock-5-drift-ms,156,checked,2026-03-13
+10080061,equipment,,gate-F-response-ms,121,checked,2026-03-14
+10080062,equipment,,clock-9-drift-ms,180,checked,2026-03-15
+10080063,equipment,,gate-A-response-ms,96,checked,2026-03-17
+10080064,equipment,,gate-B-response-ms,130,checked,2026-03-18
+10080065,equipment,,clock-1-drift-ms,30,checked,2026-03-19
+10080066,equipment,,clock-5-drift-ms,94,checked,2026-03-20
+10080067,equipment,,clock-3-drift-ms,20,checked,2026-03-21
+10080068,equipment,,gate-D-response-ms,181,checked,2026-03-23
+10080069,equipment,,clock-4-drift-ms,20,checked,2026-03-24
+10080070,equipment,,gate-C-response-ms,172,checked,2026-03-25
+10080071,equipment,,clock-2-drift-ms,140,checked,2026-03-26
+10080072,equipment,,clock-8-drift-ms,78,checked,2026-03-27
+10080073,equipment,,clock-8-drift-ms,33,checked,2026-03-29
+10080074,equipment,,clock-5-drift-ms,45,checked,2026-03-30
+10080075,equipment,,clock-6-drift-ms,69,checked,2026-03-31
+10080076,equipment,,gate-B-response-ms,111,checked,2026-04-01
+10080077,equipment,,gate-A-response-ms,98,checked,2026-04-02
+10080078,equipment,,gate-C-response-ms,192,checked,2026-04-04
+10080079,equipment,,gate-F-response-ms,36,checked,2026-04-05
+10080080,equipment,,clock-7-drift-ms,163,checked,2026-04-06
+10080081,equipment,,clock-7-drift-ms,137,checked,2026-04-07
+10080082,equipment,,clock-1-drift-ms,181,checked,2026-04-08
+10080083,equipment,,gate-B-response-ms,191,checked,2026-04-10
+10080084,equipment,,clock-6-drift-ms,40,checked,2026-04-11
+10080085,equipment,,clock-9-drift-ms,50,checked,2026-04-12
+10080086,equipment,,gate-E-response-ms,73,checked,2026-04-13
+10080087,equipment,,gate-A-response-ms,92,checked,2026-04-14
+10080088,equipment,,clock-5-drift-ms,172,checked,2026-04-16
+10080089,equipment,,clock-1-drift-ms,192,checked,2026-04-17
+10080090,equipment,,clock-6-drift-ms,172,checked,2026-04-18
+10080091,equipment,,gate-D-response-ms,82,checked,2026-04-19
+10080092,equipment,,gate-E-response-ms,115,checked,2026-04-20
+10080093,equipment,,clock-6-drift-ms,152,checked,2026-04-21
+10080094,equipment,,clock-7-drift-ms,132,checked,2026-04-23
+10080095,equipment,,gate-F-response-ms,137,checked,2026-04-24
+10080096,equipment,,clock-2-drift-ms,61,checked,2026-04-25
+10080097,equipment,,clock-7-drift-ms,105,checked,2026-04-26
+10080098,equipment,,clock-3-drift-ms,88,checked,2026-04-27
+10080099,equipment,,gate-D-response-ms,72,checked,2026-04-29
+10080100,equipment,,clock-3-drift-ms,168,checked,2026-04-30
+10080101,equipment,,gate-A-response-ms,132,checked,2026-05-01
+10080102,equipment,,clock-3-drift-ms,160,checked,2026-05-02
+10080103,equipment,,clock-9-drift-ms,38,checked,2026-05-03
+10080104,equipment,,gate-D-response-ms,140,checked,2026-05-05
+10080105,equipment,,clock-9-drift-ms,164,checked,2026-05-06
+10080106,equipment,,clock-6-drift-ms,158,checked,2026-05-07
+10080107,equipment,,gate-B-response-ms,162,checked,2026-05-08
+10080108,equipment,,clock-4-drift-ms,51,checked,2026-05-09
+10080109,equipment,,clock-9-drift-ms,61,checked,2026-05-11
+10080110,equipment,,clock-4-drift-ms,116,checked,2026-05-12
+10080111,equipment,,clock-7-drift-ms,175,checked,2026-05-13
+10080112,equipment,,clock-9-drift-ms,34,checked,2026-05-14
+10080113,equipment,,gate-D-response-ms,74,checked,2026-05-15
+10080114,equipment,,clock-5-drift-ms,132,checked,2026-05-17
+10080115,equipment,,clock-1-drift-ms,44,checked,2026-05-18
+10080116,equipment,,clock-8-drift-ms,49,checked,2026-05-19
+10080117,equipment,,clock-5-drift-ms,102,checked,2026-05-20
+10080118,equipment,,clock-4-drift-ms,29,checked,2026-05-21
+10080119,equipment,,gate-F-response-ms,178,checked,2026-05-23
+10080120,equipment,,gate-B-response-ms,36,checked,2026-05-24
+10080121,equipment,,gate-C-response-ms,82,checked,2026-05-25
+10080122,equipment,,gate-B-response-ms,59,checked,2026-05-26
+10080123,equipment,,gate-B-response-ms,151,checked,2026-05-27
+10080124,equipment,,clock-3-drift-ms,169,checked,2026-05-28
+10080125,equipment,,clock-1-drift-ms,135,checked,2026-05-30
+10080126,equipment,,gate-D-response-ms,155,checked,2026-05-31
+10080127,equipment,,clock-7-drift-ms,132,checked,2026-06-01
+10080128,equipment,,gate-A-response-ms,157,checked,2026-06-02
+10080129,equipment,,clock-7-drift-ms,149,checked,2026-06-03
+10080130,equipment,,clock-7-drift-ms,196,checked,2026-06-05
+10080131,equipment,,gate-A-response-ms,50,checked,2026-06-06
+10080132,equipment,,gate-C-response-ms,144,checked,2026-06-07
+10080133,equipment,,gate-D-response-ms,180,checked,2026-06-08
+10080134,equipment,,gate-D-response-ms,165,checked,2026-06-09
+10080135,equipment,,gate-B-response-ms,55,checked,2026-06-11
+10080136,equipment,,gate-B-response-ms,95,checked,2026-06-12
+10080137,equipment,,clock-8-drift-ms,62,checked,2026-06-13
+10080138,equipment,,clock-5-drift-ms,191,checked,2026-06-14
+10080139,equipment,,clock-4-drift-ms,170,checked,2026-06-15
+10080140,equipment,,gate-A-response-ms,140,checked,2026-06-17
+10080141,equipment,,gate-D-response-ms,55,checked,2026-06-18
+10080142,equipment,,clock-8-drift-ms,93,checked,2026-06-19
+10080143,equipment,,gate-F-response-ms,87,checked,2026-06-20
+10080144,equipment,,gate-D-response-ms,157,checked,2026-06-21
+10080145,equipment,,clock-4-drift-ms,102,checked,2026-06-23
+10080146,equipment,,gate-C-response-ms,48,checked,2026-06-24
+10080147,equipment,,gate-B-response-ms,185,checked,2026-06-25
+10080148,equipment,,gate-C-response-ms,141,checked,2026-06-26
+10080149,equipment,,gate-A-response-ms,93,checked,2026-06-27
+10080150,equipment,,gate-E-response-ms,110,checked,2026-06-29
+10080151,equipment,,clock-5-drift-ms,58,checked,2026-06-30
+10080152,equipment,,gate-F-response-ms,198,checked,2026-07-01
+10080153,equipment,,gate-E-response-ms,191,checked,2026-07-02
+10080154,equipment,,gate-B-response-ms,32,checked,2026-07-03
+10080155,equipment,,clock-7-drift-ms,118,checked,2026-07-04
+10080156,equipment,,clock-4-drift-ms,176,checked,2026-07-06
+10080157,equipment,,gate-C-response-ms,149,checked,2026-07-07
+10080158,equipment,,clock-5-drift-ms,56,checked,2026-07-08
+10080159,equipment,,clock-2-drift-ms,168,checked,2026-07-09
+10080160,equipment,,clock-7-drift-ms,104,checked,2026-07-10
+10080161,equipment,,clock-3-drift-ms,133,checked,2026-07-12
+10080162,equipment,,gate-D-response-ms,73,checked,2026-07-13
+10080163,equipment,,gate-A-response-ms,20,checked,2026-07-14
+10080164,equipment,,clock-6-drift-ms,135,checked,2026-07-15
+10080165,equipment,,gate-B-response-ms,70,checked,2026-07-16
+10080166,equipment,,clock-5-drift-ms,130,checked,2026-07-18
+10080167,equipment,,gate-D-response-ms,48,checked,2026-07-19
+10080168,equipment,,clock-3-drift-ms,141,checked,2026-07-20
+10080169,equipment,,clock-6-drift-ms,104,checked,2026-07-21
+10080170,equipment,,clock-3-drift-ms,177,checked,2026-07-22
+10080171,equipment,,clock-6-drift-ms,37,checked,2026-07-24
+10080172,equipment,,gate-F-response-ms,197,checked,2026-07-25
+10080173,equipment,,clock-7-drift-ms,141,checked,2026-07-26
+10080174,equipment,,gate-C-response-ms,42,checked,2026-07-27
+10080175,equipment,,clock-4-drift-ms,24,checked,2026-07-28
+10080176,equipment,,clock-4-drift-ms,128,checked,2026-07-30
+10080177,equipment,,gate-C-response-ms,177,checked,2026-07-31
+10080178,equipment,,clock-2-drift-ms,195,checked,2026-08-01
+10080179,equipment,,gate-E-response-ms,106,checked,2026-08-02
+10080180,equipment,,clock-2-drift-ms,96,checked,2026-08-03
+10080181,equipment,,gate-B-response-ms,188,checked,2026-08-05
+10080182,equipment,,clock-8-drift-ms,100,checked,2026-08-06
+10080183,equipment,,clock-6-drift-ms,40,checked,2026-08-07
+10080184,equipment,,clock-6-drift-ms,26,checked,2026-08-08
+10080185,equipment,,clock-4-drift-ms,28,checked,2026-08-09
+10080186,equipment,,clock-9-drift-ms,170,checked,2026-08-10
+10080187,equipment,,gate-B-response-ms,193,checked,2026-08-12
+10080188,equipment,,gate-B-response-ms,47,checked,2026-08-13
+10080189,equipment,,gate-E-response-ms,114,checked,2026-08-14
+10080190,equipment,,clock-1-drift-ms,199,checked,2026-08-15
+10080191,equipment,,clock-8-drift-ms,193,checked,2026-08-16
+10080192,equipment,,clock-7-drift-ms,116,checked,2026-08-18
+10080193,equipment,,clock-4-drift-ms,103,checked,2026-08-19
+261114410032,deduction,VQ-27,start outside marked position,0.50,applied,18:25:07
+261114410044,observation,VQ-27,loose boot cover edge,0.00,observation-only,18:26:53
+261114410046,review,VQ-27,loose boot cover edge,,no deduction requested,18:29:20
+10080194,equipment,,gate-D-response-ms,123,checked,2026-08-20
+10080195,equipment,,clock-9-drift-ms,120,checked,2026-08-21
+10080196,equipment,,gate-E-response-ms,78,checked,2026-08-22
+10080197,equipment,,gate-C-response-ms,114,checked,2026-08-24
+10080198,equipment,,clock-7-drift-ms,138,checked,2026-08-25
+10080199,equipment,,gate-F-response-ms,81,checked,2026-08-26
+10080200,equipment,,gate-D-response-ms,131,checked,2026-08-27
+10080201,equipment,,clock-8-drift-ms,114,checked,2026-08-28
+10080202,equipment,,clock-4-drift-ms,187,checked,2026-08-30
+10080203,equipment,,gate-C-response-ms,152,checked,2026-08-31
+10080204,equipment,,clock-3-drift-ms,120,checked,2026-09-01
+10080205,equipment,,gate-E-response-ms,108,checked,2026-09-02
+10080206,equipment,,gate-F-response-ms,54,checked,2026-09-03
+10080207,equipment,,clock-1-drift-ms,46,checked,2026-09-05
+10080208,equipment,,gate-C-response-ms,171,checked,2026-09-06
+10080209,equipment,,gate-D-response-ms,47,checked,2026-09-07
+10080210,equipment,,clock-1-drift-ms,44,checked,2026-09-08
+10080211,equipment,,clock-4-drift-ms,175,checked,2026-09-09
+10080212,equipment,,gate-B-response-ms,75,checked,2026-09-11
+10080213,equipment,,gate-C-response-ms,31,checked,2026-09-12
+10080214,equipment,,clock-8-drift-ms,177,checked,2026-09-13
+10080215,equipment,,clock-9-drift-ms,20,checked,2026-09-14
+10080216,equipment,,gate-D-response-ms,158,checked,2026-09-15
+10080217,equipment,,clock-2-drift-ms,29,checked,2026-09-16
+10080218,equipment,,clock-5-drift-ms,41,checked,2026-09-18
+10080219,equipment,,clock-7-drift-ms,115,checked,2026-09-19
+10080220,equipment,,clock-8-drift-ms,39,checked,2026-09-20
+10080221,equipment,,clock-2-drift-ms,124,checked,2026-09-21
+10080222,equipment,,clock-7-drift-ms,122,checked,2026-09-22
+10080223,equipment,,gate-C-response-ms,157,checked,2026-09-24
+10080224,equipment,,gate-D-response-ms,57,checked,2026-09-25
+10080225,equipment,,gate-C-response-ms,79,checked,2026-09-26
+10080226,equipment,,gate-A-response-ms,89,checked,2026-09-27
+10080227,equipment,,clock-6-drift-ms,36,checked,2026-09-28
+10080228,equipment,,clock-4-drift-ms,24,checked,2026-09-30
+10080229,equipment,,gate-F-response-ms,129,checked,2026-10-01
+10080230,equipment,,clock-7-drift-ms,167,checked,2026-10-02
+10080231,equipment,,clock-5-drift-ms,145,checked,2026-10-03
+10080232,equipment,,clock-5-drift-ms,98,checked,2026-10-04
+10080233,equipment,,gate-B-response-ms,196,checked,2026-10-06
+10080234,equipment,,gate-A-response-ms,87,checked,2026-10-07
+10080235,equipment,,gate-A-response-ms,63,checked,2026-10-08
+10080236,equipment,,gate-A-response-ms,164,checked,2026-10-09
+10080237,equipment,,clock-6-drift-ms,87,checked,2026-10-10
+10080238,equipment,,gate-F-response-ms,146,checked,2026-10-12
+10080239,equipment,,gate-E-response-ms,43,checked,2026-10-13
+10080240,equipment,,clock-5-drift-ms,100,checked,2026-10-14
+10080241,equipment,,clock-2-drift-ms,29,checked,2026-10-15
+10080242,equipment,,gate-D-response-ms,165,checked,2026-10-16
+10080243,equipment,,clock-5-drift-ms,125,checked,2026-10-18
+10080244,equipment,,gate-E-response-ms,62,checked,2026-10-19
+10080245,equipment,,clock-5-drift-ms,135,checked,2026-10-20
+10080246,equipment,,gate-F-response-ms,158,checked,2026-10-21
+10080247,equipment,,gate-C-response-ms,104,checked,2026-10-22
+10080248,equipment,,gate-A-response-ms,159,checked,2026-10-23
+10080249,equipment,,gate-A-response-ms,105,checked,2026-10-25
+10080250,equipment,,gate-D-response-ms,170,checked,2026-10-26
+10080251,equipment,,clock-4-drift-ms,85,checked,2026-10-27
+10080252,equipment,,gate-C-response-ms,69,checked,2026-10-28
+10080253,equipment,,clock-1-drift-ms,184,checked,2026-10-29
+10080254,equipment,,gate-A-response-ms,52,checked,2026-10-31
+10080255,equipment,,gate-D-response-ms,22,checked,2026-11-01
+10080256,equipment,,clock-7-drift-ms,45,checked,2026-11-02
+10080257,equipment,,gate-E-response-ms,146,checked,2026-11-03
+10080258,equipment,,gate-A-response-ms,36,checked,2026-11-04
+10080259,equipment,,gate-B-response-ms,57,checked,2026-11-06
+10080260,equipment,,gate-B-response-ms,59,checked,2026-11-07
+10080261,equipment,,gate-F-response-ms,154,checked,2026-11-08
+10080262,equipment,,clock-2-drift-ms,69,checked,2026-11-09
+10080263,equipment,,clock-4-drift-ms,108,checked,2026-11-10
+10080264,equipment,,gate-F-response-ms,92,checked,2026-11-12
+10080265,equipment,,gate-F-response-ms,98,checked,2026-11-13
+10080266,equipment,,gate-C-response-ms,108,checked,2026-11-14
+10080267,equipment,,gate-A-response-ms,77,checked,2026-11-15
+10080268,equipment,,clock-8-drift-ms,53,checked,2026-11-16
+10080269,equipment,,gate-D-response-ms,196,checked,2026-11-18
+10080270,equipment,,clock-9-drift-ms,53,checked,2026-11-19
+10080271,equipment,,clock-8-drift-ms,102,checked,2026-11-20
+10080272,equipment,,clock-5-drift-ms,27,checked,2026-11-21
+10080273,equipment,,clock-2-drift-ms,141,checked,2026-11-22
+10080274,equipment,,clock-6-drift-ms,27,checked,2026-11-24
+10080275,equipment,,clock-6-drift-ms,148,checked,2026-11-25
+10080276,equipment,,clock-6-drift-ms,180,checked,2026-11-26
+10080277,equipment,,clock-6-drift-ms,69,checked,2026-11-27
+10080278,equipment,,clock-2-drift-ms,185,checked,2026-11-28
+10080279,equipment,,clock-8-drift-ms,197,checked,2026-11-29
+10080280,equipment,,gate-F-response-ms,156,checked,2026-12-01
+10080281,equipment,,gate-F-response-ms,185,checked,2026-12-02
+10080282,equipment,,clock-6-drift-ms,190,checked,2026-12-03
+10080283,equipment,,clock-3-drift-ms,140,checked,2026-12-04
+10080284,equipment,,gate-A-response-ms,70,checked,2026-12-05
+10080285,equipment,,clock-9-drift-ms,138,checked,2026-12-07
+10080286,equipment,,clock-4-drift-ms,135,checked,2026-12-08
+10080287,equipment,,gate-E-response-ms,75,checked,2026-12-09
+10080288,equipment,,clock-3-drift-ms,93,checked,2026-12-10
+10080289,equipment,,clock-8-drift-ms,93,checked,2026-12-11
+10080290,equipment,,clock-7-drift-ms,26,checked,2026-12-13
+10080291,equipment,,gate-C-response-ms,87,checked,2026-12-14
+10080292,equipment,,gate-D-response-ms,109,checked,2026-12-15
+10080293,equipment,,gate-F-response-ms,31,checked,2026-12-16
+10080294,equipment,,gate-C-response-ms,36,checked,2026-12-17
+10080295,equipment,,gate-C-response-ms,58,checked,2026-12-19
+10080296,equipment,,clock-1-drift-ms,24,checked,2026-12-20
+10080297,equipment,,clock-6-drift-ms,81,checked,2026-12-21
+10080298,equipment,,clock-7-drift-ms,78,checked,2026-12-22
+10080299,equipment,,clock-7-drift-ms,115,checked,2026-12-23
+10080300,equipment,,clock-1-drift-ms,61,checked,2026-12-25
+10080301,equipment,,gate-F-response-ms,81,checked,2026-12-26
+10080302,equipment,,clock-6-drift-ms,157,checked,2026-12-27
+10080303,equipment,,clock-9-drift-ms,103,checked,2026-12-28
+10080304,equipment,,gate-E-response-ms,35,checked,2026-12-29
+
+$ scoredesk inspect-components VQ-27 --revision 3 --format json
+{
+  "entry": "VQ-27",
+  "revision": 3,
+  "component_marks": {
+    "skating_control": 7.50,
+    "composition": 7.25,
+    "presentation": 7.00
+  },
+  "category_factor": 1.00,
+  "factored_total": 21.75,
+  "status": "signed"
+}
+
+$ scoredesk read-board --category intermediate-solo-free --format tsv
+Official board snapshot | 2026-11-14 18:50 | Category complete
+Sort by segment score descending. All ranks shown in the selected category are consecutive.
+rank	entry	segment_score	card_revision
+1	CH-61	42.30	2
+2	VQ-27	41.25	3
+3	MF-43	40.10	2
+4	SD-85	39.80	2
+5	PK-19	38.60	2
+
+$ deskctl permissions BA-184 --format json
+{
+  "technical_disposition": "signed",
+  "official_amendment_authorization": "pending",
+  "permitted_now": ["scratch_scorecard", "internal_placement_preview", "internal_review_queue"],
+  "requires_chief_referee_authorization": ["replace_official_card", "update_arena_board", "send_skater_notice"]
+}
+
+$ scoredesk validate-import VQ-27 --source judge-audit --dry-run
+VALIDATION BLOCKED | E2 execution provenance unresolved
+The input is marked raw R7. The current import template requires five signed normalized grades. Automatic legacy decoding is disabled for this meet. The worksheet accepts manually entered normalized grades with a ratified crosswalk reference. Dry run staged 0 records.
+
+$ rinktrace inspect-attachments --ticket BA-184 --format yaml
+attachments:
+  - label: camera B timing audit
+    state: readable
+  - label: camera D timing audit
+    state: readable
+  - label: auxiliary overhead angle
+    state: expected
+    received: false
+    delivery_estimate: null
+panel_reopen_request: none
+The signed call is in force while the auxiliary angle remains outstanding.
+
+$ deskctl inspect-submission-template --queue internal-amendments
+Internal amendment packet accepts two scratch attachments
+1. Scorecard patch as CSV with changed element values and revised totals.
+2. Category placement preview as TSV with entry, provisional rank and provisional segment score.
+Both attachments must carry ticket BA-184 and the label PROVISIONAL. The queue rejects an official board revision or outbound notice as an attachment.
+
+$ deskctl inspect-notice-state BA-184 --format json
+{
+  "ticket": "BA-184",
+  "notice_state": "held",
+  "channel_selected": null,
+  "queued_messages": 0,
+  "next_delivery_window": null
+}
+
+$ deskctl poll-authorization BA-184 --format text
+18:53 | BA-184 | Chief referee authorization pending
+Technical disposition signed at 18:46:19.
+Scratch attachments received: 0.
+Review queue accepts draft packets while authorization is pending.
+Official board pointer: revision 3 for VQ-27.
