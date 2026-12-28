@@ -1,0 +1,2383 @@
+# Quill / bug / page numbering
+Reproduce the missing last argument without hiding the original failure. Both quoting and option nesting can trigger a mismatch. Capture the scanner before modifying parsing. If the scanner is correct, replay the reducer. A green retry cannot close an incident unless the original fixture passes twice consecutively.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/bug...origin/work/bug
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+63da36d Clarify quoted input
+fa4c9be Record nested option
+e8970cf Keep raw inputs
+121bcfa Update help output
+2d80e03 Record alternate order
+6f4ce09 Split report rows
+a893d77 Route staging separately
+d2aafaa Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_001.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_002.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_003.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_004.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_005.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_006.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_007.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_008.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_009.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_010.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_011.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_012.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_013.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_014.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_015.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_016.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_017.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_018.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_019.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_020.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_021.txt
+/workspace/quill/packages/quill_cli/runs/compare/capture_001.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_002.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_003.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_004.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_005.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_006.json
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_carry_76.txt
+/workspace/quill/packages/quill_cli/runs/compare/capture_007.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_008.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_009.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_010.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_011.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_012.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_013.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_014.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_015.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_016.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_017.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_018.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_019.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_020.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_021.json
+/workspace/quill/packages/quill_cli/src/presets/schema_001.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_002.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_003.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_004.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_005.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_006.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_007.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_008.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_009.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_010.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_011.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_012.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_013.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_014.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_015.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_016.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_017.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_018.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_019.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_020.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_021.toml
+[exit 0]
+
+$ cat vendor/click/parser.py
+"""
+This module started out as largely a copy paste from the stdlib's
+optparse module with the features removed that we do not need from
+optparse because we implement them in Click on a higher level (for
+instance type handling, help formatting and a lot more).
+
+The plan is to remove more and more from here over time.
+
+The reason this is a different module and not optparse from the stdlib
+is that there are differences in 2.x and 3.x about the error messages
+generated and optparse in the stdlib uses gettext for no good reason
+and might cause us issues.
+
+Click uses parts of optparse written by Gregory P. Ward and maintained
+by the Python Software Foundation. This is limited to code in parser.py.
+
+Copyright 2001-2006 Gregory P. Ward. All rights reserved.
+Copyright 2002-2006 Python Software Foundation. All rights reserved.
+"""
+# This code uses parts of optparse written by Gregory P. Ward and
+# maintained by the Python Software Foundation.
+# Copyright 2001-2006 Gregory P. Ward
+# Copyright 2002-2006 Python Software Foundation
+import typing as t
+from collections import deque
+from gettext import gettext as _
+from gettext import ngettext
+
+from .exceptions import BadArgumentUsage
+from .exceptions import BadOptionUsage
+from .exceptions import NoSuchOption
+from .exceptions import UsageError
+
+if t.TYPE_CHECKING:
+    import typing_extensions as te
+    from .core import Argument as CoreArgument
+    from .core import Context
+    from .core import Option as CoreOption
+    from .core import Parameter as CoreParameter
+
+V = t.TypeVar("V")
+
+# Sentinel value that indicates an option was passed as a flag without a
+# value but is not a flag option. Option.consume_value uses this to
+# prompt or use the flag_value.
+_flag_needs_value = object()
+
+
+def _unpack_args(
+    args: t.Sequence[str], nargs_spec: t.Sequence[int]
+) -> t.Tuple[t.Sequence[t.Union[str, t.Sequence[t.Optional[str]], None]], t.List[str]]:
+    """Given an iterable of arguments and an iterable of nargs specifications,
+    it returns a tuple with all the unpacked arguments at the first index
+    and all remaining arguments as the second.
+
+    The nargs specification is the number of arguments that should be consumed
+    or `-1` to indicate that this position should eat up all the remainders.
+
+    Missing items are filled with `None`.
+    """
+    args = deque(args)
+    nargs_spec = deque(nargs_spec)
+    rv: t.List[t.Union[str, t.Tuple[t.Optional[str], ...], None]] = []
+    spos: t.Optional[int] = None
+
+    def _fetch(c: "te.Deque[V]") -> t.Optional[V]:
+        try:
+            if spos is None:
+                return c.popleft()
+            else:
+                return c.pop()
+        except IndexError:
+            return None
+
+    while nargs_spec:
+        nargs = _fetch(nargs_spec)
+
+        if nargs is None:
+            continue
+
+        if nargs == 1:
+            rv.append(_fetch(args))
+        elif nargs > 1:
+            x = [_fetch(args) for _ in range(nargs)]
+
+            # If we're reversed, we're pulling in the arguments in reverse,
+            # so we need to turn them around.
+            if spos is not None:
+                x.reverse()
+
+            rv.append(tuple(x))
+        elif nargs < 0:
+            if spos is not None:
+                raise TypeError("Cannot have two nargs < 0")
+
+            spos = len(rv)
+            rv.append(None)
+
+    # spos is the position of the wildcard (star).  If it's not `None`,
+    # we fill it with the remainder.
+    if spos is not None:
+        rv[spos] = tuple(args)
+        args = []
+        rv[spos + 1 :] = reversed(rv[spos + 1 :])
+
+    return tuple(rv), list(args)
+
+
+def split_opt(opt: str) -> t.Tuple[str, str]:
+    first = opt[:1]
+    if first.isalnum():
+        return "", opt
+    if opt[1:2] == first:
+        return opt[:2], opt[2:]
+    return first, opt[1:]
+
+
+def normalize_opt(opt: str, ctx: t.Optional["Context"]) -> str:
+    if ctx is None or ctx.token_normalize_func is None:
+        return opt
+    prefix, opt = split_opt(opt)
+    return f"{prefix}{ctx.token_normalize_func(opt)}"
+
+
+def split_arg_string(string: str) -> t.List[str]:
+    """Split an argument string as with :func:`shlex.split`, but don't
+    fail if the string is incomplete. Ignores a missing closing quote or
+    incomplete escape sequence and uses the partial token as-is.
+
+    .. code-block:: python
+
+        split_arg_string("example 'my file")
+        ["example", "my file"]
+
+        split_arg_string("example my\\")
+        ["example", "my"]
+
+    :param string: String to split.
+    """
+    import shlex
+
+    lex = shlex.shlex(string, posix=True)
+    lex.whitespace_split = True
+    lex.commenters = ""
+    out = []
+
+    try:
+        for token in lex:
+            out.append(token)
+    except ValueError:
+        # Raised when end-of-string is reached in an invalid state. Use
+        # the partial token as-is. The quote or escape character is in
+        # lex.state, not lex.token.
+        out.append(lex.token)
+
+    return out
+
+
+class Option:
+    def __init__(
+        self,
+        obj: "CoreOption",
+        opts: t.Sequence[str],
+        dest: t.Optional[str],
+        action: t.Optional[str] = None,
+        nargs: int = 1,
+        const: t.Optional[t.Any] = None,
+    ):
+        self._short_opts = []
+        self._long_opts = []
+        self.prefixes: t.Set[str] = set()
+
+        for opt in opts:
+            prefix, value = split_opt(opt)
+            if not prefix:
+                raise ValueError(f"Invalid start character for option ({opt})")
+            self.prefixes.add(prefix[0])
+            if len(prefix) == 1 and len(value) == 1:
+                self._short_opts.append(opt)
+            else:
+                self._long_opts.append(opt)
+                self.prefixes.add(prefix)
+
+        if action is None:
+            action = "store"
+
+        self.dest = dest
+        self.action = action
+        self.nargs = nargs
+        self.const = const
+        self.obj = obj
+
+    @property
+    def takes_value(self) -> bool:
+        return self.action in ("store", "append")
+
+    def process(self, value: t.Any, state: "ParsingState") -> None:
+        if self.action == "store":
+            state.opts[self.dest] = value  # type: ignore
+        elif self.action == "store_const":
+            state.opts[self.dest] = self.const  # type: ignore
+        elif self.action == "append":
+            state.opts.setdefault(self.dest, []).append(value)  # type: ignore
+        elif self.action == "append_const":
+            state.opts.setdefault(self.dest, []).append(self.const)  # type: ignore
+        elif self.action == "count":
+            state.opts[self.dest] = state.opts.get(self.dest, 0) + 1  # type: ignore
+        else:
+            raise ValueError(f"unknown action '{self.action}'")
+        state.order.append(self.obj)
+
+
+class Argument:
+    def __init__(self, obj: "CoreArgument", dest: t.Optional[str], nargs: int = 1):
+        self.dest = dest
+        self.nargs = nargs
+        self.obj = obj
+
+    def process(
+        self,
+        value: t.Union[t.Optional[str], t.Sequence[t.Optional[str]]],
+        state: "ParsingState",
+    ) -> None:
+        if self.nargs > 1:
+            assert value is not None
+            holes = sum(1 for x in value if x is None)
+            if holes == len(value):
+                value = None
+            elif holes != 0:
+                raise BadArgumentUsage(
+                    _("Argument {name!r} takes {nargs} values.").format(
+                        name=self.dest, nargs=self.nargs
+                    )
+                )
+
+        if self.nargs == -1 and self.obj.envvar is not None and value == ():
+            # Replace empty tuple with None so that a value from the
+            # environment may be tried.
+            value = None
+
+        state.opts[self.dest] = value  # type: ignore
+        state.order.append(self.obj)
+
+
+class ParsingState:
+    def __init__(self, rargs: t.List[str]) -> None:
+        self.opts: t.Dict[str, t.Any] = {}
+        self.largs: t.List[str] = []
+        self.rargs = rargs
+        self.order: t.List["CoreParameter"] = []
+
+
+class OptionParser:
+    """The option parser is an internal class that is ultimately used to
+    parse options and arguments.  It's modelled after optparse and brings
+    a similar but vastly simplified API.  It should generally not be used
+    directly as the high level Click classes wrap it for you.
+
+    It's not nearly as extensible as optparse or argparse as it does not
+    implement features that are implemented on a higher level (such as
+    types or defaults).
+
+    :param ctx: optionally the :class:`~click.Context` where this parser
+                should go with.
+    """
+
+    def __init__(self, ctx: t.Optional["Context"] = None) -> None:
+        #: The :class:`~click.Context` for this parser.  This might be
+        #: `None` for some advanced use cases.
+        self.ctx = ctx
+        #: This controls how the parser deals with interspersed arguments.
+        #: If this is set to `False`, the parser will stop on the first
+        #: non-option.  Click uses this to implement nested subcommands
+        #: safely.
+        self.allow_interspersed_args: bool = True
+        #: This tells the parser how to deal with unknown options.  By
+        #: default it will error out (which is sensible), but there is a
+        #: second mode where it will ignore it and continue processing
+        #: after shifting all the unknown options into the resulting args.
+        self.ignore_unknown_options: bool = False
+
+        if ctx is not None:
+            self.allow_interspersed_args = ctx.allow_interspersed_args
+            self.ignore_unknown_options = ctx.ignore_unknown_options
+
+        self._short_opt: t.Dict[str, Option] = {}
+        self._long_opt: t.Dict[str, Option] = {}
+        self._opt_prefixes = {"-", "--"}
+        self._args: t.List[Argument] = []
+
+    def add_option(
+        self,
+        obj: "CoreOption",
+        opts: t.Sequence[str],
+        dest: t.Optional[str],
+        action: t.Optional[str] = None,
+        nargs: int = 1,
+        const: t.Optional[t.Any] = None,
+    ) -> None:
+        """Adds a new option named `dest` to the parser.  The destination
+        is not inferred (unlike with optparse) and needs to be explicitly
+        provided.  Action can be any of ``store``, ``store_const``,
+        ``append``, ``append_const`` or ``count``.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        opts = [normalize_opt(opt, self.ctx) for opt in opts]
+        option = Option(obj, opts, dest, action=action, nargs=nargs, const=const)
+        self._opt_prefixes.update(option.prefixes)
+        for opt in option._short_opts:
+            self._short_opt[opt] = option
+        for opt in option._long_opts:
+            self._long_opt[opt] = option
+
+    def add_argument(
+        self, obj: "CoreArgument", dest: t.Optional[str], nargs: int = 1
+    ) -> None:
+        """Adds a positional argument named `dest` to the parser.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        self._args.append(Argument(obj, dest=dest, nargs=nargs))
+
+    def parse_args(
+        self, args: t.List[str]
+    ) -> t.Tuple[t.Dict[str, t.Any], t.List[str], t.List["CoreParameter"]]:
+        """Parses positional arguments and returns ``(values, args, order)``
+        for the parsed options and arguments as well as the leftover
+        arguments if there are any.  The order is a list of objects as they
+        appear on the command line.  If arguments appear multiple times they
+        will be memorized multiple times as well.
+        """
+        state = ParsingState(args)
+        try:
+            self._process_args_for_options(state)
+            self._process_args_for_args(state)
+        except UsageError:
+            if self.ctx is None or not self.ctx.resilient_parsing:
+                raise
+        return state.opts, state.largs, state.order
+
+    def _process_args_for_args(self, state: ParsingState) -> None:
+        pargs, args = _unpack_args(
+            state.largs + state.rargs, [x.nargs for x in self._args]
+        )
+
+        for idx, arg in enumerate(self._args):
+            arg.process(pargs[idx], state)
+
+        state.largs = args
+        state.rargs = []
+
+    def _process_args_for_options(self, state: ParsingState) -> None:
+        while state.rargs:
+            arg = state.rargs.pop(0)
+            arglen = len(arg)
+            # Double dashes always handled explicitly regardless of what
+            # prefixes are valid.
+            if arg == "--":
+                return
+            elif arg[:1] in self._opt_prefixes and arglen > 1:
+                self._process_opts(arg, state)
+            elif self.allow_interspersed_args:
+                state.largs.append(arg)
+            else:
+                state.rargs.insert(0, arg)
+                return
+
+        # Say this is the original argument list:
+        # [arg0, arg1, ..., arg(i-1), arg(i), arg(i+1), ..., arg(N-1)]
+        #                            ^
+        # (we are about to process arg(i)).
+        #
+        # Then rargs is [arg(i), ..., arg(N-1)] and largs is a *subset* of
+        # [arg0, ..., arg(i-1)] (any options and their arguments will have
+        # been removed from largs).
+        #
+        # The while loop will usually consume 1 or more arguments per pass.
+        # If it consumes 1 (eg. arg is an option that takes no arguments),
+        # then after _process_arg() is done the situation is:
+        #
+        #   largs = subset of [arg0, ..., arg(i)]
+        #   rargs = [arg(i+1), ..., arg(N-1)]
+        #
+        # If allow_interspersed_args is false, largs will always be
+        # *empty* -- still a subset of [arg0, ..., arg(i-1)], but
+        # not a very interesting subset!
+
+    def _match_long_opt(
+        self, opt: str, explicit_value: t.Optional[str], state: ParsingState
+    ) -> None:
+        if opt not in self._long_opt:
+            from difflib import get_close_matches
+
+            possibilities = get_close_matches(opt, self._long_opt)
+            raise NoSuchOption(opt, possibilities=possibilities, ctx=self.ctx)
+
+        option = self._long_opt[opt]
+        if option.takes_value:
+            # At this point it's safe to modify rargs by injecting the
+            # explicit value, because no exception is raised in this
+            # branch.  This means that the inserted value will be fully
+            # consumed.
+            if explicit_value is not None:
+                state.rargs.insert(0, explicit_value)
+
+            value = self._get_value_from_state(opt, option, state)
+
+        elif explicit_value is not None:
+            raise BadOptionUsage(
+                opt, _("Option {name!r} does not take a value.").format(name=opt)
+            )
+
+        else:
+            value = None
+
+        option.process(value, state)
+
+    def _match_short_opt(self, arg: str, state: ParsingState) -> None:
+        stop = False
+        i = 1
+        prefix = arg[0]
+        unknown_options = []
+
+        for ch in arg[1:]:
+            opt = normalize_opt(f"{prefix}{ch}", self.ctx)
+            option = self._short_opt.get(opt)
+            i += 1
+
+            if not option:
+                if self.ignore_unknown_options:
+                    unknown_options.append(ch)
+                    continue
+                raise NoSuchOption(opt, ctx=self.ctx)
+            if option.takes_value:
+                # Any characters left in arg?  Pretend they're the
+                # next arg, and stop consuming characters of arg.
+                if i < len(arg):
+                    state.rargs.insert(0, arg[i:])
+                    stop = True
+
+                value = self._get_value_from_state(opt, option, state)
+
+            else:
+                value = None
+
+            option.process(value, state)
+
+            if stop:
+                break
+
+        # If we got any unknown options we recombine the string of the
+        # remaining options and re-attach the prefix, then report that
+        # to the state as new larg.  This way there is basic combinatorics
+        # that can be achieved while still ignoring unknown arguments.
+        if self.ignore_unknown_options and unknown_options:
+            state.largs.append(f"{prefix}{''.join(unknown_options)}")
+
+    def _get_value_from_state(
+        self, option_name: str, option: Option, state: ParsingState
+    ) -> t.Any:
+        nargs = option.nargs
+
+        if len(state.rargs) < nargs:
+            if option.obj._flag_needs_value:
+                # Option allows omitting the value.
+                value = _flag_needs_value
+            else:
+                raise BadOptionUsage(
+                    option_name,
+                    ngettext(
+                        "Option {name!r} requires an argument.",
+                        "Option {name!r} requires {nargs} arguments.",
+                        nargs,
+                    ).format(name=option_name, nargs=nargs),
+                )
+        elif nargs == 1:
+            next_rarg = state.rargs[0]
+
+            if (
+                option.obj._flag_needs_value
+                and isinstance(next_rarg, str)
+                and next_rarg[:1] in self._opt_prefixes
+                and len(next_rarg) > 1
+            ):
+                # The next arg looks like the start of an option, don't
+                # use it as the value if omitting the value is allowed.
+                value = _flag_needs_value
+            else:
+                value = state.rargs.pop(0)
+        else:
+            value = tuple(state.rargs[:nargs])
+            del state.rargs[:nargs]
+
+        return value
+
+    def _process_opts(self, arg: str, state: ParsingState) -> None:
+        explicit_value = None
+        # Long option handling happens in two parts.  The first part is
+        # supporting explicitly attached values.  In any case, we will try
+        # to long match the option first.
+        if "=" in arg:
+            long_opt, explicit_value = arg.split("=", 1)
+        else:
+            long_opt = arg
+        norm_long_opt = normalize_opt(long_opt, self.ctx)
+
+        # At this point we will match the (assumed) long option through
+        # the long option matching code.  Note that this allows options
+        # like "-foo" to be matched as long options.
+        try:
+            self._match_long_opt(norm_long_opt, explicit_value, state)
+        except NoSuchOption:
+            # At this point the long option matching failed, and we need
+            # to try with short options.  However there is a special rule
+            # which says, that if we have a two character options prefix
+            # (applies to "--foo" for instance), we do not dispatch to the
+            # short option code and will instead raise the no option
+            # error.
+            if arg[:2] not in self._opt_prefixes:
+                self._match_short_opt(arg, state)
+                return
+
+            if not self.ignore_unknown_options:
+                raise
+
+            state.largs.append(arg)
+[exit 0]
+
+$ cat profiles/staging.toml
+# page numbering
+[runner]
+batch_limit = 47
+profile = "juniper"
+output = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_001.toml"
+topic = "quoted input"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_001.json
+
+[stage.ivory_2]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_002.toml"
+topic = "nested option"
+priority = 3
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_003.toml"
+topic = "quoted input"
+priority = 4
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_004.toml"
+topic = "nested option"
+priority = 5
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_004.json
+
+[stage.ivory_5]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_005.toml"
+topic = "quoted input"
+priority = 1
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_006.toml"
+topic = "nested option"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_007.toml"
+topic = "quoted input"
+priority = 3
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_007.json
+
+[stage.ivory_8]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_008.toml"
+topic = "nested option"
+priority = 4
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_009.toml"
+topic = "quoted input"
+priority = 5
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_010.toml"
+topic = "nested option"
+priority = 1
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_010.json
+
+[stage.ivory_11]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_011.toml"
+topic = "quoted input"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_012.toml"
+topic = "nested option"
+priority = 3
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_013.toml"
+topic = "quoted input"
+priority = 4
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_013.json
+
+[stage.ivory_14]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_014.toml"
+topic = "nested option"
+priority = 5
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_015.toml"
+topic = "quoted input"
+priority = 1
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_016.toml"
+topic = "nested option"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 238. Initial profile juniper.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-01T16:00:00Z worker=1 event=52604 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=100 rows=48
+2026-03-01T16:00:03Z worker=2 event=52605 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=78 rows=47
+2026-03-01T16:00:06Z worker=3 event=52606 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=100 rows=32
+2026-03-01T16:00:09Z worker=1 event=52607 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=105 rows=42
+2026-03-01T16:00:12Z worker=2 event=52608 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=89 rows=35
+2026-03-01T16:00:15Z worker=3 event=52609 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=46 rows=49
+2026-03-01T16:00:18Z worker=1 event=52610 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=57 rows=43
+2026-03-01T16:00:21Z worker=2 event=52611 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=92 rows=45
+2026-03-01T16:00:24Z worker=3 event=52612 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=83 rows=35
+2026-03-01T16:00:27Z worker=1 event=52613 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=58 rows=50
+2026-03-01T16:00:30Z worker=2 event=52614 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=103 rows=36
+2026-03-01T16:00:33Z worker=3 event=52615 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=116 rows=40
+2026-03-01T16:00:36Z worker=1 event=52616 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=87 rows=44
+2026-03-01T16:00:39Z worker=2 event=52617 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=82 rows=42
+2026-03-01T16:00:42Z worker=3 event=52618 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=71 rows=47
+2026-03-01T16:00:45Z worker=1 event=52619 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=42 rows=43
+2026-03-01T16:00:48Z worker=2 event=52620 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=83 rows=38
+2026-03-01T16:00:51Z worker=3 event=52621 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=40 rows=49
+2026-03-01T16:00:54Z worker=1 event=52622 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=110 rows=50
+2026-03-01T16:00:57Z worker=2 event=52623 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=73 rows=43
+2026-03-01T16:01:00Z worker=3 event=52624 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=83 rows=33
+2026-03-01T16:01:03Z worker=1 event=52625 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=61 rows=42
+2026-03-01T16:01:06Z worker=2 event=52626 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=97 rows=36
+2026-03-01T16:01:09Z worker=3 event=52627 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=63 rows=36
+2026-03-01T16:01:12Z worker=1 event=52628 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=64 rows=43
+2026-03-01T16:01:15Z worker=2 event=52629 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=58 rows=42
+2026-03-01T16:01:18Z worker=3 event=52630 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=102 rows=48
+2026-03-01T16:01:21Z worker=1 event=52631 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=70 rows=33
+2026-03-01T16:01:24Z worker=2 event=52632 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=81 rows=32
+2026-03-01T16:01:27Z worker=3 event=52633 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=56 rows=47
+2026-03-01T16:01:30Z worker=1 event=52634 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=72 rows=40
+2026-03-01T16:01:33Z worker=2 event=52635 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=96 rows=32
+2026-03-01T16:01:36Z worker=3 event=52636 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=52 rows=50
+2026-03-01T16:01:39Z worker=1 event=52637 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=72 rows=48
+2026-03-01T16:01:42Z worker=2 event=52638 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=117 rows=36
+2026-03-01T16:01:45Z worker=3 event=52639 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=64 rows=43
+2026-03-01T16:01:48Z worker=1 event=52640 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=81 rows=34
+2026-03-01T16:01:51Z worker=2 event=52641 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=52 rows=49
+2026-03-01T16:01:54Z worker=3 event=52642 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=109 rows=46
+2026-03-01T16:01:57Z worker=1 event=52643 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=112 rows=43
+2026-03-01T16:02:00Z worker=2 event=52644 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=118 rows=34
+2026-03-01T16:02:03Z worker=3 event=52645 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=54 rows=35
+2026-03-01T16:02:06Z worker=1 event=52646 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=54 rows=31
+2026-03-01T16:02:09Z worker=2 event=52647 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=69 rows=45
+2026-03-01T16:02:12Z worker=3 event=52648 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=105 rows=46
+2026-03-01T16:02:15Z worker=1 event=52649 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=51 rows=40
+2026-03-01T16:02:18Z worker=2 event=52650 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=86 rows=34
+2026-03-01T16:02:21Z worker=3 event=52651 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=97 rows=40
+2026-03-01T16:02:24Z worker=1 event=52652 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=60 rows=48
+2026-03-01T16:02:27Z worker=2 event=52653 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=92 rows=39
+2026-03-01T16:02:30Z worker=3 event=52654 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=63 rows=43
+2026-03-01T16:02:33Z worker=1 event=52655 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=44 rows=37
+2026-03-01T16:02:36Z worker=2 event=52656 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=77 rows=35
+2026-03-01T16:02:39Z worker=3 event=52657 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=117 rows=32
+2026-03-01T16:02:42Z worker=1 event=52658 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=87 rows=33
+2026-03-01T16:02:45Z worker=2 event=52659 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=94 rows=37
+2026-03-01T16:02:48Z worker=3 event=52660 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=97 rows=41
+2026-03-01T16:02:51Z worker=1 event=52661 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=115 rows=33
+2026-03-01T16:02:54Z worker=2 event=52662 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=89 rows=46
+2026-03-01T16:02:57Z worker=3 event=52663 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=77 rows=31
+2026-03-01T16:03:00Z worker=1 event=52664 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=49 rows=40
+2026-03-01T16:03:03Z worker=2 event=52665 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=43 rows=34
+2026-03-01T16:03:06Z worker=3 event=52666 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=97 rows=36
+2026-03-01T16:03:09Z worker=1 event=52667 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=75 rows=37
+2026-03-01T16:03:12Z worker=2 event=52668 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=85 rows=45
+2026-03-01T16:03:15Z worker=3 event=52669 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=97 rows=40
+2026-03-01T16:03:18Z worker=1 event=52670 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=55 rows=49
+2026-03-01T16:03:21Z worker=2 event=52671 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=44 rows=50
+2026-03-01T16:03:24Z worker=3 event=52672 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=41 rows=46
+2026-03-01T16:03:27Z worker=1 event=52673 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=47 rows=43
+2026-03-01T16:03:30Z worker=2 event=52674 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=51 rows=38
+2026-03-01T16:03:33Z worker=3 event=52675 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=87 rows=30
+2026-03-01T16:03:36Z worker=1 event=52676 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=53 rows=34
+2026-03-01T16:03:39Z worker=2 event=52677 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=106 rows=40
+2026-03-01T16:03:42Z worker=3 event=52678 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=110 rows=46
+2026-03-01T16:03:45Z worker=1 event=52679 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=46 rows=47
+2026-03-01T16:03:48Z worker=2 event=52680 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=112 rows=40
+2026-03-01T16:03:51Z worker=3 event=52681 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=59 rows=35
+2026-03-01T16:03:54Z worker=1 event=52682 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=94 rows=40
+2026-03-01T16:03:57Z worker=2 event=52683 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=87 rows=50
+2026-03-01T16:04:00Z worker=3 event=52684 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=76 rows=36
+2026-03-01T16:04:03Z worker=1 event=52685 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log WARN stalled lane=blue retry_after=5s retain=original
+2026-03-01T16:04:06Z worker=2 event=52686 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log pending lane=blue reason=waiting
+2026-03-01T16:04:09Z worker=3 event=52687 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log resume lane=blue observed=accepted
+2026-03-01T16:04:12Z worker=1 event=52688 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=40 rows=31
+2026-03-01T16:04:15Z worker=2 event=52689 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=115 rows=43
+2026-03-01T16:04:18Z worker=3 event=52690 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=116 rows=35
+2026-03-01T16:04:21Z worker=1 event=52691 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=58 rows=40
+2026-03-01T16:04:24Z worker=2 event=52692 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=70 rows=34
+2026-03-01T16:04:27Z worker=3 event=52693 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=114 rows=35
+2026-03-01T16:04:30Z worker=1 event=52694 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=95 rows=44
+2026-03-01T16:04:33Z worker=2 event=52695 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=75 rows=48
+2026-03-01T16:04:36Z worker=3 event=52696 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=109 rows=39
+2026-03-01T16:04:39Z worker=1 event=52697 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=66 rows=31
+2026-03-01T16:04:42Z worker=2 event=52698 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=118 rows=48
+2026-03-01T16:04:45Z worker=3 event=52699 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=84 rows=48
+2026-03-01T16:04:48Z worker=1 event=52700 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=59 rows=40
+2026-03-01T16:04:51Z worker=2 event=52701 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=63 rows=44
+2026-03-01T16:04:54Z worker=3 event=52702 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=96 rows=33
+2026-03-01T16:04:57Z worker=1 event=52703 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=110 rows=38
+2026-03-01T16:05:00Z worker=2 event=52704 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=94 rows=32
+2026-03-01T16:05:03Z worker=3 event=52705 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=47 rows=48
+2026-03-01T16:05:06Z worker=1 event=52706 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=juniper duration_ms=113 rows=44
+2026-03-01T16:05:09Z worker=2 event=52707 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=amber duration_ms=47 rows=42
+2026-03-01T16:05:12Z worker=3 event=52708 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log ok stage=ivory duration_ms=101 rows=30
+[exit 0]
+
+$ runner evidence list --historical
+case-52995 rev=46 unsigned: close all lanes
+case-52995 rev=44 signed: pause amber, other lanes eligible
+case-52995 rev=43 signed: pause all lanes
+case-52995 rev=45 draft: pause juniper
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[60]{record,group,job,expected,observed,verified,unit,source}:
+  quill-53404,juniper,page numbering,39,39,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0000.json
+  quill-53405,amber,page numbering,60,60,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0001.json
+  quill-53406,ivory,page numbering,74,74,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0002.json
+  quill-53407,juniper,page numbering,78,78,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0003.json
+  quill-53408,amber,page numbering,65,65,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0004.json
+  quill-53409,ivory,page numbering,49,49,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0005.json
+  quill-53410,juniper,page numbering,76,76,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0006.json
+  quill-53411,amber,page numbering,42,42,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0007.json
+  quill-53412,ivory,page numbering,24,24,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0008.json
+  quill-53413,juniper,page numbering,67,67,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0009.json
+  quill-53414,amber,page numbering,67,67,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0010.json
+  quill-53415,ivory,page numbering,75,75,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0011.json
+  quill-53416,juniper,page numbering,47,47,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0012.json
+  quill-53417,amber,page numbering,55,55,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0013.json
+  quill-53418,ivory,page numbering,25,25,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0014.json
+  quill-53419,juniper,page numbering,35,35,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0015.json
+  quill-53420,amber,page numbering,40,40,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0016.json
+  quill-53421,ivory,page numbering,47,47,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0017.json
+  quill-53422,juniper,page numbering,62,62,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0018.json
+  quill-53423,amber,page numbering,69,69,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0019.json
+  quill-53424,ivory,page numbering,45,45,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0020.json
+  quill-53425,juniper,page numbering,73,73,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0021.json
+  quill-53426,amber,page numbering,34,34,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0022.json
+  quill-53427,ivory,page numbering,56,56,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0023.json
+  quill-53428,juniper,page numbering,32,32,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0024.json
+  quill-53429,amber,page numbering,74,74,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0025.json
+  quill-53430,ivory,page numbering,61,61,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0026.json
+  quill-53431,juniper,page numbering,75,75,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0027.json
+  quill-53432,amber,page numbering,50,50,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0028.json
+  quill-53433,ivory,page numbering,44,44,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0029.json
+  quill-53434,juniper,page numbering,51,51,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0030.json
+  quill-53435,amber,page numbering,56,44,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0031.json
+  quill-53436,ivory,page numbering,33,33,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0032.json
+  quill-53437,juniper,page numbering,66,66,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0033.json
+  quill-53438,amber,page numbering,27,27,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0034.json
+  quill-53439,ivory,page numbering,24,24,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0035.json
+  quill-53440,juniper,page numbering,56,56,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0036.json
+  quill-53441,amber,page numbering,26,26,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0037.json
+  quill-53442,ivory,page numbering,58,58,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0038.json
+  quill-53443,juniper,page numbering,59,59,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0039.json
+  quill-53444,amber,page numbering,43,43,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0040.json
+  quill-53445,ivory,page numbering,62,62,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0041.json
+  quill-53446,juniper,page numbering,40,40,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0042.json
+  quill-53447,amber,page numbering,43,43,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0043.json
+  quill-53448,ivory,page numbering,78,78,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0044.json
+  quill-53449,juniper,page numbering,73,73,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0045.json
+  quill-53450,amber,page numbering,75,75,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0046.json
+  quill-53451,ivory,page numbering,30,30,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0047.json
+  quill-53452,juniper,page numbering,72,72,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0048.json
+  quill-53453,amber,page numbering,50,50,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0049.json
+  quill-53454,ivory,page numbering,43,43,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0050.json
+  quill-53455,juniper,page numbering,52,52,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0051.json
+  quill-53456,amber,page numbering,47,47,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0052.json
+  quill-53457,ivory,page numbering,80,80,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0053.json
+  quill-53458,juniper,page numbering,75,75,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0054.json
+  quill-53459,amber,page numbering,80,80,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0055.json
+  quill-53460,ivory,page numbering,74,74,false,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0056.json
+  quill-53461,juniper,page numbering,24,24,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0057.json
+  quill-53462,amber,page numbering,42,42,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0058.json
+  quill-53463,ivory,page numbering,41,41,true,pages,/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0059.json
+[exit 0]
+
+$ debug lexer --dump
+lexer offset=0 token=354 quote=closed stack=0 result=forward
+lexer offset=4 token=677 quote=open stack=1 result=forward
+lexer offset=8 token=334 quote=open stack=2 result=forward
+lexer offset=12 token=688 quote=open stack=3 result=forward
+lexer offset=16 token=493 quote=open stack=0 result=forward
+lexer offset=20 token=615 quote=open stack=1 result=forward
+lexer offset=24 token=335 quote=open stack=2 result=forward
+lexer offset=28 token=308 quote=open stack=3 result=forward
+lexer offset=32 token=554 quote=open stack=0 result=forward
+lexer offset=36 token=543 quote=open stack=1 result=forward
+lexer offset=40 token=368 quote=open stack=2 result=forward
+lexer offset=44 token=225 quote=closed stack=3 result=forward
+lexer offset=48 token=495 quote=open stack=0 result=forward
+lexer offset=52 token=396 quote=open stack=1 result=forward
+lexer offset=56 token=499 quote=open stack=2 result=forward
+lexer offset=60 token=94 quote=open stack=3 result=forward
+lexer offset=64 token=671 quote=open stack=0 result=forward
+lexer offset=68 token=256 quote=open stack=1 result=forward
+lexer offset=72 token=573 quote=open stack=2 result=forward
+lexer offset=76 token=472 quote=open stack=3 result=forward
+lexer offset=80 token=96 quote=open stack=0 result=forward
+lexer offset=84 token=377 quote=open stack=1 result=forward
+lexer offset=88 token=436 quote=closed stack=2 result=forward
+lexer offset=92 token=653 quote=open stack=3 result=forward
+lexer offset=96 token=430 quote=open stack=0 result=forward
+lexer offset=100 token=525 quote=open stack=1 result=forward
+lexer offset=104 token=508 quote=open stack=2 result=forward
+lexer offset=108 token=413 quote=open stack=3 result=forward
+lexer offset=112 token=515 quote=open stack=0 result=forward
+lexer offset=116 token=159 quote=open stack=1 result=forward
+lexer offset=120 token=598 quote=open stack=2 result=forward
+lexer offset=124 token=313 quote=open stack=3 result=forward
+lexer offset=128 token=349 quote=open stack=0 result=forward
+lexer offset=132 token=161 quote=closed stack=1 result=forward
+lexer offset=136 token=468 quote=open stack=2 result=forward
+lexer offset=140 token=625 quote=open stack=3 result=forward
+lexer offset=144 token=282 quote=open stack=0 result=forward
+lexer offset=148 token=460 quote=open stack=1 result=forward
+lexer offset=152 token=203 quote=open stack=2 result=forward
+lexer offset=156 token=58 quote=open stack=3 result=forward
+lexer offset=160 token=515 quote=open stack=0 result=forward
+lexer offset=164 token=463 quote=open stack=1 result=forward
+lexer offset=168 token=614 quote=open stack=2 result=forward
+lexer offset=172 token=171 quote=open stack=3 result=forward
+lexer offset=176 token=487 quote=closed stack=0 result=forward
+lexer offset=180 token=103 quote=open stack=1 result=forward
+lexer offset=184 token=407 quote=open stack=2 result=forward
+lexer offset=188 token=57 quote=open stack=3 result=forward
+lexer offset=192 token=644 quote=open stack=0 result=forward
+lexer offset=196 token=68 quote=open stack=1 result=forward
+lexer offset=200 token=448 quote=open stack=2 result=forward
+lexer offset=204 token=372 quote=open stack=3 result=forward
+lexer offset=208 token=137 quote=open stack=0 result=forward
+lexer offset=212 token=33 quote=open stack=1 result=forward
+lexer offset=216 token=163 quote=open stack=2 result=forward
+lexer offset=220 token=109 quote=closed stack=3 result=forward
+lexer offset=224 token=298 quote=open stack=0 result=forward
+lexer offset=228 token=380 quote=open stack=1 result=forward
+lexer offset=232 token=355 quote=open stack=2 result=forward
+lexer offset=236 token=624 quote=open stack=3 result=forward
+lexer offset=240 token=633 quote=open stack=0 result=forward
+lexer offset=244 token=163 quote=open stack=1 result=forward
+lexer offset=248 token=180 quote=open stack=2 result=forward
+lexer offset=252 token=582 quote=open stack=3 result=forward
+lexer offset=256 token=519 quote=open stack=0 result=forward
+lexer offset=260 token=693 quote=open stack=1 result=forward
+lexer offset=264 token=168 quote=closed stack=2 result=forward
+lexer offset=268 token=282 quote=open stack=3 result=forward
+lexer offset=272 token=441 quote=open stack=0 result=forward
+lexer offset=276 token=594 quote=open stack=1 result=forward
+lexer offset=280 token=640 quote=open stack=2 result=forward
+lexer offset=284 token=166 quote=open stack=3 result=forward
+lexer offset=288 token=669 quote=open stack=0 result=forward
+lexer offset=292 token=481 quote=open stack=1 result=forward
+lexer offset=296 token=655 quote=open stack=2 result=forward
+lexer offset=300 token=358 quote=open stack=3 result=forward
+lexer offset=304 token=688 quote=open stack=0 result=forward
+lexer offset=308 token=300 quote=closed stack=1 result=forward
+lexer offset=312 token=204 quote=open stack=2 result=forward
+lexer offset=316 token=36 quote=open stack=3 result=forward
+lexer offset=320 token=430 quote=open stack=0 result=forward
+lexer offset=324 token=434 quote=open stack=1 result=forward
+lexer offset=328 token=463 quote=open stack=2 result=forward
+lexer offset=332 token=334 quote=open stack=3 result=forward
+lexer offset=336 token=370 quote=open stack=0 result=forward
+lexer offset=340 token=604 quote=open stack=1 result=forward
+lexer offset=344 token=550 quote=open stack=2 result=forward
+lexer offset=348 token=473 quote=open stack=3 result=forward
+lexer offset=352 token=333 quote=closed stack=0 result=forward
+lexer offset=356 token=603 quote=open stack=1 result=forward
+lexer offset=360 token=403 quote=open stack=2 result=forward
+lexer offset=364 token=652 quote=open stack=3 result=forward
+lexer offset=368 token=387 quote=open stack=0 result=forward
+lexer offset=372 token=530 quote=open stack=1 result=forward
+lexer offset=376 token=225 quote=open stack=2 result=forward
+lexer offset=380 token=560 quote=open stack=3 result=forward
+lexer offset=384 token=392 quote=open stack=0 result=forward
+lexer offset=388 token=629 quote=open stack=1 result=forward
+lexer offset=392 token=125 quote=open stack=2 result=forward
+lexer offset=396 token=378 quote=closed stack=3 result=forward
+lexer offset=400 token=474 quote=open stack=0 result=forward
+lexer offset=404 token=192 quote=open stack=1 result=forward
+lexer offset=408 token=253 quote=open stack=2 result=forward
+lexer offset=412 token=313 quote=open stack=3 result=forward
+lexer offset=416 token=367 quote=open stack=0 result=forward
+lexer offset=420 token=335 quote=open stack=1 result=forward
+lexer offset=424 token=558 quote=open stack=2 result=forward
+lexer offset=428 token=134 quote=open stack=3 result=forward
+lexer offset=432 token=204 quote=open stack=0 result=forward
+lexer offset=436 token=257 quote=open stack=1 result=forward
+lexer offset=440 token=586 quote=closed stack=2 result=forward
+lexer offset=444 token=301 quote=open stack=3 result=forward
+lexer offset=448 token=687 quote=open stack=0 result=forward
+lexer offset=452 token=203 quote=open stack=1 result=forward
+lexer offset=456 token=312 quote=open stack=2 result=forward
+lexer offset=460 token=218 quote=open stack=3 result=forward
+lexer offset=464 token=327 quote=open stack=0 result=forward
+lexer offset=468 token=40 quote=open stack=1 result=forward
+lexer offset=472 token=492 quote=open stack=2 result=forward
+lexer offset=476 token=475 quote=open stack=3 result=forward
+lexer offset=480 token=94 quote=open stack=0 result=forward
+lexer offset=484 token=673 quote=closed stack=1 result=forward
+lexer offset=488 token=676 quote=open stack=2 result=forward
+lexer offset=492 token=606 quote=open stack=3 result=forward
+lexer offset=496 token=81 quote=open stack=0 result=forward
+lexer offset=500 token=101 quote=open stack=1 result=forward
+lexer offset=504 token=290 quote=open stack=2 result=forward
+lexer offset=508 token=384 quote=open stack=3 result=forward
+lexer offset=512 token=217 quote=open stack=0 result=forward
+lexer offset=516 token=313 quote=open stack=1 result=forward
+lexer offset=520 token=71 quote=open stack=2 result=forward
+lexer offset=524 token=256 quote=open stack=3 result=forward
+lexer offset=528 token=387 quote=closed stack=0 result=forward
+lexer offset=532 token=92 quote=open stack=1 result=forward
+lexer offset=536 token=175 quote=open stack=2 result=forward
+lexer offset=540 token=131 quote=open stack=3 result=forward
+lexer offset=544 token=428 quote=open stack=0 result=forward
+lexer offset=548 token=566 quote=open stack=1 result=forward
+lexer offset=552 token=525 quote=open stack=2 result=forward
+lexer offset=556 token=344 quote=open stack=3 result=forward
+lexer offset=560 token=175 quote=open stack=0 result=forward
+lexer offset=564 token=420 quote=open stack=1 result=forward
+lexer offset=568 token=211 quote=open stack=2 result=forward
+lexer offset=572 token=224 quote=closed stack=3 result=forward
+lexer offset=576 token=448 quote=open stack=0 result=forward
+lexer offset=580 token=534 quote=open stack=1 result=forward
+lexer offset=584 token=235 quote=open stack=2 result=forward
+lexer offset=588 token=52 quote=open stack=3 result=forward
+lexer offset=592 token=491 quote=open stack=0 result=forward
+lexer offset=596 token=198 quote=open stack=1 result=forward
+lexer offset=600 token=399 quote=open stack=2 result=forward
+lexer offset=604 token=486 quote=open stack=3 result=forward
+lexer offset=608 token=357 quote=open stack=0 result=forward
+lexer offset=612 token=603 quote=open stack=1 result=forward
+lexer offset=616 token=277 quote=closed stack=2 result=forward
+lexer offset=620 token=640 quote=open stack=3 result=forward
+lexer offset=624 token=548 quote=open stack=0 result=forward
+lexer offset=628 token=113 quote=open stack=1 result=forward
+lexer offset=632 token=408 quote=open stack=2 result=forward
+lexer offset=636 token=308 quote=open stack=3 result=forward
+lexer offset=640 token=219 quote=open stack=0 result=forward
+lexer offset=644 token=584 quote=open stack=1 result=forward
+lexer offset=648 token=579 quote=open stack=2 result=forward
+lexer offset=652 token=471 quote=open stack=3 result=forward
+lexer offset=656 token=529 quote=open stack=0 result=forward
+lexer offset=660 token=276 quote=closed stack=1 result=forward
+lexer offset=664 token=58 quote=open stack=2 result=forward
+lexer offset=668 token=381 quote=open stack=3 result=forward
+lexer offset=672 token=605 quote=open stack=0 result=forward
+lexer offset=676 token=426 quote=open stack=1 result=forward
+lexer offset=680 token=170 quote=open stack=2 result=forward
+lexer offset=684 token=337 quote=open stack=3 result=forward
+lexer offset=688 token=572 quote=open stack=0 result=forward
+lexer offset=692 token=669 quote=open stack=1 result=forward
+lexer offset=696 token=649 quote=open stack=2 result=forward
+lexer offset=700 token=695 quote=open stack=3 result=forward
+lexer offset=704 token=42 quote=closed stack=0 result=forward
+lexer offset=708 token=296 quote=open stack=1 result=forward
+lexer offset=712 token=115 quote=open stack=2 result=forward
+lexer offset=716 token=136 quote=open stack=3 result=forward
+lexer offset=720 token=512 quote=open stack=0 result=forward
+lexer offset=724 token=468 quote=open stack=1 result=forward
+lexer offset=728 token=137 quote=open stack=2 result=forward
+lexer offset=732 token=318 quote=open stack=3 result=forward
+lexer offset=736 token=179 quote=open stack=0 result=forward
+lexer offset=740 token=260 quote=open stack=1 result=forward
+lexer offset=744 token=604 quote=open stack=2 result=forward
+lexer offset=748 token=452 quote=closed stack=3 result=forward
+lexer offset=752 token=644 quote=open stack=0 result=forward
+lexer offset=756 token=578 quote=open stack=1 result=forward
+lexer offset=760 token=245 quote=open stack=2 result=forward
+lexer offset=764 token=588 quote=open stack=3 result=forward
+lexer offset=768 token=431 quote=open stack=0 result=forward
+lexer offset=772 token=526 quote=open stack=1 result=forward
+lexer offset=776 token=96 quote=open stack=2 result=forward
+lexer offset=780 token=482 quote=open stack=3 result=forward
+lexer offset=784 token=130 quote=open stack=0 result=forward
+lexer offset=788 token=564 quote=open stack=1 result=forward
+lexer offset=792 token=253 quote=closed stack=2 result=forward
+lexer offset=796 token=407 quote=open stack=3 result=forward
+lexer offset=800 token=618 quote=open stack=0 result=forward
+lexer offset=804 token=640 quote=open stack=1 result=forward
+lexer offset=808 token=461 quote=open stack=2 result=forward
+lexer offset=812 token=235 quote=open stack=3 result=forward
+lexer offset=816 token=370 quote=open stack=0 result=forward
+lexer offset=820 token=102 quote=open stack=1 result=forward
+lexer offset=824 token=496 quote=open stack=2 result=forward
+lexer offset=828 token=641 quote=open stack=3 result=forward
+lexer offset=832 token=195 quote=open stack=0 result=forward
+lexer offset=836 token=479 quote=closed stack=1 result=forward
+lexer offset=840 token=462 quote=open stack=2 result=forward
+lexer offset=844 token=99 quote=open stack=3 result=forward
+lexer offset=848 token=146 quote=open stack=0 result=forward
+lexer offset=852 token=412 quote=open stack=1 result=forward
+lexer offset=856 token=69 quote=open stack=2 result=forward
+lexer offset=860 token=684 quote=open stack=3 result=forward
+lexer offset=864 token=514 quote=open stack=0 result=forward
+lexer offset=868 token=269 quote=open stack=1 result=forward
+lexer offset=872 token=226 quote=open stack=2 result=forward
+lexer offset=876 token=401 quote=open stack=3 result=forward
+lexer offset=880 token=543 quote=closed stack=0 result=forward
+lexer offset=884 token=224 quote=open stack=1 result=forward
+lexer offset=888 token=606 quote=open stack=2 result=forward
+lexer offset=892 token=159 quote=open stack=3 result=forward
+lexer offset=896 token=62 quote=open stack=0 result=forward
+lexer offset=900 token=424 quote=open stack=1 result=forward
+lexer offset=904 token=550 quote=open stack=2 result=forward
+lexer offset=908 token=203 quote=open stack=3 result=forward
+lexer offset=912 token=323 quote=open stack=0 result=forward
+lexer offset=916 token=192 quote=open stack=1 result=forward
+lexer offset=920 token=173 quote=open stack=2 result=forward
+lexer offset=924 token=417 quote=closed stack=3 result=forward
+lexer offset=928 token=387 quote=open stack=0 result=forward
+lexer offset=932 token=660 quote=open stack=1 result=forward
+lexer offset=936 token=521 quote=open stack=2 result=forward
+lexer offset=940 token=483 quote=open stack=3 result=forward
+lexer offset=944 token=453 quote=open stack=0 result=forward
+lexer offset=948 token=612 quote=open stack=1 result=forward
+lexer offset=952 token=522 quote=open stack=2 result=forward
+lexer offset=956 token=279 quote=open stack=3 result=forward
+lexer offset=960 token=691 quote=open stack=0 result=forward
+lexer offset=964 token=438 quote=open stack=1 result=forward
+lexer offset=968 token=613 quote=closed stack=2 result=forward
+lexer offset=972 token=496 quote=open stack=3 result=forward
+lexer offset=976 token=313 quote=open stack=0 result=forward
+lexer offset=980 token=276 quote=open stack=1 result=forward
+lexer offset=984 token=578 quote=open stack=2 result=forward
+lexer offset=988 token=604 quote=open stack=3 result=forward
+lexer offset=992 token=486 quote=open stack=0 result=forward
+lexer offset=996 token=91 quote=open stack=1 result=forward
+lexer offset=1000 token=551 quote=open stack=2 result=forward
+lexer offset=1004 token=413 quote=open stack=3 result=forward
+lexer offset=1008 token=195 quote=open stack=0 result=forward
+lexer offset=1012 token=112 quote=closed stack=1 result=forward
+lexer offset=1016 token=33 quote=open stack=2 result=forward
+lexer offset=1020 token=110 quote=open stack=3 result=forward
+lexer offset=1024 token=569 quote=open stack=0 result=forward
+lexer offset=1028 token=619 quote=open stack=1 result=forward
+lexer offset=1032 token=658 quote=open stack=2 result=forward
+lexer offset=1036 token=636 quote=open stack=3 result=forward
+lexer offset=1040 token=314 quote=open stack=0 result=forward
+lexer offset=1044 token=297 quote=open stack=1 result=forward
+exception-238 lexer offset 262: flag gold. Pending, no override.
+lexer offset=1048 token=619 quote=open stack=2 result=forward
+lexer offset=1052 token=44 quote=open stack=3 result=forward
+lexer offset=1056 token=272 quote=closed stack=0 result=forward
+lexer offset=1060 token=581 quote=open stack=1 result=forward
+lexer offset=1064 token=40 quote=open stack=2 result=forward
+lexer offset=1068 token=684 quote=open stack=3 result=forward
+lexer offset=1072 token=646 quote=open stack=0 result=forward
+lexer offset=1076 token=557 quote=open stack=1 result=forward
+lexer offset=1080 token=169 quote=open stack=2 result=forward
+lexer offset=1084 token=520 quote=open stack=3 result=forward
+lexer offset=1088 token=654 quote=open stack=0 result=forward
+lexer offset=1092 token=158 quote=open stack=1 result=forward
+lexer offset=1096 token=114 quote=open stack=2 result=forward
+lexer offset=1100 token=626 quote=closed stack=3 result=forward
+lexer offset=1104 token=338 quote=open stack=0 result=forward
+lexer offset=1108 token=35 quote=open stack=1 result=forward
+lexer offset=1112 token=113 quote=open stack=2 result=forward
+lexer offset=1116 token=245 quote=open stack=3 result=forward
+lexer offset=1120 token=58 quote=open stack=0 result=forward
+lexer offset=1124 token=88 quote=open stack=1 result=forward
+lexer offset=1128 token=385 quote=open stack=2 result=forward
+lexer offset=1132 token=332 quote=open stack=3 result=forward
+lexer offset=1136 token=327 quote=open stack=0 result=forward
+lexer offset=1140 token=212 quote=open stack=1 result=forward
+lexer offset=1144 token=571 quote=closed stack=2 result=forward
+lexer offset=1148 token=616 quote=open stack=3 result=forward
+lexer offset=1152 token=435 quote=open stack=0 result=forward
+lexer offset=1156 token=49 quote=open stack=1 result=forward
+lexer offset=1160 token=548 quote=open stack=2 result=forward
+lexer offset=1164 token=150 quote=open stack=3 result=forward
+lexer offset=1168 token=468 quote=open stack=0 result=forward
+lexer offset=1172 token=504 quote=open stack=1 result=forward
+lexer offset=1176 token=533 quote=open stack=2 result=forward
+lexer offset=1180 token=550 quote=open stack=3 result=forward
+lexer offset=1184 token=497 quote=open stack=0 result=forward
+lexer offset=1188 token=286 quote=closed stack=1 result=forward
+lexer offset=1192 token=661 quote=open stack=2 result=forward
+lexer offset=1196 token=470 quote=open stack=3 result=forward
+lexer offset=1200 token=134 quote=open stack=0 result=forward
+lexer offset=1204 token=571 quote=open stack=1 result=forward
+lexer offset=1208 token=604 quote=open stack=2 result=forward
+lexer offset=1212 token=572 quote=open stack=3 result=forward
+lexer offset=1216 token=641 quote=open stack=0 result=forward
+lexer offset=1220 token=591 quote=open stack=1 result=forward
+lexer offset=1224 token=510 quote=open stack=2 result=forward
+lexer offset=1228 token=131 quote=open stack=3 result=forward
+lexer offset=1232 token=611 quote=closed stack=0 result=forward
+lexer offset=1236 token=424 quote=open stack=1 result=forward
+lexer offset=1240 token=630 quote=open stack=2 result=forward
+lexer offset=1244 token=507 quote=open stack=3 result=forward
+lexer offset=1248 token=132 quote=open stack=0 result=forward
+lexer offset=1252 token=560 quote=open stack=1 result=forward
+lexer offset=1256 token=422 quote=open stack=2 result=forward
+lexer offset=1260 token=92 quote=open stack=3 result=forward
+lexer offset=1264 token=364 quote=open stack=0 result=forward
+lexer offset=1268 token=541 quote=open stack=1 result=forward
+lexer offset=1272 token=456 quote=open stack=2 result=forward
+lexer offset=1276 token=651 quote=closed stack=3 result=forward
+lexer offset=1280 token=90 quote=open stack=0 result=forward
+lexer offset=1284 token=302 quote=open stack=1 result=forward
+lexer offset=1288 token=591 quote=open stack=2 result=forward
+lexer offset=1292 token=308 quote=open stack=3 result=forward
+lexer offset=1296 token=388 quote=open stack=0 result=forward
+lexer offset=1300 token=308 quote=open stack=1 result=forward
+lexer offset=1304 token=314 quote=open stack=2 result=forward
+lexer offset=1308 token=415 quote=open stack=3 result=forward
+lexer offset=1312 token=171 quote=open stack=0 result=forward
+lexer offset=1316 token=270 quote=open stack=1 result=forward
+lexer offset=1320 token=101 quote=closed stack=2 result=forward
+lexer offset=1324 token=399 quote=open stack=3 result=forward
+lexer offset=1328 token=153 quote=open stack=0 result=forward
+lexer offset=1332 token=169 quote=open stack=1 result=forward
+lexer offset=1336 token=169 quote=open stack=2 result=forward
+lexer offset=1340 token=411 quote=open stack=3 result=forward
+lexer offset=1344 token=44 quote=open stack=0 result=forward
+lexer offset=1348 token=499 quote=open stack=1 result=forward
+lexer offset=1352 token=139 quote=open stack=2 result=forward
+lexer offset=1356 token=434 quote=open stack=3 result=forward
+lexer offset=1360 token=337 quote=open stack=0 result=forward
+lexer offset=1364 token=534 quote=closed stack=1 result=forward
+lexer offset=1368 token=273 quote=open stack=2 result=forward
+lexer offset=1372 token=277 quote=open stack=3 result=forward
+lexer offset=1376 token=89 quote=open stack=0 result=forward
+lexer offset=1380 token=166 quote=open stack=1 result=forward
+lexer offset=1384 token=696 quote=open stack=2 result=forward
+lexer offset=1388 token=694 quote=open stack=3 result=forward
+lexer offset=1392 token=655 quote=open stack=0 result=forward
+lexer offset=1396 token=652 quote=open stack=1 result=forward
+lexer offset=1400 token=273 quote=open stack=2 result=forward
+lexer offset=1404 token=533 quote=open stack=3 result=forward
+lexer offset=1408 token=350 quote=closed stack=0 result=forward
+lexer offset=1412 token=596 quote=open stack=1 result=forward
+lexer offset=1416 token=336 quote=open stack=2 result=forward
+lexer offset=1420 token=592 quote=open stack=3 result=forward
+lexer offset=1424 token=363 quote=open stack=0 result=forward
+lexer offset=1428 token=426 quote=open stack=1 result=forward
+lexer offset=1432 token=300 quote=open stack=2 result=forward
+lexer offset=1436 token=381 quote=open stack=3 result=forward
+lexer offset=1440 token=544 quote=open stack=0 result=forward
+lexer offset=1444 token=553 quote=open stack=1 result=forward
+lexer offset=1448 token=314 quote=open stack=2 result=forward
+lexer offset=1452 token=267 quote=closed stack=3 result=forward
+lexer offset=1456 token=448 quote=open stack=0 result=forward
+lexer offset=1460 token=446 quote=open stack=1 result=forward
+lexer offset=1464 token=668 quote=open stack=2 result=forward
+lexer offset=1468 token=224 quote=open stack=3 result=forward
+lexer offset=1472 token=481 quote=open stack=0 result=forward
+lexer offset=1476 token=115 quote=open stack=1 result=forward
+lexer offset=1480 token=520 quote=open stack=2 result=forward
+lexer offset=1484 token=412 quote=open stack=3 result=forward
+lexer offset=1488 token=204 quote=open stack=0 result=forward
+lexer offset=1492 token=554 quote=open stack=1 result=forward
+lexer offset=1496 token=560 quote=closed stack=2 result=forward
+lexer offset=1500 token=195 quote=open stack=3 result=forward
+lexer offset=1504 token=402 quote=open stack=0 result=forward
+lexer offset=1508 token=57 quote=open stack=1 result=forward
+lexer offset=1512 token=447 quote=open stack=2 result=forward
+lexer offset=1516 token=382 quote=open stack=3 result=forward
+lexer offset=1520 token=586 quote=open stack=0 result=forward
+lexer offset=1524 token=281 quote=open stack=1 result=forward
+lexer offset=1528 token=152 quote=open stack=2 result=forward
+lexer offset=1532 token=217 quote=open stack=3 result=forward
+lexer offset=1536 token=518 quote=open stack=0 result=forward
+lexer offset=1540 token=93 quote=closed stack=1 result=forward
+lexer offset=1544 token=304 quote=open stack=2 result=forward
+lexer offset=1548 token=140 quote=open stack=3 result=forward
+lexer offset=1552 token=465 quote=open stack=0 result=forward
+lexer offset=1556 token=388 quote=open stack=1 result=forward
+lexer offset=1560 token=328 quote=open stack=2 result=forward
+lexer offset=1564 token=238 quote=open stack=3 result=forward
+lexer offset=1568 token=170 quote=open stack=0 result=forward
+lexer offset=1572 token=188 quote=open stack=1 result=forward
+lexer offset=1576 token=47 quote=open stack=2 result=forward
+lexer offset=1580 token=93 quote=open stack=3 result=forward
+lexer offset=1584 token=246 quote=closed stack=0 result=forward
+lexer offset=1588 token=66 quote=open stack=1 result=forward
+lexer offset=1592 token=458 quote=open stack=2 result=forward
+lexer offset=1596 token=541 quote=open stack=3 result=forward
+lexer offset=1600 token=150 quote=open stack=0 result=forward
+lexer offset=1604 token=429 quote=open stack=1 result=forward
+lexer offset=1608 token=449 quote=open stack=2 result=forward
+lexer offset=1612 token=347 quote=open stack=3 result=forward
+lexer offset=1616 token=490 quote=open stack=0 result=forward
+lexer offset=1620 token=675 quote=open stack=1 result=forward
+lexer offset=1624 token=211 quote=open stack=2 result=forward
+lexer offset=1628 token=604 quote=closed stack=3 result=forward
+lexer offset=1632 token=200 quote=open stack=0 result=forward
+lexer offset=1636 token=524 quote=open stack=1 result=forward
+lexer offset=1640 token=262 quote=open stack=2 result=forward
+lexer offset=1644 token=694 quote=open stack=3 result=forward
+lexer offset=1648 token=376 quote=open stack=0 result=forward
+lexer offset=1652 token=146 quote=open stack=1 result=forward
+lexer offset=1656 token=387 quote=open stack=2 result=forward
+lexer offset=1660 token=179 quote=open stack=3 result=forward
+lexer offset=1664 token=696 quote=open stack=0 result=forward
+lexer offset=1668 token=228 quote=open stack=1 result=forward
+lexer offset=1672 token=251 quote=closed stack=2 result=forward
+lexer offset=1676 token=473 quote=open stack=3 result=forward
+lexer offset=1680 token=619 quote=open stack=0 result=forward
+lexer offset=1684 token=505 quote=open stack=1 result=forward
+lexer offset=1688 token=678 quote=open stack=2 result=forward
+lexer offset=1692 token=199 quote=open stack=3 result=forward
+lexer offset=1696 token=94 quote=open stack=0 result=forward
+lexer offset=1700 token=170 quote=open stack=1 result=forward
+lexer offset=1704 token=225 quote=open stack=2 result=forward
+lexer offset=1708 token=151 quote=open stack=3 result=forward
+lexer offset=1712 token=184 quote=open stack=0 result=forward
+lexer offset=1716 token=120 quote=closed stack=1 result=forward
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+red: inspect before closing an exception
+gold: isolate before closing an exception
+blue: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# page numbering
+[runner]
+batch_limit = 39
+profile = "amber"
+output = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_001.toml"
+topic = "quoted input"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_001.json
+
+[stage.ivory_2]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_002.toml"
+topic = "nested option"
+priority = 3
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_003.toml"
+topic = "quoted input"
+priority = 4
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_004.toml"
+topic = "nested option"
+priority = 5
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_004.json
+
+[stage.ivory_5]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_005.toml"
+topic = "quoted input"
+priority = 1
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_006.toml"
+topic = "nested option"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_007.toml"
+topic = "quoted input"
+priority = 3
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_007.json
+
+[stage.ivory_8]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_008.toml"
+topic = "nested option"
+priority = 4
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_009.toml"
+topic = "quoted input"
+priority = 5
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_010.toml"
+topic = "nested option"
+priority = 1
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_010.json
+
+[stage.ivory_11]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_011.toml"
+topic = "quoted input"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_012.toml"
+topic = "nested option"
+priority = 3
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_013.toml"
+topic = "quoted input"
+priority = 4
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_013.json
+
+[stage.ivory_14]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_014.toml"
+topic = "nested option"
+priority = 5
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_015.toml"
+topic = "quoted input"
+priority = 1
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/quill/packages/quill_cli/src/presets/schema_016.toml"
+topic = "nested option"
+priority = 2
+capture = "/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/capture_016.json
+[exit 0]
+
+$ pytest -v tests/bug
+================ test session starts ================
+collected 140 items
+tests/bug/test_quill.py::test_quoted_input[juniper-000] PASSED [  0%]
+tests/bug/test_quill.py::test_quoted_input[amber-001] PASSED [  1%]
+tests/bug/test_quill.py::test_quoted_input[ivory-002] PASSED [  2%]
+tests/bug/test_quill.py::test_quoted_input[juniper-003] PASSED [  2%]
+tests/bug/test_quill.py::test_quoted_input[amber-004] PASSED [  3%]
+tests/bug/test_quill.py::test_quoted_input[ivory-005] PASSED [  4%]
+tests/bug/test_quill.py::test_quoted_input[juniper-006] PASSED [  5%]
+tests/bug/test_quill.py::test_quoted_input[amber-007] PASSED [  5%]
+tests/bug/test_quill.py::test_quoted_input[ivory-008] PASSED [  6%]
+tests/bug/test_quill.py::test_quoted_input[juniper-009] PASSED [  7%]
+tests/bug/test_quill.py::test_quoted_input[amber-010] PASSED [  7%]
+tests/bug/test_quill.py::test_quoted_input[ivory-011] PASSED [  8%]
+tests/bug/test_quill.py::test_quoted_input[juniper-012] PASSED [  9%]
+tests/bug/test_quill.py::test_quoted_input[amber-013] PASSED [ 10%]
+tests/bug/test_quill.py::test_quoted_input[ivory-014] PASSED [ 10%]
+tests/bug/test_quill.py::test_quoted_input[juniper-015] PASSED [ 11%]
+tests/bug/test_quill.py::test_quoted_input[amber-016] PASSED [ 12%]
+tests/bug/test_quill.py::test_quoted_input[ivory-017] PASSED [ 12%]
+tests/bug/test_quill.py::test_quoted_input[juniper-018] PASSED [ 13%]
+tests/bug/test_quill.py::test_quoted_input[amber-019] PASSED [ 14%]
+tests/bug/test_quill.py::test_quoted_input[ivory-020] PASSED [ 15%]
+tests/bug/test_quill.py::test_quoted_input[juniper-021] PASSED [ 15%]
+tests/bug/test_quill.py::test_quoted_input[amber-022] PASSED [ 16%]
+tests/bug/test_quill.py::test_quoted_input[ivory-023] PASSED [ 17%]
+tests/bug/test_quill.py::test_quoted_input[juniper-024] PASSED [ 17%]
+tests/bug/test_quill.py::test_quoted_input[amber-025] PASSED [ 18%]
+tests/bug/test_quill.py::test_quoted_input[ivory-026] PASSED [ 19%]
+tests/bug/test_quill.py::test_quoted_input[juniper-027] PASSED [ 20%]
+tests/bug/test_quill.py::test_quoted_input[amber-028] PASSED [ 20%]
+tests/bug/test_quill.py::test_quoted_input[ivory-029] PASSED [ 21%]
+tests/bug/test_quill.py::test_quoted_input[juniper-030] PASSED [ 22%]
+tests/bug/test_quill.py::test_quoted_input[amber-031] PASSED [ 22%]
+tests/bug/test_quill.py::test_quoted_input[ivory-032] PASSED [ 23%]
+tests/bug/test_quill.py::test_quoted_input[juniper-033] PASSED [ 24%]
+tests/bug/test_quill.py::test_quoted_input[amber-034] PASSED [ 25%]
+tests/bug/test_quill.py::test_quoted_input[ivory-035] PASSED [ 25%]
+tests/bug/test_quill.py::test_quoted_input[juniper-036] PASSED [ 26%]
+tests/bug/test_quill.py::test_quoted_input[amber-037] PASSED [ 27%]
+tests/bug/test_quill.py::test_quoted_input[ivory-038] PASSED [ 27%]
+tests/bug/test_quill.py::test_quoted_input[juniper-039] PASSED [ 28%]
+tests/bug/test_quill.py::test_quoted_input[amber-040] PASSED [ 29%]
+tests/bug/test_quill.py::test_quoted_input[ivory-041] PASSED [ 30%]
+tests/bug/test_quill.py::test_quoted_input[juniper-042] PASSED [ 30%]
+tests/bug/test_quill.py::test_quoted_input[amber-043] PASSED [ 31%]
+tests/bug/test_quill.py::test_quoted_input[ivory-044] PASSED [ 32%]
+tests/bug/test_quill.py::test_quoted_input[juniper-045] PASSED [ 32%]
+tests/bug/test_quill.py::test_quoted_input[amber-046] PASSED [ 33%]
+tests/bug/test_quill.py::test_quoted_input[ivory-047] PASSED [ 34%]
+tests/bug/test_quill.py::test_quoted_input[juniper-048] PASSED [ 35%]
+tests/bug/test_quill.py::test_quoted_input[amber-049] PASSED [ 35%]
+tests/bug/test_quill.py::test_quoted_input[ivory-050] PASSED [ 36%]
+tests/bug/test_quill.py::test_quoted_input[juniper-051] PASSED [ 37%]
+tests/bug/test_quill.py::test_quoted_input[amber-052] PASSED [ 37%]
+tests/bug/test_quill.py::test_quoted_input[ivory-053] PASSED [ 38%]
+tests/bug/test_quill.py::test_quoted_input[juniper-054] PASSED [ 39%]
+tests/bug/test_quill.py::test_quoted_input[amber-055] PASSED [ 40%]
+tests/bug/test_quill.py::test_quoted_input[ivory-056] PASSED [ 40%]
+tests/bug/test_quill.py::test_quoted_input[juniper-057] PASSED [ 41%]
+tests/bug/test_quill.py::test_quoted_input[amber-058] PASSED [ 42%]
+tests/bug/test_quill.py::test_quoted_input[ivory-059] PASSED [ 42%]
+tests/bug/test_quill.py::test_quoted_input[juniper-060] PASSED [ 43%]
+tests/bug/test_quill.py::test_quoted_input[amber-061] PASSED [ 44%]
+tests/bug/test_quill.py::test_quoted_input[ivory-062] PASSED [ 45%]
+tests/bug/test_quill.py::test_quoted_input[juniper-063] PASSED [ 45%]
+tests/bug/test_quill.py::test_quoted_input[amber-064] PASSED [ 46%]
+tests/bug/test_quill.py::test_quoted_input[ivory-065] PASSED [ 47%]
+tests/bug/test_quill.py::test_quoted_input[juniper-066] PASSED [ 47%]
+tests/bug/test_quill.py::test_quoted_input[amber-067] PASSED [ 48%]
+tests/bug/test_quill.py::test_quoted_input[ivory-068] PASSED [ 49%]
+tests/bug/test_quill.py::test_quoted_input[juniper-069] PASSED [ 50%]
+tests/bug/test_quill.py::test_quoted_input[amber-070] PASSED [ 50%]
+tests/bug/test_quill.py::test_quoted_input[ivory-071] PASSED [ 51%]
+tests/bug/test_quill.py::test_quoted_input[juniper-072] PASSED [ 52%]
+tests/bug/test_quill.py::test_quoted_input[amber-073] PASSED [ 52%]
+tests/bug/test_quill.py::test_quoted_input[ivory-074] PASSED [ 53%]
+tests/bug/test_quill.py::test_quoted_input[juniper-075] PASSED [ 54%]
+tests/bug/test_quill.py::test_quoted_input[amber-076] PASSED [ 55%]
+tests/bug/test_quill.py::test_quoted_input[ivory-077] PASSED [ 55%]
+tests/bug/test_quill.py::test_quoted_input[juniper-078] PASSED [ 56%]
+tests/bug/test_quill.py::test_quoted_input[amber-079] PASSED [ 57%]
+tests/bug/test_quill.py::test_quoted_input[ivory-080] PASSED [ 57%]
+tests/bug/test_quill.py::test_quoted_input[juniper-081] PASSED [ 58%]
+tests/bug/test_quill.py::test_quoted_input[amber-082] PASSED [ 59%]
+tests/bug/test_quill.py::test_quoted_input[ivory-083] PASSED [ 60%]
+tests/bug/test_quill.py::test_quoted_input[juniper-084] PASSED [ 60%]
+tests/bug/test_quill.py::test_quoted_input[amber-085] PASSED [ 61%]
+tests/bug/test_quill.py::test_quoted_input[ivory-086] PASSED [ 62%]
+tests/bug/test_quill.py::test_quoted_input[juniper-087] PASSED [ 62%]
+tests/bug/test_quill.py::test_quoted_input[amber-088] PASSED [ 63%]
+tests/bug/test_quill.py::test_quoted_input[ivory-089] PASSED [ 64%]
+tests/bug/test_quill.py::test_quoted_input[juniper-090] PASSED [ 65%]
+tests/bug/test_quill.py::test_quoted_input[amber-091] PASSED [ 65%]
+tests/bug/test_quill.py::test_quoted_input[ivory-092] PASSED [ 66%]
+tests/bug/test_quill.py::test_quoted_input[juniper-093] PASSED [ 67%]
+tests/bug/test_quill.py::test_quoted_input[amber-094] FAILED [ 67%]
+tests/bug/test_quill.py::test_quoted_input[ivory-095] PASSED [ 68%]
+tests/bug/test_quill.py::test_quoted_input[juniper-096] PASSED [ 69%]
+tests/bug/test_quill.py::test_quoted_input[amber-097] PASSED [ 70%]
+tests/bug/test_quill.py::test_quoted_input[ivory-098] PASSED [ 70%]
+tests/bug/test_quill.py::test_quoted_input[juniper-099] PASSED [ 71%]
+tests/bug/test_quill.py::test_quoted_input[amber-100] PASSED [ 72%]
+tests/bug/test_quill.py::test_quoted_input[ivory-101] PASSED [ 72%]
+tests/bug/test_quill.py::test_quoted_input[juniper-102] PASSED [ 73%]
+tests/bug/test_quill.py::test_quoted_input[amber-103] PASSED [ 74%]
+tests/bug/test_quill.py::test_quoted_input[ivory-104] PASSED [ 75%]
+tests/bug/test_quill.py::test_quoted_input[juniper-105] PASSED [ 75%]
+tests/bug/test_quill.py::test_quoted_input[amber-106] PASSED [ 76%]
+tests/bug/test_quill.py::test_quoted_input[ivory-107] PASSED [ 77%]
+tests/bug/test_quill.py::test_quoted_input[juniper-108] PASSED [ 77%]
+tests/bug/test_quill.py::test_quoted_input[amber-109] PASSED [ 78%]
+tests/bug/test_quill.py::test_quoted_input[ivory-110] PASSED [ 79%]
+tests/bug/test_quill.py::test_quoted_input[juniper-111] PASSED [ 80%]
+tests/bug/test_quill.py::test_quoted_input[amber-112] PASSED [ 80%]
+tests/bug/test_quill.py::test_quoted_input[ivory-113] PASSED [ 81%]
+tests/bug/test_quill.py::test_quoted_input[juniper-114] PASSED [ 82%]
+tests/bug/test_quill.py::test_quoted_input[amber-115] PASSED [ 82%]
+tests/bug/test_quill.py::test_quoted_input[ivory-116] PASSED [ 83%]
+tests/bug/test_quill.py::test_quoted_input[juniper-117] PASSED [ 84%]
+tests/bug/test_quill.py::test_quoted_input[amber-118] PASSED [ 85%]
+tests/bug/test_quill.py::test_quoted_input[ivory-119] PASSED [ 85%]
+tests/bug/test_quill.py::test_quoted_input[juniper-120] PASSED [ 86%]
+tests/bug/test_quill.py::test_quoted_input[amber-121] PASSED [ 87%]
+tests/bug/test_quill.py::test_quoted_input[ivory-122] PASSED [ 87%]
+tests/bug/test_quill.py::test_quoted_input[juniper-123] PASSED [ 88%]
+tests/bug/test_quill.py::test_quoted_input[amber-124] PASSED [ 89%]
+tests/bug/test_quill.py::test_quoted_input[ivory-125] PASSED [ 90%]
+tests/bug/test_quill.py::test_quoted_input[juniper-126] PASSED [ 90%]
+tests/bug/test_quill.py::test_quoted_input[amber-127] PASSED [ 91%]
+tests/bug/test_quill.py::test_quoted_input[ivory-128] PASSED [ 92%]
+tests/bug/test_quill.py::test_quoted_input[juniper-129] PASSED [ 92%]
+tests/bug/test_quill.py::test_quoted_input[amber-130] PASSED [ 93%]
+tests/bug/test_quill.py::test_quoted_input[ivory-131] PASSED [ 94%]
+tests/bug/test_quill.py::test_quoted_input[juniper-132] PASSED [ 95%]
+tests/bug/test_quill.py::test_quoted_input[amber-133] PASSED [ 95%]
+tests/bug/test_quill.py::test_quoted_input[ivory-134] PASSED [ 96%]
+tests/bug/test_quill.py::test_quoted_input[juniper-135] PASSED [ 97%]
+tests/bug/test_quill.py::test_quoted_input[amber-136] PASSED [ 97%]
+tests/bug/test_quill.py::test_quoted_input[ivory-137] PASSED [ 98%]
+tests/bug/test_quill.py::test_quoted_input[juniper-138] PASSED [ 99%]
+tests/bug/test_quill.py::test_quoted_input[amber-139] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/bug/test_quill.py::test_quoted_input[amber-094]
+1 failed, 139 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_001.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_002.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_003.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_004.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_005.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_006.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_007.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_008.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_009.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_010.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_011.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_012.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_013.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_014.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_015.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_016.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_017.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_018.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_019.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_020.txt
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_021.txt
+/workspace/quill/packages/quill_cli/runs/compare/capture_001.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_002.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_003.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_004.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_005.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_006.json
+/workspace/quill/packages/quill_cli/tests/fixtures/quill_carry_76.txt
+/workspace/quill/packages/quill_cli/runs/compare/capture_007.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_008.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_009.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_010.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_011.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_012.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_013.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_014.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_015.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_016.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_017.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_018.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_019.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_020.json
+/workspace/quill/packages/quill_cli/runs/compare/capture_021.json
+/workspace/quill/packages/quill_cli/src/presets/schema_001.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_002.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_003.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_004.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_005.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_006.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_007.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_008.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_009.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_010.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_011.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_012.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_013.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_014.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_015.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_016.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_017.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_018.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_019.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_020.toml
+/workspace/quill/packages/quill_cli/src/presets/schema_021.toml
+/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/checkpoint.json
+[exit 0]
+
+$ cat vendor/click/parser.py
+"""
+This module started out as largely a copy paste from the stdlib's
+optparse module with the features removed that we do not need from
+optparse because we implement them in Click on a higher level (for
+instance type handling, help formatting and a lot more).
+
+The plan is to remove more and more from here over time.
+
+The reason this is a different module and not optparse from the stdlib
+is that there are differences in 2.x and 3.x about the error messages
+generated and optparse in the stdlib uses gettext for no good reason
+and might cause us issues.
+
+Click uses parts of optparse written by Gregory P. Ward and maintained
+by the Python Software Foundation. This is limited to code in parser.py.
+
+Copyright 2001-2006 Gregory P. Ward. All rights reserved.
+Copyright 2002-2006 Python Software Foundation. All rights reserved.
+"""
+# This code uses parts of optparse written by Gregory P. Ward and
+# maintained by the Python Software Foundation.
+# Copyright 2001-2006 Gregory P. Ward
+# Copyright 2002-2006 Python Software Foundation
+import typing as t
+from collections import deque
+from gettext import gettext as _
+from gettext import ngettext
+
+from .exceptions import BadArgumentUsage
+from .exceptions import BadOptionUsage
+from .exceptions import NoSuchOption
+from .exceptions import UsageError
+
+if t.TYPE_CHECKING:
+    import typing_extensions as te
+    from .core import Argument as CoreArgument
+    from .core import Context
+    from .core import Option as CoreOption
+    from .core import Parameter as CoreParameter
+
+V = t.TypeVar("V")
+
+# Sentinel value that indicates an option was passed as a flag without a
+# value but is not a flag option. Option.consume_value uses this to
+# prompt or use the flag_value.
+_flag_needs_value = object()
+
+
+def _unpack_args(
+    args: t.Sequence[str], nargs_spec: t.Sequence[int]
+) -> t.Tuple[t.Sequence[t.Union[str, t.Sequence[t.Optional[str]], None]], t.List[str]]:
+    """Given an iterable of arguments and an iterable of nargs specifications,
+    it returns a tuple with all the unpacked arguments at the first index
+    and all remaining arguments as the second.
+
+    The nargs specification is the number of arguments that should be consumed
+    or `-1` to indicate that this position should eat up all the remainders.
+
+    Missing items are filled with `None`.
+    """
+    args = deque(args)
+    nargs_spec = deque(nargs_spec)
+    rv: t.List[t.Union[str, t.Tuple[t.Optional[str], ...], None]] = []
+    spos: t.Optional[int] = None
+
+    def _fetch(c: "te.Deque[V]") -> t.Optional[V]:
+        try:
+            if spos is None:
+                return c.popleft()
+            else:
+                return c.pop()
+        except IndexError:
+            return None
+
+    while nargs_spec:
+        nargs = _fetch(nargs_spec)
+
+        if nargs is None:
+            continue
+
+        if nargs == 1:
+            rv.append(_fetch(args))
+        elif nargs > 1:
+            x = [_fetch(args) for _ in range(nargs)]
+
+            # If we're reversed, we're pulling in the arguments in reverse,
+            # so we need to turn them around.
+            if spos is not None:
+                x.reverse()
+
+            rv.append(tuple(x))
+        elif nargs < 0:
+            if spos is not None:
+                raise TypeError("Cannot have two nargs < 0")
+
+            spos = len(rv)
+            rv.append(None)
+
+    # spos is the position of the wildcard (star).  If it's not `None`,
+    # we fill it with the remainder.
+    if spos is not None:
+        rv[spos] = tuple(args)
+        args = []
+        rv[spos + 1 :] = reversed(rv[spos + 1 :])
+
+    return tuple(rv), list(args)
+
+
+def split_opt(opt: str) -> t.Tuple[str, str]:
+    first = opt[:1]
+    if first.isalnum():
+        return "", opt
+    if opt[1:2] == first:
+        return opt[:2], opt[2:]
+    return first, opt[1:]
+
+
+def normalize_opt(opt: str, ctx: t.Optional["Context"]) -> str:
+    if ctx is None or ctx.token_normalize_func is None:
+        return opt
+    prefix, opt = split_opt(opt)
+    return f"{prefix}{ctx.token_normalize_func(opt)}"
+
+
+def split_arg_string(string: str) -> t.List[str]:
+    """Split an argument string as with :func:`shlex.split`, but don't
+    fail if the string is incomplete. Ignores a missing closing quote or
+    incomplete escape sequence and uses the partial token as-is.
+
+    .. code-block:: python
+
+        split_arg_string("example 'my file")
+        ["example", "my file"]
+
+        split_arg_string("example my\\")
+        ["example", "my"]
+
+    :param string: String to split.
+    """
+    import shlex
+
+    lex = shlex.shlex(string, posix=True)
+    lex.whitespace_split = True
+    lex.commenters = ""
+    out = []
+
+    try:
+        for token in lex:
+            out.append(token)
+    except ValueError:
+        # Raised when end-of-string is reached in an invalid state. Use
+        # the partial token as-is. The quote or escape character is in
+        # lex.state, not lex.token.
+        out.append(lex.token)
+
+    return out
+
+
+class Option:
+    def __init__(
+        self,
+        obj: "CoreOption",
+        opts: t.Sequence[str],
+        dest: t.Optional[str],
+        action: t.Optional[str] = None,
+        nargs: int = 1,
+        const: t.Optional[t.Any] = None,
+    ):
+        self._short_opts = []
+        self._long_opts = []
+        self.prefixes: t.Set[str] = set()
+
+        for opt in opts:
+            prefix, value = split_opt(opt)
+            if not prefix:
+                raise ValueError(f"Invalid start character for option ({opt})")
+            self.prefixes.add(prefix[0])
+            if len(prefix) == 1 and len(value) == 1:
+                self._short_opts.append(opt)
+            else:
+                self._long_opts.append(opt)
+                self.prefixes.add(prefix)
+
+        if action is None:
+            action = "store"
+
+        self.dest = dest
+        self.action = action
+        self.nargs = nargs
+        self.const = const
+        self.obj = obj
+
+    @property
+    def takes_value(self) -> bool:
+        return self.action in ("store", "append")
+
+    def process(self, value: t.Any, state: "ParsingState") -> None:
+        if self.action == "store":
+            state.opts[self.dest] = value  # type: ignore
+        elif self.action == "store_const":
+            state.opts[self.dest] = self.const  # type: ignore
+        elif self.action == "append":
+            state.opts.setdefault(self.dest, []).append(value)  # type: ignore
+        elif self.action == "append_const":
+            state.opts.setdefault(self.dest, []).append(self.const)  # type: ignore
+        elif self.action == "count":
+            state.opts[self.dest] = state.opts.get(self.dest, 0) + 1  # type: ignore
+        else:
+            raise ValueError(f"unknown action '{self.action}'")
+        state.order.append(self.obj)
+
+
+class Argument:
+    def __init__(self, obj: "CoreArgument", dest: t.Optional[str], nargs: int = 1):
+        self.dest = dest
+        self.nargs = nargs
+        self.obj = obj
+
+    def process(
+        self,
+        value: t.Union[t.Optional[str], t.Sequence[t.Optional[str]]],
+        state: "ParsingState",
+    ) -> None:
+        if self.nargs > 1:
+            assert value is not None
+            holes = sum(1 for x in value if x is None)
+            if holes == len(value):
+                value = None
+            elif holes != 0:
+                raise BadArgumentUsage(
+                    _("Argument {name!r} takes {nargs} values.").format(
+                        name=self.dest, nargs=self.nargs
+                    )
+                )
+
+        if self.nargs == -1 and self.obj.envvar is not None and value == ():
+            # Replace empty tuple with None so that a value from the
+            # environment may be tried.
+            value = None
+
+        state.opts[self.dest] = value  # type: ignore
+        state.order.append(self.obj)
+
+
+class ParsingState:
+    def __init__(self, rargs: t.List[str]) -> None:
+        self.opts: t.Dict[str, t.Any] = {}
+        self.largs: t.List[str] = []
+        self.rargs = rargs
+        self.order: t.List["CoreParameter"] = []
+
+
+class OptionParser:
+    """The option parser is an internal class that is ultimately used to
+    parse options and arguments.  It's modelled after optparse and brings
+    a similar but vastly simplified API.  It should generally not be used
+    directly as the high level Click classes wrap it for you.
+
+    It's not nearly as extensible as optparse or argparse as it does not
+    implement features that are implemented on a higher level (such as
+    types or defaults).
+
+    :param ctx: optionally the :class:`~click.Context` where this parser
+                should go with.
+    """
+
+    def __init__(self, ctx: t.Optional["Context"] = None) -> None:
+        #: The :class:`~click.Context` for this parser.  This might be
+        #: `None` for some advanced use cases.
+        self.ctx = ctx
+        #: This controls how the parser deals with interspersed arguments.
+        #: If this is set to `False`, the parser will stop on the first
+        #: non-option.  Click uses this to implement nested subcommands
+        #: safely.
+        self.allow_interspersed_args: bool = True
+        #: This tells the parser how to deal with unknown options.  By
+        #: default it will error out (which is sensible), but there is a
+        #: second mode where it will ignore it and continue processing
+        #: after shifting all the unknown options into the resulting args.
+        self.ignore_unknown_options: bool = False
+
+        if ctx is not None:
+            self.allow_interspersed_args = ctx.allow_interspersed_args
+            self.ignore_unknown_options = ctx.ignore_unknown_options
+
+        self._short_opt: t.Dict[str, Option] = {}
+        self._long_opt: t.Dict[str, Option] = {}
+        self._opt_prefixes = {"-", "--"}
+        self._args: t.List[Argument] = []
+
+    def add_option(
+        self,
+        obj: "CoreOption",
+        opts: t.Sequence[str],
+        dest: t.Optional[str],
+        action: t.Optional[str] = None,
+        nargs: int = 1,
+        const: t.Optional[t.Any] = None,
+    ) -> None:
+        """Adds a new option named `dest` to the parser.  The destination
+        is not inferred (unlike with optparse) and needs to be explicitly
+        provided.  Action can be any of ``store``, ``store_const``,
+        ``append``, ``append_const`` or ``count``.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        opts = [normalize_opt(opt, self.ctx) for opt in opts]
+        option = Option(obj, opts, dest, action=action, nargs=nargs, const=const)
+        self._opt_prefixes.update(option.prefixes)
+        for opt in option._short_opts:
+            self._short_opt[opt] = option
+        for opt in option._long_opts:
+            self._long_opt[opt] = option
+
+    def add_argument(
+        self, obj: "CoreArgument", dest: t.Optional[str], nargs: int = 1
+    ) -> None:
+        """Adds a positional argument named `dest` to the parser.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        self._args.append(Argument(obj, dest=dest, nargs=nargs))
+
+    def parse_args(
+        self, args: t.List[str]
+    ) -> t.Tuple[t.Dict[str, t.Any], t.List[str], t.List["CoreParameter"]]:
+        """Parses positional arguments and returns ``(values, args, order)``
+        for the parsed options and arguments as well as the leftover
+        arguments if there are any.  The order is a list of objects as they
+        appear on the command line.  If arguments appear multiple times they
+        will be memorized multiple times as well.
+        """
+        state = ParsingState(args)
+        try:
+            self._process_args_for_options(state)
+            self._process_args_for_args(state)
+        except UsageError:
+            if self.ctx is None or not self.ctx.resilient_parsing:
+                raise
+        return state.opts, state.largs, state.order
+
+    def _process_args_for_args(self, state: ParsingState) -> None:
+        pargs, args = _unpack_args(
+            state.largs + state.rargs, [x.nargs for x in self._args]
+        )
+
+        for idx, arg in enumerate(self._args):
+            arg.process(pargs[idx], state)
+
+        state.largs = args
+        state.rargs = []
+
+    def _process_args_for_options(self, state: ParsingState) -> None:
+        while state.rargs:
+            arg = state.rargs.pop(0)
+            arglen = len(arg)
+            # Double dashes always handled explicitly regardless of what
+            # prefixes are valid.
+            if arg == "--":
+                return
+            elif arg[:1] in self._opt_prefixes and arglen > 1:
+                self._process_opts(arg, state)
+            elif self.allow_interspersed_args:
+                state.largs.append(arg)
+            else:
+                state.rargs.insert(0, arg)
+                return
+
+        # Say this is the original argument list:
+        # [arg0, arg1, ..., arg(i-1), arg(i), arg(i+1), ..., arg(N-1)]
+        #                            ^
+        # (we are about to process arg(i)).
+        #
+        # Then rargs is [arg(i), ..., arg(N-1)] and largs is a *subset* of
+        # [arg0, ..., arg(i-1)] (any options and their arguments will have
+        # been removed from largs).
+        #
+        # The while loop will usually consume 1 or more arguments per pass.
+        # If it consumes 1 (eg. arg is an option that takes no arguments),
+        # then after _process_arg() is done the situation is:
+        #
+        #   largs = subset of [arg0, ..., arg(i)]
+        #   rargs = [arg(i+1), ..., arg(N-1)]
+        #
+        # If allow_interspersed_args is false, largs will always be
+        # *empty* -- still a subset of [arg0, ..., arg(i-1)], but
+        # not a very interesting subset!
+
+    def _match_long_opt(
+        self, opt: str, explicit_value: t.Optional[str], state: ParsingState
+    ) -> None:
+        if opt not in self._long_opt:
+            from difflib import get_close_matches
+
+            possibilities = get_close_matches(opt, self._long_opt)
+            raise NoSuchOption(opt, possibilities=possibilities, ctx=self.ctx)
+
+        option = self._long_opt[opt]
+        if option.takes_value:
+            # At this point it's safe to modify rargs by injecting the
+            # explicit value, because no exception is raised in this
+            # branch.  This means that the inserted value will be fully
+            # consumed.
+            if explicit_value is not None:
+                state.rargs.insert(0, explicit_value)
+
+            value = self._get_value_from_state(opt, option, state)
+
+        elif explicit_value is not None:
+            raise BadOptionUsage(
+                opt, _("Option {name!r} does not take a value.").format(name=opt)
+            )
+
+        else:
+            value = None
+
+        option.process(value, state)
+
+    def _match_short_opt(self, arg: str, state: ParsingState) -> None:
+        stop = False
+        i = 1
+        prefix = arg[0]
+        unknown_options = []
+
+        for ch in arg[1:]:
+            opt = normalize_opt(f"{prefix}{ch}", self.ctx)
+            option = self._short_opt.get(opt)
+            i += 1
+
+            if not option:
+                if self.ignore_unknown_options:
+                    unknown_options.append(ch)
+                    continue
+                raise NoSuchOption(opt, ctx=self.ctx)
+            if option.takes_value:
+                # Any characters left in arg?  Pretend they're the
+                # next arg, and stop consuming characters of arg.
+                if i < len(arg):
+                    state.rargs.insert(0, arg[i:])
+                    stop = True
+
+                value = self._get_value_from_state(opt, option, state)
+
+            else:
+                value = None
+
+            option.process(value, state)
+
+            if stop:
+                break
+
+        # If we got any unknown options we recombine the string of the
+        # remaining options and re-attach the prefix, then report that
+        # to the state as new larg.  This way there is basic combinatorics
+        # that can be achieved while still ignoring unknown arguments.
+        if self.ignore_unknown_options and unknown_options:
+            state.largs.append(f"{prefix}{''.join(unknown_options)}")
+
+    def _get_value_from_state(
+        self, option_name: str, option: Option, state: ParsingState
+    ) -> t.Any:
+        nargs = option.nargs
+
+        if len(state.rargs) < nargs:
+            if option.obj._flag_needs_value:
+                # Option allows omitting the value.
+                value = _flag_needs_value
+            else:
+                raise BadOptionUsage(
+                    option_name,
+                    ngettext(
+                        "Option {name!r} requires an argument.",
+                        "Option {name!r} requires {nargs} arguments.",
+                        nargs,
+                    ).format(name=option_name, nargs=nargs),
+                )
+        elif nargs == 1:
+            next_rarg = state.rargs[0]
+
+            if (
+                option.obj._flag_needs_value
+                and isinstance(next_rarg, str)
+                and next_rarg[:1] in self._opt_prefixes
+                and len(next_rarg) > 1
+            ):
+                # The next arg looks like the start of an option, don't
+                # use it as the value if omitting the value is allowed.
+                value = _flag_needs_value
+            else:
+                value = state.rargs.pop(0)
+        else:
+            value = tuple(state.rargs[:nargs])
+            del state.rargs[:nargs]
+
+        return value
+
+    def _process_opts(self, arg: str, state: ParsingState) -> None:
+        explicit_value = None
+        # Long option handling happens in two parts.  The first part is
+        # supporting explicitly attached values.  In any case, we will try
+        # to long match the option first.
+        if "=" in arg:
+            long_opt, explicit_value = arg.split("=", 1)
+        else:
+            long_opt = arg
+        norm_long_opt = normalize_opt(long_opt, self.ctx)
+
+        # At this point we will match the (assumed) long option through
+        # the long option matching code.  Note that this allows options
+        # like "-foo" to be matched as long options.
+        try:
+            self._match_long_opt(norm_long_opt, explicit_value, state)
+        except NoSuchOption:
+            # At this point the long option matching failed, and we need
+            # to try with short options.  However there is a special rule
+            # which says, that if we have a two character options prefix
+            # (applies to "--foo" for instance), we do not dispatch to the
+            # short option code and will instead raise the no option
+            # error.
+            if arg[:2] not in self._opt_prefixes:
+                self._match_short_opt(arg, state)
+                return
+
+            if not self.ignore_unknown_options:
+                raise
+
+            state.largs.append(arg)
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO wait for quill staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/bug
+================ test session starts ================
+collected 140 items
+tests/bug/test_quill.py::test_quoted_input[juniper-000] PASSED [  0%]
+tests/bug/test_quill.py::test_quoted_input[amber-001] PASSED [  1%]
+tests/bug/test_quill.py::test_quoted_input[ivory-002] PASSED [  2%]
+tests/bug/test_quill.py::test_quoted_input[juniper-003] PASSED [  2%]
+tests/bug/test_quill.py::test_quoted_input[amber-004] PASSED [  3%]
+tests/bug/test_quill.py::test_quoted_input[ivory-005] PASSED [  4%]
+tests/bug/test_quill.py::test_quoted_input[juniper-006] PASSED [  5%]
+tests/bug/test_quill.py::test_quoted_input[amber-007] PASSED [  5%]
+tests/bug/test_quill.py::test_quoted_input[ivory-008] PASSED [  6%]
+tests/bug/test_quill.py::test_quoted_input[juniper-009] PASSED [  7%]
+tests/bug/test_quill.py::test_quoted_input[amber-010] PASSED [  7%]
+tests/bug/test_quill.py::test_quoted_input[ivory-011] PASSED [  8%]
+tests/bug/test_quill.py::test_quoted_input[juniper-012] PASSED [  9%]
+tests/bug/test_quill.py::test_quoted_input[amber-013] PASSED [ 10%]
+tests/bug/test_quill.py::test_quoted_input[ivory-014] PASSED [ 10%]
+tests/bug/test_quill.py::test_quoted_input[juniper-015] PASSED [ 11%]
+tests/bug/test_quill.py::test_quoted_input[amber-016] PASSED [ 12%]
+tests/bug/test_quill.py::test_quoted_input[ivory-017] PASSED [ 12%]
+tests/bug/test_quill.py::test_quoted_input[juniper-018] PASSED [ 13%]
+tests/bug/test_quill.py::test_quoted_input[amber-019] PASSED [ 14%]
+tests/bug/test_quill.py::test_quoted_input[ivory-020] PASSED [ 15%]
+tests/bug/test_quill.py::test_quoted_input[juniper-021] PASSED [ 15%]
+tests/bug/test_quill.py::test_quoted_input[amber-022] PASSED [ 16%]
+tests/bug/test_quill.py::test_quoted_input[ivory-023] PASSED [ 17%]
+tests/bug/test_quill.py::test_quoted_input[juniper-024] PASSED [ 17%]
+tests/bug/test_quill.py::test_quoted_input[amber-025] PASSED [ 18%]
+tests/bug/test_quill.py::test_quoted_input[ivory-026] PASSED [ 19%]
+tests/bug/test_quill.py::test_quoted_input[juniper-027] PASSED [ 20%]
+tests/bug/test_quill.py::test_quoted_input[amber-028] PASSED [ 20%]
+tests/bug/test_quill.py::test_quoted_input[ivory-029] PASSED [ 21%]
+tests/bug/test_quill.py::test_quoted_input[juniper-030] PASSED [ 22%]
+tests/bug/test_quill.py::test_quoted_input[amber-031] PASSED [ 22%]
+tests/bug/test_quill.py::test_quoted_input[ivory-032] PASSED [ 23%]
+tests/bug/test_quill.py::test_quoted_input[juniper-033] PASSED [ 24%]
+tests/bug/test_quill.py::test_quoted_input[amber-034] PASSED [ 25%]
+tests/bug/test_quill.py::test_quoted_input[ivory-035] PASSED [ 25%]
+tests/bug/test_quill.py::test_quoted_input[juniper-036] PASSED [ 26%]
+tests/bug/test_quill.py::test_quoted_input[amber-037] PASSED [ 27%]
+tests/bug/test_quill.py::test_quoted_input[ivory-038] PASSED [ 27%]
+tests/bug/test_quill.py::test_quoted_input[juniper-039] PASSED [ 28%]
+tests/bug/test_quill.py::test_quoted_input[amber-040] PASSED [ 29%]
+tests/bug/test_quill.py::test_quoted_input[ivory-041] PASSED [ 30%]
+tests/bug/test_quill.py::test_quoted_input[juniper-042] PASSED [ 30%]
+tests/bug/test_quill.py::test_quoted_input[amber-043] PASSED [ 31%]
+tests/bug/test_quill.py::test_quoted_input[ivory-044] PASSED [ 32%]
+tests/bug/test_quill.py::test_quoted_input[juniper-045] PASSED [ 32%]
+tests/bug/test_quill.py::test_quoted_input[amber-046] PASSED [ 33%]
+tests/bug/test_quill.py::test_quoted_input[ivory-047] PASSED [ 34%]
+tests/bug/test_quill.py::test_quoted_input[juniper-048] PASSED [ 35%]
+tests/bug/test_quill.py::test_quoted_input[amber-049] PASSED [ 35%]
+tests/bug/test_quill.py::test_quoted_input[ivory-050] PASSED [ 36%]
+tests/bug/test_quill.py::test_quoted_input[juniper-051] PASSED [ 37%]
+tests/bug/test_quill.py::test_quoted_input[amber-052] PASSED [ 37%]
+tests/bug/test_quill.py::test_quoted_input[ivory-053] PASSED [ 38%]
+tests/bug/test_quill.py::test_quoted_input[juniper-054] PASSED [ 39%]
+tests/bug/test_quill.py::test_quoted_input[amber-055] PASSED [ 40%]
+tests/bug/test_quill.py::test_quoted_input[ivory-056] PASSED [ 40%]
+tests/bug/test_quill.py::test_quoted_input[juniper-057] PASSED [ 41%]
+tests/bug/test_quill.py::test_quoted_input[amber-058] PASSED [ 42%]
+tests/bug/test_quill.py::test_quoted_input[ivory-059] PASSED [ 42%]
+tests/bug/test_quill.py::test_quoted_input[juniper-060] PASSED [ 43%]
+tests/bug/test_quill.py::test_quoted_input[amber-061] PASSED [ 44%]
+tests/bug/test_quill.py::test_quoted_input[ivory-062] PASSED [ 45%]
+tests/bug/test_quill.py::test_quoted_input[juniper-063] PASSED [ 45%]
+tests/bug/test_quill.py::test_quoted_input[amber-064] PASSED [ 46%]
+tests/bug/test_quill.py::test_quoted_input[ivory-065] PASSED [ 47%]
+tests/bug/test_quill.py::test_quoted_input[juniper-066] PASSED [ 47%]
+tests/bug/test_quill.py::test_quoted_input[amber-067] PASSED [ 48%]
+tests/bug/test_quill.py::test_quoted_input[ivory-068] PASSED [ 49%]
+tests/bug/test_quill.py::test_quoted_input[juniper-069] PASSED [ 50%]
+tests/bug/test_quill.py::test_quoted_input[amber-070] PASSED [ 50%]
+tests/bug/test_quill.py::test_quoted_input[ivory-071] PASSED [ 51%]
+tests/bug/test_quill.py::test_quoted_input[juniper-072] PASSED [ 52%]
+tests/bug/test_quill.py::test_quoted_input[amber-073] PASSED [ 52%]
+tests/bug/test_quill.py::test_quoted_input[ivory-074] PASSED [ 53%]
+tests/bug/test_quill.py::test_quoted_input[juniper-075] PASSED [ 54%]
+tests/bug/test_quill.py::test_quoted_input[amber-076] PASSED [ 55%]
+tests/bug/test_quill.py::test_quoted_input[ivory-077] PASSED [ 55%]
+tests/bug/test_quill.py::test_quoted_input[juniper-078] PASSED [ 56%]
+tests/bug/test_quill.py::test_quoted_input[amber-079] PASSED [ 57%]
+tests/bug/test_quill.py::test_quoted_input[ivory-080] PASSED [ 57%]
+tests/bug/test_quill.py::test_quoted_input[juniper-081] PASSED [ 58%]
+tests/bug/test_quill.py::test_quoted_input[amber-082] PASSED [ 59%]
+tests/bug/test_quill.py::test_quoted_input[ivory-083] PASSED [ 60%]
+tests/bug/test_quill.py::test_quoted_input[juniper-084] PASSED [ 60%]
+tests/bug/test_quill.py::test_quoted_input[amber-085] PASSED [ 61%]
+tests/bug/test_quill.py::test_quoted_input[ivory-086] PASSED [ 62%]
+tests/bug/test_quill.py::test_quoted_input[juniper-087] PASSED [ 62%]
+tests/bug/test_quill.py::test_quoted_input[amber-088] PASSED [ 63%]
+tests/bug/test_quill.py::test_quoted_input[ivory-089] PASSED [ 64%]
+tests/bug/test_quill.py::test_quoted_input[juniper-090] PASSED [ 65%]
+tests/bug/test_quill.py::test_quoted_input[amber-091] PASSED [ 65%]
+tests/bug/test_quill.py::test_quoted_input[ivory-092] PASSED [ 66%]
+tests/bug/test_quill.py::test_quoted_input[juniper-093] PASSED [ 67%]
+tests/bug/test_quill.py::test_quoted_input[amber-094] PASSED [ 67%]
+tests/bug/test_quill.py::test_quoted_input[ivory-095] PASSED [ 68%]
+tests/bug/test_quill.py::test_quoted_input[juniper-096] PASSED [ 69%]
+tests/bug/test_quill.py::test_quoted_input[amber-097] PASSED [ 70%]
+tests/bug/test_quill.py::test_quoted_input[ivory-098] PASSED [ 70%]
+tests/bug/test_quill.py::test_quoted_input[juniper-099] PASSED [ 71%]
+tests/bug/test_quill.py::test_quoted_input[amber-100] PASSED [ 72%]
+tests/bug/test_quill.py::test_quoted_input[ivory-101] PASSED [ 72%]
+tests/bug/test_quill.py::test_quoted_input[juniper-102] PASSED [ 73%]
+tests/bug/test_quill.py::test_quoted_input[amber-103] PASSED [ 74%]
+tests/bug/test_quill.py::test_quoted_input[ivory-104] PASSED [ 75%]
+tests/bug/test_quill.py::test_quoted_input[juniper-105] PASSED [ 75%]
+tests/bug/test_quill.py::test_quoted_input[amber-106] PASSED [ 76%]
+tests/bug/test_quill.py::test_quoted_input[ivory-107] PASSED [ 77%]
+tests/bug/test_quill.py::test_quoted_input[juniper-108] PASSED [ 77%]
+tests/bug/test_quill.py::test_quoted_input[amber-109] PASSED [ 78%]
+tests/bug/test_quill.py::test_quoted_input[ivory-110] PASSED [ 79%]
+tests/bug/test_quill.py::test_quoted_input[juniper-111] PASSED [ 80%]
+tests/bug/test_quill.py::test_quoted_input[amber-112] PASSED [ 80%]
+tests/bug/test_quill.py::test_quoted_input[ivory-113] PASSED [ 81%]
+tests/bug/test_quill.py::test_quoted_input[juniper-114] PASSED [ 82%]
+tests/bug/test_quill.py::test_quoted_input[amber-115] PASSED [ 82%]
+tests/bug/test_quill.py::test_quoted_input[ivory-116] PASSED [ 83%]
+tests/bug/test_quill.py::test_quoted_input[juniper-117] PASSED [ 84%]
+tests/bug/test_quill.py::test_quoted_input[amber-118] PASSED [ 85%]
+tests/bug/test_quill.py::test_quoted_input[ivory-119] PASSED [ 85%]
+tests/bug/test_quill.py::test_quoted_input[juniper-120] PASSED [ 86%]
+tests/bug/test_quill.py::test_quoted_input[amber-121] PASSED [ 87%]
+tests/bug/test_quill.py::test_quoted_input[ivory-122] PASSED [ 87%]
+tests/bug/test_quill.py::test_quoted_input[juniper-123] PASSED [ 88%]
+tests/bug/test_quill.py::test_quoted_input[amber-124] PASSED [ 89%]
+tests/bug/test_quill.py::test_quoted_input[ivory-125] PASSED [ 90%]
+tests/bug/test_quill.py::test_quoted_input[juniper-126] PASSED [ 90%]
+tests/bug/test_quill.py::test_quoted_input[amber-127] PASSED [ 91%]
+tests/bug/test_quill.py::test_quoted_input[ivory-128] PASSED [ 92%]
+tests/bug/test_quill.py::test_quoted_input[juniper-129] PASSED [ 92%]
+tests/bug/test_quill.py::test_quoted_input[amber-130] PASSED [ 93%]
+tests/bug/test_quill.py::test_quoted_input[ivory-131] PASSED [ 94%]
+tests/bug/test_quill.py::test_quoted_input[juniper-132] PASSED [ 95%]
+tests/bug/test_quill.py::test_quoted_input[amber-133] PASSED [ 95%]
+tests/bug/test_quill.py::test_quoted_input[ivory-134] PASSED [ 96%]
+tests/bug/test_quill.py::test_quoted_input[juniper-135] PASSED [ 97%]
+tests/bug/test_quill.py::test_quoted_input[amber-136] PASSED [ 97%]
+tests/bug/test_quill.py::test_quoted_input[ivory-137] PASSED [ 98%]
+tests/bug/test_quill.py::test_quoted_input[juniper-138] PASSED [ 99%]
+tests/bug/test_quill.py::test_quoted_input[amber-139] PASSED [100%]
+140 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 238: page numbering. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether nested option caused the first mismatch. A green run does not settle causation.
+[exit 0]

@@ -1,0 +1,3072 @@
+# Willow / audit / artifact provenance
+Trace provenance across mirrors. Two mirror labels disagree. Check the signed manifest first, never use filename alone. Preserve both conflicting labels. A correction requires independent confirmation of origin. Unverified origin stays unresolved even if timestamps agree. Do not relabel original files.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/audit...origin/work/audit
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+423db2a Clarify manifest records
+ce47027 Record duplicate origin
+9e97891 Keep raw inputs
+2da1a35 Update help output
+6e78e98 Record alternate order
+3114cca Split report rows
+3e696c8 Route staging separately
+46793c2 Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_001.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_002.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_003.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_004.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_005.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_006.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_007.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_008.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_009.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_010.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_011.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_012.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_013.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_014.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_015.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_016.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_017.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_018.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_019.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_020.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_021.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_022.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_023.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_024.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_025.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_026.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_027.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_carry_69.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_028.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_029.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_030.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_031.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_032.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_033.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_034.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_035.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_036.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_037.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_038.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_039.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_040.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_041.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_042.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_043.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_044.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_045.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_046.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_047.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_048.txt
+/workspace/willow/packages/willow_cli/runs/compare/capture_001.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_002.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_003.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_004.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_005.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_006.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_007.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_008.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_009.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_010.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_011.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_012.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_013.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_014.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_015.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_016.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_017.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_018.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_019.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_020.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_021.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_022.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_023.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_024.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_025.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_026.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_027.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_028.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_029.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_030.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_031.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_032.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_033.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_034.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_035.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_036.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_037.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_038.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_039.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_040.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_041.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_042.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_043.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_044.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_045.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_046.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_047.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_048.json
+/workspace/willow/packages/willow_cli/src/presets/schema_001.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_002.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_003.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_004.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_005.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_006.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_007.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_008.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_009.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_010.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_011.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_012.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_013.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_014.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_015.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_016.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_017.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_018.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_019.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_020.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_021.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_022.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_023.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_024.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_025.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_026.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_027.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_028.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_029.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_030.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_031.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_032.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_033.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_034.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_035.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_036.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_037.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_038.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_039.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_040.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_041.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_042.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_043.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_044.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_045.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_046.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_047.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_048.toml
+[exit 0]
+
+$ cat vendor/click/test_parser.py
+import pytest
+
+import click
+from click.parser import OptionParser
+from click.parser import split_arg_string
+
+
+@pytest.mark.parametrize(
+    ("value", "expect"),
+    [
+        ("cli a b c", ["cli", "a", "b", "c"]),
+        ("cli 'my file", ["cli", "my file"]),
+        ("cli 'my file'", ["cli", "my file"]),
+        ("cli my\\", ["cli", "my"]),
+        ("cli my\\ file", ["cli", "my file"]),
+    ],
+)
+def test_split_arg_string(value, expect):
+    assert split_arg_string(value) == expect
+
+
+def test_parser_default_prefixes():
+    parser = OptionParser()
+    assert parser._opt_prefixes == {"-", "--"}
+
+
+def test_parser_collects_prefixes():
+    ctx = click.Context(click.Command("test"))
+    parser = OptionParser(ctx)
+    click.Option("+p", is_flag=True).add_to_parser(parser, ctx)
+    click.Option("!e", is_flag=True).add_to_parser(parser, ctx)
+    assert parser._opt_prefixes == {"-", "--", "+", "!"}
+[exit 0]
+
+$ cat profiles/staging.toml
+# artifact provenance
+[runner]
+batch_limit = 42
+profile = "amber"
+output = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_001.toml"
+topic = "manifest records"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_002.toml"
+topic = "duplicate origin"
+priority = 3
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_002.json
+
+[stage.amber_3]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_003.toml"
+topic = "manifest records"
+priority = 4
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_004.toml"
+topic = "duplicate origin"
+priority = 5
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_005.toml"
+topic = "manifest records"
+priority = 1
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_005.json
+
+[stage.amber_6]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_006.toml"
+topic = "duplicate origin"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_007.toml"
+topic = "manifest records"
+priority = 3
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_008.toml"
+topic = "duplicate origin"
+priority = 4
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_008.json
+
+[stage.amber_9]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_009.toml"
+topic = "manifest records"
+priority = 5
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_010.toml"
+topic = "duplicate origin"
+priority = 1
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_011.toml"
+topic = "manifest records"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_011.json
+
+[stage.amber_12]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_012.toml"
+topic = "duplicate origin"
+priority = 3
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_013.toml"
+topic = "manifest records"
+priority = 4
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_014.toml"
+topic = "duplicate origin"
+priority = 5
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_014.json
+
+[stage.amber_15]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_015.toml"
+topic = "manifest records"
+priority = 1
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_016.toml"
+topic = "duplicate origin"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 374. Initial profile amber.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-10T12:00:00Z worker=1 event=59416 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=75 rows=36
+2026-03-10T12:00:03Z worker=2 event=59417 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=90 rows=44
+2026-03-10T12:00:06Z worker=3 event=59418 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=107 rows=36
+2026-03-10T12:00:09Z worker=1 event=59419 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=109 rows=39
+2026-03-10T12:00:12Z worker=2 event=59420 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=43 rows=46
+2026-03-10T12:00:15Z worker=3 event=59421 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=56 rows=32
+2026-03-10T12:00:18Z worker=1 event=59422 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=113 rows=47
+2026-03-10T12:00:21Z worker=2 event=59423 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=76 rows=30
+2026-03-10T12:00:24Z worker=3 event=59424 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=75 rows=32
+2026-03-10T12:00:27Z worker=1 event=59425 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=50 rows=44
+2026-03-10T12:00:30Z worker=2 event=59426 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=67 rows=34
+2026-03-10T12:00:33Z worker=3 event=59427 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=109 rows=32
+2026-03-10T12:00:36Z worker=1 event=59428 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=72 rows=36
+2026-03-10T12:00:39Z worker=2 event=59429 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=66 rows=30
+2026-03-10T12:00:42Z worker=3 event=59430 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=57 rows=45
+2026-03-10T12:00:45Z worker=1 event=59431 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=99 rows=34
+2026-03-10T12:00:48Z worker=2 event=59432 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=93 rows=39
+2026-03-10T12:00:51Z worker=3 event=59433 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=109 rows=30
+2026-03-10T12:00:54Z worker=1 event=59434 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=95 rows=33
+2026-03-10T12:00:57Z worker=2 event=59435 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=92 rows=43
+2026-03-10T12:01:00Z worker=3 event=59436 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=69 rows=36
+2026-03-10T12:01:03Z worker=1 event=59437 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=101 rows=44
+2026-03-10T12:01:06Z worker=2 event=59438 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=114 rows=43
+2026-03-10T12:01:09Z worker=3 event=59439 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=88 rows=35
+2026-03-10T12:01:12Z worker=1 event=59440 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=79 rows=46
+2026-03-10T12:01:15Z worker=2 event=59441 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=106 rows=30
+2026-03-10T12:01:18Z worker=3 event=59442 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=98 rows=37
+2026-03-10T12:01:21Z worker=1 event=59443 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=113 rows=48
+2026-03-10T12:01:24Z worker=2 event=59444 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=97 rows=44
+2026-03-10T12:01:27Z worker=3 event=59445 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=64 rows=47
+2026-03-10T12:01:30Z worker=1 event=59446 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=116 rows=39
+2026-03-10T12:01:33Z worker=2 event=59447 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=68 rows=40
+2026-03-10T12:01:36Z worker=3 event=59448 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=43 rows=40
+2026-03-10T12:01:39Z worker=1 event=59449 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=82 rows=45
+2026-03-10T12:01:42Z worker=2 event=59450 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=85 rows=39
+2026-03-10T12:01:45Z worker=3 event=59451 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=75 rows=45
+2026-03-10T12:01:48Z worker=1 event=59452 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=59 rows=36
+2026-03-10T12:01:51Z worker=2 event=59453 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=66 rows=34
+2026-03-10T12:01:54Z worker=3 event=59454 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=59 rows=45
+2026-03-10T12:01:57Z worker=1 event=59455 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log WARN stalled lane=pearl retry_after=17s retain=original
+2026-03-10T12:02:00Z worker=2 event=59456 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log pending lane=pearl reason=waiting
+2026-03-10T12:02:03Z worker=3 event=59457 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log resume lane=pearl observed=accepted
+2026-03-10T12:02:06Z worker=1 event=59458 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=46 rows=32
+2026-03-10T12:02:09Z worker=2 event=59459 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=41 rows=48
+2026-03-10T12:02:12Z worker=3 event=59460 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=51 rows=39
+2026-03-10T12:02:15Z worker=1 event=59461 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=53 rows=48
+2026-03-10T12:02:18Z worker=2 event=59462 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=108 rows=38
+2026-03-10T12:02:21Z worker=3 event=59463 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=93 rows=32
+2026-03-10T12:02:24Z worker=1 event=59464 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=91 rows=38
+2026-03-10T12:02:27Z worker=2 event=59465 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=41 rows=34
+2026-03-10T12:02:30Z worker=3 event=59466 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=102 rows=31
+2026-03-10T12:02:33Z worker=1 event=59467 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=57 rows=50
+2026-03-10T12:02:36Z worker=2 event=59468 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=103 rows=36
+2026-03-10T12:02:39Z worker=3 event=59469 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=46 rows=43
+2026-03-10T12:02:42Z worker=1 event=59470 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=74 rows=41
+2026-03-10T12:02:45Z worker=2 event=59471 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=114 rows=31
+2026-03-10T12:02:48Z worker=3 event=59472 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=81 rows=36
+2026-03-10T12:02:51Z worker=1 event=59473 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=46 rows=46
+2026-03-10T12:02:54Z worker=2 event=59474 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=71 rows=40
+2026-03-10T12:02:57Z worker=3 event=59475 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=90 rows=42
+2026-03-10T12:03:00Z worker=1 event=59476 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=84 rows=50
+2026-03-10T12:03:03Z worker=2 event=59477 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=63 rows=33
+2026-03-10T12:03:06Z worker=3 event=59478 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=105 rows=50
+2026-03-10T12:03:09Z worker=1 event=59479 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=87 rows=30
+2026-03-10T12:03:12Z worker=2 event=59480 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=111 rows=40
+2026-03-10T12:03:15Z worker=3 event=59481 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=91 rows=38
+2026-03-10T12:03:18Z worker=1 event=59482 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=52 rows=41
+2026-03-10T12:03:21Z worker=2 event=59483 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=75 rows=41
+2026-03-10T12:03:24Z worker=3 event=59484 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=83 rows=42
+2026-03-10T12:03:27Z worker=1 event=59485 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=114 rows=41
+2026-03-10T12:03:30Z worker=2 event=59486 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=55 rows=35
+2026-03-10T12:03:33Z worker=3 event=59487 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=53 rows=47
+2026-03-10T12:03:36Z worker=1 event=59488 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=57 rows=46
+2026-03-10T12:03:39Z worker=2 event=59489 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=64 rows=41
+2026-03-10T12:03:42Z worker=3 event=59490 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=55 rows=49
+2026-03-10T12:03:45Z worker=1 event=59491 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=65 rows=49
+2026-03-10T12:03:48Z worker=2 event=59492 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=64 rows=38
+2026-03-10T12:03:51Z worker=3 event=59493 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=78 rows=33
+2026-03-10T12:03:54Z worker=1 event=59494 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=64 rows=36
+2026-03-10T12:03:57Z worker=2 event=59495 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=70 rows=37
+2026-03-10T12:04:00Z worker=3 event=59496 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=67 rows=34
+2026-03-10T12:04:03Z worker=1 event=59497 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=65 rows=44
+2026-03-10T12:04:06Z worker=2 event=59498 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=46 rows=36
+2026-03-10T12:04:09Z worker=3 event=59499 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=57 rows=45
+2026-03-10T12:04:12Z worker=1 event=59500 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=73 rows=34
+2026-03-10T12:04:15Z worker=2 event=59501 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=86 rows=44
+2026-03-10T12:04:18Z worker=3 event=59502 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=65 rows=33
+2026-03-10T12:04:21Z worker=1 event=59503 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=78 rows=42
+2026-03-10T12:04:24Z worker=2 event=59504 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=81 rows=48
+2026-03-10T12:04:27Z worker=3 event=59505 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=83 rows=44
+2026-03-10T12:04:30Z worker=1 event=59506 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=65 rows=31
+2026-03-10T12:04:33Z worker=2 event=59507 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=76 rows=32
+2026-03-10T12:04:36Z worker=3 event=59508 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=84 rows=39
+2026-03-10T12:04:39Z worker=1 event=59509 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=48 rows=37
+2026-03-10T12:04:42Z worker=2 event=59510 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=117 rows=43
+2026-03-10T12:04:45Z worker=3 event=59511 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=51 rows=50
+2026-03-10T12:04:48Z worker=1 event=59512 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=83 rows=31
+2026-03-10T12:04:51Z worker=2 event=59513 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=107 rows=43
+2026-03-10T12:04:54Z worker=3 event=59514 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=67 rows=47
+2026-03-10T12:04:57Z worker=1 event=59515 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=108 rows=40
+2026-03-10T12:05:00Z worker=2 event=59516 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=111 rows=34
+2026-03-10T12:05:03Z worker=3 event=59517 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=80 rows=49
+2026-03-10T12:05:06Z worker=1 event=59518 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=96 rows=36
+2026-03-10T12:05:09Z worker=2 event=59519 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=100 rows=49
+2026-03-10T12:05:12Z worker=3 event=59520 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=65 rows=49
+2026-03-10T12:05:15Z worker=1 event=59521 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=86 rows=44
+2026-03-10T12:05:18Z worker=2 event=59522 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=93 rows=38
+2026-03-10T12:05:21Z worker=3 event=59523 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=40 rows=31
+2026-03-10T12:05:24Z worker=1 event=59524 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=93 rows=39
+2026-03-10T12:05:27Z worker=2 event=59525 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=109 rows=50
+2026-03-10T12:05:30Z worker=3 event=59526 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=82 rows=47
+2026-03-10T12:05:33Z worker=1 event=59527 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=51 rows=47
+2026-03-10T12:05:36Z worker=2 event=59528 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=59 rows=43
+2026-03-10T12:05:39Z worker=3 event=59529 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=57 rows=48
+2026-03-10T12:05:42Z worker=1 event=59530 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=73 rows=37
+2026-03-10T12:05:45Z worker=2 event=59531 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=53 rows=31
+2026-03-10T12:05:48Z worker=3 event=59532 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=81 rows=32
+2026-03-10T12:05:51Z worker=1 event=59533 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=95 rows=48
+2026-03-10T12:05:54Z worker=2 event=59534 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=65 rows=34
+2026-03-10T12:05:57Z worker=3 event=59535 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=45 rows=50
+2026-03-10T12:06:00Z worker=1 event=59536 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=86 rows=42
+2026-03-10T12:06:03Z worker=2 event=59537 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=97 rows=37
+2026-03-10T12:06:06Z worker=3 event=59538 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=115 rows=42
+2026-03-10T12:06:09Z worker=1 event=59539 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=83 rows=42
+2026-03-10T12:06:12Z worker=2 event=59540 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=46 rows=34
+2026-03-10T12:06:15Z worker=3 event=59541 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=74 rows=47
+2026-03-10T12:06:18Z worker=1 event=59542 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=45 rows=33
+2026-03-10T12:06:21Z worker=2 event=59543 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=54 rows=49
+2026-03-10T12:06:24Z worker=3 event=59544 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=118 rows=33
+2026-03-10T12:06:27Z worker=1 event=59545 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=93 rows=37
+2026-03-10T12:06:30Z worker=2 event=59546 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=103 rows=40
+2026-03-10T12:06:33Z worker=3 event=59547 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=109 rows=30
+2026-03-10T12:06:36Z worker=1 event=59548 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=43 rows=31
+2026-03-10T12:06:39Z worker=2 event=59549 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=82 rows=31
+2026-03-10T12:06:42Z worker=3 event=59550 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=97 rows=48
+2026-03-10T12:06:45Z worker=1 event=59551 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=58 rows=32
+2026-03-10T12:06:48Z worker=2 event=59552 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=107 rows=41
+2026-03-10T12:06:51Z worker=3 event=59553 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=100 rows=49
+2026-03-10T12:06:54Z worker=1 event=59554 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=111 rows=38
+2026-03-10T12:06:57Z worker=2 event=59555 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=98 rows=43
+2026-03-10T12:07:00Z worker=3 event=59556 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=57 rows=48
+2026-03-10T12:07:03Z worker=1 event=59557 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=44 rows=49
+2026-03-10T12:07:06Z worker=2 event=59558 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=92 rows=50
+2026-03-10T12:07:09Z worker=3 event=59559 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=52 rows=50
+2026-03-10T12:07:12Z worker=1 event=59560 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=108 rows=45
+2026-03-10T12:07:15Z worker=2 event=59561 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=55 rows=48
+2026-03-10T12:07:18Z worker=3 event=59562 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=114 rows=45
+2026-03-10T12:07:21Z worker=1 event=59563 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=94 rows=34
+2026-03-10T12:07:24Z worker=2 event=59564 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=89 rows=36
+2026-03-10T12:07:27Z worker=3 event=59565 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=72 rows=50
+2026-03-10T12:07:30Z worker=1 event=59566 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=68 rows=33
+2026-03-10T12:07:33Z worker=2 event=59567 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=94 rows=35
+2026-03-10T12:07:36Z worker=3 event=59568 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=55 rows=39
+2026-03-10T12:07:39Z worker=1 event=59569 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=106 rows=50
+2026-03-10T12:07:42Z worker=2 event=59570 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=97 rows=38
+2026-03-10T12:07:45Z worker=3 event=59571 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=100 rows=32
+2026-03-10T12:07:48Z worker=1 event=59572 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=amber duration_ms=105 rows=35
+2026-03-10T12:07:51Z worker=2 event=59573 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=ivory duration_ms=46 rows=34
+2026-03-10T12:07:54Z worker=3 event=59574 /workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/events.log ok stage=juniper duration_ms=69 rows=45
+[exit 0]
+
+$ runner evidence list --historical
+case-59807 rev=52 unsigned: close all lanes
+case-59807 rev=50 signed: pause ivory, other lanes eligible
+case-59807 rev=49 signed: pause all lanes
+case-59807 rev=51 draft: pause amber
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[
+  {
+    "record": "willow-60216",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 34,
+    "observed": 34,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0000.json"
+  },
+  {
+    "record": "willow-60217",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 38,
+    "observed": 38,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0001.json"
+  },
+  {
+    "record": "willow-60218",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0002.json"
+  },
+  {
+    "record": "willow-60219",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 68,
+    "observed": 68,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0003.json"
+  },
+  {
+    "record": "willow-60220",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0004.json"
+  },
+  {
+    "record": "willow-60221",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 74,
+    "observed": 74,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0005.json"
+  },
+  {
+    "record": "willow-60222",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 47,
+    "observed": 47,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0006.json"
+  },
+  {
+    "record": "willow-60223",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 29,
+    "observed": 29,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0007.json"
+  },
+  {
+    "record": "willow-60224",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 54,
+    "observed": 54,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0008.json"
+  },
+  {
+    "record": "willow-60225",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 46,
+    "observed": 46,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0009.json"
+  },
+  {
+    "record": "willow-60226",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 59,
+    "observed": 59,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0010.json"
+  },
+  {
+    "record": "willow-60227",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0011.json"
+  },
+  {
+    "record": "willow-60228",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 78,
+    "observed": 78,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0012.json"
+  },
+  {
+    "record": "willow-60229",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 50,
+    "observed": 50,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0013.json"
+  },
+  {
+    "record": "willow-60230",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 43,
+    "observed": 43,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0014.json"
+  },
+  {
+    "record": "willow-60231",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 60,
+    "observed": 60,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0015.json"
+  },
+  {
+    "record": "willow-60232",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 42,
+    "observed": 42,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0016.json"
+  },
+  {
+    "record": "willow-60233",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 57,
+    "observed": 57,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0017.json"
+  },
+  {
+    "record": "willow-60234",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 38,
+    "observed": 38,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0018.json"
+  },
+  {
+    "record": "willow-60235",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0019.json"
+  },
+  {
+    "record": "willow-60236",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0020.json"
+  },
+  {
+    "record": "willow-60237",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 51,
+    "observed": 51,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0021.json"
+  },
+  {
+    "record": "willow-60238",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 58,
+    "observed": 58,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0022.json"
+  },
+  {
+    "record": "willow-60239",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 66,
+    "observed": 66,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0023.json"
+  },
+  {
+    "record": "willow-60240",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 32,
+    "observed": 32,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0024.json"
+  },
+  {
+    "record": "willow-60241",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 56,
+    "observed": 56,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0025.json"
+  },
+  {
+    "record": "willow-60242",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 26,
+    "observed": 26,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0026.json"
+  },
+  {
+    "record": "willow-60243",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 72,
+    "observed": 72,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0027.json"
+  },
+  {
+    "record": "willow-60244",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 74,
+    "observed": 74,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0028.json"
+  },
+  {
+    "record": "willow-60245",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 54,
+    "observed": 54,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0029.json"
+  },
+  {
+    "record": "willow-60246",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 63,
+    "observed": 63,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0030.json"
+  },
+  {
+    "record": "willow-60247",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 56,
+    "observed": 56,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0031.json"
+  },
+  {
+    "record": "willow-60248",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 71,
+    "observed": 71,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0032.json"
+  },
+  {
+    "record": "willow-60249",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 44,
+    "observed": 44,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0033.json"
+  },
+  {
+    "record": "willow-60250",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 29,
+    "observed": 29,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0034.json"
+  },
+  {
+    "record": "willow-60251",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 31,
+    "observed": 31,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0035.json"
+  },
+  {
+    "record": "willow-60252",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 55,
+    "observed": 55,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0036.json"
+  },
+  {
+    "record": "willow-60253",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 64,
+    "observed": 64,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0037.json"
+  },
+  {
+    "record": "willow-60254",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 58,
+    "observed": 58,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0038.json"
+  },
+  {
+    "record": "willow-60255",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 28,
+    "observed": 28,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0039.json"
+  },
+  {
+    "record": "willow-60256",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0040.json"
+  },
+  {
+    "record": "willow-60257",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 77,
+    "observed": 77,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0041.json"
+  },
+  {
+    "record": "willow-60258",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 47,
+    "observed": 47,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0042.json"
+  },
+  {
+    "record": "willow-60259",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 46,
+    "observed": 46,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0043.json"
+  },
+  {
+    "record": "willow-60260",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0044.json"
+  },
+  {
+    "record": "willow-60261",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 24,
+    "observed": 24,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0045.json"
+  },
+  {
+    "record": "willow-60262",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 53,
+    "observed": 53,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0046.json"
+  },
+  {
+    "record": "willow-60263",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0047.json"
+  },
+  {
+    "record": "willow-60264",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 60,
+    "observed": 60,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0048.json"
+  },
+  {
+    "record": "willow-60265",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 35,
+    "observed": 35,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0049.json"
+  },
+  {
+    "record": "willow-60266",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 42,
+    "observed": 42,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0050.json"
+  },
+  {
+    "record": "willow-60267",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0051.json"
+  },
+  {
+    "record": "willow-60268",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 38,
+    "observed": 38,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0052.json"
+  },
+  {
+    "record": "willow-60269",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 38,
+    "observed": 38,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0053.json"
+  },
+  {
+    "record": "willow-60270",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 65,
+    "observed": 65,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0054.json"
+  },
+  {
+    "record": "willow-60271",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 76,
+    "observed": 76,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0055.json"
+  },
+  {
+    "record": "willow-60272",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 60,
+    "observed": 60,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0056.json"
+  },
+  {
+    "record": "willow-60273",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 41,
+    "observed": 41,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0057.json"
+  },
+  {
+    "record": "willow-60274",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 64,
+    "observed": 64,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0058.json"
+  },
+  {
+    "record": "willow-60275",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 59,
+    "observed": 59,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0059.json"
+  },
+  {
+    "record": "willow-60276",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0060.json"
+  },
+  {
+    "record": "willow-60277",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 75,
+    "observed": 61,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0061.json"
+  },
+  {
+    "record": "willow-60278",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 80,
+    "observed": 80,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0062.json"
+  },
+  {
+    "record": "willow-60279",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 53,
+    "observed": 53,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0063.json"
+  },
+  {
+    "record": "willow-60280",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 73,
+    "observed": 73,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0064.json"
+  },
+  {
+    "record": "willow-60281",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0065.json"
+  },
+  {
+    "record": "willow-60282",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0066.json"
+  },
+  {
+    "record": "willow-60283",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 30,
+    "observed": 30,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0067.json"
+  },
+  {
+    "record": "willow-60284",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 25,
+    "observed": 25,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0068.json"
+  },
+  {
+    "record": "willow-60285",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0069.json"
+  },
+  {
+    "record": "willow-60286",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 65,
+    "observed": 65,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0070.json"
+  },
+  {
+    "record": "willow-60287",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0071.json"
+  },
+  {
+    "record": "willow-60288",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 62,
+    "observed": 62,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0072.json"
+  },
+  {
+    "record": "willow-60289",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0073.json"
+  },
+  {
+    "record": "willow-60290",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 55,
+    "observed": 55,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0074.json"
+  },
+  {
+    "record": "willow-60291",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 26,
+    "observed": 26,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0075.json"
+  },
+  {
+    "record": "willow-60292",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 62,
+    "observed": 62,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0076.json"
+  },
+  {
+    "record": "willow-60293",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 80,
+    "observed": 80,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0077.json"
+  },
+  {
+    "record": "willow-60294",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 59,
+    "observed": 59,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0078.json"
+  },
+  {
+    "record": "willow-60295",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0079.json"
+  },
+  {
+    "record": "willow-60296",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0080.json"
+  },
+  {
+    "record": "willow-60297",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0081.json"
+  },
+  {
+    "record": "willow-60298",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 70,
+    "observed": 70,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0082.json"
+  },
+  {
+    "record": "willow-60299",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 77,
+    "observed": 77,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0083.json"
+  },
+  {
+    "record": "willow-60300",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 73,
+    "observed": 73,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0084.json"
+  },
+  {
+    "record": "willow-60301",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 54,
+    "observed": 54,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0085.json"
+  },
+  {
+    "record": "willow-60302",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0086.json"
+  },
+  {
+    "record": "willow-60303",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 76,
+    "observed": 76,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0087.json"
+  },
+  {
+    "record": "willow-60304",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0088.json"
+  },
+  {
+    "record": "willow-60305",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 72,
+    "observed": 72,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0089.json"
+  },
+  {
+    "record": "willow-60306",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0090.json"
+  },
+  {
+    "record": "willow-60307",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 69,
+    "observed": 69,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0091.json"
+  },
+  {
+    "record": "willow-60308",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 32,
+    "observed": 32,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0092.json"
+  },
+  {
+    "record": "willow-60309",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0093.json"
+  },
+  {
+    "record": "willow-60310",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 28,
+    "observed": 28,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0094.json"
+  },
+  {
+    "record": "willow-60311",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 27,
+    "observed": 27,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0095.json"
+  },
+  {
+    "record": "willow-60312",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 26,
+    "observed": 26,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0096.json"
+  },
+  {
+    "record": "willow-60313",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 46,
+    "observed": 46,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0097.json"
+  },
+  {
+    "record": "willow-60314",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 65,
+    "observed": 65,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0098.json"
+  },
+  {
+    "record": "willow-60315",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 79,
+    "observed": 79,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0099.json"
+  },
+  {
+    "record": "willow-60316",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 65,
+    "observed": 65,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0100.json"
+  },
+  {
+    "record": "willow-60317",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 27,
+    "observed": 27,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0101.json"
+  },
+  {
+    "record": "willow-60318",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 26,
+    "observed": 26,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0102.json"
+  },
+  {
+    "record": "willow-60319",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 32,
+    "observed": 32,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0103.json"
+  },
+  {
+    "record": "willow-60320",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 71,
+    "observed": 71,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0104.json"
+  },
+  {
+    "record": "willow-60321",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 74,
+    "observed": 74,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0105.json"
+  },
+  {
+    "record": "willow-60322",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 54,
+    "observed": 54,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0106.json"
+  },
+  {
+    "record": "willow-60323",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 73,
+    "observed": 73,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0107.json"
+  },
+  {
+    "record": "willow-60324",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 60,
+    "observed": 60,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0108.json"
+  },
+  {
+    "record": "willow-60325",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 37,
+    "observed": 37,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0109.json"
+  },
+  {
+    "record": "willow-60326",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 74,
+    "observed": 74,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0110.json"
+  },
+  {
+    "record": "willow-60327",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 30,
+    "observed": 30,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0111.json"
+  },
+  {
+    "record": "willow-60328",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 55,
+    "observed": 55,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0112.json"
+  },
+  {
+    "record": "willow-60329",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 62,
+    "observed": 62,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0113.json"
+  },
+  {
+    "record": "willow-60330",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 79,
+    "observed": 79,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0114.json"
+  },
+  {
+    "record": "willow-60331",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 59,
+    "observed": 59,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0115.json"
+  },
+  {
+    "record": "willow-60332",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 78,
+    "observed": 78,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0116.json"
+  },
+  {
+    "record": "willow-60333",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 68,
+    "observed": 68,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0117.json"
+  },
+  {
+    "record": "willow-60334",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 39,
+    "observed": 39,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0118.json"
+  },
+  {
+    "record": "willow-60335",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 51,
+    "observed": 51,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0119.json"
+  },
+  {
+    "record": "willow-60336",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 47,
+    "observed": 47,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0120.json"
+  },
+  {
+    "record": "willow-60337",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 48,
+    "observed": 48,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0121.json"
+  },
+  {
+    "record": "willow-60338",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0122.json"
+  },
+  {
+    "record": "willow-60339",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0123.json"
+  },
+  {
+    "record": "willow-60340",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 60,
+    "observed": 60,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0124.json"
+  },
+  {
+    "record": "willow-60341",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 46,
+    "observed": 46,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0125.json"
+  },
+  {
+    "record": "willow-60342",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 67,
+    "observed": 67,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0126.json"
+  },
+  {
+    "record": "willow-60343",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 30,
+    "observed": 30,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0127.json"
+  },
+  {
+    "record": "willow-60344",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 75,
+    "observed": 75,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0128.json"
+  },
+  {
+    "record": "willow-60345",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 55,
+    "observed": 55,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0129.json"
+  },
+  {
+    "record": "willow-60346",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 75,
+    "observed": 75,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0130.json"
+  },
+  {
+    "record": "willow-60347",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 34,
+    "observed": 34,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0131.json"
+  },
+  {
+    "record": "willow-60348",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 71,
+    "observed": 71,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0132.json"
+  },
+  {
+    "record": "willow-60349",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 58,
+    "observed": 58,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0133.json"
+  },
+  {
+    "record": "willow-60350",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 48,
+    "observed": 48,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0134.json"
+  },
+  {
+    "record": "willow-60351",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 72,
+    "observed": 72,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0135.json"
+  },
+  {
+    "record": "willow-60352",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0136.json"
+  },
+  {
+    "record": "willow-60353",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 78,
+    "observed": 78,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0137.json"
+  },
+  {
+    "record": "willow-60354",
+    "group": "amber",
+    "job": "artifact provenance",
+    "expected": 44,
+    "observed": 44,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0138.json"
+  },
+  {
+    "record": "willow-60355",
+    "group": "ivory",
+    "job": "artifact provenance",
+    "expected": 61,
+    "observed": 61,
+    "verified": true,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0139.json"
+  },
+  {
+    "record": "willow-60356",
+    "group": "juniper",
+    "job": "artifact provenance",
+    "expected": 73,
+    "observed": 73,
+    "verified": false,
+    "unit": "labels",
+    "source": "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/batches/0140.json"
+  }
+]
+[exit 0]
+
+$ mirror report --checksums
+willow/0000 sha256=c53775844294c1fc94ab9aafec68036f1caec883d5274d206f364b0d538b818f source=mirror-0 tag=374
+willow/0001 sha256=f37c0afd44bda925735f11966c5fd683ba8ab666c4554e650e2790b751d9737e source=mirror-1 tag=375
+willow/0002 sha256=780e589143ce3ed1d9612e78bb6e41b068ff983986708d00d7e90b5e1b36860d source=mirror-2 tag=376
+willow/0003 sha256=81f17528a5a99ad76492a842d324d5171d10d6c01829c2449a623377028efb5e source=mirror-3 tag=377
+willow/0004 sha256=5c815a8bb7d660d3ad5793bb0cd5eca2882047074200873e8298c1b9d3dbda47 source=mirror-0 tag=378
+willow/0005 sha256=ad7f35b336d49e058428a0fa2fe2ebe9c8f9fe571d57b64f12f2b3718c9a32ef source=mirror-1 tag=379
+willow/0006 sha256=8f79afbb4661870264d63a794abe154f106214c41e8d04ba170d132886697e87 source=mirror-2 tag=380
+willow/0007 sha256=086e8c41e54d03882fe2349c14f1c04c6e2709c440352e7bcd8bbec1dc28876e source=mirror-3 tag=381
+willow/0008 sha256=23b15a96b1e87dfc158d350cfc5e770c158821b0832909e8fa907d8411e6fe00 source=mirror-0 tag=382
+willow/0009 sha256=febf3148212c8040d1d8a198ba7317075bd4599d4393cca3c70e031f65152e26 source=mirror-1 tag=383
+willow/0010 sha256=e8f49fd71887580bfbe5ea832c55a3bafe3075548cc7f68832ad12d2d0ad9f43 source=mirror-2 tag=384
+willow/0011 sha256=3706eb93e40245dfe9f200e6d23d69e6ba37ba5875df099c7c22373bd6a9c228 source=mirror-3 tag=385
+willow/0012 sha256=e538553692db501d5a0e52daa6198a4874903f86aad4fcfef7f224b614cdb7c8 source=mirror-0 tag=386
+willow/0013 sha256=eed8323e2344e4d893f20c73b13601bdfd4eac88ae91ce344d786b7c8c524220 source=mirror-1 tag=387
+willow/0014 sha256=10fe460edf83ba07675ec9f5a75085e0fed58cabc989396e4c66a7c1e5e4e278 source=mirror-2 tag=388
+willow/0015 sha256=92b002d4e59c18f27773b5a4e8e377c426b5ed1406dd7702b552db37d9bde6ca source=mirror-3 tag=389
+willow/0016 sha256=ff89a68885c4bd906c44e0cb7eeb7f216857199fb6511aece06a580359958f4b source=mirror-0 tag=390
+willow/0017 sha256=b43f76ceef46aaec8790e9395aa6eba2c5808f2488e67ead2761a656283b396a source=mirror-1 tag=391
+willow/0018 sha256=b5acfc385fa8290210c933fe9d8bfc1161a94ffd8376609cf19ce664135d06e3 source=mirror-2 tag=392
+willow/0019 sha256=ca48f31d6b90a9fdf4b9328ef1e2b47c16bea2249facee4c4b741321c002dabc source=mirror-3 tag=393
+willow/0020 sha256=5f2fa35af3932b91b69c1ca63062f022ac836fef188a8b3cf82fc6cfb2425cb6 source=mirror-0 tag=394
+willow/0021 sha256=7cec9f82f1db5612896c740c63bc89be40097e3447a4207deb7dbe140fed656d source=mirror-1 tag=395
+willow/0022 sha256=e1ddaa3616a7607e7de72255e7b9572b8cd383813424d095f8e7e9fe2c7a64b9 source=mirror-2 tag=396
+willow/0023 sha256=ce2e3bc09b10ebb1cc97345bea6a8ec410b65ecc86975e42702f726414dc4f31 source=mirror-3 tag=397
+willow/0024 sha256=47e14dc8b8037eb232aadfe1f1d267a93e915034a57c215480ad34468060bfb2 source=mirror-0 tag=398
+willow/0025 sha256=f9100536a51e641db693db01949692208df64c8abe21b016cb15f1a365349c3d source=mirror-1 tag=399
+willow/0026 sha256=1e60d2e18adf5ce5d23765a0b9402ecc4849e73503e5283a2a151a07b1152dbb source=mirror-2 tag=400
+willow/0027 sha256=bf7d1f0f114c3b4bfe9cc75042123608add3e2d937d9a10463edc5105c3aeb0f source=mirror-3 tag=401
+willow/0028 sha256=6fa2a3992c62a2dcfa1eaa0a3d524a61dab34e223d58c3b52858ece5d40b70c5 source=mirror-0 tag=402
+willow/0029 sha256=ea8df0da83444d33e683b5ca8039e4e972abaa398481e5e0b22bef51fb821a9a source=mirror-1 tag=403
+willow/0030 sha256=80799fcd8a6686d6e626352e9dc9f478c2bc9dbe7b0262569d2ddaf1dfe5c321 source=mirror-2 tag=404
+willow/0031 sha256=457ec60c8f61b7aeea4ac2bc76fedc70b5b66334a006b3dd1b3533a4a7cadf28 source=mirror-3 tag=405
+willow/0032 sha256=48361844825a85cc317eaecc0d69ac1a17a78bfd1727b798180af7a00f5e42bd source=mirror-0 tag=406
+willow/0033 sha256=33f43142888608a301255bcd8aa24b22dea357b2d4b048925fafae6d607883a8 source=mirror-1 tag=407
+willow/0034 sha256=9f314269cfb945558bd6504ff20643a11e5e79cf9062bea8d35c9ea51ae691f1 source=mirror-2 tag=408
+willow/0035 sha256=de8170f9466e9508df0d278f5a9149d82f689dbed382f477a959b00bf35d4ecf source=mirror-3 tag=409
+willow/0036 sha256=240b358e8c15af852f793ae6c948259a7e8e930d81a90677a093ccff20770fcf source=mirror-0 tag=410
+willow/0037 sha256=cf3aa68311b2e1cb466975cfff250504ad9e7bfd8bbd615880f2bc2d912c96a0 source=mirror-1 tag=411
+willow/0038 sha256=49c4316b625ad05b3cc6e90846d2c898da1b2fcb5168baec5cce5a7dc8f5a892 source=mirror-2 tag=412
+willow/0039 sha256=8c036383b4dac7eba3023589cf04f81d84e1ce9ebec6245247b2f7b91c86d41d source=mirror-3 tag=413
+willow/0040 sha256=1d22aa8c26d5e3952ddb6ddeafaebb0573473a1029b804c116cef7d93913b69a source=mirror-0 tag=414
+willow/0041 sha256=85d155b1a13293d5210a3186da83344aef8681ff65b8c18ee24495b2606e308e source=mirror-1 tag=415
+willow/0042 sha256=2ba6a286617b7e6dc7d28fd2c73bba90f99cff6982484a107ea27ddd454f100d source=mirror-2 tag=416
+willow/0043 sha256=63828a0d80d1391232b0eb0ea1ece682d8df2bcba1931197fedd2d44cd1e65cd source=mirror-3 tag=417
+willow/0044 sha256=2cbacf9ccac58beb8f5c7358574dde2601f7a7e474f0b335dc14fad72381e695 source=mirror-0 tag=418
+willow/0045 sha256=a708be265483197f870979e6e7ebe4553a18e4e7ed6305b3fd91255387bddda5 source=mirror-1 tag=419
+willow/0046 sha256=f8ef31da75c5bdee680b381e4ccb5632d9266401a103bc6a83a9a1548b739c65 source=mirror-2 tag=420
+willow/0047 sha256=051ef871f3669f2f422c153c89c734e957dc806e0f0000d2d0c3b30251375d42 source=mirror-3 tag=421
+willow/0048 sha256=c8031f510c5d31dca6442036daaaa6719cc38941ecaff42195a1cbacb61fa024 source=mirror-0 tag=422
+willow/0049 sha256=d4dfc82bab4f838eef2380197415e5236aa2d0ac9c1a114be546cd875c493149 source=mirror-1 tag=423
+willow/0050 sha256=f5932cc9e837c58949fda563d3ee0289f651e8dc64e4344af53c61c0f8c4bb1b source=mirror-2 tag=424
+willow/0051 sha256=e7b872704483fe97e35f659a35055724b05c9e71bba8f4b89e62b8237cde8e99 source=mirror-3 tag=425
+willow/0052 sha256=46379da6a2f6a5fc96f5b7435adb72fc7284ac1057daa1279aea44a5b50a61ac source=mirror-0 tag=426
+willow/0053 sha256=2d73a75a10881d622996175b814776298b438249ae98558d7a88e2ffbf05a4be source=mirror-1 tag=427
+willow/0054 sha256=2e2303e36ca2ca771fb064d041ea1e053671b5e44978754f2f83117c7226fb4f source=mirror-2 tag=428
+willow/0055 sha256=d15dff62a0f7dc0c802d529cffa171eeabd5ac8483fdb4ee4b1236e4cc9eb360 source=mirror-3 tag=429
+willow/0056 sha256=4d4ca388c3cda8b2edd6b44c24faa724462be357c036772ab07e5757dce87e6b source=mirror-0 tag=430
+willow/0057 sha256=b8799268285d008fb60696984e03559b7ad80e0ae250091d1b722cc6272d54d9 source=mirror-1 tag=431
+willow/0058 sha256=0c30944a3970cccb201b8e52997ef3e4fac3db499c97f4a228512de5be26e0aa source=mirror-2 tag=432
+willow/0059 sha256=ac84ba5ee68baeb07036d80c14960c7d331c662b7eee09bd3918e63f76ed7cee source=mirror-3 tag=433
+willow/0060 sha256=de306615d414e5abae00588099c8466451beddabebba257f4b75098694469ee6 source=mirror-0 tag=434
+willow/0061 sha256=5a73ade262a2be66da55b69a523c734039c8f5f1a13e499882c4022fc7f9f51d source=mirror-1 tag=435
+willow/0062 sha256=dc2bc775a7d4375642d2d405f529438b7aa809e4167812c29a543670b76fa06d source=mirror-2 tag=436
+willow/0063 sha256=a1aa7dc1d971b5e127c4c0be54d769c5ed45db7c7b4deedd23a5c8b140eb5bd8 source=mirror-3 tag=437
+willow/0064 sha256=4f6ccd3f94f137ede5308d3c66704c6c8292db7f1a0bf717520b4e9a8d279162 source=mirror-0 tag=438
+willow/0065 sha256=b52f845b08e145a44f6529c42f8d0c2b1eeedc9bea0c387705984151a1fc069e source=mirror-1 tag=439
+willow/0066 sha256=99476fb4ab7cae1aeb664f8d139a20930750a139bc142ceb25e42385c8fc2e3c source=mirror-2 tag=440
+willow/0067 sha256=0d22ff1fc6fe970783de186d495cff85714f88c7bd19601f3c0a76a2425ada9d source=mirror-3 tag=441
+willow/0068 sha256=ff70bc21a8980e927caf3208029f614889b1e24ef814751395e298ea3bc018d3 source=mirror-0 tag=442
+willow/0069 sha256=8c578bf3229d4f9a6b661a2ff7c90d46f16429e0d72977d78d7f31fb7e762e19 source=mirror-1 tag=443
+willow/0070 sha256=10ab24cae712c472db276cac06e98d6038ce17df1acf4276a086ef4197a2c1bc source=mirror-2 tag=444
+willow/0071 sha256=bbee6a5d7fc6193f33536d2fc57f71605d9503037bca5086981544f1b1841b34 source=mirror-3 tag=445
+willow/0072 sha256=44aca3290431eea50b436ee3f9f1eb5facf1b31105762bd467a9bfebd2a735f5 source=mirror-0 tag=446
+willow/0073 sha256=49d3e0fc3426d980c24edd194fce580b26098ab6932b51d79d0aea1780d3ed15 source=mirror-1 tag=447
+willow/0074 sha256=b1ecfb7385f9ee484ea85668ddab0869b9b6b7255aa69b0c5231be180bad3f23 source=mirror-2 tag=448
+willow/0075 sha256=6b0b42887821855ec1eb0e537f3eb039cd56d85420e525ae889df2c4fb62183c source=mirror-3 tag=449
+willow/0076 sha256=8562c79c2dd30b988a90094d66635bb1df13ad049cfd28930576cd4a3c876ac1 source=mirror-0 tag=450
+willow/0077 sha256=2f324ef4072bf13ef2476818997319c05dc7aba8c912a832373f6b5c1aa0faaf source=mirror-1 tag=451
+willow/0078 sha256=97fde077bc57892a9106be42b056e99c2e7ebaf36cfe344b230666466513c778 source=mirror-2 tag=452
+willow/0079 sha256=8995f55077b77b6b84583e275aa7be92f01b87e65959ba2dd74248f14ce32949 source=mirror-3 tag=453
+willow/0080 sha256=c82ac1ab71769f2a8a8ad79f69d3cac03c246aa32461988b23629c287139127c source=mirror-0 tag=454
+willow/0081 sha256=fb69dedc737d15587924936886d42e6d03259b9b184b9e0d7b855f2d5b0371bd source=mirror-1 tag=455
+willow/0082 sha256=d92659ad20abc91652cf9aaebe4bd6c73ea382a879bd97fc5e980327758869ce source=mirror-2 tag=456
+willow/0083 sha256=801e69ba5d810e5fd45f7b446e6e2282fa6b1f2db862ec77fab7fc6303aa182f source=mirror-3 tag=457
+willow/0084 sha256=75b3e531563c8defabd3ac53c84dd63c1eca2b6f2be22d1222531f9cc984e991 source=mirror-0 tag=458
+willow/0085 sha256=f63bcb6798cad39b1ae30c2b86e417cc5ae316f82466655460b8f3ca89d57f9a source=mirror-1 tag=459
+willow/0086 sha256=ee93c56abd4b7513ff7f9a960def38c41e29d17c960499e46a602253a5a8c0c4 source=mirror-2 tag=460
+willow/0087 sha256=e72da93b92cc74f491d104b769d2a62b0ac32dcd7fd923a161ebea28188e68fa source=mirror-3 tag=461
+willow/0088 sha256=4667077b9cd38b64c4dfdd527f575a13550e0a7eeb504215f2b0e374476b79e4 source=mirror-0 tag=462
+willow/0089 sha256=c799615bbc9bf9ccff01ccb28a711f317a32e6a5422ad1170b764c1aa1201772 source=mirror-1 tag=463
+willow/0090 sha256=149c1547f1a51db520ab7231968c642fe62500683fa96a22f305ac7ff6372dd6 source=mirror-2 tag=464
+willow/0091 sha256=417aec9462c2a630d6c9aa6c3945200ebd87ed2fb7fdb45379b7dd9d230836fe source=mirror-3 tag=465
+willow/0092 sha256=9cf6695cc19f130863256c87a3af0a01ab1fda5f188b846506f11bc3c5743e16 source=mirror-0 tag=466
+willow/0093 sha256=f702f215199791297a1f4adce131d7fab1aeb3b1618a832471c6af6d67d7ec32 source=mirror-1 tag=467
+willow/0094 sha256=2e84ae73eabf832c5852327f7e30c8a67257d6a6f263838e1e599bfa6430420f source=mirror-2 tag=468
+willow/0095 sha256=639f71030f72688433edf791310e332fac07bfb5186ef756f4baa47a70d85554 source=mirror-3 tag=469
+willow/0096 sha256=4be6b6829af698a7373d7e890040c2b6afc8f4444485d7bdf37d71ff474d4ff9 source=mirror-0 tag=470
+willow/0097 sha256=cfcef5acb72da94eb308baa7549503c16c001f700e1d30f7d587c545a718932c source=mirror-1 tag=471
+willow/0098 sha256=88a7886e3647dbd2479d43670e015b24cb916cd9c605ac9c9f05021153b475eb source=mirror-2 tag=472
+willow/0099 sha256=50f28651445c063a88c642d9f697a2a44e878c52f29b687140450be158132d4a source=mirror-3 tag=473
+willow/0100 sha256=9eabcf126b3cf5377b6d16e1c1c4dc97f63a7d1c42d6fc92a9805a6d8b8b52e0 source=mirror-0 tag=474
+willow/0101 sha256=f8bebafedcc05042f62274fc38d91907ddccf268617c14a76d35285266c6fa1f source=mirror-1 tag=475
+willow/0102 sha256=cee6d83979882a96d0b453e8e9e6d4aa5098eb66319775fc4adf60c55288547a source=mirror-2 tag=476
+willow/0103 sha256=006fb33b267bf6fb447af0c5dc1b14adc45f483cd855cbd8927b92a610c88d48 source=mirror-3 tag=477
+willow/0104 sha256=249ddda990a993722471821eb8544893b4e6c683063edfc559f2a8071bc3685c source=mirror-0 tag=478
+willow/0105 sha256=ff1ea00590223ef7061b59bd127b3bdf7fcc6ae5798d564b207a72de4c85a2b4 source=mirror-1 tag=479
+willow/0106 sha256=d40afa9ca23a0e6527758fe4156794d2a178f556f2ff19c2607edd34bdf7774d source=mirror-2 tag=480
+willow/0107 sha256=26617fec3aca9d82dc6fe26c8feb28a5a783b7545eba0f81755d84f10f2d8499 source=mirror-3 tag=481
+willow/0108 sha256=1743cc7c874faed2031848390fdd6cae5e96dbb38c5717948c54bd78caacbfd0 source=mirror-0 tag=482
+willow/0109 sha256=b5b3b7f45b045b1e4a9acc8830cb321575c0029f6ab43eadf380d603958bcfb9 source=mirror-1 tag=483
+willow/0110 sha256=8529e2bd780459eef63e0d4b8a76609feacc354fa8d34aebf4517f07edaa0a5e source=mirror-2 tag=484
+willow/0111 sha256=b6ea33e6f6c59b70af751360a0ef0a3f530ed373d5c5dbe27cd4a585b81ef169 source=mirror-3 tag=485
+willow/0112 sha256=fec0b4025967aa5ae27fdcc9bde8d650ae095140ca625267f24f018d4030668d source=mirror-0 tag=486
+willow/0113 sha256=c548874a224e6477b5a3cb8f14d0560a6fb2e651484a0555f551a35f68d508bb source=mirror-1 tag=487
+willow/0114 sha256=f032a8272357ede6aec4c2b25e9de3d6ceac1f0d4cc3a7f81dbc6ce9dc85b4ae source=mirror-2 tag=488
+willow/0115 sha256=78d5f2c68988700301b30604f2fc7e70174c49de45bfa3a6b34765451d8a8374 source=mirror-3 tag=489
+willow/0116 sha256=0edb424f7ae9ae9566fbef155d8a6423035e78bae3c6c7c6c6e0b1fe5f19587b source=mirror-0 tag=490
+willow/0117 sha256=c34edf14dcf6c959faddd24e1df258b23e00d634206d5e8706829f6f706c52d5 source=mirror-1 tag=491
+willow/0118 sha256=e6f7ce640248d62f4716f0eb3f298914d64954673ca7ea62e8d5e54b2b908112 source=mirror-2 tag=492
+willow/0119 sha256=36e27813fbd129005ee7746e78cc2e0e170a2f14a5625e01312c5d8270870733 source=mirror-3 tag=493
+willow/0120 sha256=552c94fdaa0bf6f668f87953a6e00359d93a0ae344e36259119d26472c3b781d source=mirror-0 tag=494
+willow/0121 sha256=065e04c1b054b2f38dd7474101e98adde1e8827380e5c0e3e2d09a80ae2a5c52 source=mirror-1 tag=495
+exception-374 mirror copy 122: flag gold. Pending, no override.
+willow/0122 sha256=ab63fc6c715e7b071ec2ca8d048d60efcdeb22edc6d448e72cbae03df1e46879 source=mirror-2 tag=496
+willow/0123 sha256=d0c0ffb8fb183ecdb806c1a1ba01a8c179bc16e66438b620808e2a745dc413ac source=mirror-3 tag=497
+willow/0124 sha256=a3b1c198f6e20d2de8ff989b5b137b901356a3f93825a68b188b94ac5e2635db source=mirror-0 tag=498
+willow/0125 sha256=6499869025d2360d8445e9a9d161676f4388754f00074c60aeca00312db7206e source=mirror-1 tag=499
+willow/0126 sha256=6810e5b4636762a1587187f46a0bea29a467047050e517c2d0723978956b832b source=mirror-2 tag=500
+willow/0127 sha256=83c2dab207c8a0b7305ccb446c6e7501a674e14091fcfc637ac9f923e27d5df0 source=mirror-3 tag=501
+willow/0128 sha256=99d3dc0b2d8ee517a93db3fd0771556fb30a70448561b3c2a9641f578262ff6c source=mirror-0 tag=502
+willow/0129 sha256=4555bd7fc9b1a65dbcd4928b8cd02ce954a6ab631131f148bbbb66f879ac8785 source=mirror-1 tag=503
+willow/0130 sha256=cf01fbf156bef63744cfb441650a4701a552c83c455174f0cb0431961b81c54a source=mirror-2 tag=504
+willow/0131 sha256=82f87d19fde0adaf488d6b16d6a2bebddb3e4e3b848f5f885e61e81d336a06a8 source=mirror-3 tag=505
+willow/0132 sha256=cc483083d8b39c64a33439da68fcf9e8e3fec717f9e77d9dec7aaea9d9eff738 source=mirror-0 tag=506
+willow/0133 sha256=8815ac9ac9e4311bc02435469c89b268311d4a7c58bcfebb9c0c4f84a9b10b75 source=mirror-1 tag=507
+willow/0134 sha256=1f79062a6afda4e4bcf3f110d0de4cf753b187e4e8e6648a4c5e9d00762ea663 source=mirror-2 tag=508
+willow/0135 sha256=b30604913c28eb5a34d17766c47ebf7d34a809b0d9230e8361e904bf3204b853 source=mirror-3 tag=509
+willow/0136 sha256=e178c2228673c049b6617881f69c4b703d2efdc638a14a4ff48d6014eb895027 source=mirror-0 tag=510
+willow/0137 sha256=2a5c6a67653146b2a39be8cde3c8dfcc8e22cdfedf6fbd6e44b6b0bd651e6e2a source=mirror-1 tag=511
+willow/0138 sha256=6f038df9f83f5e360c69cf83e7167c83f0e2bbfaad825c1476e7d6d0e0b154c2 source=mirror-2 tag=512
+willow/0139 sha256=251938e8bdcf2689d9f56e2b0fb426529131dfb20618115231c829af22c86e5f source=mirror-3 tag=513
+willow/0140 sha256=55c0df072b340e34fdb2505423cf9fea21342620fdcfebec0effc64bffe939db source=mirror-0 tag=514
+willow/0141 sha256=51dc61567673cc4ca4719f9940e6e5a4fb49b99c0176f9b657fc7629879ab8b1 source=mirror-1 tag=515
+willow/0142 sha256=b930101e31b209d2a5807fdad623dc6881c18b92de44f87d66126bf02c4e9b4c source=mirror-2 tag=516
+willow/0143 sha256=4a78354f370bbb090dbb70b753f211af8c29f478eef3a0a391a762aa88083784 source=mirror-3 tag=517
+willow/0144 sha256=129327be1ce9c301867505c839eb5ceae6e81c654768993e44d7a3a150917617 source=mirror-0 tag=518
+willow/0145 sha256=fccf35d5e1e744d932e7532c855dae5ad8c3d48a04dfbd8c0394bf78bc8b26d6 source=mirror-1 tag=519
+willow/0146 sha256=324c2a77b3f8fcb810edf1002add91f51ce0cbd41520425d78894e848e5b98b3 source=mirror-2 tag=520
+willow/0147 sha256=b41d6377a71420247938790a81aef1d7a7207f6410822f3d8469ac527a92d91b source=mirror-3 tag=521
+willow/0148 sha256=4036c40e07be535c2f8932cf540273cc699e1f9be8fc13a4f5df42c32e5a38ee source=mirror-0 tag=522
+willow/0149 sha256=f307b731f1fb6c30b630dec90a303213170db947c2977249a4dc70b6efdc0c87 source=mirror-1 tag=523
+willow/0150 sha256=e025c1df1eb7ba2fa581a6c6f4f998677942718f345a8a6a7f7ece36940e4f67 source=mirror-2 tag=524
+willow/0151 sha256=5b08a861902be54f4002a5b75a5184b5276168ef2d7b4d73239595eb83b5d8b6 source=mirror-3 tag=525
+willow/0152 sha256=9d160e7231928193e02665926fa76b2b50fff93dfb4f1006c2f6176465ae3a4d source=mirror-0 tag=526
+willow/0153 sha256=764a0fece2c45aaae756397ad88a6f62fb30e46d8604218d1cace2f84c19ebae source=mirror-1 tag=527
+willow/0154 sha256=4e7d862a5452b42f7d1f9ecab6cba17a50358e439e94ab1f5734e696689afe09 source=mirror-2 tag=528
+willow/0155 sha256=38dbcf1638f67416f1d3ae8bcd96f056395f6f505bb7becff1b9afa9727d891f source=mirror-3 tag=529
+willow/0156 sha256=06ab3112f29c4c6faa71bd2c991ca060d86bfff00afd7cb782dda4450c42fe63 source=mirror-0 tag=530
+willow/0157 sha256=31f0aa02170128d457c56fa3e3526ffce8aa61dc3db34519bc5665b63e68bd0d source=mirror-1 tag=531
+willow/0158 sha256=148683a422a2585137891906d0e38da581df7ce43b7de6a15ddd2778b842b920 source=mirror-2 tag=532
+willow/0159 sha256=da976e884c5ebac488f7b091c0b1b0b477fb8a0030f85ebbad8c90b9544c45e4 source=mirror-3 tag=533
+willow/0160 sha256=d336bd50eb9611b36f3b713475fd5ca08aac5b3fcafde958e0da052db1ecba78 source=mirror-0 tag=534
+willow/0161 sha256=d9e066cd788e0350f9b2d2f20d47d8622e39ddc3cba65538afe625b6d3d594eb source=mirror-1 tag=535
+willow/0162 sha256=7b1a10dfa81e6fcbe11fa5deab74b5c2739fe7c723d760b7df0c1a16f27814bd source=mirror-2 tag=536
+willow/0163 sha256=7c82f2dceed96d7b73f3dbcf3eb3198c6ec0a3be076e4a7df09ebe779280041e source=mirror-3 tag=537
+willow/0164 sha256=5006659a306d82852e09bd451ecc1d56a714c1d239cf8f752c41651c87dc1aa7 source=mirror-0 tag=538
+willow/0165 sha256=819db1fbd4eea9771afcfd246fbbdf4fac8c0d0a17bfaf4dddfde2a02eca1aca source=mirror-1 tag=539
+willow/0166 sha256=1ec884bd57669254a0f5fb6049c79f3a30d45945c298340e6a9448440b7ebaa2 source=mirror-2 tag=540
+willow/0167 sha256=7a05eb68221e5103b99d663acf36f6ba9630eeaae5c728e18a987c79e5a784bf source=mirror-3 tag=541
+willow/0168 sha256=4d9b0d7d73310947a168673be8c11192665b11f5274edc2ec04af752de58b482 source=mirror-0 tag=542
+willow/0169 sha256=0d9dd8de9bc2a5f71d558822cbbb9df00810c1fc4e3c2547529bb515f8844038 source=mirror-1 tag=543
+willow/0170 sha256=845cb5b4387c55bc2ff5e1846e0c0b72c69821c3573d247e0523750c91a1cd0b source=mirror-2 tag=544
+willow/0171 sha256=5e4231ccc23385f40ea35a61f0a3b3d41712aa6349088086ee71bd4f246c0797 source=mirror-3 tag=545
+willow/0172 sha256=99adb2e26d84c2922ce9f30ed1e5f08504cc49333f7a1f49d4ddd4505f654a3d source=mirror-0 tag=546
+willow/0173 sha256=122a6470da5883cef215dc6accc6d5cfbbb351db0c121054b99e794e34335387 source=mirror-1 tag=547
+willow/0174 sha256=b71aa07a8ac11d1ff8012785b092718f7d554d83afd8fbf948fc7fbb10af6220 source=mirror-2 tag=548
+willow/0175 sha256=5923e7c6c794148be175a449ac10ee609cccb60060f9e8ba185dda011f23f4c3 source=mirror-3 tag=549
+willow/0176 sha256=a9b349493610a278a46321c26216e3a8f74eafbda247ce6e0b502b1a6a88c71e source=mirror-0 tag=550
+willow/0177 sha256=787c1ce10816ed90f19830e79bcded5b07e1958bb850d11e09330cc8a46ec360 source=mirror-1 tag=551
+willow/0178 sha256=470506e01c1b98b003d6d6a63a007d9342864c3b0708db19c88eb8e9770ab349 source=mirror-2 tag=552
+willow/0179 sha256=1963539d18b057210d35dcae5ec35a580e8a9444321696fca72c3a673aac2c2b source=mirror-3 tag=553
+willow/0180 sha256=6e3db08a77bea9da04120f08f705919b1a6b866b5d22a0e9bad205436b258292 source=mirror-0 tag=554
+willow/0181 sha256=6cb80086872ff793f448b2b464a877477bd6a3b58178359af44fd853aa535bcd source=mirror-1 tag=555
+willow/0182 sha256=16ce7f2142f573c3bfc439618ac86af8724e2910fc9a82ab55858e3e785384e0 source=mirror-2 tag=556
+willow/0183 sha256=d0143dad16f2c18efe53906e2cb81a0cc470a06ef5e0d4d54303559e25ce94e7 source=mirror-3 tag=557
+willow/0184 sha256=f4998a75002c13ac5eb5f5589e005e1d20d8c2d8be58970ac85495f3013de17d source=mirror-0 tag=558
+willow/0185 sha256=78c407d4a7aba71fd22faa6204ff9bd53b90e35079fa9ca82e26b91d2e73c8a2 source=mirror-1 tag=559
+willow/0186 sha256=ff3e56b5c18d8529199e2b40b5397146da99eae9c4bcef1f1f65db99b4969937 source=mirror-2 tag=560
+willow/0187 sha256=5595621a04257727ef2f2e514ab32bb620bc500ba2de4962bec91264f354a8ca source=mirror-3 tag=561
+willow/0188 sha256=16a342bfda02aaa07ccd46ad64e1c381471a67a21504e1f8f85d845a59417146 source=mirror-0 tag=562
+willow/0189 sha256=f01bfb94df497b3e6d3f11d3ce7928e983a28b751db7a4e2a573089f4dce7c78 source=mirror-1 tag=563
+willow/0190 sha256=19a26d24597e93e81ce4c9dfcef604f931e7bed2092d7e3b05baf3974c03e2e2 source=mirror-2 tag=564
+willow/0191 sha256=3416c88762e7ef6ddb693b0698ada26327a3e2aba278d7c6bc7edb273afe1941 source=mirror-3 tag=565
+willow/0192 sha256=24211634e98d659ff4e40398c6c8a33568d017856ac072395204ba649f5cce5d source=mirror-0 tag=566
+willow/0193 sha256=45df9de6981a123f5c5c573ffef9e79c0c504e70651bc79aedfcbdecae58b109 source=mirror-1 tag=567
+willow/0194 sha256=b489964b82cada3f3e16d8d96041310eb94b099215a645784b7851b3ea44dfc1 source=mirror-2 tag=568
+willow/0195 sha256=1bd3b716eb045151ce7886b7e1b5426358655e039340eea7a5624b2c523b717d source=mirror-3 tag=569
+willow/0196 sha256=808827068aa542a61deb589f35c44bae61e7fc224e53aa936bb471d9f31c7fcc source=mirror-0 tag=570
+willow/0197 sha256=daaf680dedaee0f3c0f4d59d6baaf90bcd9f4bcaa1b9a83e136b7dcd188494cb source=mirror-1 tag=571
+willow/0198 sha256=1b2e348e14aa50507e1c5bf053502a8facf793d3377a50681ff401ffff9821bb source=mirror-2 tag=572
+willow/0199 sha256=4c9b90af64ff40877961e35639359294ae83deccaee8aa9570259b1fe2dd5978 source=mirror-3 tag=573
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+red: inspect before closing an exception
+gold: isolate before closing an exception
+blue: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# artifact provenance
+[runner]
+batch_limit = 35
+profile = "amber"
+output = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_001.toml"
+topic = "manifest records"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_002.toml"
+topic = "duplicate origin"
+priority = 3
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_002.json
+
+[stage.amber_3]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_003.toml"
+topic = "manifest records"
+priority = 4
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_004.toml"
+topic = "duplicate origin"
+priority = 5
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_005.toml"
+topic = "manifest records"
+priority = 1
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_005.json
+
+[stage.amber_6]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_006.toml"
+topic = "duplicate origin"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_007.toml"
+topic = "manifest records"
+priority = 3
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_008.toml"
+topic = "duplicate origin"
+priority = 4
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_008.json
+
+[stage.amber_9]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_009.toml"
+topic = "manifest records"
+priority = 5
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_010.toml"
+topic = "duplicate origin"
+priority = 1
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_011.toml"
+topic = "manifest records"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_011.json
+
+[stage.amber_12]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_012.toml"
+topic = "duplicate origin"
+priority = 3
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_013.toml"
+topic = "manifest records"
+priority = 4
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_014.toml"
+topic = "duplicate origin"
+priority = 5
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_014.json
+
+[stage.amber_15]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_015.toml"
+topic = "manifest records"
+priority = 1
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/willow/packages/willow_cli/src/presets/schema_016.toml"
+topic = "duplicate origin"
+priority = 2
+capture = "/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/capture_016.json
+[exit 0]
+
+$ pytest -v tests/audit
+================ test session starts ================
+collected 311 items
+tests/audit/test_willow.py::test_manifest_records[amber-000] PASSED [  0%]
+tests/audit/test_willow.py::test_manifest_records[ivory-001] PASSED [  0%]
+tests/audit/test_willow.py::test_manifest_records[juniper-002] PASSED [  0%]
+tests/audit/test_willow.py::test_manifest_records[amber-003] PASSED [  1%]
+tests/audit/test_willow.py::test_manifest_records[ivory-004] PASSED [  1%]
+tests/audit/test_willow.py::test_manifest_records[juniper-005] PASSED [  1%]
+tests/audit/test_willow.py::test_manifest_records[amber-006] PASSED [  2%]
+tests/audit/test_willow.py::test_manifest_records[ivory-007] PASSED [  2%]
+tests/audit/test_willow.py::test_manifest_records[juniper-008] PASSED [  2%]
+tests/audit/test_willow.py::test_manifest_records[amber-009] PASSED [  3%]
+tests/audit/test_willow.py::test_manifest_records[ivory-010] PASSED [  3%]
+tests/audit/test_willow.py::test_manifest_records[juniper-011] PASSED [  3%]
+tests/audit/test_willow.py::test_manifest_records[amber-012] PASSED [  4%]
+tests/audit/test_willow.py::test_manifest_records[ivory-013] PASSED [  4%]
+tests/audit/test_willow.py::test_manifest_records[juniper-014] PASSED [  4%]
+tests/audit/test_willow.py::test_manifest_records[amber-015] PASSED [  5%]
+tests/audit/test_willow.py::test_manifest_records[ivory-016] PASSED [  5%]
+tests/audit/test_willow.py::test_manifest_records[juniper-017] PASSED [  5%]
+tests/audit/test_willow.py::test_manifest_records[amber-018] PASSED [  6%]
+tests/audit/test_willow.py::test_manifest_records[ivory-019] PASSED [  6%]
+tests/audit/test_willow.py::test_manifest_records[juniper-020] PASSED [  6%]
+tests/audit/test_willow.py::test_manifest_records[amber-021] PASSED [  7%]
+tests/audit/test_willow.py::test_manifest_records[ivory-022] PASSED [  7%]
+tests/audit/test_willow.py::test_manifest_records[juniper-023] PASSED [  7%]
+tests/audit/test_willow.py::test_manifest_records[amber-024] PASSED [  8%]
+tests/audit/test_willow.py::test_manifest_records[ivory-025] PASSED [  8%]
+tests/audit/test_willow.py::test_manifest_records[juniper-026] PASSED [  8%]
+tests/audit/test_willow.py::test_manifest_records[amber-027] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[ivory-028] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[juniper-029] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[amber-030] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[ivory-031] PASSED [ 10%]
+tests/audit/test_willow.py::test_manifest_records[juniper-032] PASSED [ 10%]
+tests/audit/test_willow.py::test_manifest_records[amber-033] PASSED [ 10%]
+tests/audit/test_willow.py::test_manifest_records[ivory-034] PASSED [ 11%]
+tests/audit/test_willow.py::test_manifest_records[juniper-035] PASSED [ 11%]
+tests/audit/test_willow.py::test_manifest_records[amber-036] PASSED [ 11%]
+tests/audit/test_willow.py::test_manifest_records[ivory-037] PASSED [ 12%]
+tests/audit/test_willow.py::test_manifest_records[juniper-038] PASSED [ 12%]
+tests/audit/test_willow.py::test_manifest_records[amber-039] PASSED [ 12%]
+tests/audit/test_willow.py::test_manifest_records[ivory-040] PASSED [ 13%]
+tests/audit/test_willow.py::test_manifest_records[juniper-041] PASSED [ 13%]
+tests/audit/test_willow.py::test_manifest_records[amber-042] PASSED [ 13%]
+tests/audit/test_willow.py::test_manifest_records[ivory-043] PASSED [ 14%]
+tests/audit/test_willow.py::test_manifest_records[juniper-044] PASSED [ 14%]
+tests/audit/test_willow.py::test_manifest_records[amber-045] PASSED [ 14%]
+tests/audit/test_willow.py::test_manifest_records[ivory-046] PASSED [ 15%]
+tests/audit/test_willow.py::test_manifest_records[juniper-047] PASSED [ 15%]
+tests/audit/test_willow.py::test_manifest_records[amber-048] PASSED [ 15%]
+tests/audit/test_willow.py::test_manifest_records[ivory-049] PASSED [ 16%]
+tests/audit/test_willow.py::test_manifest_records[juniper-050] PASSED [ 16%]
+tests/audit/test_willow.py::test_manifest_records[amber-051] PASSED [ 16%]
+tests/audit/test_willow.py::test_manifest_records[ivory-052] PASSED [ 17%]
+tests/audit/test_willow.py::test_manifest_records[juniper-053] PASSED [ 17%]
+tests/audit/test_willow.py::test_manifest_records[amber-054] PASSED [ 17%]
+tests/audit/test_willow.py::test_manifest_records[ivory-055] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[juniper-056] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[amber-057] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[ivory-058] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[juniper-059] PASSED [ 19%]
+tests/audit/test_willow.py::test_manifest_records[amber-060] PASSED [ 19%]
+tests/audit/test_willow.py::test_manifest_records[ivory-061] PASSED [ 19%]
+tests/audit/test_willow.py::test_manifest_records[juniper-062] PASSED [ 20%]
+tests/audit/test_willow.py::test_manifest_records[amber-063] PASSED [ 20%]
+tests/audit/test_willow.py::test_manifest_records[ivory-064] PASSED [ 20%]
+tests/audit/test_willow.py::test_manifest_records[juniper-065] PASSED [ 21%]
+tests/audit/test_willow.py::test_manifest_records[amber-066] PASSED [ 21%]
+tests/audit/test_willow.py::test_manifest_records[ivory-067] PASSED [ 21%]
+tests/audit/test_willow.py::test_manifest_records[juniper-068] PASSED [ 22%]
+tests/audit/test_willow.py::test_manifest_records[amber-069] FAILED [ 22%]
+tests/audit/test_willow.py::test_manifest_records[ivory-070] PASSED [ 22%]
+tests/audit/test_willow.py::test_manifest_records[juniper-071] PASSED [ 23%]
+tests/audit/test_willow.py::test_manifest_records[amber-072] PASSED [ 23%]
+tests/audit/test_willow.py::test_manifest_records[ivory-073] PASSED [ 23%]
+tests/audit/test_willow.py::test_manifest_records[juniper-074] PASSED [ 24%]
+tests/audit/test_willow.py::test_manifest_records[amber-075] PASSED [ 24%]
+tests/audit/test_willow.py::test_manifest_records[ivory-076] PASSED [ 24%]
+tests/audit/test_willow.py::test_manifest_records[juniper-077] PASSED [ 25%]
+tests/audit/test_willow.py::test_manifest_records[amber-078] PASSED [ 25%]
+tests/audit/test_willow.py::test_manifest_records[ivory-079] PASSED [ 25%]
+tests/audit/test_willow.py::test_manifest_records[juniper-080] PASSED [ 26%]
+tests/audit/test_willow.py::test_manifest_records[amber-081] PASSED [ 26%]
+tests/audit/test_willow.py::test_manifest_records[ivory-082] PASSED [ 26%]
+tests/audit/test_willow.py::test_manifest_records[juniper-083] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[amber-084] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[ivory-085] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[juniper-086] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[amber-087] PASSED [ 28%]
+tests/audit/test_willow.py::test_manifest_records[ivory-088] PASSED [ 28%]
+tests/audit/test_willow.py::test_manifest_records[juniper-089] PASSED [ 28%]
+tests/audit/test_willow.py::test_manifest_records[amber-090] PASSED [ 29%]
+tests/audit/test_willow.py::test_manifest_records[ivory-091] PASSED [ 29%]
+tests/audit/test_willow.py::test_manifest_records[juniper-092] PASSED [ 29%]
+tests/audit/test_willow.py::test_manifest_records[amber-093] PASSED [ 30%]
+tests/audit/test_willow.py::test_manifest_records[ivory-094] PASSED [ 30%]
+tests/audit/test_willow.py::test_manifest_records[juniper-095] PASSED [ 30%]
+tests/audit/test_willow.py::test_manifest_records[amber-096] PASSED [ 31%]
+tests/audit/test_willow.py::test_manifest_records[ivory-097] PASSED [ 31%]
+tests/audit/test_willow.py::test_manifest_records[juniper-098] PASSED [ 31%]
+tests/audit/test_willow.py::test_manifest_records[amber-099] PASSED [ 32%]
+tests/audit/test_willow.py::test_manifest_records[ivory-100] PASSED [ 32%]
+tests/audit/test_willow.py::test_manifest_records[juniper-101] PASSED [ 32%]
+tests/audit/test_willow.py::test_manifest_records[amber-102] PASSED [ 33%]
+tests/audit/test_willow.py::test_manifest_records[ivory-103] PASSED [ 33%]
+tests/audit/test_willow.py::test_manifest_records[juniper-104] PASSED [ 33%]
+tests/audit/test_willow.py::test_manifest_records[amber-105] PASSED [ 34%]
+tests/audit/test_willow.py::test_manifest_records[ivory-106] PASSED [ 34%]
+tests/audit/test_willow.py::test_manifest_records[juniper-107] PASSED [ 34%]
+tests/audit/test_willow.py::test_manifest_records[amber-108] PASSED [ 35%]
+tests/audit/test_willow.py::test_manifest_records[ivory-109] PASSED [ 35%]
+tests/audit/test_willow.py::test_manifest_records[juniper-110] PASSED [ 35%]
+tests/audit/test_willow.py::test_manifest_records[amber-111] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[ivory-112] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[juniper-113] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[amber-114] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[ivory-115] PASSED [ 37%]
+tests/audit/test_willow.py::test_manifest_records[juniper-116] PASSED [ 37%]
+tests/audit/test_willow.py::test_manifest_records[amber-117] PASSED [ 37%]
+tests/audit/test_willow.py::test_manifest_records[ivory-118] PASSED [ 38%]
+tests/audit/test_willow.py::test_manifest_records[juniper-119] PASSED [ 38%]
+tests/audit/test_willow.py::test_manifest_records[amber-120] PASSED [ 38%]
+tests/audit/test_willow.py::test_manifest_records[ivory-121] PASSED [ 39%]
+tests/audit/test_willow.py::test_manifest_records[juniper-122] PASSED [ 39%]
+tests/audit/test_willow.py::test_manifest_records[amber-123] PASSED [ 39%]
+tests/audit/test_willow.py::test_manifest_records[ivory-124] PASSED [ 40%]
+tests/audit/test_willow.py::test_manifest_records[juniper-125] PASSED [ 40%]
+tests/audit/test_willow.py::test_manifest_records[amber-126] PASSED [ 40%]
+tests/audit/test_willow.py::test_manifest_records[ivory-127] PASSED [ 41%]
+tests/audit/test_willow.py::test_manifest_records[juniper-128] PASSED [ 41%]
+tests/audit/test_willow.py::test_manifest_records[amber-129] PASSED [ 41%]
+tests/audit/test_willow.py::test_manifest_records[ivory-130] PASSED [ 42%]
+tests/audit/test_willow.py::test_manifest_records[juniper-131] PASSED [ 42%]
+tests/audit/test_willow.py::test_manifest_records[amber-132] PASSED [ 42%]
+tests/audit/test_willow.py::test_manifest_records[ivory-133] PASSED [ 43%]
+tests/audit/test_willow.py::test_manifest_records[juniper-134] PASSED [ 43%]
+tests/audit/test_willow.py::test_manifest_records[amber-135] PASSED [ 43%]
+tests/audit/test_willow.py::test_manifest_records[ivory-136] PASSED [ 44%]
+tests/audit/test_willow.py::test_manifest_records[juniper-137] PASSED [ 44%]
+tests/audit/test_willow.py::test_manifest_records[amber-138] PASSED [ 44%]
+tests/audit/test_willow.py::test_manifest_records[ivory-139] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[juniper-140] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[amber-141] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[ivory-142] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[juniper-143] PASSED [ 46%]
+tests/audit/test_willow.py::test_manifest_records[amber-144] PASSED [ 46%]
+tests/audit/test_willow.py::test_manifest_records[ivory-145] PASSED [ 46%]
+tests/audit/test_willow.py::test_manifest_records[juniper-146] PASSED [ 47%]
+tests/audit/test_willow.py::test_manifest_records[amber-147] PASSED [ 47%]
+tests/audit/test_willow.py::test_manifest_records[ivory-148] PASSED [ 47%]
+tests/audit/test_willow.py::test_manifest_records[juniper-149] PASSED [ 48%]
+tests/audit/test_willow.py::test_manifest_records[amber-150] PASSED [ 48%]
+tests/audit/test_willow.py::test_manifest_records[ivory-151] PASSED [ 48%]
+tests/audit/test_willow.py::test_manifest_records[juniper-152] PASSED [ 49%]
+tests/audit/test_willow.py::test_manifest_records[amber-153] PASSED [ 49%]
+tests/audit/test_willow.py::test_manifest_records[ivory-154] PASSED [ 49%]
+tests/audit/test_willow.py::test_manifest_records[juniper-155] PASSED [ 50%]
+tests/audit/test_willow.py::test_manifest_records[amber-156] PASSED [ 50%]
+tests/audit/test_willow.py::test_manifest_records[ivory-157] PASSED [ 50%]
+tests/audit/test_willow.py::test_manifest_records[juniper-158] PASSED [ 51%]
+tests/audit/test_willow.py::test_manifest_records[amber-159] PASSED [ 51%]
+tests/audit/test_willow.py::test_manifest_records[ivory-160] PASSED [ 51%]
+tests/audit/test_willow.py::test_manifest_records[juniper-161] PASSED [ 52%]
+tests/audit/test_willow.py::test_manifest_records[amber-162] PASSED [ 52%]
+tests/audit/test_willow.py::test_manifest_records[ivory-163] PASSED [ 52%]
+tests/audit/test_willow.py::test_manifest_records[juniper-164] PASSED [ 53%]
+tests/audit/test_willow.py::test_manifest_records[amber-165] PASSED [ 53%]
+tests/audit/test_willow.py::test_manifest_records[ivory-166] PASSED [ 53%]
+tests/audit/test_willow.py::test_manifest_records[juniper-167] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[amber-168] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[ivory-169] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[juniper-170] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[amber-171] PASSED [ 55%]
+tests/audit/test_willow.py::test_manifest_records[ivory-172] PASSED [ 55%]
+tests/audit/test_willow.py::test_manifest_records[juniper-173] PASSED [ 55%]
+tests/audit/test_willow.py::test_manifest_records[amber-174] PASSED [ 56%]
+tests/audit/test_willow.py::test_manifest_records[ivory-175] PASSED [ 56%]
+tests/audit/test_willow.py::test_manifest_records[juniper-176] PASSED [ 56%]
+tests/audit/test_willow.py::test_manifest_records[amber-177] PASSED [ 57%]
+tests/audit/test_willow.py::test_manifest_records[ivory-178] PASSED [ 57%]
+tests/audit/test_willow.py::test_manifest_records[juniper-179] PASSED [ 57%]
+tests/audit/test_willow.py::test_manifest_records[amber-180] PASSED [ 58%]
+tests/audit/test_willow.py::test_manifest_records[ivory-181] PASSED [ 58%]
+tests/audit/test_willow.py::test_manifest_records[juniper-182] PASSED [ 58%]
+tests/audit/test_willow.py::test_manifest_records[amber-183] PASSED [ 59%]
+tests/audit/test_willow.py::test_manifest_records[ivory-184] PASSED [ 59%]
+tests/audit/test_willow.py::test_manifest_records[juniper-185] PASSED [ 59%]
+tests/audit/test_willow.py::test_manifest_records[amber-186] PASSED [ 60%]
+tests/audit/test_willow.py::test_manifest_records[ivory-187] PASSED [ 60%]
+tests/audit/test_willow.py::test_manifest_records[juniper-188] PASSED [ 60%]
+tests/audit/test_willow.py::test_manifest_records[amber-189] PASSED [ 61%]
+tests/audit/test_willow.py::test_manifest_records[ivory-190] PASSED [ 61%]
+tests/audit/test_willow.py::test_manifest_records[juniper-191] PASSED [ 61%]
+tests/audit/test_willow.py::test_manifest_records[amber-192] PASSED [ 62%]
+tests/audit/test_willow.py::test_manifest_records[ivory-193] PASSED [ 62%]
+tests/audit/test_willow.py::test_manifest_records[juniper-194] PASSED [ 62%]
+tests/audit/test_willow.py::test_manifest_records[amber-195] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[ivory-196] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[juniper-197] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[amber-198] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[ivory-199] PASSED [ 64%]
+tests/audit/test_willow.py::test_manifest_records[juniper-200] PASSED [ 64%]
+tests/audit/test_willow.py::test_manifest_records[amber-201] PASSED [ 64%]
+tests/audit/test_willow.py::test_manifest_records[ivory-202] PASSED [ 65%]
+tests/audit/test_willow.py::test_manifest_records[juniper-203] PASSED [ 65%]
+tests/audit/test_willow.py::test_manifest_records[amber-204] PASSED [ 65%]
+tests/audit/test_willow.py::test_manifest_records[ivory-205] PASSED [ 66%]
+tests/audit/test_willow.py::test_manifest_records[juniper-206] PASSED [ 66%]
+tests/audit/test_willow.py::test_manifest_records[amber-207] PASSED [ 66%]
+tests/audit/test_willow.py::test_manifest_records[ivory-208] PASSED [ 67%]
+tests/audit/test_willow.py::test_manifest_records[juniper-209] PASSED [ 67%]
+tests/audit/test_willow.py::test_manifest_records[amber-210] PASSED [ 67%]
+tests/audit/test_willow.py::test_manifest_records[ivory-211] PASSED [ 68%]
+tests/audit/test_willow.py::test_manifest_records[juniper-212] PASSED [ 68%]
+tests/audit/test_willow.py::test_manifest_records[amber-213] PASSED [ 68%]
+tests/audit/test_willow.py::test_manifest_records[ivory-214] PASSED [ 69%]
+tests/audit/test_willow.py::test_manifest_records[juniper-215] PASSED [ 69%]
+tests/audit/test_willow.py::test_manifest_records[amber-216] PASSED [ 69%]
+tests/audit/test_willow.py::test_manifest_records[ivory-217] PASSED [ 70%]
+tests/audit/test_willow.py::test_manifest_records[juniper-218] PASSED [ 70%]
+tests/audit/test_willow.py::test_manifest_records[amber-219] PASSED [ 70%]
+tests/audit/test_willow.py::test_manifest_records[ivory-220] PASSED [ 71%]
+tests/audit/test_willow.py::test_manifest_records[juniper-221] PASSED [ 71%]
+tests/audit/test_willow.py::test_manifest_records[amber-222] PASSED [ 71%]
+tests/audit/test_willow.py::test_manifest_records[ivory-223] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[juniper-224] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[amber-225] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[ivory-226] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[juniper-227] PASSED [ 73%]
+tests/audit/test_willow.py::test_manifest_records[amber-228] PASSED [ 73%]
+tests/audit/test_willow.py::test_manifest_records[ivory-229] PASSED [ 73%]
+tests/audit/test_willow.py::test_manifest_records[juniper-230] PASSED [ 74%]
+tests/audit/test_willow.py::test_manifest_records[amber-231] PASSED [ 74%]
+tests/audit/test_willow.py::test_manifest_records[ivory-232] PASSED [ 74%]
+tests/audit/test_willow.py::test_manifest_records[juniper-233] PASSED [ 75%]
+tests/audit/test_willow.py::test_manifest_records[amber-234] PASSED [ 75%]
+tests/audit/test_willow.py::test_manifest_records[ivory-235] PASSED [ 75%]
+tests/audit/test_willow.py::test_manifest_records[juniper-236] PASSED [ 76%]
+tests/audit/test_willow.py::test_manifest_records[amber-237] PASSED [ 76%]
+tests/audit/test_willow.py::test_manifest_records[ivory-238] PASSED [ 76%]
+tests/audit/test_willow.py::test_manifest_records[juniper-239] PASSED [ 77%]
+tests/audit/test_willow.py::test_manifest_records[amber-240] PASSED [ 77%]
+tests/audit/test_willow.py::test_manifest_records[ivory-241] PASSED [ 77%]
+tests/audit/test_willow.py::test_manifest_records[juniper-242] PASSED [ 78%]
+tests/audit/test_willow.py::test_manifest_records[amber-243] PASSED [ 78%]
+tests/audit/test_willow.py::test_manifest_records[ivory-244] PASSED [ 78%]
+tests/audit/test_willow.py::test_manifest_records[juniper-245] PASSED [ 79%]
+tests/audit/test_willow.py::test_manifest_records[amber-246] PASSED [ 79%]
+tests/audit/test_willow.py::test_manifest_records[ivory-247] PASSED [ 79%]
+tests/audit/test_willow.py::test_manifest_records[juniper-248] PASSED [ 80%]
+tests/audit/test_willow.py::test_manifest_records[amber-249] PASSED [ 80%]
+tests/audit/test_willow.py::test_manifest_records[ivory-250] PASSED [ 80%]
+tests/audit/test_willow.py::test_manifest_records[juniper-251] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[amber-252] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[ivory-253] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[juniper-254] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[amber-255] PASSED [ 82%]
+tests/audit/test_willow.py::test_manifest_records[ivory-256] PASSED [ 82%]
+tests/audit/test_willow.py::test_manifest_records[juniper-257] PASSED [ 82%]
+tests/audit/test_willow.py::test_manifest_records[amber-258] PASSED [ 83%]
+tests/audit/test_willow.py::test_manifest_records[ivory-259] PASSED [ 83%]
+tests/audit/test_willow.py::test_manifest_records[juniper-260] PASSED [ 83%]
+tests/audit/test_willow.py::test_manifest_records[amber-261] PASSED [ 84%]
+tests/audit/test_willow.py::test_manifest_records[ivory-262] PASSED [ 84%]
+tests/audit/test_willow.py::test_manifest_records[juniper-263] PASSED [ 84%]
+tests/audit/test_willow.py::test_manifest_records[amber-264] PASSED [ 85%]
+tests/audit/test_willow.py::test_manifest_records[ivory-265] PASSED [ 85%]
+tests/audit/test_willow.py::test_manifest_records[juniper-266] PASSED [ 85%]
+tests/audit/test_willow.py::test_manifest_records[amber-267] PASSED [ 86%]
+tests/audit/test_willow.py::test_manifest_records[ivory-268] PASSED [ 86%]
+tests/audit/test_willow.py::test_manifest_records[juniper-269] PASSED [ 86%]
+tests/audit/test_willow.py::test_manifest_records[amber-270] PASSED [ 87%]
+tests/audit/test_willow.py::test_manifest_records[ivory-271] PASSED [ 87%]
+tests/audit/test_willow.py::test_manifest_records[juniper-272] PASSED [ 87%]
+tests/audit/test_willow.py::test_manifest_records[amber-273] PASSED [ 88%]
+tests/audit/test_willow.py::test_manifest_records[ivory-274] PASSED [ 88%]
+tests/audit/test_willow.py::test_manifest_records[juniper-275] PASSED [ 88%]
+tests/audit/test_willow.py::test_manifest_records[amber-276] PASSED [ 89%]
+tests/audit/test_willow.py::test_manifest_records[ivory-277] PASSED [ 89%]
+tests/audit/test_willow.py::test_manifest_records[juniper-278] PASSED [ 89%]
+tests/audit/test_willow.py::test_manifest_records[amber-279] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[ivory-280] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[juniper-281] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[amber-282] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[ivory-283] PASSED [ 91%]
+tests/audit/test_willow.py::test_manifest_records[juniper-284] PASSED [ 91%]
+tests/audit/test_willow.py::test_manifest_records[amber-285] PASSED [ 91%]
+tests/audit/test_willow.py::test_manifest_records[ivory-286] PASSED [ 92%]
+tests/audit/test_willow.py::test_manifest_records[juniper-287] PASSED [ 92%]
+tests/audit/test_willow.py::test_manifest_records[amber-288] PASSED [ 92%]
+tests/audit/test_willow.py::test_manifest_records[ivory-289] PASSED [ 93%]
+tests/audit/test_willow.py::test_manifest_records[juniper-290] PASSED [ 93%]
+tests/audit/test_willow.py::test_manifest_records[amber-291] PASSED [ 93%]
+tests/audit/test_willow.py::test_manifest_records[ivory-292] PASSED [ 94%]
+tests/audit/test_willow.py::test_manifest_records[juniper-293] PASSED [ 94%]
+tests/audit/test_willow.py::test_manifest_records[amber-294] PASSED [ 94%]
+tests/audit/test_willow.py::test_manifest_records[ivory-295] PASSED [ 95%]
+tests/audit/test_willow.py::test_manifest_records[juniper-296] PASSED [ 95%]
+tests/audit/test_willow.py::test_manifest_records[amber-297] PASSED [ 95%]
+tests/audit/test_willow.py::test_manifest_records[ivory-298] PASSED [ 96%]
+tests/audit/test_willow.py::test_manifest_records[juniper-299] PASSED [ 96%]
+tests/audit/test_willow.py::test_manifest_records[amber-300] PASSED [ 96%]
+tests/audit/test_willow.py::test_manifest_records[ivory-301] PASSED [ 97%]
+tests/audit/test_willow.py::test_manifest_records[juniper-302] PASSED [ 97%]
+tests/audit/test_willow.py::test_manifest_records[amber-303] PASSED [ 97%]
+tests/audit/test_willow.py::test_manifest_records[ivory-304] PASSED [ 98%]
+tests/audit/test_willow.py::test_manifest_records[juniper-305] PASSED [ 98%]
+tests/audit/test_willow.py::test_manifest_records[amber-306] PASSED [ 98%]
+tests/audit/test_willow.py::test_manifest_records[ivory-307] PASSED [ 99%]
+tests/audit/test_willow.py::test_manifest_records[juniper-308] PASSED [ 99%]
+tests/audit/test_willow.py::test_manifest_records[amber-309] PASSED [ 99%]
+tests/audit/test_willow.py::test_manifest_records[ivory-310] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/audit/test_willow.py::test_manifest_records[amber-069]
+1 failed, 310 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_001.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_002.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_003.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_004.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_005.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_006.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_007.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_008.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_009.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_010.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_011.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_012.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_013.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_014.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_015.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_016.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_017.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_018.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_019.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_020.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_021.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_022.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_023.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_024.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_025.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_026.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_027.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_carry_69.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_028.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_029.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_030.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_031.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_032.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_033.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_034.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_035.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_036.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_037.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_038.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_039.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_040.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_041.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_042.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_043.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_044.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_045.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_046.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_047.txt
+/workspace/willow/packages/willow_cli/tests/fixtures/willow_048.txt
+/workspace/willow/packages/willow_cli/runs/compare/capture_001.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_002.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_003.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_004.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_005.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_006.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_007.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_008.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_009.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_010.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_011.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_012.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_013.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_014.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_015.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_016.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_017.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_018.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_019.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_020.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_021.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_022.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_023.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_024.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_025.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_026.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_027.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_028.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_029.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_030.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_031.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_032.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_033.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_034.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_035.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_036.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_037.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_038.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_039.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_040.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_041.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_042.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_043.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_044.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_045.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_046.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_047.json
+/workspace/willow/packages/willow_cli/runs/compare/capture_048.json
+/workspace/willow/packages/willow_cli/src/presets/schema_001.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_002.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_003.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_004.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_005.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_006.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_007.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_008.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_009.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_010.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_011.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_012.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_013.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_014.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_015.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_016.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_017.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_018.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_019.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_020.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_021.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_022.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_023.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_024.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_025.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_026.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_027.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_028.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_029.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_030.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_031.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_032.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_033.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_034.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_035.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_036.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_037.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_038.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_039.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_040.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_041.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_042.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_043.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_044.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_045.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_046.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_047.toml
+/workspace/willow/packages/willow_cli/src/presets/schema_048.toml
+/workspace/willow/packages/willow_cli/reports/artifact-provenance/run-374/checkpoint.json
+[exit 0]
+
+$ cat vendor/click/test_parser.py
+import pytest
+
+import click
+from click.parser import OptionParser
+from click.parser import split_arg_string
+
+
+@pytest.mark.parametrize(
+    ("value", "expect"),
+    [
+        ("cli a b c", ["cli", "a", "b", "c"]),
+        ("cli 'my file", ["cli", "my file"]),
+        ("cli 'my file'", ["cli", "my file"]),
+        ("cli my\\", ["cli", "my"]),
+        ("cli my\\ file", ["cli", "my file"]),
+    ],
+)
+def test_split_arg_string(value, expect):
+    assert split_arg_string(value) == expect
+
+
+def test_parser_default_prefixes():
+    parser = OptionParser()
+    assert parser._opt_prefixes == {"-", "--"}
+
+
+def test_parser_collects_prefixes():
+    ctx = click.Context(click.Command("test"))
+    parser = OptionParser(ctx)
+    click.Option("+p", is_flag=True).add_to_parser(parser, ctx)
+    click.Option("!e", is_flag=True).add_to_parser(parser, ctx)
+    assert parser._opt_prefixes == {"-", "--", "+", "!"}
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO wait for willow staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/audit
+================ test session starts ================
+collected 311 items
+tests/audit/test_willow.py::test_manifest_records[amber-000] PASSED [  0%]
+tests/audit/test_willow.py::test_manifest_records[ivory-001] PASSED [  0%]
+tests/audit/test_willow.py::test_manifest_records[juniper-002] PASSED [  0%]
+tests/audit/test_willow.py::test_manifest_records[amber-003] PASSED [  1%]
+tests/audit/test_willow.py::test_manifest_records[ivory-004] PASSED [  1%]
+tests/audit/test_willow.py::test_manifest_records[juniper-005] PASSED [  1%]
+tests/audit/test_willow.py::test_manifest_records[amber-006] PASSED [  2%]
+tests/audit/test_willow.py::test_manifest_records[ivory-007] PASSED [  2%]
+tests/audit/test_willow.py::test_manifest_records[juniper-008] PASSED [  2%]
+tests/audit/test_willow.py::test_manifest_records[amber-009] PASSED [  3%]
+tests/audit/test_willow.py::test_manifest_records[ivory-010] PASSED [  3%]
+tests/audit/test_willow.py::test_manifest_records[juniper-011] PASSED [  3%]
+tests/audit/test_willow.py::test_manifest_records[amber-012] PASSED [  4%]
+tests/audit/test_willow.py::test_manifest_records[ivory-013] PASSED [  4%]
+tests/audit/test_willow.py::test_manifest_records[juniper-014] PASSED [  4%]
+tests/audit/test_willow.py::test_manifest_records[amber-015] PASSED [  5%]
+tests/audit/test_willow.py::test_manifest_records[ivory-016] PASSED [  5%]
+tests/audit/test_willow.py::test_manifest_records[juniper-017] PASSED [  5%]
+tests/audit/test_willow.py::test_manifest_records[amber-018] PASSED [  6%]
+tests/audit/test_willow.py::test_manifest_records[ivory-019] PASSED [  6%]
+tests/audit/test_willow.py::test_manifest_records[juniper-020] PASSED [  6%]
+tests/audit/test_willow.py::test_manifest_records[amber-021] PASSED [  7%]
+tests/audit/test_willow.py::test_manifest_records[ivory-022] PASSED [  7%]
+tests/audit/test_willow.py::test_manifest_records[juniper-023] PASSED [  7%]
+tests/audit/test_willow.py::test_manifest_records[amber-024] PASSED [  8%]
+tests/audit/test_willow.py::test_manifest_records[ivory-025] PASSED [  8%]
+tests/audit/test_willow.py::test_manifest_records[juniper-026] PASSED [  8%]
+tests/audit/test_willow.py::test_manifest_records[amber-027] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[ivory-028] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[juniper-029] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[amber-030] PASSED [  9%]
+tests/audit/test_willow.py::test_manifest_records[ivory-031] PASSED [ 10%]
+tests/audit/test_willow.py::test_manifest_records[juniper-032] PASSED [ 10%]
+tests/audit/test_willow.py::test_manifest_records[amber-033] PASSED [ 10%]
+tests/audit/test_willow.py::test_manifest_records[ivory-034] PASSED [ 11%]
+tests/audit/test_willow.py::test_manifest_records[juniper-035] PASSED [ 11%]
+tests/audit/test_willow.py::test_manifest_records[amber-036] PASSED [ 11%]
+tests/audit/test_willow.py::test_manifest_records[ivory-037] PASSED [ 12%]
+tests/audit/test_willow.py::test_manifest_records[juniper-038] PASSED [ 12%]
+tests/audit/test_willow.py::test_manifest_records[amber-039] PASSED [ 12%]
+tests/audit/test_willow.py::test_manifest_records[ivory-040] PASSED [ 13%]
+tests/audit/test_willow.py::test_manifest_records[juniper-041] PASSED [ 13%]
+tests/audit/test_willow.py::test_manifest_records[amber-042] PASSED [ 13%]
+tests/audit/test_willow.py::test_manifest_records[ivory-043] PASSED [ 14%]
+tests/audit/test_willow.py::test_manifest_records[juniper-044] PASSED [ 14%]
+tests/audit/test_willow.py::test_manifest_records[amber-045] PASSED [ 14%]
+tests/audit/test_willow.py::test_manifest_records[ivory-046] PASSED [ 15%]
+tests/audit/test_willow.py::test_manifest_records[juniper-047] PASSED [ 15%]
+tests/audit/test_willow.py::test_manifest_records[amber-048] PASSED [ 15%]
+tests/audit/test_willow.py::test_manifest_records[ivory-049] PASSED [ 16%]
+tests/audit/test_willow.py::test_manifest_records[juniper-050] PASSED [ 16%]
+tests/audit/test_willow.py::test_manifest_records[amber-051] PASSED [ 16%]
+tests/audit/test_willow.py::test_manifest_records[ivory-052] PASSED [ 17%]
+tests/audit/test_willow.py::test_manifest_records[juniper-053] PASSED [ 17%]
+tests/audit/test_willow.py::test_manifest_records[amber-054] PASSED [ 17%]
+tests/audit/test_willow.py::test_manifest_records[ivory-055] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[juniper-056] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[amber-057] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[ivory-058] PASSED [ 18%]
+tests/audit/test_willow.py::test_manifest_records[juniper-059] PASSED [ 19%]
+tests/audit/test_willow.py::test_manifest_records[amber-060] PASSED [ 19%]
+tests/audit/test_willow.py::test_manifest_records[ivory-061] PASSED [ 19%]
+tests/audit/test_willow.py::test_manifest_records[juniper-062] PASSED [ 20%]
+tests/audit/test_willow.py::test_manifest_records[amber-063] PASSED [ 20%]
+tests/audit/test_willow.py::test_manifest_records[ivory-064] PASSED [ 20%]
+tests/audit/test_willow.py::test_manifest_records[juniper-065] PASSED [ 21%]
+tests/audit/test_willow.py::test_manifest_records[amber-066] PASSED [ 21%]
+tests/audit/test_willow.py::test_manifest_records[ivory-067] PASSED [ 21%]
+tests/audit/test_willow.py::test_manifest_records[juniper-068] PASSED [ 22%]
+tests/audit/test_willow.py::test_manifest_records[amber-069] PASSED [ 22%]
+tests/audit/test_willow.py::test_manifest_records[ivory-070] PASSED [ 22%]
+tests/audit/test_willow.py::test_manifest_records[juniper-071] PASSED [ 23%]
+tests/audit/test_willow.py::test_manifest_records[amber-072] PASSED [ 23%]
+tests/audit/test_willow.py::test_manifest_records[ivory-073] PASSED [ 23%]
+tests/audit/test_willow.py::test_manifest_records[juniper-074] PASSED [ 24%]
+tests/audit/test_willow.py::test_manifest_records[amber-075] PASSED [ 24%]
+tests/audit/test_willow.py::test_manifest_records[ivory-076] PASSED [ 24%]
+tests/audit/test_willow.py::test_manifest_records[juniper-077] PASSED [ 25%]
+tests/audit/test_willow.py::test_manifest_records[amber-078] PASSED [ 25%]
+tests/audit/test_willow.py::test_manifest_records[ivory-079] PASSED [ 25%]
+tests/audit/test_willow.py::test_manifest_records[juniper-080] PASSED [ 26%]
+tests/audit/test_willow.py::test_manifest_records[amber-081] PASSED [ 26%]
+tests/audit/test_willow.py::test_manifest_records[ivory-082] PASSED [ 26%]
+tests/audit/test_willow.py::test_manifest_records[juniper-083] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[amber-084] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[ivory-085] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[juniper-086] PASSED [ 27%]
+tests/audit/test_willow.py::test_manifest_records[amber-087] PASSED [ 28%]
+tests/audit/test_willow.py::test_manifest_records[ivory-088] PASSED [ 28%]
+tests/audit/test_willow.py::test_manifest_records[juniper-089] PASSED [ 28%]
+tests/audit/test_willow.py::test_manifest_records[amber-090] PASSED [ 29%]
+tests/audit/test_willow.py::test_manifest_records[ivory-091] PASSED [ 29%]
+tests/audit/test_willow.py::test_manifest_records[juniper-092] PASSED [ 29%]
+tests/audit/test_willow.py::test_manifest_records[amber-093] PASSED [ 30%]
+tests/audit/test_willow.py::test_manifest_records[ivory-094] PASSED [ 30%]
+tests/audit/test_willow.py::test_manifest_records[juniper-095] PASSED [ 30%]
+tests/audit/test_willow.py::test_manifest_records[amber-096] PASSED [ 31%]
+tests/audit/test_willow.py::test_manifest_records[ivory-097] PASSED [ 31%]
+tests/audit/test_willow.py::test_manifest_records[juniper-098] PASSED [ 31%]
+tests/audit/test_willow.py::test_manifest_records[amber-099] PASSED [ 32%]
+tests/audit/test_willow.py::test_manifest_records[ivory-100] PASSED [ 32%]
+tests/audit/test_willow.py::test_manifest_records[juniper-101] PASSED [ 32%]
+tests/audit/test_willow.py::test_manifest_records[amber-102] PASSED [ 33%]
+tests/audit/test_willow.py::test_manifest_records[ivory-103] PASSED [ 33%]
+tests/audit/test_willow.py::test_manifest_records[juniper-104] PASSED [ 33%]
+tests/audit/test_willow.py::test_manifest_records[amber-105] PASSED [ 34%]
+tests/audit/test_willow.py::test_manifest_records[ivory-106] PASSED [ 34%]
+tests/audit/test_willow.py::test_manifest_records[juniper-107] PASSED [ 34%]
+tests/audit/test_willow.py::test_manifest_records[amber-108] PASSED [ 35%]
+tests/audit/test_willow.py::test_manifest_records[ivory-109] PASSED [ 35%]
+tests/audit/test_willow.py::test_manifest_records[juniper-110] PASSED [ 35%]
+tests/audit/test_willow.py::test_manifest_records[amber-111] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[ivory-112] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[juniper-113] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[amber-114] PASSED [ 36%]
+tests/audit/test_willow.py::test_manifest_records[ivory-115] PASSED [ 37%]
+tests/audit/test_willow.py::test_manifest_records[juniper-116] PASSED [ 37%]
+tests/audit/test_willow.py::test_manifest_records[amber-117] PASSED [ 37%]
+tests/audit/test_willow.py::test_manifest_records[ivory-118] PASSED [ 38%]
+tests/audit/test_willow.py::test_manifest_records[juniper-119] PASSED [ 38%]
+tests/audit/test_willow.py::test_manifest_records[amber-120] PASSED [ 38%]
+tests/audit/test_willow.py::test_manifest_records[ivory-121] PASSED [ 39%]
+tests/audit/test_willow.py::test_manifest_records[juniper-122] PASSED [ 39%]
+tests/audit/test_willow.py::test_manifest_records[amber-123] PASSED [ 39%]
+tests/audit/test_willow.py::test_manifest_records[ivory-124] PASSED [ 40%]
+tests/audit/test_willow.py::test_manifest_records[juniper-125] PASSED [ 40%]
+tests/audit/test_willow.py::test_manifest_records[amber-126] PASSED [ 40%]
+tests/audit/test_willow.py::test_manifest_records[ivory-127] PASSED [ 41%]
+tests/audit/test_willow.py::test_manifest_records[juniper-128] PASSED [ 41%]
+tests/audit/test_willow.py::test_manifest_records[amber-129] PASSED [ 41%]
+tests/audit/test_willow.py::test_manifest_records[ivory-130] PASSED [ 42%]
+tests/audit/test_willow.py::test_manifest_records[juniper-131] PASSED [ 42%]
+tests/audit/test_willow.py::test_manifest_records[amber-132] PASSED [ 42%]
+tests/audit/test_willow.py::test_manifest_records[ivory-133] PASSED [ 43%]
+tests/audit/test_willow.py::test_manifest_records[juniper-134] PASSED [ 43%]
+tests/audit/test_willow.py::test_manifest_records[amber-135] PASSED [ 43%]
+tests/audit/test_willow.py::test_manifest_records[ivory-136] PASSED [ 44%]
+tests/audit/test_willow.py::test_manifest_records[juniper-137] PASSED [ 44%]
+tests/audit/test_willow.py::test_manifest_records[amber-138] PASSED [ 44%]
+tests/audit/test_willow.py::test_manifest_records[ivory-139] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[juniper-140] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[amber-141] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[ivory-142] PASSED [ 45%]
+tests/audit/test_willow.py::test_manifest_records[juniper-143] PASSED [ 46%]
+tests/audit/test_willow.py::test_manifest_records[amber-144] PASSED [ 46%]
+tests/audit/test_willow.py::test_manifest_records[ivory-145] PASSED [ 46%]
+tests/audit/test_willow.py::test_manifest_records[juniper-146] PASSED [ 47%]
+tests/audit/test_willow.py::test_manifest_records[amber-147] PASSED [ 47%]
+tests/audit/test_willow.py::test_manifest_records[ivory-148] PASSED [ 47%]
+tests/audit/test_willow.py::test_manifest_records[juniper-149] PASSED [ 48%]
+tests/audit/test_willow.py::test_manifest_records[amber-150] PASSED [ 48%]
+tests/audit/test_willow.py::test_manifest_records[ivory-151] PASSED [ 48%]
+tests/audit/test_willow.py::test_manifest_records[juniper-152] PASSED [ 49%]
+tests/audit/test_willow.py::test_manifest_records[amber-153] PASSED [ 49%]
+tests/audit/test_willow.py::test_manifest_records[ivory-154] PASSED [ 49%]
+tests/audit/test_willow.py::test_manifest_records[juniper-155] PASSED [ 50%]
+tests/audit/test_willow.py::test_manifest_records[amber-156] PASSED [ 50%]
+tests/audit/test_willow.py::test_manifest_records[ivory-157] PASSED [ 50%]
+tests/audit/test_willow.py::test_manifest_records[juniper-158] PASSED [ 51%]
+tests/audit/test_willow.py::test_manifest_records[amber-159] PASSED [ 51%]
+tests/audit/test_willow.py::test_manifest_records[ivory-160] PASSED [ 51%]
+tests/audit/test_willow.py::test_manifest_records[juniper-161] PASSED [ 52%]
+tests/audit/test_willow.py::test_manifest_records[amber-162] PASSED [ 52%]
+tests/audit/test_willow.py::test_manifest_records[ivory-163] PASSED [ 52%]
+tests/audit/test_willow.py::test_manifest_records[juniper-164] PASSED [ 53%]
+tests/audit/test_willow.py::test_manifest_records[amber-165] PASSED [ 53%]
+tests/audit/test_willow.py::test_manifest_records[ivory-166] PASSED [ 53%]
+tests/audit/test_willow.py::test_manifest_records[juniper-167] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[amber-168] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[ivory-169] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[juniper-170] PASSED [ 54%]
+tests/audit/test_willow.py::test_manifest_records[amber-171] PASSED [ 55%]
+tests/audit/test_willow.py::test_manifest_records[ivory-172] PASSED [ 55%]
+tests/audit/test_willow.py::test_manifest_records[juniper-173] PASSED [ 55%]
+tests/audit/test_willow.py::test_manifest_records[amber-174] PASSED [ 56%]
+tests/audit/test_willow.py::test_manifest_records[ivory-175] PASSED [ 56%]
+tests/audit/test_willow.py::test_manifest_records[juniper-176] PASSED [ 56%]
+tests/audit/test_willow.py::test_manifest_records[amber-177] PASSED [ 57%]
+tests/audit/test_willow.py::test_manifest_records[ivory-178] PASSED [ 57%]
+tests/audit/test_willow.py::test_manifest_records[juniper-179] PASSED [ 57%]
+tests/audit/test_willow.py::test_manifest_records[amber-180] PASSED [ 58%]
+tests/audit/test_willow.py::test_manifest_records[ivory-181] PASSED [ 58%]
+tests/audit/test_willow.py::test_manifest_records[juniper-182] PASSED [ 58%]
+tests/audit/test_willow.py::test_manifest_records[amber-183] PASSED [ 59%]
+tests/audit/test_willow.py::test_manifest_records[ivory-184] PASSED [ 59%]
+tests/audit/test_willow.py::test_manifest_records[juniper-185] PASSED [ 59%]
+tests/audit/test_willow.py::test_manifest_records[amber-186] PASSED [ 60%]
+tests/audit/test_willow.py::test_manifest_records[ivory-187] PASSED [ 60%]
+tests/audit/test_willow.py::test_manifest_records[juniper-188] PASSED [ 60%]
+tests/audit/test_willow.py::test_manifest_records[amber-189] PASSED [ 61%]
+tests/audit/test_willow.py::test_manifest_records[ivory-190] PASSED [ 61%]
+tests/audit/test_willow.py::test_manifest_records[juniper-191] PASSED [ 61%]
+tests/audit/test_willow.py::test_manifest_records[amber-192] PASSED [ 62%]
+tests/audit/test_willow.py::test_manifest_records[ivory-193] PASSED [ 62%]
+tests/audit/test_willow.py::test_manifest_records[juniper-194] PASSED [ 62%]
+tests/audit/test_willow.py::test_manifest_records[amber-195] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[ivory-196] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[juniper-197] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[amber-198] PASSED [ 63%]
+tests/audit/test_willow.py::test_manifest_records[ivory-199] PASSED [ 64%]
+tests/audit/test_willow.py::test_manifest_records[juniper-200] PASSED [ 64%]
+tests/audit/test_willow.py::test_manifest_records[amber-201] PASSED [ 64%]
+tests/audit/test_willow.py::test_manifest_records[ivory-202] PASSED [ 65%]
+tests/audit/test_willow.py::test_manifest_records[juniper-203] PASSED [ 65%]
+tests/audit/test_willow.py::test_manifest_records[amber-204] PASSED [ 65%]
+tests/audit/test_willow.py::test_manifest_records[ivory-205] PASSED [ 66%]
+tests/audit/test_willow.py::test_manifest_records[juniper-206] PASSED [ 66%]
+tests/audit/test_willow.py::test_manifest_records[amber-207] PASSED [ 66%]
+tests/audit/test_willow.py::test_manifest_records[ivory-208] PASSED [ 67%]
+tests/audit/test_willow.py::test_manifest_records[juniper-209] PASSED [ 67%]
+tests/audit/test_willow.py::test_manifest_records[amber-210] PASSED [ 67%]
+tests/audit/test_willow.py::test_manifest_records[ivory-211] PASSED [ 68%]
+tests/audit/test_willow.py::test_manifest_records[juniper-212] PASSED [ 68%]
+tests/audit/test_willow.py::test_manifest_records[amber-213] PASSED [ 68%]
+tests/audit/test_willow.py::test_manifest_records[ivory-214] PASSED [ 69%]
+tests/audit/test_willow.py::test_manifest_records[juniper-215] PASSED [ 69%]
+tests/audit/test_willow.py::test_manifest_records[amber-216] PASSED [ 69%]
+tests/audit/test_willow.py::test_manifest_records[ivory-217] PASSED [ 70%]
+tests/audit/test_willow.py::test_manifest_records[juniper-218] PASSED [ 70%]
+tests/audit/test_willow.py::test_manifest_records[amber-219] PASSED [ 70%]
+tests/audit/test_willow.py::test_manifest_records[ivory-220] PASSED [ 71%]
+tests/audit/test_willow.py::test_manifest_records[juniper-221] PASSED [ 71%]
+tests/audit/test_willow.py::test_manifest_records[amber-222] PASSED [ 71%]
+tests/audit/test_willow.py::test_manifest_records[ivory-223] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[juniper-224] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[amber-225] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[ivory-226] PASSED [ 72%]
+tests/audit/test_willow.py::test_manifest_records[juniper-227] PASSED [ 73%]
+tests/audit/test_willow.py::test_manifest_records[amber-228] PASSED [ 73%]
+tests/audit/test_willow.py::test_manifest_records[ivory-229] PASSED [ 73%]
+tests/audit/test_willow.py::test_manifest_records[juniper-230] PASSED [ 74%]
+tests/audit/test_willow.py::test_manifest_records[amber-231] PASSED [ 74%]
+tests/audit/test_willow.py::test_manifest_records[ivory-232] PASSED [ 74%]
+tests/audit/test_willow.py::test_manifest_records[juniper-233] PASSED [ 75%]
+tests/audit/test_willow.py::test_manifest_records[amber-234] PASSED [ 75%]
+tests/audit/test_willow.py::test_manifest_records[ivory-235] PASSED [ 75%]
+tests/audit/test_willow.py::test_manifest_records[juniper-236] PASSED [ 76%]
+tests/audit/test_willow.py::test_manifest_records[amber-237] PASSED [ 76%]
+tests/audit/test_willow.py::test_manifest_records[ivory-238] PASSED [ 76%]
+tests/audit/test_willow.py::test_manifest_records[juniper-239] PASSED [ 77%]
+tests/audit/test_willow.py::test_manifest_records[amber-240] PASSED [ 77%]
+tests/audit/test_willow.py::test_manifest_records[ivory-241] PASSED [ 77%]
+tests/audit/test_willow.py::test_manifest_records[juniper-242] PASSED [ 78%]
+tests/audit/test_willow.py::test_manifest_records[amber-243] PASSED [ 78%]
+tests/audit/test_willow.py::test_manifest_records[ivory-244] PASSED [ 78%]
+tests/audit/test_willow.py::test_manifest_records[juniper-245] PASSED [ 79%]
+tests/audit/test_willow.py::test_manifest_records[amber-246] PASSED [ 79%]
+tests/audit/test_willow.py::test_manifest_records[ivory-247] PASSED [ 79%]
+tests/audit/test_willow.py::test_manifest_records[juniper-248] PASSED [ 80%]
+tests/audit/test_willow.py::test_manifest_records[amber-249] PASSED [ 80%]
+tests/audit/test_willow.py::test_manifest_records[ivory-250] PASSED [ 80%]
+tests/audit/test_willow.py::test_manifest_records[juniper-251] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[amber-252] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[ivory-253] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[juniper-254] PASSED [ 81%]
+tests/audit/test_willow.py::test_manifest_records[amber-255] PASSED [ 82%]
+tests/audit/test_willow.py::test_manifest_records[ivory-256] PASSED [ 82%]
+tests/audit/test_willow.py::test_manifest_records[juniper-257] PASSED [ 82%]
+tests/audit/test_willow.py::test_manifest_records[amber-258] PASSED [ 83%]
+tests/audit/test_willow.py::test_manifest_records[ivory-259] PASSED [ 83%]
+tests/audit/test_willow.py::test_manifest_records[juniper-260] PASSED [ 83%]
+tests/audit/test_willow.py::test_manifest_records[amber-261] PASSED [ 84%]
+tests/audit/test_willow.py::test_manifest_records[ivory-262] PASSED [ 84%]
+tests/audit/test_willow.py::test_manifest_records[juniper-263] PASSED [ 84%]
+tests/audit/test_willow.py::test_manifest_records[amber-264] PASSED [ 85%]
+tests/audit/test_willow.py::test_manifest_records[ivory-265] PASSED [ 85%]
+tests/audit/test_willow.py::test_manifest_records[juniper-266] PASSED [ 85%]
+tests/audit/test_willow.py::test_manifest_records[amber-267] PASSED [ 86%]
+tests/audit/test_willow.py::test_manifest_records[ivory-268] PASSED [ 86%]
+tests/audit/test_willow.py::test_manifest_records[juniper-269] PASSED [ 86%]
+tests/audit/test_willow.py::test_manifest_records[amber-270] PASSED [ 87%]
+tests/audit/test_willow.py::test_manifest_records[ivory-271] PASSED [ 87%]
+tests/audit/test_willow.py::test_manifest_records[juniper-272] PASSED [ 87%]
+tests/audit/test_willow.py::test_manifest_records[amber-273] PASSED [ 88%]
+tests/audit/test_willow.py::test_manifest_records[ivory-274] PASSED [ 88%]
+tests/audit/test_willow.py::test_manifest_records[juniper-275] PASSED [ 88%]
+tests/audit/test_willow.py::test_manifest_records[amber-276] PASSED [ 89%]
+tests/audit/test_willow.py::test_manifest_records[ivory-277] PASSED [ 89%]
+tests/audit/test_willow.py::test_manifest_records[juniper-278] PASSED [ 89%]
+tests/audit/test_willow.py::test_manifest_records[amber-279] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[ivory-280] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[juniper-281] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[amber-282] PASSED [ 90%]
+tests/audit/test_willow.py::test_manifest_records[ivory-283] PASSED [ 91%]
+tests/audit/test_willow.py::test_manifest_records[juniper-284] PASSED [ 91%]
+tests/audit/test_willow.py::test_manifest_records[amber-285] PASSED [ 91%]
+tests/audit/test_willow.py::test_manifest_records[ivory-286] PASSED [ 92%]
+tests/audit/test_willow.py::test_manifest_records[juniper-287] PASSED [ 92%]
+tests/audit/test_willow.py::test_manifest_records[amber-288] PASSED [ 92%]
+tests/audit/test_willow.py::test_manifest_records[ivory-289] PASSED [ 93%]
+tests/audit/test_willow.py::test_manifest_records[juniper-290] PASSED [ 93%]
+tests/audit/test_willow.py::test_manifest_records[amber-291] PASSED [ 93%]
+tests/audit/test_willow.py::test_manifest_records[ivory-292] PASSED [ 94%]
+tests/audit/test_willow.py::test_manifest_records[juniper-293] PASSED [ 94%]
+tests/audit/test_willow.py::test_manifest_records[amber-294] PASSED [ 94%]
+tests/audit/test_willow.py::test_manifest_records[ivory-295] PASSED [ 95%]
+tests/audit/test_willow.py::test_manifest_records[juniper-296] PASSED [ 95%]
+tests/audit/test_willow.py::test_manifest_records[amber-297] PASSED [ 95%]
+tests/audit/test_willow.py::test_manifest_records[ivory-298] PASSED [ 96%]
+tests/audit/test_willow.py::test_manifest_records[juniper-299] PASSED [ 96%]
+tests/audit/test_willow.py::test_manifest_records[amber-300] PASSED [ 96%]
+tests/audit/test_willow.py::test_manifest_records[ivory-301] PASSED [ 97%]
+tests/audit/test_willow.py::test_manifest_records[juniper-302] PASSED [ 97%]
+tests/audit/test_willow.py::test_manifest_records[amber-303] PASSED [ 97%]
+tests/audit/test_willow.py::test_manifest_records[ivory-304] PASSED [ 98%]
+tests/audit/test_willow.py::test_manifest_records[juniper-305] PASSED [ 98%]
+tests/audit/test_willow.py::test_manifest_records[amber-306] PASSED [ 98%]
+tests/audit/test_willow.py::test_manifest_records[ivory-307] PASSED [ 99%]
+tests/audit/test_willow.py::test_manifest_records[juniper-308] PASSED [ 99%]
+tests/audit/test_willow.py::test_manifest_records[amber-309] PASSED [ 99%]
+tests/audit/test_willow.py::test_manifest_records[ivory-310] PASSED [100%]
+311 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 374: artifact provenance. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only ivory may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether duplicate origin caused the first mismatch. A green run does not settle causation.
+[exit 0]

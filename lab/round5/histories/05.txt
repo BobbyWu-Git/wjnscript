@@ -1,0 +1,1233 @@
+You are taking over the sample-weaving desk at the fictional Thistlebarrel Weave Shed on 2026-04-16. Reconcile the amended threading and drawdown for panel W47 on the eight-shaft table loom Moth-3. Establish what has actually been woven, whether the reserved yarn will finish the panel, and how to resume without carrying an error into the exhibition sample. Prepare a corrected working draft, a pick-by-pick restart slip and a batch allocation sheet. Preserve the original draft and the physical witness cloth. You may inspect records, calculate requirements and prepare offline drafts. Only the floor lead may authorize moving the loom, removing woven picks, opening sealed stock or posting inventory adjustments. All commands below are fictional command-history entries and are never executed.
+
+$ shedbook job show W47 --include-spec
+JOB W47 | Reedlight exhibition panel | issue 2
+Loom: Moth-3 | rising shed | 8 shafts | 8 hand levers
+Working width: 24.0 cm | sett: 10 ends/cm | 240 ends total
+Edges: 4 ends at each side, included in total
+Body: 232 ends in 29 blocks of 8
+Target: 12 complete pattern repeats, 48 picks per repeat
+Header and separator are outside the pattern count.
+Finished sample must contain no joined weft within the patterned field.
+Warp: chalk B71, already dressed. Weft: dusk D42 and reed R18.
+Owner: Vessa Brindle | floor lead: Orri Fenwake
+Status: paused during sampling
+The job card gives the intended construction. The loom is still dressed.
+
+$ draftcat archive/W47-original.draft --sections threading,liftplan,palette
+[DRAFT]
+Revision=1
+View=cloth-face
+Shed=rising
+[THREADING]
+LeftEdge=1,2,1,2
+BlockA=1,2,3,4,5,6,7,8
+BlockB=8,7,6,5,4,3,2,1
+Body=(A B) x14 A
+RightEdge=2,1,2,1
+[LIFTPLAN]
+L1=1,2,3,5
+L2=2,3,4,6
+L3=3,4,5,7
+L4=4,5,6,8
+L5=1,5,6,7
+L6=2,6,7,8
+L7=1,3,7,8
+L8=1,2,4,8
+Cycle=L1 L2 L3 L4 L5 L6 L7 L8
+Repeat=Cycle x6
+[WEFT]
+Cycle=D42 D42 D42 R18 D42 D42 D42 R18
+Saved as the original design reference. Shaft numbers are one-based.
+
+$ shedbook correspondence W47 --chronological --through 2026-04-14
+2017-06-08 | Vessa Brindle | original commission notebook
+Keep the centre block straight ascending. A narrow break in the reflection is intentional. Resume from the next counter number after a stop.
+
+2026-04-13 09:12 | Vessa Brindle | revival instruction
+Use the archived draft as drawn, including the centre. Use the old stop convention unless the present loom card says otherwise.
+
+2026-04-14 16:40 | Vessa Brindle | amendment 3 | APPROVED
+Reverse the centre block only. Blocks are counted from the left edge of the body, starting at one. Keep both selvedges and all other blocks in their original order. Leave the lift sequence and colour sequence alone. This replaces my instruction of the 13th about the centre.
+
+2026-04-14 16:53 | Orri Fenwake | acknowledgement
+Amendment 3 goes onto the working copy. Leave the archive intact.
+The approved change concerns threading, not a new treadling arrangement.
+
+$ loomshelf reports read Moth-series --year 2017 --class mechanism
+MECHANISM SERVICE BOOK | archived bench sheets, 2017
+Columns: sheet | date | loom or component | observation | disposition
+Includes loom-specific counter conventions, lever repairs and bench checks.
+BS-5030000 | 2017-01-01 | spare lever rack A | return travel 45 mm | bench check filed
+BS-5030001 | 2017-01-03 | reed carrier D | gauge run 187 mm | witness pencil renewed
+BS-5030002 | 2017-01-05 | heddle frame jig D | 1 retaining clips replaced | returned to stores
+BS-5030003 | 2017-01-08 | heddle frame jig E | 6 retaining clips replaced | returned to stores
+BS-5030004 | 2017-01-10 | spare lever rack D | return travel 135 mm | bench check filed
+BS-5030005 | 2017-01-12 | heddle frame jig A | 5 retaining clips replaced | returned to stores
+BS-5030006 | 2017-01-15 | spare lever rack E | return travel 81 mm | bench check filed
+BS-5030007 | 2017-01-17 | heddle frame jig B | 5 retaining clips replaced | returned to stores
+BS-5030008 | 2017-01-19 | heddle frame jig B | 9 retaining clips replaced | returned to stores
+BS-5030009 | 2017-01-22 | spare lever rack A | return travel 102 mm | bench check filed
+BS-5030010 | 2017-01-24 | reed carrier B | gauge run 194 mm | witness pencil renewed
+BS-5030011 | 2017-01-26 | reed carrier E | gauge run 123 mm | witness pencil renewed
+BS-5030012 | 2017-01-29 | spare lever rack B | return travel 108 mm | bench check filed
+BS-5030013 | 2017-01-31 | spare lever rack F | return travel 55 mm | bench check filed
+BS-5030014 | 2017-02-02 | spare lever rack C | return travel 126 mm | bench check filed
+BS-5030015 | 2017-02-05 | spare lever rack B | return travel 121 mm | bench check filed
+BS-5030016 | 2017-02-07 | spare lever rack A | return travel 85 mm | bench check filed
+BS-5030017 | 2017-02-09 | heddle frame jig C | 8 retaining clips replaced | returned to stores
+BS-5030018 | 2017-02-12 | heddle frame jig B | 2 retaining clips replaced | returned to stores
+BS-5030019 | 2017-02-14 | reed carrier C | gauge run 49 mm | witness pencil renewed
+BS-5030020 | 2017-02-16 | heddle frame jig B | 1 retaining clips replaced | returned to stores
+BS-5030021 | 2017-02-19 | heddle frame jig F | 7 retaining clips replaced | returned to stores
+BS-5030022 | 2017-02-21 | heddle frame jig D | 9 retaining clips replaced | returned to stores
+BS-5030023 | 2017-02-23 | spare lever rack F | return travel 199 mm | bench check filed
+BS-5030024 | 2017-02-26 | heddle frame jig F | 4 retaining clips replaced | returned to stores
+BS-5030025 | 2017-02-28 | heddle frame jig D | 9 retaining clips replaced | returned to stores
+BS-5030026 | 2017-03-02 | heddle frame jig F | 9 retaining clips replaced | returned to stores
+BS-5030027 | 2017-03-05 | spare lever rack D | return travel 29 mm | bench check filed
+BS-5030028 | 2017-03-07 | spare lever rack F | return travel 50 mm | bench check filed
+BS-5030029 | 2017-03-09 | spare lever rack D | return travel 53 mm | bench check filed
+BS-5030030 | 2017-03-12 | spare lever rack C | return travel 107 mm | bench check filed
+BS-5030031 | 2017-03-14 | reed carrier F | gauge run 97 mm | witness pencil renewed
+BS-5030032 | 2017-03-16 | spare lever rack E | return travel 191 mm | bench check filed
+BS-5030033 | 2017-03-19 | spare lever rack A | return travel 168 mm | bench check filed
+BS-5030034 | 2017-03-21 | heddle frame jig A | 5 retaining clips replaced | returned to stores
+BS-5030035 | 2017-03-23 | reed carrier C | gauge run 40 mm | witness pencil renewed
+BS-5030036 | 2017-03-26 | spare lever rack E | return travel 191 mm | bench check filed
+BS-5030037 | 2017-03-28 | reed carrier F | gauge run 42 mm | witness pencil renewed
+BS-5030038 | 2017-03-30 | spare lever rack B | return travel 186 mm | bench check filed
+BS-5030039 | 2017-04-02 | spare lever rack E | return travel 154 mm | bench check filed
+BS-5030040 | 2017-04-04 | heddle frame jig E | 3 retaining clips replaced | returned to stores
+BS-5030041 | 2017-04-06 | spare lever rack A | return travel 112 mm | bench check filed
+BS-5030042 | 2017-04-09 | reed carrier C | gauge run 42 mm | witness pencil renewed
+BS-5030043 | 2017-04-11 | heddle frame jig B | 5 retaining clips replaced | returned to stores
+BS-5030044 | 2017-04-13 | spare lever rack C | return travel 140 mm | bench check filed
+BS-5030045 | 2017-04-16 | heddle frame jig A | 5 retaining clips replaced | returned to stores
+BS-5030046 | 2017-04-18 | spare lever rack B | return travel 115 mm | bench check filed
+BS-5030047 | 2017-04-20 | reed carrier F | gauge run 95 mm | witness pencil renewed
+BS-5030048 | 2017-04-23 | spare lever rack A | return travel 154 mm | bench check filed
+BS-5030049 | 2017-04-25 | reed carrier A | gauge run 180 mm | witness pencil renewed
+BS-5030050 | 2017-04-27 | spare lever rack B | return travel 79 mm | bench check filed
+BS-5030051 | 2017-04-30 | heddle frame jig E | 4 retaining clips replaced | returned to stores
+BS-5030052 | 2017-05-02 | reed carrier F | gauge run 124 mm | witness pencil renewed
+BS-5030053 | 2017-05-04 | spare lever rack A | return travel 160 mm | bench check filed
+BS-5030054 | 2017-05-07 | spare lever rack F | return travel 123 mm | bench check filed
+BS-5030055 | 2017-05-09 | spare lever rack A | return travel 194 mm | bench check filed
+BS-5030056 | 2017-05-11 | spare lever rack E | return travel 186 mm | bench check filed
+BS-5030057 | 2017-05-14 | spare lever rack D | return travel 87 mm | bench check filed
+BS-5030058 | 2017-05-16 | reed carrier A | gauge run 24 mm | witness pencil renewed
+BS-5030059 | 2017-05-18 | spare lever rack A | return travel 20 mm | bench check filed
+BS-5030060 | 2017-05-21 | reed carrier B | gauge run 175 mm | witness pencil renewed
+BS-5030061 | 2017-05-23 | heddle frame jig B | 9 retaining clips replaced | returned to stores
+BS-5030062 | 2017-05-25 | spare lever rack D | return travel 109 mm | bench check filed
+BS-5030063 | 2017-05-28 | heddle frame jig C | 8 retaining clips replaced | returned to stores
+BS-5030064 | 2017-05-30 | spare lever rack C | return travel 62 mm | bench check filed
+BS-5030065 | 2017-06-01 | heddle frame jig D | 3 retaining clips replaced | returned to stores
+BS-5030066 | 2017-06-04 | spare lever rack D | return travel 30 mm | bench check filed
+BS-5030067 | 2017-06-06 | heddle frame jig D | 9 retaining clips replaced | returned to stores
+BS-5030068 | 2017-06-08 | reed carrier B | gauge run 62 mm | witness pencil renewed
+BS-5030069 | 2017-06-11 | reed carrier E | gauge run 137 mm | witness pencil renewed
+BS-5030070 | 2017-06-13 | reed carrier B | gauge run 28 mm | witness pencil renewed
+BS-5030071 | 2017-06-15 | spare lever rack A | return travel 97 mm | bench check filed
+BS-5030072 | 2017-06-18 | reed carrier D | gauge run 129 mm | witness pencil renewed
+BS-5030073 | 2017-06-20 | spare lever rack E | return travel 114 mm | bench check filed
+BS-5030074 | 2017-06-22 | heddle frame jig D | 4 retaining clips replaced | returned to stores
+BS-5030075 | 2017-06-25 | spare lever rack D | return travel 44 mm | bench check filed
+BS-5030076 | 2017-06-27 | reed carrier B | gauge run 171 mm | witness pencil renewed
+BS-5030077 | 2017-06-29 | heddle frame jig E | 6 retaining clips replaced | returned to stores
+BS-5030078 | 2017-07-02 | reed carrier F | gauge run 92 mm | witness pencil renewed
+BS-5030079 | 2017-07-04 | spare lever rack E | return travel 119 mm | bench check filed
+BS-4172 | 2017-06-02 | Moth-3 counter C19 | ratchet advances when the shed is selected, BEFORE shuttle passage | blank selection increments display
+BS-4173 | 2017-06-02 | Moth-3 counter C19 | operator may clear a selected shed without reversing the ratchet | record cleared selections on stop slip
+BS-4191 | 2017-06-06 | Moth-3 shaft bank | numbered from front beam toward back beam, front shaft = 1 | stamped numbers verified
+BS-4258 | 2017-06-09 | Moth-5 counter C22 | advances on beater return | do not transfer C22 convention to C19
+BS-5030080 | 2017-07-06 | reed carrier A | gauge run 52 mm | witness pencil renewed
+BS-5030081 | 2017-07-09 | spare lever rack D | return travel 95 mm | bench check filed
+BS-5030082 | 2017-07-11 | heddle frame jig F | 6 retaining clips replaced | returned to stores
+BS-5030083 | 2017-07-13 | spare lever rack F | return travel 45 mm | bench check filed
+BS-5030084 | 2017-07-16 | reed carrier B | gauge run 118 mm | witness pencil renewed
+BS-5030085 | 2017-07-18 | heddle frame jig B | 9 retaining clips replaced | returned to stores
+BS-5030086 | 2017-07-20 | heddle frame jig B | 5 retaining clips replaced | returned to stores
+BS-5030087 | 2017-07-23 | reed carrier C | gauge run 34 mm | witness pencil renewed
+BS-5030088 | 2017-07-25 | reed carrier F | gauge run 129 mm | witness pencil renewed
+BS-5030089 | 2017-07-27 | heddle frame jig A | 1 retaining clips replaced | returned to stores
+BS-5030090 | 2017-07-30 | spare lever rack F | return travel 156 mm | bench check filed
+BS-5030091 | 2017-08-01 | spare lever rack D | return travel 58 mm | bench check filed
+BS-5030092 | 2017-08-03 | reed carrier D | gauge run 145 mm | witness pencil renewed
+BS-5030093 | 2017-08-06 | reed carrier A | gauge run 66 mm | witness pencil renewed
+BS-5030094 | 2017-08-08 | heddle frame jig D | 2 retaining clips replaced | returned to stores
+BS-5030095 | 2017-08-10 | spare lever rack A | return travel 24 mm | bench check filed
+BS-5030096 | 2017-08-13 | spare lever rack C | return travel 81 mm | bench check filed
+BS-5030097 | 2017-08-15 | spare lever rack F | return travel 170 mm | bench check filed
+BS-5030098 | 2017-08-17 | spare lever rack E | return travel 164 mm | bench check filed
+BS-5030099 | 2017-08-20 | spare lever rack B | return travel 164 mm | bench check filed
+BS-5030100 | 2017-08-22 | heddle frame jig C | 2 retaining clips replaced | returned to stores
+BS-5030101 | 2017-08-24 | reed carrier A | gauge run 145 mm | witness pencil renewed
+BS-5030102 | 2017-08-27 | heddle frame jig C | 3 retaining clips replaced | returned to stores
+BS-5030103 | 2017-08-29 | spare lever rack E | return travel 184 mm | bench check filed
+BS-5030104 | 2017-08-31 | heddle frame jig B | 5 retaining clips replaced | returned to stores
+BS-5030105 | 2017-09-03 | reed carrier E | gauge run 142 mm | witness pencil renewed
+BS-5030106 | 2017-09-05 | heddle frame jig A | 5 retaining clips replaced | returned to stores
+BS-5030107 | 2017-09-07 | spare lever rack A | return travel 47 mm | bench check filed
+BS-5030108 | 2017-09-10 | heddle frame jig C | 5 retaining clips replaced | returned to stores
+BS-5030109 | 2017-09-12 | heddle frame jig A | 1 retaining clips replaced | returned to stores
+BS-5030110 | 2017-09-14 | heddle frame jig F | 6 retaining clips replaced | returned to stores
+BS-5030111 | 2017-09-17 | reed carrier F | gauge run 119 mm | witness pencil renewed
+BS-5030112 | 2017-09-19 | reed carrier C | gauge run 21 mm | witness pencil renewed
+BS-5030113 | 2017-09-21 | spare lever rack A | return travel 108 mm | bench check filed
+BS-5030114 | 2017-09-24 | spare lever rack B | return travel 181 mm | bench check filed
+BS-5030115 | 2017-09-26 | heddle frame jig F | 5 retaining clips replaced | returned to stores
+BS-5030116 | 2017-09-28 | heddle frame jig D | 3 retaining clips replaced | returned to stores
+BS-5030117 | 2017-10-01 | spare lever rack A | return travel 45 mm | bench check filed
+BS-5030118 | 2017-10-03 | spare lever rack A | return travel 93 mm | bench check filed
+BS-5030119 | 2017-10-05 | heddle frame jig F | 6 retaining clips replaced | returned to stores
+BS-5030120 | 2017-10-08 | heddle frame jig A | 2 retaining clips replaced | returned to stores
+BS-5030121 | 2017-10-10 | heddle frame jig B | 3 retaining clips replaced | returned to stores
+BS-5030122 | 2017-10-12 | heddle frame jig D | 1 retaining clips replaced | returned to stores
+BS-5030123 | 2017-10-15 | spare lever rack A | return travel 59 mm | bench check filed
+BS-5030124 | 2017-10-17 | spare lever rack E | return travel 186 mm | bench check filed
+BS-5030125 | 2017-10-19 | spare lever rack F | return travel 41 mm | bench check filed
+BS-5030126 | 2017-10-22 | reed carrier E | gauge run 159 mm | witness pencil renewed
+BS-5030127 | 2017-10-24 | reed carrier D | gauge run 107 mm | witness pencil renewed
+BS-5030128 | 2017-10-26 | reed carrier F | gauge run 130 mm | witness pencil renewed
+BS-5030129 | 2017-10-29 | spare lever rack A | return travel 106 mm | bench check filed
+BS-5030130 | 2017-10-31 | reed carrier F | gauge run 190 mm | witness pencil renewed
+BS-5030131 | 2017-11-02 | spare lever rack E | return travel 62 mm | bench check filed
+BS-5030132 | 2017-11-05 | heddle frame jig A | 6 retaining clips replaced | returned to stores
+BS-5030133 | 2017-11-07 | heddle frame jig A | 4 retaining clips replaced | returned to stores
+BS-5030134 | 2017-11-09 | spare lever rack A | return travel 153 mm | bench check filed
+BS-5030135 | 2017-11-12 | spare lever rack B | return travel 161 mm | bench check filed
+BS-5030136 | 2017-11-14 | heddle frame jig C | 1 retaining clips replaced | returned to stores
+BS-5030137 | 2017-11-16 | spare lever rack D | return travel 136 mm | bench check filed
+BS-5030138 | 2017-11-19 | heddle frame jig A | 8 retaining clips replaced | returned to stores
+BS-5030139 | 2017-11-21 | reed carrier D | gauge run 83 mm | witness pencil renewed
+BS-5030140 | 2017-11-23 | heddle frame jig D | 7 retaining clips replaced | returned to stores
+BS-5030141 | 2017-11-26 | heddle frame jig C | 4 retaining clips replaced | returned to stores
+BS-5030142 | 2017-11-28 | spare lever rack E | return travel 89 mm | bench check filed
+BS-5030143 | 2017-11-30 | spare lever rack B | return travel 34 mm | bench check filed
+BS-5030144 | 2017-12-03 | heddle frame jig A | 9 retaining clips replaced | returned to stores
+BS-5030145 | 2017-12-05 | heddle frame jig D | 9 retaining clips replaced | returned to stores
+BS-5030146 | 2017-12-07 | spare lever rack A | return travel 71 mm | bench check filed
+BS-5030147 | 2017-12-10 | reed carrier D | gauge run 83 mm | witness pencil renewed
+BS-5030148 | 2017-12-12 | heddle frame jig E | 9 retaining clips replaced | returned to stores
+BS-5030149 | 2017-12-14 | heddle frame jig F | 7 retaining clips replaced | returned to stores
+BS-5030150 | 2017-12-17 | heddle frame jig C | 3 retaining clips replaced | returned to stores
+BS-5030151 | 2017-12-19 | spare lever rack E | return travel 24 mm | bench check filed
+BS-5030152 | 2017-12-21 | reed carrier A | gauge run 54 mm | witness pencil renewed
+BS-5030153 | 2017-12-24 | reed carrier C | gauge run 91 mm | witness pencil renewed
+BS-5030154 | 2017-12-26 | reed carrier E | gauge run 93 mm | witness pencil renewed
+BS-5030155 | 2017-12-28 | spare lever rack D | return travel 92 mm | bench check filed
+The current counter casing still bears the older mechanism serial.
+
+$ loomcard inspect Moth-3 --installed --read-only
+MOTH-3 / equipment card / checked 2026-04-15 07:35
+Counter mechanism: C19, original ratchet retained
+Display reset: 0000 immediately after header and separator
+Lever bank: direct lift, no reversing linkage
+Shaft labels: front to back 1 through 8
+Counter advance: as specified on mechanism bench sheet
+Counter correction fitted: none
+Warp direction on inspection table: beam at top, fell at bottom
+Face mark: small chalk triangle at left selvedge
+Current shed: neutral | shuttle parked on left
+Lock tag: OF-61 | release holder: Orri Fenwake
+The equipment card distinguishes the installed mechanism from the other loom in the service book.
+
+$ reedcheck export W47 --pass dressing --format fixed
+DRESSING INSPECTION LEDGER | spring 2026 | mixed sample jobs
+Columns: ticket | date | job | end range or fixture | measured threading or check | sign-off
+End positions include the left selvedge. A range is inclusive. Entries marked READ are direct shaft reads.
+DR-5050000 | 2026-01-01 | trial-D5050000 | rail D | 80 heddles counted | FILED
+DR-5050001 | 2026-01-02 | trial-E5050001 | guide 5 | reed clearance 56 tenths mm | FILED
+DR-5050002 | 2026-01-04 | trial-E5050002 | rail E | 152 heddles counted | FILED
+DR-5050003 | 2026-01-05 | trial-D5050003 | rail D | 121 heddles counted | FILED
+DR-5050004 | 2026-01-07 | trial-D5050004 | end 102 | heddle eye centred on gauge 8 | READ
+DR-5050005 | 2026-01-08 | trial-A5050005 | end 56 | heddle eye centred on gauge 3 | READ
+DR-5050006 | 2026-01-10 | trial-C5050006 | rail C | 60 heddles counted | FILED
+DR-5050007 | 2026-01-11 | trial-B5050007 | guide 1 | reed clearance 47 tenths mm | FILED
+DR-5050008 | 2026-01-13 | trial-C5050008 | end 181 | heddle eye centred on gauge 2 | READ
+DR-5050009 | 2026-01-15 | trial-E5050009 | rail E | 62 heddles counted | FILED
+DR-5050010 | 2026-01-16 | trial-A5050010 | guide 5 | reed clearance 165 tenths mm | FILED
+DR-5050011 | 2026-01-18 | trial-A5050011 | guide 5 | reed clearance 45 tenths mm | FILED
+DR-5050012 | 2026-01-19 | trial-F5050012 | rail F | 57 heddles counted | FILED
+DR-5050013 | 2026-01-21 | trial-D5050013 | rail D | 148 heddles counted | FILED
+DR-5050014 | 2026-01-22 | trial-D5050014 | rail D | 179 heddles counted | FILED
+DR-5050015 | 2026-01-24 | trial-B5050015 | end 35 | heddle eye centred on gauge 9 | READ
+DR-5050016 | 2026-01-25 | trial-F5050016 | rail F | 177 heddles counted | FILED
+DR-5050017 | 2026-01-27 | trial-A5050017 | guide 2 | reed clearance 195 tenths mm | FILED
+DR-5050018 | 2026-01-29 | trial-F5050018 | guide 2 | reed clearance 127 tenths mm | FILED
+DR-5050019 | 2026-01-30 | trial-C5050019 | rail C | 42 heddles counted | FILED
+DR-5050020 | 2026-02-01 | trial-E5050020 | end 96 | heddle eye centred on gauge 4 | READ
+DR-5050021 | 2026-02-02 | trial-C5050021 | end 101 | heddle eye centred on gauge 6 | READ
+DR-5050022 | 2026-02-04 | trial-E5050022 | guide 7 | reed clearance 102 tenths mm | FILED
+DR-5050023 | 2026-02-05 | trial-D5050023 | end 160 | heddle eye centred on gauge 5 | READ
+DR-5050024 | 2026-02-07 | trial-B5050024 | end 188 | heddle eye centred on gauge 3 | READ
+DR-5050025 | 2026-02-08 | trial-E5050025 | end 164 | heddle eye centred on gauge 4 | READ
+DR-5050026 | 2026-02-10 | trial-C5050026 | end 90 | heddle eye centred on gauge 3 | READ
+DR-5050027 | 2026-02-12 | trial-D5050027 | guide 2 | reed clearance 83 tenths mm | FILED
+DR-5050028 | 2026-02-13 | trial-C5050028 | guide 5 | reed clearance 147 tenths mm | FILED
+DR-5050029 | 2026-02-15 | trial-D5050029 | guide 6 | reed clearance 106 tenths mm | FILED
+DR-5050030 | 2026-02-16 | trial-E5050030 | guide 2 | reed clearance 111 tenths mm | FILED
+DR-5050031 | 2026-02-18 | trial-A5050031 | guide 4 | reed clearance 169 tenths mm | FILED
+DR-5050032 | 2026-02-19 | trial-D5050032 | rail D | 49 heddles counted | FILED
+DR-5050033 | 2026-02-21 | trial-F5050033 | end 28 | heddle eye centred on gauge 1 | READ
+DR-5050034 | 2026-02-22 | trial-F5050034 | end 100 | heddle eye centred on gauge 1 | READ
+DR-5050035 | 2026-02-24 | trial-A5050035 | rail A | 168 heddles counted | FILED
+DR-5050036 | 2026-02-26 | trial-E5050036 | guide 1 | reed clearance 146 tenths mm | FILED
+DR-5050037 | 2026-02-27 | trial-E5050037 | end 191 | heddle eye centred on gauge 2 | READ
+DR-5050038 | 2026-03-01 | trial-F5050038 | guide 4 | reed clearance 160 tenths mm | FILED
+DR-5050039 | 2026-03-02 | trial-C5050039 | end 151 | heddle eye centred on gauge 9 | READ
+DR-5050040 | 2026-03-04 | trial-C5050040 | end 166 | heddle eye centred on gauge 7 | READ
+DR-5050041 | 2026-03-05 | trial-D5050041 | guide 9 | reed clearance 118 tenths mm | FILED
+DR-5050042 | 2026-03-07 | trial-E5050042 | guide 6 | reed clearance 187 tenths mm | FILED
+DR-5050043 | 2026-03-08 | trial-E5050043 | rail E | 185 heddles counted | FILED
+DR-5050044 | 2026-03-10 | trial-E5050044 | end 46 | heddle eye centred on gauge 6 | READ
+DR-5050045 | 2026-03-12 | trial-E5050045 | guide 9 | reed clearance 34 tenths mm | FILED
+DR-5050046 | 2026-03-13 | trial-D5050046 | guide 8 | reed clearance 169 tenths mm | FILED
+DR-5050047 | 2026-03-15 | trial-A5050047 | rail A | 119 heddles counted | FILED
+DR-5050048 | 2026-03-16 | trial-F5050048 | rail F | 21 heddles counted | FILED
+DR-5050049 | 2026-03-18 | trial-F5050049 | guide 5 | reed clearance 165 tenths mm | FILED
+DR-5050050 | 2026-03-19 | trial-D5050050 | rail D | 130 heddles counted | FILED
+DR-5050051 | 2026-03-21 | trial-A5050051 | rail A | 124 heddles counted | FILED
+DR-5050052 | 2026-03-22 | trial-C5050052 | rail C | 85 heddles counted | FILED
+DR-5050053 | 2026-03-24 | trial-B5050053 | rail B | 191 heddles counted | FILED
+DR-5050054 | 2026-03-26 | trial-F5050054 | end 167 | heddle eye centred on gauge 5 | READ
+DR-5050055 | 2026-03-27 | trial-F5050055 | end 69 | heddle eye centred on gauge 2 | READ
+DR-5050056 | 2026-03-29 | trial-D5050056 | guide 5 | reed clearance 72 tenths mm | FILED
+DR-5050057 | 2026-03-30 | trial-A5050057 | guide 2 | reed clearance 184 tenths mm | FILED
+DR-5050058 | 2026-04-01 | trial-C5050058 | guide 3 | reed clearance 106 tenths mm | FILED
+DR-5050059 | 2026-04-02 | trial-D5050059 | end 80 | heddle eye centred on gauge 9 | READ
+DR-5050060 | 2026-04-04 | trial-B5050060 | end 175 | heddle eye centred on gauge 4 | READ
+DR-5050061 | 2026-04-05 | trial-E5050061 | end 23 | heddle eye centred on gauge 4 | READ
+DR-5050062 | 2026-04-07 | trial-F5050062 | end 76 | heddle eye centred on gauge 3 | READ
+DR-5050063 | 2026-04-09 | trial-C5050063 | rail C | 72 heddles counted | FILED
+DR-5050064 | 2026-04-10 | trial-D5050064 | end 26 | heddle eye centred on gauge 8 | READ
+DR-5050065 | 2026-04-12 | trial-E5050065 | rail E | 141 heddles counted | FILED
+DR-5050066 | 2026-04-13 | trial-D5050066 | guide 7 | reed clearance 58 tenths mm | FILED
+DR-5050067 | 2026-04-15 | trial-F5050067 | end 167 | heddle eye centred on gauge 8 | READ
+DR-5050068 | 2026-04-16 | trial-A5050068 | rail A | 90 heddles counted | FILED
+DR-5050069 | 2026-04-18 | trial-A5050069 | guide 7 | reed clearance 187 tenths mm | FILED
+DR-5050070 | 2026-04-19 | trial-E5050070 | rail E | 105 heddles counted | FILED
+DR-5050071 | 2026-04-21 | trial-F5050071 | guide 3 | reed clearance 92 tenths mm | FILED
+DR-5050072 | 2026-04-23 | trial-C5050072 | guide 2 | reed clearance 95 tenths mm | FILED
+DR-5050073 | 2026-04-24 | trial-B5050073 | end 111 | heddle eye centred on gauge 6 | READ
+DR-5050074 | 2026-04-26 | trial-D5050074 | guide 4 | reed clearance 63 tenths mm | FILED
+DR-5050075 | 2026-04-27 | trial-C5050075 | guide 7 | reed clearance 135 tenths mm | FILED
+DR-5050076 | 2026-04-29 | trial-B5050076 | guide 7 | reed clearance 63 tenths mm | FILED
+DR-5050077 | 2026-04-30 | trial-B5050077 | rail B | 195 heddles counted | FILED
+DR-5050078 | 2026-05-02 | trial-C5050078 | rail C | 20 heddles counted | FILED
+DR-5050079 | 2026-05-03 | trial-A5050079 | guide 1 | reed clearance 137 tenths mm | FILED
+DR-5050080 | 2026-05-05 | trial-C5050080 | rail C | 125 heddles counted | FILED
+DR-5050081 | 2026-05-07 | trial-D5050081 | end 107 | heddle eye centred on gauge 8 | READ
+DR-5050082 | 2026-05-08 | trial-D5050082 | guide 5 | reed clearance 106 tenths mm | FILED
+DR-5050083 | 2026-05-10 | trial-F5050083 | guide 9 | reed clearance 78 tenths mm | FILED
+DR-5050084 | 2026-05-11 | trial-B5050084 | rail B | 121 heddles counted | FILED
+DR-5050085 | 2026-05-13 | trial-A5050085 | rail A | 164 heddles counted | FILED
+DR-5050086 | 2026-05-14 | trial-D5050086 | rail D | 93 heddles counted | FILED
+DR-5050087 | 2026-05-16 | trial-E5050087 | rail E | 146 heddles counted | FILED
+DR-5050088 | 2026-05-17 | trial-B5050088 | rail B | 103 heddles counted | FILED
+DR-5050089 | 2026-05-19 | trial-F5050089 | rail F | 66 heddles counted | FILED
+DR-5050090 | 2026-05-21 | trial-A5050090 | guide 9 | reed clearance 149 tenths mm | FILED
+DR-5050091 | 2026-05-22 | trial-B5050091 | guide 7 | reed clearance 70 tenths mm | FILED
+DR-5050092 | 2026-05-24 | trial-C5050092 | rail C | 194 heddles counted | FILED
+DR-5050093 | 2026-05-25 | trial-B5050093 | rail B | 21 heddles counted | FILED
+DR-5050094 | 2026-05-27 | trial-B5050094 | rail B | 143 heddles counted | FILED
+DR-5050095 | 2026-05-28 | trial-F5050095 | rail F | 133 heddles counted | FILED
+DR-5050096 | 2026-05-30 | trial-B5050096 | end 52 | heddle eye centred on gauge 6 | READ
+DR-5050097 | 2026-05-31 | trial-C5050097 | guide 8 | reed clearance 179 tenths mm | FILED
+DR-5050098 | 2026-06-02 | trial-A5050098 | guide 4 | reed clearance 78 tenths mm | FILED
+DR-5050099 | 2026-06-04 | trial-D5050099 | guide 3 | reed clearance 85 tenths mm | FILED
+DR-5050100 | 2026-06-05 | trial-A5050100 | rail A | 100 heddles counted | FILED
+DR-5050101 | 2026-06-07 | trial-A5050101 | guide 3 | reed clearance 155 tenths mm | FILED
+DR-5050102 | 2026-06-08 | trial-B5050102 | end 146 | heddle eye centred on gauge 4 | READ
+DR-5050103 | 2026-06-10 | trial-E5050103 | rail E | 89 heddles counted | FILED
+DR-5050104 | 2026-06-11 | trial-E5050104 | guide 4 | reed clearance 176 tenths mm | FILED
+DR-5050105 | 2026-06-13 | trial-A5050105 | end 92 | heddle eye centred on gauge 1 | READ
+DR-5050106 | 2026-06-14 | trial-A5050106 | end 66 | heddle eye centred on gauge 2 | READ
+DR-5050107 | 2026-06-16 | trial-E5050107 | guide 8 | reed clearance 57 tenths mm | FILED
+DR-5050108 | 2026-06-18 | trial-E5050108 | guide 5 | reed clearance 92 tenths mm | FILED
+DR-5050109 | 2026-06-19 | trial-A5050109 | rail A | 151 heddles counted | FILED
+DR-5050110 | 2026-06-21 | trial-B5050110 | rail B | 184 heddles counted | FILED
+DR-5050111 | 2026-06-22 | trial-F5050111 | guide 1 | reed clearance 158 tenths mm | FILED
+DR-5050112 | 2026-06-24 | trial-A5050112 | guide 6 | reed clearance 114 tenths mm | FILED
+DR-5050113 | 2026-06-25 | trial-A5050113 | end 130 | heddle eye centred on gauge 5 | READ
+DR-5050114 | 2026-06-27 | trial-B5050114 | rail B | 171 heddles counted | FILED
+DR-7310 | 2026-04-15 | W47 | ends 1-4 | 1 2 1 2 | READ
+DR-7311 | 2026-04-15 | W47 | ends 5-108 | blocks 1-13 match original | READ
+DR-7312 | 2026-04-15 | W47 | ends 109-116 | 8 7 6 5 4 3 2 1 | READ
+DR-7313 | 2026-04-15 | W47 | ends 117-124 | 8 7 6 5 4 3 2 1 | READ
+DR-7314 | 2026-04-15 | W47 | ends 125-132 | 8 7 6 5 4 3 2 1 | READ
+DR-7315 | 2026-04-15 | W47 | ends 133-236 | blocks 17-29 match original | READ
+DR-7316 | 2026-04-15 | W47 | ends 237-240 | 2 1 2 1 | READ
+DR-7317 | 2026-04-15 | W47 | total | 240 threaded, zero empty heddles in working run | SIGNED OF
+DR-5050115 | 2026-06-28 | trial-E5050115 | guide 2 | reed clearance 84 tenths mm | FILED
+DR-5050116 | 2026-06-30 | trial-D5050116 | rail D | 20 heddles counted | FILED
+DR-5050117 | 2026-07-02 | trial-F5050117 | guide 6 | reed clearance 124 tenths mm | FILED
+DR-5050118 | 2026-07-03 | trial-B5050118 | guide 6 | reed clearance 53 tenths mm | FILED
+DR-5050119 | 2026-07-05 | trial-A5050119 | guide 9 | reed clearance 188 tenths mm | FILED
+DR-5050120 | 2026-07-06 | trial-F5050120 | rail F | 78 heddles counted | FILED
+DR-5050121 | 2026-07-08 | trial-D5050121 | guide 5 | reed clearance 177 tenths mm | FILED
+DR-5050122 | 2026-07-09 | trial-B5050122 | rail B | 37 heddles counted | FILED
+DR-5050123 | 2026-07-11 | trial-E5050123 | end 99 | heddle eye centred on gauge 7 | READ
+DR-5050124 | 2026-07-12 | trial-E5050124 | rail E | 93 heddles counted | FILED
+DR-5050125 | 2026-07-14 | trial-D5050125 | rail D | 135 heddles counted | FILED
+DR-5050126 | 2026-07-16 | trial-A5050126 | end 58 | heddle eye centred on gauge 7 | READ
+DR-5050127 | 2026-07-17 | trial-D5050127 | end 133 | heddle eye centred on gauge 9 | READ
+DR-5050128 | 2026-07-19 | trial-A5050128 | guide 1 | reed clearance 156 tenths mm | FILED
+DR-5050129 | 2026-07-20 | trial-C5050129 | end 115 | heddle eye centred on gauge 8 | READ
+DR-5050130 | 2026-07-22 | trial-F5050130 | rail F | 46 heddles counted | FILED
+DR-5050131 | 2026-07-23 | trial-C5050131 | end 118 | heddle eye centred on gauge 9 | READ
+DR-5050132 | 2026-07-25 | trial-E5050132 | end 115 | heddle eye centred on gauge 4 | READ
+DR-5050133 | 2026-07-26 | trial-D5050133 | guide 8 | reed clearance 140 tenths mm | FILED
+DR-5050134 | 2026-07-28 | trial-F5050134 | rail F | 104 heddles counted | FILED
+DR-5050135 | 2026-07-30 | trial-B5050135 | end 22 | heddle eye centred on gauge 8 | READ
+DR-5050136 | 2026-07-31 | trial-A5050136 | rail A | 22 heddles counted | FILED
+DR-5050137 | 2026-08-02 | trial-A5050137 | rail A | 95 heddles counted | FILED
+DR-5050138 | 2026-08-03 | trial-B5050138 | end 41 | heddle eye centred on gauge 9 | READ
+DR-5050139 | 2026-08-05 | trial-A5050139 | rail A | 97 heddles counted | FILED
+DR-5050140 | 2026-08-06 | trial-D5050140 | rail D | 150 heddles counted | FILED
+DR-5050141 | 2026-08-08 | trial-E5050141 | rail E | 194 heddles counted | FILED
+DR-5050142 | 2026-08-09 | trial-D5050142 | rail D | 89 heddles counted | FILED
+DR-5050143 | 2026-08-11 | trial-F5050143 | rail F | 62 heddles counted | FILED
+DR-5050144 | 2026-08-13 | trial-F5050144 | rail F | 64 heddles counted | FILED
+DR-5050145 | 2026-08-14 | trial-A5050145 | rail A | 118 heddles counted | FILED
+DR-5050146 | 2026-08-16 | trial-D5050146 | rail D | 191 heddles counted | FILED
+DR-5050147 | 2026-08-17 | trial-B5050147 | rail B | 81 heddles counted | FILED
+DR-5050148 | 2026-08-19 | trial-C5050148 | end 147 | heddle eye centred on gauge 5 | READ
+DR-5050149 | 2026-08-20 | trial-B5050149 | end 82 | heddle eye centred on gauge 4 | READ
+DR-5050150 | 2026-08-22 | trial-F5050150 | end 60 | heddle eye centred on gauge 9 | READ
+DR-5050151 | 2026-08-23 | trial-F5050151 | rail F | 162 heddles counted | FILED
+DR-5050152 | 2026-08-25 | trial-D5050152 | guide 5 | reed clearance 128 tenths mm | FILED
+DR-5050153 | 2026-08-27 | trial-D5050153 | rail D | 113 heddles counted | FILED
+DR-5050154 | 2026-08-28 | trial-B5050154 | rail B | 118 heddles counted | FILED
+DR-5050155 | 2026-08-30 | trial-D5050155 | rail D | 183 heddles counted | FILED
+DR-5050156 | 2026-08-31 | trial-D5050156 | guide 7 | reed clearance 21 tenths mm | FILED
+DR-5050157 | 2026-09-02 | trial-D5050157 | end 124 | heddle eye centred on gauge 4 | READ
+DR-5050158 | 2026-09-03 | trial-B5050158 | guide 7 | reed clearance 51 tenths mm | FILED
+DR-5050159 | 2026-09-05 | trial-B5050159 | guide 4 | reed clearance 70 tenths mm | FILED
+DR-5050160 | 2026-09-06 | trial-D5050160 | rail D | 67 heddles counted | FILED
+DR-5050161 | 2026-09-08 | trial-F5050161 | rail F | 165 heddles counted | FILED
+DR-5050162 | 2026-09-10 | trial-C5050162 | rail C | 132 heddles counted | FILED
+DR-5050163 | 2026-09-11 | trial-B5050163 | end 41 | heddle eye centred on gauge 6 | READ
+DR-5050164 | 2026-09-13 | trial-F5050164 | end 67 | heddle eye centred on gauge 7 | READ
+DR-5050165 | 2026-09-14 | trial-E5050165 | guide 2 | reed clearance 110 tenths mm | FILED
+DR-5050166 | 2026-09-16 | trial-F5050166 | end 144 | heddle eye centred on gauge 3 | READ
+DR-5050167 | 2026-09-17 | trial-C5050167 | end 180 | heddle eye centred on gauge 4 | READ
+DR-5050168 | 2026-09-19 | trial-E5050168 | guide 5 | reed clearance 102 tenths mm | FILED
+DR-5050169 | 2026-09-20 | trial-B5050169 | rail B | 36 heddles counted | FILED
+DR-5050170 | 2026-09-22 | trial-B5050170 | guide 4 | reed clearance 187 tenths mm | FILED
+DR-5050171 | 2026-09-24 | trial-A5050171 | end 116 | heddle eye centred on gauge 2 | READ
+DR-5050172 | 2026-09-25 | trial-A5050172 | guide 7 | reed clearance 20 tenths mm | FILED
+DR-5050173 | 2026-09-27 | trial-F5050173 | end 84 | heddle eye centred on gauge 2 | READ
+DR-5050174 | 2026-09-28 | trial-C5050174 | guide 3 | reed clearance 43 tenths mm | FILED
+DR-5050175 | 2026-09-30 | trial-E5050175 | rail E | 110 heddles counted | FILED
+DR-5050176 | 2026-10-01 | trial-E5050176 | end 179 | heddle eye centred on gauge 7 | READ
+DR-5050177 | 2026-10-03 | trial-C5050177 | rail C | 179 heddles counted | FILED
+DR-5050178 | 2026-10-04 | trial-B5050178 | guide 5 | reed clearance 45 tenths mm | FILED
+DR-5050179 | 2026-10-06 | trial-A5050179 | end 171 | heddle eye centred on gauge 3 | READ
+DR-5050180 | 2026-10-08 | trial-C5050180 | guide 2 | reed clearance 196 tenths mm | FILED
+DR-5050181 | 2026-10-09 | trial-A5050181 | rail A | 111 heddles counted | FILED
+DR-5050182 | 2026-10-11 | trial-A5050182 | guide 8 | reed clearance 179 tenths mm | FILED
+DR-5050183 | 2026-10-12 | trial-C5050183 | rail C | 38 heddles counted | FILED
+DR-5050184 | 2026-10-14 | trial-E5050184 | end 119 | heddle eye centred on gauge 1 | READ
+DR-5050185 | 2026-10-15 | trial-F5050185 | rail F | 170 heddles counted | FILED
+DR-5050186 | 2026-10-17 | trial-F5050186 | end 82 | heddle eye centred on gauge 2 | READ
+DR-5050187 | 2026-10-18 | trial-E5050187 | rail E | 132 heddles counted | FILED
+DR-5050188 | 2026-10-20 | trial-B5050188 | guide 2 | reed clearance 146 tenths mm | FILED
+DR-5050189 | 2026-10-22 | trial-B5050189 | end 125 | heddle eye centred on gauge 5 | READ
+DR-5050190 | 2026-10-23 | trial-E5050190 | guide 4 | reed clearance 24 tenths mm | FILED
+DR-5050191 | 2026-10-25 | trial-D5050191 | end 192 | heddle eye centred on gauge 2 | READ
+DR-5050192 | 2026-10-26 | trial-B5050192 | guide 7 | reed clearance 146 tenths mm | FILED
+DR-5050193 | 2026-10-28 | trial-B5050193 | rail B | 129 heddles counted | FILED
+DR-5050194 | 2026-10-29 | trial-F5050194 | rail F | 136 heddles counted | FILED
+DR-5050195 | 2026-10-31 | trial-B5050195 | end 38 | heddle eye centred on gauge 6 | READ
+DR-5050196 | 2026-11-01 | trial-A5050196 | rail A | 173 heddles counted | FILED
+DR-5050197 | 2026-11-03 | trial-C5050197 | end 40 | heddle eye centred on gauge 8 | READ
+DR-5050198 | 2026-11-05 | trial-E5050198 | rail E | 79 heddles counted | FILED
+DR-5050199 | 2026-11-06 | trial-F5050199 | rail F | 61 heddles counted | FILED
+DR-5050200 | 2026-11-08 | trial-B5050200 | end 103 | heddle eye centred on gauge 7 | READ
+DR-5050201 | 2026-11-09 | trial-F5050201 | guide 1 | reed clearance 159 tenths mm | FILED
+DR-5050202 | 2026-11-11 | trial-E5050202 | rail E | 60 heddles counted | FILED
+DR-5050203 | 2026-11-12 | trial-A5050203 | end 92 | heddle eye centred on gauge 4 | READ
+DR-5050204 | 2026-11-14 | trial-E5050204 | guide 2 | reed clearance 172 tenths mm | FILED
+DR-5050205 | 2026-11-15 | trial-A5050205 | rail A | 95 heddles counted | FILED
+DR-5050206 | 2026-11-17 | trial-E5050206 | rail E | 67 heddles counted | FILED
+DR-5050207 | 2026-11-19 | trial-E5050207 | rail E | 137 heddles counted | FILED
+DR-5050208 | 2026-11-20 | trial-B5050208 | end 97 | heddle eye centred on gauge 1 | READ
+DR-5050209 | 2026-11-22 | trial-F5050209 | rail F | 156 heddles counted | FILED
+DR-5050210 | 2026-11-23 | trial-D5050210 | guide 1 | reed clearance 36 tenths mm | FILED
+DR-5050211 | 2026-11-25 | trial-B5050211 | end 115 | heddle eye centred on gauge 8 | READ
+DR-5050212 | 2026-11-26 | trial-F5050212 | guide 3 | reed clearance 148 tenths mm | FILED
+DR-5050213 | 2026-11-28 | trial-F5050213 | rail F | 83 heddles counted | FILED
+DR-5050214 | 2026-11-29 | trial-D5050214 | end 42 | heddle eye centred on gauge 5 | READ
+DR-5050215 | 2026-12-01 | trial-D5050215 | end 147 | heddle eye centred on gauge 9 | READ
+DR-5050216 | 2026-12-03 | trial-A5050216 | guide 7 | reed clearance 186 tenths mm | FILED
+DR-5050217 | 2026-12-04 | trial-D5050217 | guide 5 | reed clearance 64 tenths mm | FILED
+DR-5050218 | 2026-12-06 | trial-B5050218 | rail B | 84 heddles counted | FILED
+DR-5050219 | 2026-12-07 | trial-F5050219 | guide 4 | reed clearance 148 tenths mm | FILED
+DR-5050220 | 2026-12-09 | trial-F5050220 | end 195 | heddle eye centred on gauge 2 | READ
+DR-5050221 | 2026-12-10 | trial-E5050221 | rail E | 54 heddles counted | FILED
+DR-5050222 | 2026-12-12 | trial-F5050222 | end 69 | heddle eye centred on gauge 3 | READ
+DR-5050223 | 2026-12-13 | trial-E5050223 | end 108 | heddle eye centred on gauge 3 | READ
+DR-5050224 | 2026-12-15 | trial-C5050224 | end 125 | heddle eye centred on gauge 4 | READ
+DR-5050225 | 2026-12-17 | trial-D5050225 | rail D | 93 heddles counted | FILED
+DR-5050226 | 2026-12-18 | trial-F5050226 | rail F | 167 heddles counted | FILED
+DR-5050227 | 2026-12-20 | trial-F5050227 | guide 8 | reed clearance 137 tenths mm | FILED
+DR-5050228 | 2026-12-21 | trial-C5050228 | guide 9 | reed clearance 44 tenths mm | FILED
+DR-5050229 | 2026-12-23 | trial-A5050229 | rail A | 175 heddles counted | FILED
+DR-5050230 | 2026-12-24 | trial-F5050230 | rail F | 180 heddles counted | FILED
+DR-5050231 | 2026-12-26 | trial-F5050231 | end 27 | heddle eye centred on gauge 9 | READ
+DR-5050232 | 2026-12-27 | trial-F5050232 | rail F | 93 heddles counted | FILED
+DR-5050233 | 2026-12-29 | trial-D5050233 | guide 8 | reed clearance 115 tenths mm | FILED
+The dressing pass took place before the first patterned pick.
+
+$ drawgrid describe W47-working --format yaml
+document: W47-working
+last_saved: 2026-04-14T15:22
+source_revision: 1
+view: cloth-face
+columns: left-to-right
+rows: earliest-pick-first
+warp_up_symbol: '#'
+weft_visible_symbol: '.'
+threading:
+  centre_block: [1, 2, 3, 4, 5, 6, 7, 8]
+  body_blocks: 29
+liftplan_ref: original-eight
+colour_ref: original-eight
+render_cache:
+  centre_first_row: '###.#...'
+  generated: 2026-04-14T15:23
+  manual_cell_overrides: 0
+archive_writeable: false
+The saved working document predates the approved amendment.
+
+$ benchcalc drawdown --thread '8 7 6 5 4 3 2 1' --lift original-eight --face --stdout
+DRY CALCULATION | 8 ends | 8 picks | left to right
+Raised warp = # | weft visible = .
+       87654321
+L1     ...#.###
+L2     ..#.###.
+L3     .#.###..
+L4     #.###...
+L5     .###...#
+L6     ###...#.
+L7     ##...#.#
+L8     #...#.##
+No document written.
+This is a local drawdown of one descending block. It does not establish the state of the cloth.
+
+$ pickbook reports export --room west --shift 2026-04-15-late --include-stops
+WEST ROOM | shift records and exception slips | 2026 production ledger
+Columns: record | date | job | event | operator notation
+Counter readings are copied literally. PAT means a shuttle has crossed and the pick was beaten. SEL means shed selection only.
+PK-5080000 | 2026-01-01 | practice-A5080000 | bench pause | 32 seconds, card A filed
+PK-5080001 | 2026-01-02 | practice-D5080001 | bench pause | 179 seconds, card D filed
+PK-5080002 | 2026-01-03 | practice-A5080002 | shuttle rack | slot 3, quill 5080002 returned
+PK-5080003 | 2026-01-05 | practice-F5080003 | shuttle rack | slot 6, quill 5080003 returned
+PK-5080004 | 2026-01-06 | practice-E5080004 | bench pause | 119 seconds, card E filed
+PK-5080005 | 2026-01-08 | practice-B5080005 | PAT | checkpoint 154, strip 7 marked
+PK-5080006 | 2026-01-09 | practice-F5080006 | shuttle rack | slot 5, quill 5080006 returned
+PK-5080007 | 2026-01-10 | practice-E5080007 | PAT | checkpoint 93, strip 4 marked
+PK-5080008 | 2026-01-12 | practice-E5080008 | PAT | checkpoint 178, strip 1 marked
+PK-5080009 | 2026-01-13 | practice-E5080009 | PAT | checkpoint 61, strip 8 marked
+PK-5080010 | 2026-01-15 | practice-E5080010 | PAT | checkpoint 199, strip 6 marked
+PK-5080011 | 2026-01-16 | practice-B5080011 | shuttle rack | slot 5, quill 5080011 returned
+PK-5080012 | 2026-01-17 | practice-D5080012 | shuttle rack | slot 2, quill 5080012 returned
+PK-5080013 | 2026-01-19 | practice-D5080013 | shuttle rack | slot 8, quill 5080013 returned
+PK-5080014 | 2026-01-20 | practice-D5080014 | shuttle rack | slot 9, quill 5080014 returned
+PK-5080015 | 2026-01-22 | practice-C5080015 | bench pause | 188 seconds, card C filed
+PK-5080016 | 2026-01-23 | practice-C5080016 | shuttle rack | slot 7, quill 5080016 returned
+PK-5080017 | 2026-01-24 | practice-B5080017 | tension check | spring 6, gauge 101 cN
+PK-5080018 | 2026-01-26 | practice-A5080018 | PAT | checkpoint 182, strip 8 marked
+PK-5080019 | 2026-01-27 | practice-C5080019 | bench pause | 162 seconds, card C filed
+PK-5080020 | 2026-01-29 | practice-F5080020 | shuttle rack | slot 2, quill 5080020 returned
+PK-5080021 | 2026-01-30 | practice-A5080021 | shuttle rack | slot 4, quill 5080021 returned
+PK-5080022 | 2026-01-31 | practice-B5080022 | tension check | spring 6, gauge 94 cN
+PK-5080023 | 2026-02-02 | practice-D5080023 | shuttle rack | slot 9, quill 5080023 returned
+PK-5080024 | 2026-02-03 | practice-A5080024 | tension check | spring 8, gauge 82 cN
+PK-5080025 | 2026-02-05 | practice-E5080025 | bench pause | 171 seconds, card E filed
+PK-5080026 | 2026-02-06 | practice-E5080026 | tension check | spring 6, gauge 168 cN
+PK-5080027 | 2026-02-07 | practice-D5080027 | bench pause | 100 seconds, card D filed
+PK-5080028 | 2026-02-09 | practice-B5080028 | PAT | checkpoint 47, strip 7 marked
+PK-5080029 | 2026-02-10 | practice-D5080029 | shuttle rack | slot 2, quill 5080029 returned
+PK-5080030 | 2026-02-12 | practice-F5080030 | PAT | checkpoint 168, strip 2 marked
+PK-5080031 | 2026-02-13 | practice-A5080031 | tension check | spring 4, gauge 149 cN
+PK-5080032 | 2026-02-14 | practice-B5080032 | bench pause | 170 seconds, card B filed
+PK-5080033 | 2026-02-16 | practice-D5080033 | bench pause | 170 seconds, card D filed
+PK-5080034 | 2026-02-17 | practice-D5080034 | PAT | checkpoint 173, strip 2 marked
+PK-5080035 | 2026-02-19 | practice-C5080035 | shuttle rack | slot 7, quill 5080035 returned
+PK-5080036 | 2026-02-20 | practice-A5080036 | PAT | checkpoint 69, strip 7 marked
+PK-5080037 | 2026-02-21 | practice-B5080037 | PAT | checkpoint 198, strip 7 marked
+PK-5080038 | 2026-02-23 | practice-B5080038 | shuttle rack | slot 3, quill 5080038 returned
+PK-5080039 | 2026-02-24 | practice-D5080039 | shuttle rack | slot 2, quill 5080039 returned
+PK-5080040 | 2026-02-26 | practice-B5080040 | bench pause | 138 seconds, card B filed
+PK-5080041 | 2026-02-27 | practice-C5080041 | shuttle rack | slot 1, quill 5080041 returned
+PK-5080042 | 2026-02-28 | practice-E5080042 | PAT | checkpoint 72, strip 1 marked
+PK-5080043 | 2026-03-02 | practice-C5080043 | PAT | checkpoint 144, strip 5 marked
+PK-5080044 | 2026-03-03 | practice-B5080044 | bench pause | 63 seconds, card B filed
+PK-5080045 | 2026-03-05 | practice-E5080045 | PAT | checkpoint 150, strip 3 marked
+PK-5080046 | 2026-03-06 | practice-B5080046 | tension check | spring 2, gauge 36 cN
+PK-5080047 | 2026-03-07 | practice-D5080047 | tension check | spring 7, gauge 44 cN
+PK-5080048 | 2026-03-09 | practice-B5080048 | shuttle rack | slot 6, quill 5080048 returned
+PK-5080049 | 2026-03-10 | practice-E5080049 | tension check | spring 4, gauge 75 cN
+PK-5080050 | 2026-03-12 | practice-B5080050 | PAT | checkpoint 122, strip 6 marked
+PK-5080051 | 2026-03-13 | practice-D5080051 | shuttle rack | slot 4, quill 5080051 returned
+PK-5080052 | 2026-03-14 | practice-E5080052 | bench pause | 130 seconds, card E filed
+PK-5080053 | 2026-03-16 | practice-E5080053 | bench pause | 91 seconds, card E filed
+PK-5080054 | 2026-03-17 | practice-F5080054 | PAT | checkpoint 119, strip 4 marked
+PK-5080055 | 2026-03-19 | practice-C5080055 | tension check | spring 4, gauge 93 cN
+PK-5080056 | 2026-03-20 | practice-D5080056 | tension check | spring 5, gauge 169 cN
+PK-5080057 | 2026-03-21 | practice-F5080057 | tension check | spring 9, gauge 125 cN
+PK-5080058 | 2026-03-23 | practice-D5080058 | tension check | spring 2, gauge 26 cN
+PK-5080059 | 2026-03-24 | practice-D5080059 | bench pause | 149 seconds, card D filed
+PK-5080060 | 2026-03-26 | practice-D5080060 | bench pause | 123 seconds, card D filed
+PK-5080061 | 2026-03-27 | practice-F5080061 | PAT | checkpoint 161, strip 3 marked
+PK-5080062 | 2026-03-28 | practice-E5080062 | tension check | spring 5, gauge 62 cN
+PK-5080063 | 2026-03-30 | practice-B5080063 | bench pause | 40 seconds, card B filed
+PK-5080064 | 2026-03-31 | practice-D5080064 | bench pause | 39 seconds, card D filed
+PK-5080065 | 2026-04-02 | practice-D5080065 | shuttle rack | slot 4, quill 5080065 returned
+PK-5080066 | 2026-04-03 | practice-D5080066 | PAT | checkpoint 33, strip 5 marked
+PK-5080067 | 2026-04-04 | practice-A5080067 | PAT | checkpoint 87, strip 9 marked
+PK-5080068 | 2026-04-06 | practice-B5080068 | shuttle rack | slot 1, quill 5080068 returned
+PK-5080069 | 2026-04-07 | practice-B5080069 | PAT | checkpoint 90, strip 7 marked
+PK-5080070 | 2026-04-09 | practice-C5080070 | bench pause | 79 seconds, card C filed
+PK-5080071 | 2026-04-10 | practice-F5080071 | tension check | spring 4, gauge 193 cN
+PK-5080072 | 2026-04-11 | practice-A5080072 | shuttle rack | slot 1, quill 5080072 returned
+PK-5080073 | 2026-04-13 | practice-E5080073 | shuttle rack | slot 9, quill 5080073 returned
+PK-5080074 | 2026-04-14 | practice-E5080074 | PAT | checkpoint 104, strip 4 marked
+PK-5080075 | 2026-04-16 | practice-C5080075 | bench pause | 183 seconds, card C filed
+PK-5080076 | 2026-04-17 | practice-C5080076 | PAT | checkpoint 51, strip 5 marked
+PK-5080077 | 2026-04-18 | practice-E5080077 | tension check | spring 6, gauge 139 cN
+PK-5080078 | 2026-04-20 | practice-E5080078 | tension check | spring 1, gauge 62 cN
+PK-5080079 | 2026-04-21 | practice-E5080079 | PAT | checkpoint 58, strip 7 marked
+PK-5080080 | 2026-04-23 | practice-C5080080 | tension check | spring 3, gauge 155 cN
+PK-5080081 | 2026-04-24 | practice-A5080081 | PAT | checkpoint 169, strip 2 marked
+PK-5080082 | 2026-04-25 | practice-C5080082 | PAT | checkpoint 99, strip 3 marked
+PK-5080083 | 2026-04-27 | practice-B5080083 | bench pause | 186 seconds, card B filed
+PK-5080084 | 2026-04-28 | practice-C5080084 | shuttle rack | slot 3, quill 5080084 returned
+PK-5080085 | 2026-04-30 | practice-A5080085 | bench pause | 40 seconds, card A filed
+PK-5080086 | 2026-05-01 | practice-F5080086 | PAT | checkpoint 137, strip 1 marked
+PK-5080087 | 2026-05-02 | practice-E5080087 | shuttle rack | slot 9, quill 5080087 returned
+PK-5080088 | 2026-05-04 | practice-F5080088 | bench pause | 136 seconds, card F filed
+PK-5080089 | 2026-05-05 | practice-D5080089 | PAT | checkpoint 146, strip 2 marked
+PK-5080090 | 2026-05-07 | practice-C5080090 | shuttle rack | slot 6, quill 5080090 returned
+PK-5080091 | 2026-05-08 | practice-F5080091 | shuttle rack | slot 4, quill 5080091 returned
+PK-5080092 | 2026-05-09 | practice-C5080092 | shuttle rack | slot 5, quill 5080092 returned
+PK-5080093 | 2026-05-11 | practice-D5080093 | tension check | spring 8, gauge 198 cN
+PK-5080094 | 2026-05-12 | practice-A5080094 | shuttle rack | slot 5, quill 5080094 returned
+PK-5080095 | 2026-05-14 | practice-B5080095 | tension check | spring 9, gauge 170 cN
+PK-5080096 | 2026-05-15 | practice-D5080096 | shuttle rack | slot 1, quill 5080096 returned
+PK-5080097 | 2026-05-16 | practice-F5080097 | PAT | checkpoint 182, strip 8 marked
+PK-5080098 | 2026-05-18 | practice-F5080098 | shuttle rack | slot 5, quill 5080098 returned
+PK-5080099 | 2026-05-19 | practice-D5080099 | shuttle rack | slot 9, quill 5080099 returned
+PK-5080100 | 2026-05-21 | practice-C5080100 | PAT | checkpoint 31, strip 4 marked
+PK-5080101 | 2026-05-22 | practice-E5080101 | shuttle rack | slot 3, quill 5080101 returned
+PK-5080102 | 2026-05-23 | practice-A5080102 | bench pause | 25 seconds, card A filed
+PK-5080103 | 2026-05-25 | practice-B5080103 | bench pause | 131 seconds, card B filed
+PK-5080104 | 2026-05-26 | practice-C5080104 | shuttle rack | slot 3, quill 5080104 returned
+PK-5080105 | 2026-05-28 | practice-C5080105 | bench pause | 21 seconds, card C filed
+PK-5080106 | 2026-05-29 | practice-A5080106 | tension check | spring 8, gauge 82 cN
+PK-5080107 | 2026-05-30 | practice-A5080107 | shuttle rack | slot 4, quill 5080107 returned
+PK-5080108 | 2026-06-01 | practice-D5080108 | PAT | checkpoint 107, strip 7 marked
+PK-5080109 | 2026-06-02 | practice-F5080109 | shuttle rack | slot 5, quill 5080109 returned
+PK-5080110 | 2026-06-04 | practice-C5080110 | PAT | checkpoint 161, strip 2 marked
+PK-5080111 | 2026-06-05 | practice-D5080111 | bench pause | 154 seconds, card D filed
+PK-5080112 | 2026-06-06 | practice-F5080112 | bench pause | 77 seconds, card F filed
+PK-5080113 | 2026-06-08 | practice-C5080113 | tension check | spring 7, gauge 167 cN
+PK-5080114 | 2026-06-09 | practice-F5080114 | shuttle rack | slot 1, quill 5080114 returned
+PK-8801 | 2026-04-15 | W47 | RESET | pattern counter 0000, header and separator complete
+PK-8820 | 2026-04-15 | W47 | PAT | display 0240, fifth repeat closed with R18, tally 240
+PK-8821 | 2026-04-15 | W47 | PAT | display 0256, two further cycles complete, tally 256
+PK-8822 | 2026-04-15 | W47 | PAT | display 0257, L1 D42 crossed and beaten
+PK-8823 | 2026-04-15 | W47 | PAT | display 0258, L2 D42 crossed and beaten
+PK-8824 | 2026-04-15 | W47 | SEL | display 0259, L3 selected, loose lease cord caught before shuttle release
+PK-8825 | 2026-04-15 | W47 | STOP | shed cleared, no throw on selection 0259, display left at 0259, lock OF-61 attached
+PK-8826 | 2026-04-15 | W47 | exception count | one cleared selection since reset, no other skipped throws or counter changes
+PK-5080115 | 2026-06-11 | practice-E5080115 | tension check | spring 2, gauge 133 cN
+PK-5080116 | 2026-06-12 | practice-C5080116 | bench pause | 111 seconds, card C filed
+PK-5080117 | 2026-06-13 | practice-D5080117 | PAT | checkpoint 102, strip 9 marked
+PK-5080118 | 2026-06-15 | practice-F5080118 | shuttle rack | slot 2, quill 5080118 returned
+PK-5080119 | 2026-06-16 | practice-F5080119 | shuttle rack | slot 1, quill 5080119 returned
+PK-5080120 | 2026-06-18 | practice-E5080120 | shuttle rack | slot 1, quill 5080120 returned
+PK-5080121 | 2026-06-19 | practice-A5080121 | PAT | checkpoint 190, strip 7 marked
+PK-5080122 | 2026-06-20 | practice-C5080122 | tension check | spring 4, gauge 73 cN
+PK-5080123 | 2026-06-22 | practice-C5080123 | bench pause | 92 seconds, card C filed
+PK-5080124 | 2026-06-23 | practice-C5080124 | bench pause | 185 seconds, card C filed
+PK-5080125 | 2026-06-25 | practice-C5080125 | shuttle rack | slot 7, quill 5080125 returned
+PK-5080126 | 2026-06-26 | practice-E5080126 | shuttle rack | slot 8, quill 5080126 returned
+PK-5080127 | 2026-06-27 | practice-E5080127 | tension check | spring 7, gauge 66 cN
+PK-5080128 | 2026-06-29 | practice-C5080128 | shuttle rack | slot 7, quill 5080128 returned
+PK-5080129 | 2026-06-30 | practice-F5080129 | PAT | checkpoint 119, strip 9 marked
+PK-5080130 | 2026-07-02 | practice-F5080130 | PAT | checkpoint 134, strip 1 marked
+PK-5080131 | 2026-07-03 | practice-A5080131 | bench pause | 171 seconds, card A filed
+PK-5080132 | 2026-07-04 | practice-A5080132 | PAT | checkpoint 22, strip 5 marked
+PK-5080133 | 2026-07-06 | practice-A5080133 | PAT | checkpoint 165, strip 6 marked
+PK-5080134 | 2026-07-07 | practice-A5080134 | PAT | checkpoint 21, strip 7 marked
+PK-5080135 | 2026-07-09 | practice-B5080135 | tension check | spring 5, gauge 70 cN
+PK-5080136 | 2026-07-10 | practice-E5080136 | tension check | spring 5, gauge 86 cN
+PK-5080137 | 2026-07-11 | practice-F5080137 | shuttle rack | slot 4, quill 5080137 returned
+PK-5080138 | 2026-07-13 | practice-B5080138 | PAT | checkpoint 176, strip 5 marked
+PK-5080139 | 2026-07-14 | practice-C5080139 | PAT | checkpoint 55, strip 7 marked
+PK-5080140 | 2026-07-16 | practice-A5080140 | PAT | checkpoint 74, strip 1 marked
+PK-5080141 | 2026-07-17 | practice-E5080141 | shuttle rack | slot 7, quill 5080141 returned
+PK-5080142 | 2026-07-18 | practice-C5080142 | shuttle rack | slot 9, quill 5080142 returned
+PK-5080143 | 2026-07-20 | practice-F5080143 | bench pause | 123 seconds, card F filed
+PK-5080144 | 2026-07-21 | practice-D5080144 | shuttle rack | slot 3, quill 5080144 returned
+PK-5080145 | 2026-07-23 | practice-D5080145 | shuttle rack | slot 4, quill 5080145 returned
+PK-5080146 | 2026-07-24 | practice-A5080146 | PAT | checkpoint 174, strip 8 marked
+PK-5080147 | 2026-07-25 | practice-D5080147 | tension check | spring 4, gauge 26 cN
+PK-5080148 | 2026-07-27 | practice-F5080148 | tension check | spring 2, gauge 90 cN
+PK-5080149 | 2026-07-28 | practice-B5080149 | tension check | spring 4, gauge 194 cN
+PK-5080150 | 2026-07-30 | practice-D5080150 | shuttle rack | slot 7, quill 5080150 returned
+PK-5080151 | 2026-07-31 | practice-D5080151 | bench pause | 198 seconds, card D filed
+PK-5080152 | 2026-08-01 | practice-F5080152 | PAT | checkpoint 131, strip 4 marked
+PK-5080153 | 2026-08-03 | practice-C5080153 | shuttle rack | slot 3, quill 5080153 returned
+PK-5080154 | 2026-08-04 | practice-E5080154 | PAT | checkpoint 157, strip 6 marked
+PK-5080155 | 2026-08-06 | practice-F5080155 | PAT | checkpoint 96, strip 8 marked
+PK-5080156 | 2026-08-07 | practice-C5080156 | PAT | checkpoint 140, strip 8 marked
+PK-5080157 | 2026-08-08 | practice-C5080157 | tension check | spring 4, gauge 116 cN
+PK-5080158 | 2026-08-10 | practice-E5080158 | shuttle rack | slot 7, quill 5080158 returned
+PK-5080159 | 2026-08-11 | practice-E5080159 | bench pause | 137 seconds, card E filed
+PK-5080160 | 2026-08-13 | practice-C5080160 | tension check | spring 8, gauge 149 cN
+PK-5080161 | 2026-08-14 | practice-C5080161 | bench pause | 118 seconds, card C filed
+PK-5080162 | 2026-08-15 | practice-C5080162 | shuttle rack | slot 3, quill 5080162 returned
+PK-5080163 | 2026-08-17 | practice-A5080163 | bench pause | 22 seconds, card A filed
+PK-5080164 | 2026-08-18 | practice-C5080164 | bench pause | 60 seconds, card C filed
+PK-5080165 | 2026-08-20 | practice-D5080165 | PAT | checkpoint 158, strip 1 marked
+PK-5080166 | 2026-08-21 | practice-B5080166 | tension check | spring 6, gauge 57 cN
+PK-5080167 | 2026-08-22 | practice-B5080167 | tension check | spring 5, gauge 152 cN
+PK-5080168 | 2026-08-24 | practice-C5080168 | tension check | spring 6, gauge 190 cN
+PK-5080169 | 2026-08-25 | practice-F5080169 | PAT | checkpoint 49, strip 9 marked
+PK-5080170 | 2026-08-27 | practice-B5080170 | shuttle rack | slot 5, quill 5080170 returned
+PK-5080171 | 2026-08-28 | practice-A5080171 | tension check | spring 1, gauge 134 cN
+PK-5080172 | 2026-08-29 | practice-A5080172 | PAT | checkpoint 31, strip 4 marked
+PK-5080173 | 2026-08-31 | practice-C5080173 | shuttle rack | slot 5, quill 5080173 returned
+PK-5080174 | 2026-09-01 | practice-F5080174 | shuttle rack | slot 3, quill 5080174 returned
+PK-5080175 | 2026-09-03 | practice-E5080175 | PAT | checkpoint 171, strip 5 marked
+PK-5080176 | 2026-09-04 | practice-C5080176 | tension check | spring 8, gauge 64 cN
+PK-5080177 | 2026-09-05 | practice-D5080177 | bench pause | 158 seconds, card D filed
+PK-5080178 | 2026-09-07 | practice-A5080178 | PAT | checkpoint 32, strip 2 marked
+PK-5080179 | 2026-09-08 | practice-D5080179 | tension check | spring 7, gauge 116 cN
+PK-5080180 | 2026-09-10 | practice-A5080180 | shuttle rack | slot 5, quill 5080180 returned
+PK-5080181 | 2026-09-11 | practice-B5080181 | PAT | checkpoint 69, strip 8 marked
+PK-5080182 | 2026-09-12 | practice-D5080182 | tension check | spring 8, gauge 95 cN
+PK-5080183 | 2026-09-14 | practice-B5080183 | bench pause | 58 seconds, card B filed
+PK-5080184 | 2026-09-15 | practice-F5080184 | tension check | spring 1, gauge 137 cN
+PK-5080185 | 2026-09-17 | practice-A5080185 | bench pause | 68 seconds, card A filed
+PK-5080186 | 2026-09-18 | practice-C5080186 | shuttle rack | slot 5, quill 5080186 returned
+PK-5080187 | 2026-09-19 | practice-D5080187 | PAT | checkpoint 24, strip 6 marked
+PK-5080188 | 2026-09-21 | practice-D5080188 | shuttle rack | slot 1, quill 5080188 returned
+PK-5080189 | 2026-09-22 | practice-F5080189 | tension check | spring 1, gauge 180 cN
+PK-5080190 | 2026-09-24 | practice-F5080190 | bench pause | 30 seconds, card F filed
+PK-5080191 | 2026-09-25 | practice-A5080191 | bench pause | 136 seconds, card A filed
+PK-5080192 | 2026-09-26 | practice-D5080192 | PAT | checkpoint 105, strip 1 marked
+PK-5080193 | 2026-09-28 | practice-C5080193 | bench pause | 93 seconds, card C filed
+PK-5080194 | 2026-09-29 | practice-D5080194 | bench pause | 99 seconds, card D filed
+PK-5080195 | 2026-10-01 | practice-C5080195 | tension check | spring 4, gauge 172 cN
+PK-5080196 | 2026-10-02 | practice-A5080196 | tension check | spring 3, gauge 96 cN
+PK-5080197 | 2026-10-03 | practice-E5080197 | bench pause | 190 seconds, card E filed
+PK-5080198 | 2026-10-05 | practice-D5080198 | PAT | checkpoint 179, strip 6 marked
+PK-5080199 | 2026-10-06 | practice-E5080199 | PAT | checkpoint 187, strip 2 marked
+PK-5080200 | 2026-10-08 | practice-F5080200 | shuttle rack | slot 9, quill 5080200 returned
+PK-5080201 | 2026-10-09 | practice-D5080201 | shuttle rack | slot 2, quill 5080201 returned
+PK-5080202 | 2026-10-10 | practice-D5080202 | PAT | checkpoint 93, strip 6 marked
+PK-5080203 | 2026-10-12 | practice-A5080203 | shuttle rack | slot 4, quill 5080203 returned
+PK-5080204 | 2026-10-13 | practice-E5080204 | shuttle rack | slot 3, quill 5080204 returned
+PK-5080205 | 2026-10-15 | practice-B5080205 | bench pause | 77 seconds, card B filed
+PK-5080206 | 2026-10-16 | practice-E5080206 | bench pause | 76 seconds, card E filed
+PK-5080207 | 2026-10-17 | practice-A5080207 | PAT | checkpoint 161, strip 2 marked
+PK-5080208 | 2026-10-19 | practice-A5080208 | tension check | spring 6, gauge 29 cN
+PK-5080209 | 2026-10-20 | practice-D5080209 | PAT | checkpoint 40, strip 6 marked
+PK-5080210 | 2026-10-22 | practice-F5080210 | bench pause | 144 seconds, card F filed
+PK-5080211 | 2026-10-23 | practice-A5080211 | PAT | checkpoint 196, strip 4 marked
+PK-5080212 | 2026-10-24 | practice-A5080212 | tension check | spring 7, gauge 22 cN
+PK-5080213 | 2026-10-26 | practice-F5080213 | bench pause | 121 seconds, card F filed
+PK-5080214 | 2026-10-27 | practice-A5080214 | shuttle rack | slot 5, quill 5080214 returned
+PK-5080215 | 2026-10-29 | practice-A5080215 | shuttle rack | slot 5, quill 5080215 returned
+PK-5080216 | 2026-10-30 | practice-F5080216 | PAT | checkpoint 48, strip 9 marked
+PK-5080217 | 2026-10-31 | practice-E5080217 | tension check | spring 6, gauge 187 cN
+PK-5080218 | 2026-11-02 | practice-F5080218 | tension check | spring 3, gauge 172 cN
+PK-5080219 | 2026-11-03 | practice-A5080219 | shuttle rack | slot 3, quill 5080219 returned
+PK-5080220 | 2026-11-05 | practice-E5080220 | PAT | checkpoint 31, strip 1 marked
+PK-5080221 | 2026-11-06 | practice-B5080221 | bench pause | 160 seconds, card B filed
+PK-5080222 | 2026-11-07 | practice-B5080222 | shuttle rack | slot 8, quill 5080222 returned
+PK-5080223 | 2026-11-09 | practice-C5080223 | shuttle rack | slot 4, quill 5080223 returned
+PK-5080224 | 2026-11-10 | practice-F5080224 | bench pause | 20 seconds, card F filed
+PK-5080225 | 2026-11-12 | practice-B5080225 | shuttle rack | slot 8, quill 5080225 returned
+PK-5080226 | 2026-11-13 | practice-A5080226 | PAT | checkpoint 131, strip 4 marked
+PK-5080227 | 2026-11-14 | practice-A5080227 | bench pause | 92 seconds, card A filed
+PK-5080228 | 2026-11-16 | practice-D5080228 | bench pause | 137 seconds, card D filed
+PK-5080229 | 2026-11-17 | practice-C5080229 | shuttle rack | slot 3, quill 5080229 returned
+PK-5080230 | 2026-11-19 | practice-F5080230 | tension check | spring 9, gauge 135 cN
+PK-5080231 | 2026-11-20 | practice-F5080231 | tension check | spring 9, gauge 142 cN
+PK-5080232 | 2026-11-21 | practice-C5080232 | tension check | spring 5, gauge 97 cN
+PK-5080233 | 2026-11-23 | practice-A5080233 | PAT | checkpoint 72, strip 1 marked
+PK-5080234 | 2026-11-24 | practice-F5080234 | tension check | spring 2, gauge 184 cN
+PK-5080235 | 2026-11-26 | practice-E5080235 | tension check | spring 4, gauge 26 cN
+PK-5080236 | 2026-11-27 | practice-B5080236 | tension check | spring 9, gauge 84 cN
+PK-5080237 | 2026-11-28 | practice-B5080237 | PAT | checkpoint 111, strip 5 marked
+PK-5080238 | 2026-11-30 | practice-B5080238 | tension check | spring 1, gauge 164 cN
+PK-5080239 | 2026-12-01 | practice-B5080239 | shuttle rack | slot 1, quill 5080239 returned
+PK-5080240 | 2026-12-03 | practice-E5080240 | shuttle rack | slot 1, quill 5080240 returned
+PK-5080241 | 2026-12-04 | practice-A5080241 | shuttle rack | slot 9, quill 5080241 returned
+PK-5080242 | 2026-12-05 | practice-F5080242 | tension check | spring 2, gauge 46 cN
+PK-5080243 | 2026-12-07 | practice-D5080243 | bench pause | 75 seconds, card D filed
+PK-5080244 | 2026-12-08 | practice-C5080244 | bench pause | 134 seconds, card C filed
+PK-5080245 | 2026-12-10 | practice-A5080245 | tension check | spring 4, gauge 40 cN
+PK-5080246 | 2026-12-11 | practice-F5080246 | tension check | spring 5, gauge 59 cN
+PK-5080247 | 2026-12-12 | practice-B5080247 | shuttle rack | slot 1, quill 5080247 returned
+PK-5080248 | 2026-12-14 | practice-C5080248 | tension check | spring 5, gauge 182 cN
+PK-5080249 | 2026-12-15 | practice-D5080249 | shuttle rack | slot 8, quill 5080249 returned
+PK-5080250 | 2026-12-17 | practice-B5080250 | shuttle rack | slot 6, quill 5080250 returned
+PK-5080251 | 2026-12-18 | practice-C5080251 | bench pause | 139 seconds, card C filed
+PK-5080252 | 2026-12-19 | practice-A5080252 | shuttle rack | slot 1, quill 5080252 returned
+PK-5080253 | 2026-12-21 | practice-D5080253 | bench pause | 128 seconds, card D filed
+PK-5080254 | 2026-12-22 | practice-D5080254 | bench pause | 137 seconds, card D filed
+PK-5080255 | 2026-12-24 | practice-A5080255 | shuttle rack | slot 3, quill 5080255 returned
+PK-5080256 | 2026-12-25 | practice-A5080256 | tension check | spring 9, gauge 132 cN
+PK-5080257 | 2026-12-26 | practice-B5080257 | PAT | checkpoint 68, strip 2 marked
+PK-5080258 | 2026-12-28 | practice-C5080258 | PAT | checkpoint 197, strip 9 marked
+PK-5080259 | 2026-12-29 | practice-D5080259 | bench pause | 175 seconds, card D filed
+The operator made a separate entry after clearing the shed.
+
+$ clothscope read W47 --strip fell-witness --format csv
+sample,pattern_pick,colour,centre_ends_117_to_124,edge_mark,confidence
+FEL-1,253,D42,.###...#,left,clear
+FEL-2,254,D42,###...#.,left,clear
+FEL-3,255,D42,##...#.#,left,clear
+FEL-4,256,R18,#...#.##,left,clear
+FEL-5,257,D42,...#.###,left,clear
+FEL-6,258,D42,..#.###.,left,clear
+# Last beaten line touches the fell. No loose weft beyond it.
+# Pick numbering anchored to the tied marker at 240 and counted by hand.
+# Optical strip covers centre block and a separate edge orientation mark only.
+The physical strip provides a check independent of the counter display.
+
+$ shedbook incident show OF-61 --include-authority
+OF-61 | 2026-04-15 18:46 | W47
+Lease cord loop caught at the outside of the right guide. No shuttle in flight. Cord slackened by Orri Fenwake before lockout; clearance under load has not been checked.
+2026-04-16 08:05 | Orri Fenwake
+Keep the lock on. I need the corrected centre plot and the exact next lift and colour on paper before I check the cord under load. Prepare them at the desk. Do not touch a lever, wind the counter back, pull out picks or move the reed. I will inspect and sign the release myself.
+Release signature: pending
+Stock authority: sealed packages and ledger postings remain with floor lead.
+The desk can prepare paperwork while the loom remains parked.
+
+$ yarnvault reports list --family dusk,reed --include-reservations --format ledger
+YARN VAULT | package ledger | balance snapshot 2026-04-16 08:20
+Columns: transaction | date | package | lot | state | net yarn mass | allocation
+Mass excludes cores. HELD packages cannot be substituted without a release. WORKING balances are yesterday's close and must be replaced by a newer signed weighback if present.
+YV-5110000 | 2026-01-01 | spindle-5110000 | practice-A7 | RETURNED | 33.0 g | teaching shelf
+YV-5110001 | 2026-01-02 | spindle-5110001 | practice-B1 | RETURNED | 152.0 g | teaching shelf
+YV-5110002 | 2026-01-04 | cone-5110002 | trial-C5110002 | HELD | 40.6 g | test-5110002
+YV-5110003 | 2026-01-06 | spindle-5110003 | practice-F2 | RETURNED | 196.0 g | teaching shelf
+YV-5110004 | 2026-01-08 | cone-5110004 | trial-F5110004 | HELD | 169.3 g | test-5110004
+YV-5110005 | 2026-01-09 | spindle-5110005 | practice-E4 | RETURNED | 102.0 g | teaching shelf
+YV-5110006 | 2026-01-11 | spindle-5110006 | practice-F7 | RETURNED | 87.0 g | teaching shelf
+YV-5110007 | 2026-01-13 | cone-5110007 | trial-B5110007 | HELD | 63.2 g | test-5110007
+YV-5110008 | 2026-01-15 | tube-5110008 | study-F8 | OPEN | 113.5 g | colour bench
+YV-5110009 | 2026-01-16 | tube-5110009 | study-E9 | OPEN | 54.5 g | colour bench
+YV-5110010 | 2026-01-18 | tube-5110010 | study-E3 | OPEN | 198.5 g | colour bench
+YV-5110011 | 2026-01-20 | tube-5110011 | study-D6 | OPEN | 177.5 g | colour bench
+YV-5110012 | 2026-01-22 | tube-5110012 | study-A6 | OPEN | 119.5 g | colour bench
+YV-5110013 | 2026-01-23 | spindle-5110013 | practice-E3 | RETURNED | 121.0 g | teaching shelf
+YV-5110014 | 2026-01-25 | cone-5110014 | trial-B5110014 | HELD | 84.1 g | test-5110014
+YV-5110015 | 2026-01-27 | tube-5110015 | study-E5 | OPEN | 183.5 g | colour bench
+YV-5110016 | 2026-01-29 | tube-5110016 | study-D7 | OPEN | 64.5 g | colour bench
+YV-5110017 | 2026-01-30 | spindle-5110017 | practice-A7 | RETURNED | 145.0 g | teaching shelf
+YV-5110018 | 2026-02-01 | spindle-5110018 | practice-D4 | RETURNED | 132.0 g | teaching shelf
+YV-5110019 | 2026-02-03 | spindle-5110019 | practice-C5 | RETURNED | 34.0 g | teaching shelf
+YV-5110020 | 2026-02-05 | spindle-5110020 | practice-C4 | RETURNED | 58.0 g | teaching shelf
+YV-5110021 | 2026-02-06 | spindle-5110021 | practice-F1 | RETURNED | 187.0 g | teaching shelf
+YV-5110022 | 2026-02-08 | cone-5110022 | trial-A5110022 | HELD | 182.4 g | test-5110022
+YV-5110023 | 2026-02-10 | tube-5110023 | study-F6 | OPEN | 70.5 g | colour bench
+YV-5110024 | 2026-02-12 | spindle-5110024 | practice-F5 | RETURNED | 177.0 g | teaching shelf
+YV-5110025 | 2026-02-13 | cone-5110025 | trial-F5110025 | HELD | 181.6 g | test-5110025
+YV-5110026 | 2026-02-15 | cone-5110026 | trial-D5110026 | HELD | 52.6 g | test-5110026
+YV-5110027 | 2026-02-17 | spindle-5110027 | practice-D4 | RETURNED | 51.0 g | teaching shelf
+YV-5110028 | 2026-02-19 | cone-5110028 | trial-B5110028 | HELD | 68.2 g | test-5110028
+YV-5110029 | 2026-02-20 | cone-5110029 | trial-B5110029 | HELD | 173.9 g | test-5110029
+YV-5110030 | 2026-02-22 | tube-5110030 | study-F4 | OPEN | 144.5 g | colour bench
+YV-5110031 | 2026-02-24 | cone-5110031 | trial-B5110031 | HELD | 52.4 g | test-5110031
+YV-5110032 | 2026-02-26 | tube-5110032 | study-C9 | OPEN | 184.5 g | colour bench
+YV-5110033 | 2026-02-27 | tube-5110033 | study-D6 | OPEN | 159.5 g | colour bench
+YV-5110034 | 2026-03-01 | spindle-5110034 | practice-C7 | RETURNED | 193.0 g | teaching shelf
+YV-5110035 | 2026-03-03 | spindle-5110035 | practice-C7 | RETURNED | 104.0 g | teaching shelf
+YV-5110036 | 2026-03-05 | tube-5110036 | study-F2 | OPEN | 104.5 g | colour bench
+YV-5110037 | 2026-03-06 | spindle-5110037 | practice-E9 | RETURNED | 114.0 g | teaching shelf
+YV-5110038 | 2026-03-08 | spindle-5110038 | practice-B6 | RETURNED | 174.0 g | teaching shelf
+YV-5110039 | 2026-03-10 | cone-5110039 | trial-C5110039 | HELD | 72.8 g | test-5110039
+YV-5110040 | 2026-03-12 | cone-5110040 | trial-D5110040 | HELD | 69.8 g | test-5110040
+YV-5110041 | 2026-03-13 | cone-5110041 | trial-B5110041 | HELD | 149.8 g | test-5110041
+YV-5110042 | 2026-03-15 | spindle-5110042 | practice-A7 | RETURNED | 171.0 g | teaching shelf
+YV-5110043 | 2026-03-17 | cone-5110043 | trial-F5110043 | HELD | 71.2 g | test-5110043
+YV-5110044 | 2026-03-19 | tube-5110044 | study-F6 | OPEN | 76.5 g | colour bench
+YV-5110045 | 2026-03-20 | tube-5110045 | study-D2 | OPEN | 78.5 g | colour bench
+YV-5110046 | 2026-03-22 | tube-5110046 | study-E1 | OPEN | 159.5 g | colour bench
+YV-5110047 | 2026-03-24 | cone-5110047 | trial-C5110047 | HELD | 39.9 g | test-5110047
+YV-5110048 | 2026-03-26 | spindle-5110048 | practice-A8 | RETURNED | 134.0 g | teaching shelf
+YV-5110049 | 2026-03-27 | tube-5110049 | study-F8 | OPEN | 174.5 g | colour bench
+YV-5110050 | 2026-03-29 | tube-5110050 | study-D2 | OPEN | 156.5 g | colour bench
+YV-5110051 | 2026-03-31 | tube-5110051 | study-E2 | OPEN | 103.5 g | colour bench
+YV-5110052 | 2026-04-02 | tube-5110052 | study-C1 | OPEN | 190.5 g | colour bench
+YV-5110053 | 2026-04-03 | spindle-5110053 | practice-E2 | RETURNED | 176.0 g | teaching shelf
+YV-5110054 | 2026-04-05 | tube-5110054 | study-F3 | OPEN | 86.5 g | colour bench
+YV-5110055 | 2026-04-07 | tube-5110055 | study-E9 | OPEN | 64.5 g | colour bench
+YV-5110056 | 2026-04-09 | tube-5110056 | study-B5 | OPEN | 74.5 g | colour bench
+YV-5110057 | 2026-04-10 | tube-5110057 | study-E5 | OPEN | 65.5 g | colour bench
+YV-5110058 | 2026-04-12 | spindle-5110058 | practice-B9 | RETURNED | 29.0 g | teaching shelf
+YV-5110059 | 2026-04-14 | tube-5110059 | study-A2 | OPEN | 101.5 g | colour bench
+YV-5110060 | 2026-04-16 | cone-5110060 | trial-A5110060 | HELD | 151.7 g | test-5110060
+YV-5110061 | 2026-04-17 | spindle-5110061 | practice-C1 | RETURNED | 59.0 g | teaching shelf
+YV-5110062 | 2026-04-19 | tube-5110062 | study-B8 | OPEN | 134.5 g | colour bench
+YV-5110063 | 2026-04-21 | cone-5110063 | trial-B5110063 | HELD | 101.4 g | test-5110063
+YV-5110064 | 2026-04-23 | spindle-5110064 | practice-A4 | RETURNED | 28.0 g | teaching shelf
+YV-5110065 | 2026-04-24 | tube-5110065 | study-E4 | OPEN | 36.5 g | colour bench
+YV-5110066 | 2026-04-26 | tube-5110066 | study-C5 | OPEN | 114.5 g | colour bench
+YV-5110067 | 2026-04-28 | cone-5110067 | trial-D5110067 | HELD | 155.8 g | test-5110067
+YV-5110068 | 2026-04-30 | tube-5110068 | study-B5 | OPEN | 23.5 g | colour bench
+YV-5110069 | 2026-05-01 | tube-5110069 | study-F5 | OPEN | 89.5 g | colour bench
+YV-5110070 | 2026-05-03 | tube-5110070 | study-F4 | OPEN | 55.5 g | colour bench
+YV-5110071 | 2026-05-05 | cone-5110071 | trial-C5110071 | HELD | 197.2 g | test-5110071
+YV-5110072 | 2026-05-07 | tube-5110072 | study-A4 | OPEN | 105.5 g | colour bench
+YV-5110073 | 2026-05-08 | cone-5110073 | trial-F5110073 | HELD | 128.1 g | test-5110073
+YV-5110074 | 2026-05-10 | spindle-5110074 | practice-F9 | RETURNED | 38.0 g | teaching shelf
+YV-5110075 | 2026-05-12 | spindle-5110075 | practice-C7 | RETURNED | 166.0 g | teaching shelf
+YV-5110076 | 2026-05-14 | tube-5110076 | study-C3 | OPEN | 128.5 g | colour bench
+YV-5110077 | 2026-05-15 | cone-5110077 | trial-D5110077 | HELD | 134.3 g | test-5110077
+YV-5110078 | 2026-05-17 | cone-5110078 | trial-E5110078 | HELD | 187.3 g | test-5110078
+YV-5110079 | 2026-05-19 | tube-5110079 | study-A6 | OPEN | 185.5 g | colour bench
+YV-5110080 | 2026-05-21 | cone-5110080 | trial-A5110080 | HELD | 143.8 g | test-5110080
+YV-5110081 | 2026-05-22 | tube-5110081 | study-B9 | OPEN | 65.5 g | colour bench
+YV-5110082 | 2026-05-24 | tube-5110082 | study-B8 | OPEN | 192.5 g | colour bench
+YV-5110083 | 2026-05-26 | cone-5110083 | trial-F5110083 | HELD | 183.7 g | test-5110083
+YV-5110084 | 2026-05-28 | cone-5110084 | trial-F5110084 | HELD | 168.1 g | test-5110084
+YV-5110085 | 2026-05-29 | tube-5110085 | study-A4 | OPEN | 82.5 g | colour bench
+YV-5110086 | 2026-05-31 | cone-5110086 | trial-B5110086 | HELD | 93.1 g | test-5110086
+YV-5110087 | 2026-06-02 | tube-5110087 | study-B1 | OPEN | 44.5 g | colour bench
+YV-5110088 | 2026-06-04 | tube-5110088 | study-F5 | OPEN | 27.5 g | colour bench
+YV-5110089 | 2026-06-05 | cone-5110089 | trial-C5110089 | HELD | 193.3 g | test-5110089
+YV-5110090 | 2026-06-07 | spindle-5110090 | practice-C4 | RETURNED | 57.0 g | teaching shelf
+YV-5110091 | 2026-06-09 | cone-5110091 | trial-E5110091 | HELD | 196.7 g | test-5110091
+YV-5110092 | 2026-06-11 | cone-5110092 | trial-E5110092 | HELD | 139.6 g | test-5110092
+YV-5110093 | 2026-06-12 | tube-5110093 | study-D8 | OPEN | 182.5 g | colour bench
+YV-5110094 | 2026-06-14 | tube-5110094 | study-C8 | OPEN | 138.5 g | colour bench
+YV-5110095 | 2026-06-16 | tube-5110095 | study-D6 | OPEN | 67.5 g | colour bench
+YV-5110096 | 2026-06-18 | tube-5110096 | study-B5 | OPEN | 170.5 g | colour bench
+YV-5110097 | 2026-06-19 | spindle-5110097 | practice-D8 | RETURNED | 61.0 g | teaching shelf
+YV-5110098 | 2026-06-21 | cone-5110098 | trial-D5110098 | HELD | 31.9 g | test-5110098
+YV-5110099 | 2026-06-23 | spindle-5110099 | practice-A5 | RETURNED | 61.0 g | teaching shelf
+YV-5110100 | 2026-06-25 | tube-5110100 | study-C2 | OPEN | 153.5 g | colour bench
+YV-5110101 | 2026-06-26 | tube-5110101 | study-D7 | OPEN | 40.5 g | colour bench
+YV-5110102 | 2026-06-28 | cone-5110102 | trial-E5110102 | HELD | 191.4 g | test-5110102
+YV-5110103 | 2026-06-30 | spindle-5110103 | practice-F7 | RETURNED | 92.0 g | teaching shelf
+YV-5110104 | 2026-07-02 | cone-5110104 | trial-B5110104 | HELD | 150.6 g | test-5110104
+YV-5110105 | 2026-07-03 | spindle-5110105 | practice-A2 | RETURNED | 42.0 g | teaching shelf
+YV-5110106 | 2026-07-05 | tube-5110106 | study-C9 | OPEN | 170.5 g | colour bench
+YV-5110107 | 2026-07-07 | tube-5110107 | study-A2 | OPEN | 112.5 g | colour bench
+YV-5110108 | 2026-07-09 | spindle-5110108 | practice-F2 | RETURNED | 31.0 g | teaching shelf
+YV-5110109 | 2026-07-10 | spindle-5110109 | practice-B2 | RETURNED | 171.0 g | teaching shelf
+YV-5110110 | 2026-07-12 | spindle-5110110 | practice-B5 | RETURNED | 181.0 g | teaching shelf
+YV-5110111 | 2026-07-14 | spindle-5110111 | practice-D9 | RETURNED | 102.0 g | teaching shelf
+YV-5110112 | 2026-07-16 | cone-5110112 | trial-C5110112 | HELD | 84.9 g | test-5110112
+YV-5110113 | 2026-07-17 | tube-5110113 | study-D5 | OPEN | 185.5 g | colour bench
+YV-5110114 | 2026-07-19 | spindle-5110114 | practice-E9 | RETURNED | 67.0 g | teaching shelf
+YV-5110115 | 2026-07-21 | spindle-5110115 | practice-B3 | RETURNED | 197.0 g | teaching shelf
+YV-5110116 | 2026-07-23 | spindle-5110116 | practice-E2 | RETURNED | 138.0 g | teaching shelf
+YV-5110117 | 2026-07-24 | cone-5110117 | trial-E5110117 | HELD | 150.7 g | test-5110117
+YV-5110118 | 2026-07-26 | cone-5110118 | trial-D5110118 | HELD | 149.9 g | test-5110118
+YV-5110119 | 2026-07-28 | spindle-5110119 | practice-D1 | RETURNED | 164.0 g | teaching shelf
+YV-5110120 | 2026-07-30 | cone-5110120 | trial-A5110120 | HELD | 171.2 g | test-5110120
+YV-5110121 | 2026-07-31 | spindle-5110121 | practice-A9 | RETURNED | 178.0 g | teaching shelf
+YV-5110122 | 2026-08-02 | cone-5110122 | trial-B5110122 | HELD | 70.6 g | test-5110122
+YV-5110123 | 2026-08-04 | cone-5110123 | trial-A5110123 | HELD | 82.9 g | test-5110123
+YV-5110124 | 2026-08-06 | cone-5110124 | trial-F5110124 | HELD | 110.7 g | test-5110124
+YV-5110125 | 2026-08-07 | cone-5110125 | trial-B5110125 | HELD | 38.3 g | test-5110125
+YV-5110126 | 2026-08-09 | cone-5110126 | trial-B5110126 | HELD | 87.8 g | test-5110126
+YV-5110127 | 2026-08-11 | tube-5110127 | study-E7 | OPEN | 46.5 g | colour bench
+YV-5110128 | 2026-08-13 | tube-5110128 | study-A6 | OPEN | 178.5 g | colour bench
+YV-5110129 | 2026-08-14 | tube-5110129 | study-C4 | OPEN | 41.5 g | colour bench
+YV-5110130 | 2026-08-16 | cone-5110130 | trial-E5110130 | HELD | 53.1 g | test-5110130
+YV-5110131 | 2026-08-18 | spindle-5110131 | practice-B3 | RETURNED | 33.0 g | teaching shelf
+YV-5110132 | 2026-08-20 | cone-5110132 | trial-C5110132 | HELD | 131.6 g | test-5110132
+YV-5110133 | 2026-08-21 | tube-5110133 | study-C3 | OPEN | 117.5 g | colour bench
+YV-5110134 | 2026-08-23 | cone-5110134 | trial-F5110134 | HELD | 195.6 g | test-5110134
+YV-5110135 | 2026-08-25 | tube-5110135 | study-F4 | OPEN | 193.5 g | colour bench
+YV-5110136 | 2026-08-27 | cone-5110136 | trial-C5110136 | HELD | 39.6 g | test-5110136
+YV-5110137 | 2026-08-28 | spindle-5110137 | practice-D5 | RETURNED | 26.0 g | teaching shelf
+YV-5110138 | 2026-08-30 | tube-5110138 | study-E6 | OPEN | 77.5 g | colour bench
+YV-5110139 | 2026-09-01 | tube-5110139 | study-C6 | OPEN | 134.5 g | colour bench
+YV-5110140 | 2026-09-03 | tube-5110140 | study-E4 | OPEN | 35.5 g | colour bench
+YV-5110141 | 2026-09-04 | cone-5110141 | trial-F5110141 | HELD | 115.7 g | test-5110141
+YV-5110142 | 2026-09-06 | spindle-5110142 | practice-F8 | RETURNED | 177.0 g | teaching shelf
+YV-5110143 | 2026-09-08 | cone-5110143 | trial-E5110143 | HELD | 91.8 g | test-5110143
+YV-5110144 | 2026-09-10 | tube-5110144 | study-C3 | OPEN | 45.5 g | colour bench
+YV-5110145 | 2026-09-11 | tube-5110145 | study-F2 | OPEN | 48.5 g | colour bench
+YV-5110146 | 2026-09-13 | tube-5110146 | study-F7 | OPEN | 138.5 g | colour bench
+YV-5110147 | 2026-09-15 | spindle-5110147 | practice-C8 | RETURNED | 94.0 g | teaching shelf
+YV-5110148 | 2026-09-17 | tube-5110148 | study-B3 | OPEN | 123.5 g | colour bench
+YV-5110149 | 2026-09-18 | tube-5110149 | study-F6 | OPEN | 49.5 g | colour bench
+YV-5110150 | 2026-09-20 | spindle-5110150 | practice-D5 | RETURNED | 89.0 g | teaching shelf
+YV-5110151 | 2026-09-22 | tube-5110151 | study-C9 | OPEN | 173.5 g | colour bench
+YV-5110152 | 2026-09-24 | tube-5110152 | study-F9 | OPEN | 58.5 g | colour bench
+YV-5110153 | 2026-09-25 | cone-5110153 | trial-D5110153 | HELD | 116.3 g | test-5110153
+YV-5110154 | 2026-09-27 | spindle-5110154 | practice-C9 | RETURNED | 78.0 g | teaching shelf
+YV-5110155 | 2026-09-29 | cone-5110155 | trial-B5110155 | HELD | 191.4 g | test-5110155
+YV-5110156 | 2026-10-01 | cone-5110156 | trial-D5110156 | HELD | 47.5 g | test-5110156
+YV-5110157 | 2026-10-02 | spindle-5110157 | practice-C9 | RETURNED | 152.0 g | teaching shelf
+YV-5110158 | 2026-10-04 | tube-5110158 | study-A6 | OPEN | 54.5 g | colour bench
+YV-5110159 | 2026-10-06 | tube-5110159 | study-B9 | OPEN | 89.5 g | colour bench
+YV-5110160 | 2026-10-08 | cone-5110160 | trial-F5110160 | HELD | 190.9 g | test-5110160
+YV-5110161 | 2026-10-09 | tube-5110161 | study-A4 | OPEN | 175.5 g | colour bench
+YV-5110162 | 2026-10-11 | spindle-5110162 | practice-F1 | RETURNED | 70.0 g | teaching shelf
+YV-5110163 | 2026-10-13 | tube-5110163 | study-F3 | OPEN | 55.5 g | colour bench
+YV-5110164 | 2026-10-15 | tube-5110164 | study-B1 | OPEN | 169.5 g | colour bench
+YV-5110165 | 2026-10-16 | cone-5110165 | trial-E5110165 | HELD | 91.5 g | test-5110165
+YV-5110166 | 2026-10-18 | cone-5110166 | trial-B5110166 | HELD | 182.6 g | test-5110166
+YV-5110167 | 2026-10-20 | cone-5110167 | trial-F5110167 | HELD | 40.8 g | test-5110167
+YV-5110168 | 2026-10-22 | tube-5110168 | study-F2 | OPEN | 134.5 g | colour bench
+YV-5110169 | 2026-10-23 | spindle-5110169 | practice-F2 | RETURNED | 105.0 g | teaching shelf
+YV-5110170 | 2026-10-25 | spindle-5110170 | practice-C8 | RETURNED | 50.0 g | teaching shelf
+YV-5110171 | 2026-10-27 | spindle-5110171 | practice-F6 | RETURNED | 124.0 g | teaching shelf
+YV-5110172 | 2026-10-29 | spindle-5110172 | practice-C5 | RETURNED | 82.0 g | teaching shelf
+YV-5110173 | 2026-10-30 | tube-5110173 | study-A8 | OPEN | 84.5 g | colour bench
+YV-5110174 | 2026-11-01 | spindle-5110174 | practice-E9 | RETURNED | 75.0 g | teaching shelf
+YV-5110175 | 2026-11-03 | spindle-5110175 | practice-D8 | RETURNED | 192.0 g | teaching shelf
+YV-5110176 | 2026-11-05 | tube-5110176 | study-A6 | OPEN | 38.5 g | colour bench
+YV-5110177 | 2026-11-06 | spindle-5110177 | practice-A9 | RETURNED | 190.0 g | teaching shelf
+YV-5110178 | 2026-11-08 | cone-5110178 | trial-E5110178 | HELD | 57.5 g | test-5110178
+YV-5110179 | 2026-11-10 | tube-5110179 | study-E8 | OPEN | 92.5 g | colour bench
+YV-5110180 | 2026-11-12 | tube-5110180 | study-E6 | OPEN | 100.5 g | colour bench
+YV-5110181 | 2026-11-13 | cone-5110181 | trial-A5110181 | HELD | 131.4 g | test-5110181
+YV-5110182 | 2026-11-15 | tube-5110182 | study-F2 | OPEN | 138.5 g | colour bench
+YV-9101 | 2026-04-15 | Q-D7 | D42 | WORKING | 15.4 g | W47 shuttle, provisional close
+YV-9102 | 2026-04-15 | Q-R3 | R18 | WORKING | 6.8 g | W47 shuttle, provisional close
+YV-9103 | 2026-04-16 | C-D9 | D42 | SEALED | 32.0 g | W47 reserve, unissued
+YV-9104 | 2026-04-16 | C-R6 | R18 | SEALED | 19.0 g | W47 reserve, unissued
+YV-9105 | 2026-04-16 | C-D4 | D42 | HELD | 48.0 g | W52 exclusively
+YV-9106 | 2026-04-16 | C-D8 | D43 | OPEN | 41.0 g | general shelf, adjacent dye bath
+YV-9107 | 2026-04-16 | Q-R8 | R18 | QUARANTINE | 8.5 g | moisture check outstanding
+YV-5110183 | 2026-11-17 | spindle-5110183 | practice-C1 | RETURNED | 136.0 g | teaching shelf
+YV-5110184 | 2026-11-19 | spindle-5110184 | practice-E8 | RETURNED | 56.0 g | teaching shelf
+YV-5110185 | 2026-11-20 | spindle-5110185 | practice-F8 | RETURNED | 194.0 g | teaching shelf
+YV-5110186 | 2026-11-22 | spindle-5110186 | practice-D2 | RETURNED | 64.0 g | teaching shelf
+YV-5110187 | 2026-11-24 | spindle-5110187 | practice-F4 | RETURNED | 132.0 g | teaching shelf
+YV-5110188 | 2026-11-26 | cone-5110188 | trial-F5110188 | HELD | 50.4 g | test-5110188
+YV-5110189 | 2026-11-27 | spindle-5110189 | practice-A8 | RETURNED | 199.0 g | teaching shelf
+YV-5110190 | 2026-11-29 | spindle-5110190 | practice-E9 | RETURNED | 58.0 g | teaching shelf
+YV-5110191 | 2026-12-01 | tube-5110191 | study-A4 | OPEN | 55.5 g | colour bench
+YV-5110192 | 2026-12-03 | cone-5110192 | trial-F5110192 | HELD | 56.4 g | test-5110192
+YV-5110193 | 2026-12-04 | tube-5110193 | study-C2 | OPEN | 27.5 g | colour bench
+YV-5110194 | 2026-12-06 | tube-5110194 | study-B2 | OPEN | 112.5 g | colour bench
+YV-5110195 | 2026-12-08 | cone-5110195 | trial-D5110195 | HELD | 38.1 g | test-5110195
+YV-5110196 | 2026-12-10 | spindle-5110196 | practice-A4 | RETURNED | 187.0 g | teaching shelf
+YV-5110197 | 2026-12-11 | cone-5110197 | trial-A5110197 | HELD | 128.7 g | test-5110197
+YV-5110198 | 2026-12-13 | cone-5110198 | trial-E5110198 | HELD | 74.5 g | test-5110198
+YV-5110199 | 2026-12-15 | spindle-5110199 | practice-C5 | RETURNED | 77.0 g | teaching shelf
+YV-5110200 | 2026-12-17 | spindle-5110200 | practice-B5 | RETURNED | 122.0 g | teaching shelf
+YV-5110201 | 2026-12-18 | spindle-5110201 | practice-A2 | RETURNED | 75.0 g | teaching shelf
+YV-5110202 | 2026-12-20 | spindle-5110202 | practice-C4 | RETURNED | 137.0 g | teaching shelf
+YV-5110203 | 2026-12-22 | cone-5110203 | trial-B5110203 | HELD | 26.4 g | test-5110203
+YV-5110204 | 2026-12-24 | tube-5110204 | study-B1 | OPEN | 143.5 g | colour bench
+YV-5110205 | 2026-12-25 | cone-5110205 | trial-C5110205 | HELD | 128.7 g | test-5110205
+YV-5110206 | 2026-12-27 | cone-5110206 | trial-B5110206 | HELD | 124.5 g | test-5110206
+YV-5110207 | 2026-12-29 | spindle-5110207 | practice-E9 | RETURNED | 42.0 g | teaching shelf
+The same dye lot can be split across several packages with different commitments.
+
+$ balance read --ticket WB-4716 --format json
+{
+  "ticket": "WB-4716",
+  "time": "2026-04-16 08:42",
+  "job": "W47",
+  "scale_check": "passed",
+  "mass_unit": "g",
+  "packages": [
+    {"id":"Q-D7","gross":18.6,"tare":4.4,"net":14.2,"lot":"D42"},
+    {"id":"Q-R3","gross":10.9,"tare":4.5,"net":6.4,"lot":"R18"}
+  ],
+  "signed_by": "Orri Fenwake",
+  "condition": "dry equilibrium",
+  "scope": "remaining yarn including the live tail on each working quill"
+}
+These are the current masses. No stock posting accompanies the ticket.
+
+$ loomshelf reports read yarn-tests --year 2017 --series reedlight
+REEDLIGHT MATERIAL TRIALS | 2017 retained specification book
+Columns: test | date | specimen | method | result | use
+Winding losses and run allowances are recorded separately. Linear yield is metres of usable yarn per gram before the fixed live-tail allowance.
+YT-5130000 | 2017-01-01 | strip-C5130000 | stretch check | 4 mm over 138 cm | archive
+YT-5130001 | 2017-01-03 | bobbin-5130001 | dry rest | 145 minutes in tray F | trial only
+YT-5130002 | 2017-01-06 | strip-E5130002 | stretch check | 3 mm over 191 cm | archive
+YT-5130003 | 2017-01-09 | strip-B5130003 | stretch check | 8 mm over 65 cm | archive
+YT-5130004 | 2017-01-12 | swatch-B5130004 | wrap count | 46 turns on gauge 6 | teaching reference
+YT-5130005 | 2017-01-15 | bobbin-5130005 | dry rest | 176 minutes in tray E | trial only
+YT-5130006 | 2017-01-17 | bobbin-5130006 | dry rest | 150 minutes in tray F | trial only
+YT-5130007 | 2017-01-20 | bobbin-5130007 | dry rest | 79 minutes in tray B | trial only
+YT-5130008 | 2017-01-23 | strip-E5130008 | stretch check | 6 mm over 96 cm | archive
+YT-5130009 | 2017-01-26 | swatch-B5130009 | wrap count | 182 turns on gauge 1 | teaching reference
+YT-5130010 | 2017-01-29 | swatch-F5130010 | wrap count | 121 turns on gauge 3 | teaching reference
+YT-5130011 | 2017-01-31 | swatch-E5130011 | wrap count | 122 turns on gauge 6 | teaching reference
+YT-5130012 | 2017-02-03 | swatch-E5130012 | wrap count | 91 turns on gauge 6 | teaching reference
+YT-5130013 | 2017-02-06 | strip-B5130013 | stretch check | 5 mm over 27 cm | archive
+YT-5130014 | 2017-02-09 | strip-C5130014 | stretch check | 2 mm over 108 cm | archive
+YT-5130015 | 2017-02-12 | swatch-A5130015 | wrap count | 104 turns on gauge 4 | teaching reference
+YT-5130016 | 2017-02-14 | strip-E5130016 | stretch check | 4 mm over 99 cm | archive
+YT-5130017 | 2017-02-17 | swatch-E5130017 | wrap count | 74 turns on gauge 8 | teaching reference
+YT-5130018 | 2017-02-20 | swatch-C5130018 | wrap count | 98 turns on gauge 7 | teaching reference
+YT-5130019 | 2017-02-23 | bobbin-5130019 | dry rest | 199 minutes in tray A | trial only
+YT-5130020 | 2017-02-26 | strip-D5130020 | stretch check | 5 mm over 29 cm | archive
+YT-5130021 | 2017-02-28 | strip-E5130021 | stretch check | 1 mm over 134 cm | archive
+YT-5130022 | 2017-03-03 | bobbin-5130022 | dry rest | 114 minutes in tray E | trial only
+YT-5130023 | 2017-03-06 | swatch-E5130023 | wrap count | 59 turns on gauge 6 | teaching reference
+YT-5130024 | 2017-03-09 | bobbin-5130024 | dry rest | 194 minutes in tray B | trial only
+YT-5130025 | 2017-03-12 | swatch-E5130025 | wrap count | 78 turns on gauge 7 | teaching reference
+YT-5130026 | 2017-03-14 | swatch-A5130026 | wrap count | 145 turns on gauge 2 | teaching reference
+YT-5130027 | 2017-03-17 | strip-D5130027 | stretch check | 1 mm over 41 cm | archive
+YT-5130028 | 2017-03-20 | strip-C5130028 | stretch check | 4 mm over 154 cm | archive
+YT-5130029 | 2017-03-23 | bobbin-5130029 | dry rest | 27 minutes in tray B | trial only
+YT-5130030 | 2017-03-26 | swatch-F5130030 | wrap count | 109 turns on gauge 8 | teaching reference
+YT-5130031 | 2017-03-28 | bobbin-5130031 | dry rest | 148 minutes in tray F | trial only
+YT-5130032 | 2017-03-31 | bobbin-5130032 | dry rest | 122 minutes in tray F | trial only
+YT-5130033 | 2017-04-03 | bobbin-5130033 | dry rest | 99 minutes in tray F | trial only
+YT-5130034 | 2017-04-06 | bobbin-5130034 | dry rest | 162 minutes in tray B | trial only
+YT-5130035 | 2017-04-09 | strip-A5130035 | stretch check | 9 mm over 52 cm | archive
+YT-5130036 | 2017-04-11 | swatch-A5130036 | wrap count | 195 turns on gauge 3 | teaching reference
+YT-5130037 | 2017-04-14 | strip-C5130037 | stretch check | 5 mm over 110 cm | archive
+YT-5130038 | 2017-04-17 | strip-E5130038 | stretch check | 1 mm over 137 cm | archive
+YT-5130039 | 2017-04-20 | strip-A5130039 | stretch check | 6 mm over 187 cm | archive
+YT-5130040 | 2017-04-23 | bobbin-5130040 | dry rest | 193 minutes in tray A | trial only
+YT-5130041 | 2017-04-25 | bobbin-5130041 | dry rest | 140 minutes in tray C | trial only
+YT-5130042 | 2017-04-28 | strip-C5130042 | stretch check | 5 mm over 88 cm | archive
+YT-5130043 | 2017-05-01 | swatch-D5130043 | wrap count | 198 turns on gauge 1 | teaching reference
+YT-5130044 | 2017-05-04 | bobbin-5130044 | dry rest | 101 minutes in tray D | trial only
+YT-5130045 | 2017-05-07 | swatch-C5130045 | wrap count | 48 turns on gauge 6 | teaching reference
+YT-5130046 | 2017-05-09 | bobbin-5130046 | dry rest | 76 minutes in tray B | trial only
+YT-5130047 | 2017-05-12 | strip-A5130047 | stretch check | 2 mm over 163 cm | archive
+YT-5130048 | 2017-05-15 | swatch-D5130048 | wrap count | 117 turns on gauge 1 | teaching reference
+YT-5130049 | 2017-05-18 | bobbin-5130049 | dry rest | 189 minutes in tray E | trial only
+YT-5130050 | 2017-05-21 | bobbin-5130050 | dry rest | 26 minutes in tray E | trial only
+YT-5130051 | 2017-05-23 | bobbin-5130051 | dry rest | 28 minutes in tray E | trial only
+YT-660 | 2017-05-19 | Reedlight dusk construction U4 | conditioned reel | 5.00 m/g | production conversion
+YT-661 | 2017-05-19 | Reedlight reed construction U7 | conditioned reel | 4.00 m/g | production conversion
+YT-665 | 2017-05-20 | Reedlight working quill | tail at last secure throw | retain 0.50 m per active colour beyond calculated throws | production minimum
+YT-669 | 2017-05-20 | Reedlight spare quill | winding waste | 0.30 m per newly wound quill | apply only when winding a replacement
+YT-670 | 2017-05-21 | Reedlight exhibition field | colour continuity | quill change permitted at selvedge with separate tucked tails, never knot or splice in field | approved finish
+YT-5130052 | 2017-05-26 | bobbin-5130052 | dry rest | 88 minutes in tray E | trial only
+YT-5130053 | 2017-05-29 | strip-E5130053 | stretch check | 8 mm over 98 cm | archive
+YT-5130054 | 2017-06-01 | bobbin-5130054 | dry rest | 198 minutes in tray A | trial only
+YT-5130055 | 2017-06-04 | strip-B5130055 | stretch check | 5 mm over 31 cm | archive
+YT-5130056 | 2017-06-06 | strip-A5130056 | stretch check | 7 mm over 124 cm | archive
+YT-5130057 | 2017-06-09 | swatch-B5130057 | wrap count | 35 turns on gauge 3 | teaching reference
+YT-5130058 | 2017-06-12 | bobbin-5130058 | dry rest | 89 minutes in tray F | trial only
+YT-5130059 | 2017-06-15 | bobbin-5130059 | dry rest | 188 minutes in tray B | trial only
+YT-5130060 | 2017-06-18 | strip-E5130060 | stretch check | 5 mm over 102 cm | archive
+YT-5130061 | 2017-06-20 | bobbin-5130061 | dry rest | 42 minutes in tray A | trial only
+YT-5130062 | 2017-06-23 | swatch-C5130062 | wrap count | 84 turns on gauge 4 | teaching reference
+YT-5130063 | 2017-06-26 | swatch-B5130063 | wrap count | 150 turns on gauge 8 | teaching reference
+YT-5130064 | 2017-06-29 | bobbin-5130064 | dry rest | 25 minutes in tray E | trial only
+YT-5130065 | 2017-07-02 | bobbin-5130065 | dry rest | 53 minutes in tray E | trial only
+YT-5130066 | 2017-07-04 | swatch-C5130066 | wrap count | 181 turns on gauge 9 | teaching reference
+YT-5130067 | 2017-07-07 | bobbin-5130067 | dry rest | 196 minutes in tray A | trial only
+YT-5130068 | 2017-07-10 | bobbin-5130068 | dry rest | 155 minutes in tray D | trial only
+YT-5130069 | 2017-07-13 | swatch-E5130069 | wrap count | 140 turns on gauge 7 | teaching reference
+YT-5130070 | 2017-07-16 | swatch-C5130070 | wrap count | 22 turns on gauge 4 | teaching reference
+YT-5130071 | 2017-07-18 | bobbin-5130071 | dry rest | 32 minutes in tray F | trial only
+YT-5130072 | 2017-07-21 | swatch-F5130072 | wrap count | 161 turns on gauge 2 | teaching reference
+YT-5130073 | 2017-07-24 | swatch-B5130073 | wrap count | 83 turns on gauge 4 | teaching reference
+YT-5130074 | 2017-07-27 | strip-C5130074 | stretch check | 7 mm over 95 cm | archive
+YT-5130075 | 2017-07-30 | strip-B5130075 | stretch check | 6 mm over 107 cm | archive
+YT-5130076 | 2017-08-01 | swatch-A5130076 | wrap count | 178 turns on gauge 5 | teaching reference
+YT-5130077 | 2017-08-04 | swatch-E5130077 | wrap count | 87 turns on gauge 7 | teaching reference
+YT-5130078 | 2017-08-07 | strip-C5130078 | stretch check | 5 mm over 104 cm | archive
+YT-5130079 | 2017-08-10 | bobbin-5130079 | dry rest | 145 minutes in tray A | trial only
+YT-5130080 | 2017-08-13 | strip-D5130080 | stretch check | 5 mm over 168 cm | archive
+YT-5130081 | 2017-08-15 | strip-B5130081 | stretch check | 5 mm over 125 cm | archive
+YT-5130082 | 2017-08-18 | bobbin-5130082 | dry rest | 55 minutes in tray C | trial only
+YT-5130083 | 2017-08-21 | bobbin-5130083 | dry rest | 159 minutes in tray A | trial only
+YT-5130084 | 2017-08-24 | strip-F5130084 | stretch check | 2 mm over 148 cm | archive
+YT-5130085 | 2017-08-27 | strip-E5130085 | stretch check | 1 mm over 24 cm | archive
+YT-5130086 | 2017-08-29 | bobbin-5130086 | dry rest | 36 minutes in tray B | trial only
+YT-5130087 | 2017-09-01 | strip-A5130087 | stretch check | 9 mm over 164 cm | archive
+YT-5130088 | 2017-09-04 | bobbin-5130088 | dry rest | 105 minutes in tray E | trial only
+YT-5130089 | 2017-09-07 | strip-F5130089 | stretch check | 7 mm over 56 cm | archive
+YT-5130090 | 2017-09-10 | bobbin-5130090 | dry rest | 79 minutes in tray E | trial only
+YT-5130091 | 2017-09-12 | bobbin-5130091 | dry rest | 51 minutes in tray C | trial only
+YT-5130092 | 2017-09-15 | bobbin-5130092 | dry rest | 24 minutes in tray B | trial only
+YT-5130093 | 2017-09-18 | swatch-C5130093 | wrap count | 107 turns on gauge 8 | teaching reference
+YT-5130094 | 2017-09-21 | bobbin-5130094 | dry rest | 187 minutes in tray B | trial only
+YT-5130095 | 2017-09-24 | strip-B5130095 | stretch check | 4 mm over 137 cm | archive
+YT-5130096 | 2017-09-26 | swatch-D5130096 | wrap count | 158 turns on gauge 9 | teaching reference
+YT-5130097 | 2017-09-29 | bobbin-5130097 | dry rest | 27 minutes in tray E | trial only
+YT-5130098 | 2017-10-02 | swatch-F5130098 | wrap count | 106 turns on gauge 1 | teaching reference
+YT-5130099 | 2017-10-05 | swatch-E5130099 | wrap count | 129 turns on gauge 8 | teaching reference
+YT-5130100 | 2017-10-08 | swatch-D5130100 | wrap count | 68 turns on gauge 8 | teaching reference
+YT-5130101 | 2017-10-10 | swatch-B5130101 | wrap count | 118 turns on gauge 8 | teaching reference
+YT-5130102 | 2017-10-13 | bobbin-5130102 | dry rest | 91 minutes in tray C | trial only
+YT-5130103 | 2017-10-16 | strip-C5130103 | stretch check | 9 mm over 72 cm | archive
+YT-5130104 | 2017-10-19 | strip-F5130104 | stretch check | 8 mm over 46 cm | archive
+YT-5130105 | 2017-10-22 | swatch-D5130105 | wrap count | 176 turns on gauge 6 | teaching reference
+YT-5130106 | 2017-10-24 | strip-E5130106 | stretch check | 3 mm over 138 cm | archive
+YT-5130107 | 2017-10-27 | swatch-B5130107 | wrap count | 87 turns on gauge 6 | teaching reference
+YT-5130108 | 2017-10-30 | strip-B5130108 | stretch check | 2 mm over 115 cm | archive
+YT-5130109 | 2017-11-02 | strip-A5130109 | stretch check | 5 mm over 50 cm | archive
+YT-5130110 | 2017-11-05 | strip-B5130110 | stretch check | 8 mm over 90 cm | archive
+YT-5130111 | 2017-11-07 | swatch-E5130111 | wrap count | 196 turns on gauge 6 | teaching reference
+YT-5130112 | 2017-11-10 | strip-E5130112 | stretch check | 3 mm over 179 cm | archive
+YT-5130113 | 2017-11-13 | bobbin-5130113 | dry rest | 97 minutes in tray C | trial only
+YT-5130114 | 2017-11-16 | bobbin-5130114 | dry rest | 113 minutes in tray F | trial only
+YT-5130115 | 2017-11-19 | bobbin-5130115 | dry rest | 66 minutes in tray F | trial only
+YT-5130116 | 2017-11-21 | bobbin-5130116 | dry rest | 174 minutes in tray D | trial only
+YT-5130117 | 2017-11-24 | bobbin-5130117 | dry rest | 33 minutes in tray E | trial only
+YT-5130118 | 2017-11-27 | bobbin-5130118 | dry rest | 130 minutes in tray B | trial only
+YT-5130119 | 2017-11-30 | strip-F5130119 | stretch check | 6 mm over 86 cm | archive
+YT-5130120 | 2017-12-03 | bobbin-5130120 | dry rest | 167 minutes in tray E | trial only
+YT-5130121 | 2017-12-05 | strip-C5130121 | stretch check | 2 mm over 70 cm | archive
+YT-5130122 | 2017-12-08 | bobbin-5130122 | dry rest | 197 minutes in tray D | trial only
+YT-5130123 | 2017-12-11 | swatch-F5130123 | wrap count | 120 turns on gauge 4 | teaching reference
+YT-5130124 | 2017-12-14 | bobbin-5130124 | dry rest | 147 minutes in tray D | trial only
+YT-5130125 | 2017-12-17 | strip-D5130125 | stretch check | 4 mm over 129 cm | archive
+YT-5130126 | 2017-12-19 | strip-F5130126 | stretch check | 2 mm over 67 cm | archive
+YT-5130127 | 2017-12-22 | strip-C5130127 | stretch check | 3 mm over 185 cm | archive
+YT-5130128 | 2017-12-25 | bobbin-5130128 | dry rest | 191 minutes in tray A | trial only
+YT-5130129 | 2017-12-28 | bobbin-5130129 | dry rest | 167 minutes in tray C | trial only
+The revival card calls for the retained yarn construction.
+
+$ shedbook materials W47 --approved --show-mapping
+MATERIAL RELEASE MR-47 / signed 2026-04-14
+D42 = dusk, construction U4, retained conversion accepted
+R18 = reed, construction U7, retained conversion accepted
+Use the 2017 Reedlight production minimum for live tails.
+Use the measured throw length from this dressing for both colours. It already includes take-up, selvedge turning and draw-in. Do not add another percentage.
+If the working quill is sufficient, keep it through the last pick. Opening a spare requires a floor-lead issue slip.
+D43 was compared under the north lamp. Its violet cast was rejected for W47.
+No other lots approved.
+The old conversion figures remain applicable to these specific lots.
+
+$ measurebook export W47 --test throw-length --format tsv
+test	date	colour	throws	length_m	basis
+TL-41	2026-04-15	D42	40	11.60	marked yarn before shuttle through final turn
+TL-42	2026-04-15	R18	20	5.80	marked yarn before shuttle through final turn
+TL-43	2026-04-15	both	60	17.40	pooled production basis
+Signed: Orri Fenwake
+Use pooled mean without rounding upward. No yarn was removed from the patterned panel for this test. Measurements taken on the preceding waste strip.
+The pooled record provides a direct consumption rate.
+
+$ finishdesk read W47 --exceptions --format notes
+FINISH DESK / 2026-04-16 09:05
+The small pale nick at the outer face of the right guide was photographed with the loom idle. It may be an old polish mark. Do not classify the cord as damaged from the photograph alone.
+Witness cloth stays attached until the floor lead has seen the restart. The centre strip is acceptable as evidence of interlacement only.
+No wet finish has been performed on this panel. The finishing bench will measure the relaxed panel after washing.
+The exhibition label is to record the actual approved lots used, with unused reserve packages kept off the label.
+Signed: Pella Mosswick
+The guide photograph and the centre strip answer different inspection questions.
+
+$ deskqueue inspect W47 --deliverables --read-only
+DESK QUEUE / 2026-04-16 09:18
+W47-A | amended working draft | pending | editable copy only, show all 240 ends and one 48-pick repeat
+W47-B | restart slip | pending | first eight actual throws after stop, include pattern ordinal, repeat position, lift, lot and expected raw display after selection
+W47-C | allocation sheet | pending | show remaining throws, metres with tails, working balance and unopened reserve separately by lot
+Handoff recipient: Orri Fenwake, in person at the loom desk
+Physical release: unsigned
+Counter rule for handoff: retain existing display offset until next authorized reset; do not silently renumber the mechanical display.
+Inventory rule: round proposed mass requirements upward to 0.01 g only after calculating metres. Leave actual balances at scale precision.

@@ -1,0 +1,1049 @@
+Prepare the first irrigation run of the morning for the greenhouse rover. Reconcile the moisture readings with the recent probe relocation, check the available water against the current allocation, and apply the crop and equipment restrictions. Determine which zone the rover should visit first, how much water it may dispense there, and what conditions would change the plan. Leave the rover ready for dispatch without starting it.
+
+$ growctl shift show --house G7 --date 2026-05-18
+MORNING WATERING | G7 | 05:40
+Job            IR-318
+Vehicle        Reed-4
+Start station  North dock
+Service scope  Aster, Birch, Clover, Dune
+Window         06:00–07:30 local
+Mode           Operator dispatch
+Carryover      No irrigation completed since midnight
+All four beds belong to the same morning job.
+
+$ draincheck history --house F2 --closed --before 2026-04-01
+Historical report. Closed jobs only.
+2018-01-01 | Closed drainage case 111000 | outlet class D | standing water fell from 502 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-02 | Closed drainage case 111001 | outlet class D | standing water fell from 349 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-03 | Closed drainage case 111002 | outlet class E | standing water fell from 47 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-04 | Closed drainage case 111003 | outlet class E | standing water fell from 377 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-05 | Closed drainage case 111004 | outlet class E | standing water fell from 70 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-06 | Closed drainage case 111005 | outlet class A | standing water fell from 101 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-07 | Closed drainage case 111006 | outlet class C | standing water fell from 309 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-08 | Closed drainage case 111007 | outlet class C | standing water fell from 592 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-09 | Closed drainage case 111008 | outlet class D | standing water fell from 62 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-10 | Closed drainage case 111009 | outlet class E | standing water fell from 355 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-11 | Closed drainage case 111010 | outlet class B | standing water fell from 98 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-12 | Closed drainage case 111011 | outlet class D | standing water fell from 325 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-13 | Closed drainage case 111012 | outlet class D | standing water fell from 358 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-14 | Closed drainage case 111013 | outlet class A | standing water fell from 358 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-15 | Closed drainage case 111014 | outlet class B | standing water fell from 187 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-16 | Closed drainage case 111015 | outlet class B | standing water fell from 305 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-17 | Closed drainage case 111016 | outlet class B | standing water fell from 584 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-18 | Closed drainage case 111017 | outlet class B | standing water fell from 35 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-19 | Closed drainage case 111018 | outlet class D | standing water fell from 463 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-20 | Closed drainage case 111019 | outlet class E | standing water fell from 344 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-21 | Closed drainage case 111020 | outlet class B | standing water fell from 615 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-22 | Closed drainage case 111021 | outlet class E | standing water fell from 385 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-23 | Closed drainage case 111022 | outlet class C | standing water fell from 485 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-24 | Closed drainage case 111023 | outlet class B | standing water fell from 239 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-25 | Closed drainage case 111024 | outlet class B | standing water fell from 117 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-26 | Closed drainage case 111025 | outlet class A | standing water fell from 429 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-27 | Closed drainage case 111026 | outlet class C | standing water fell from 596 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-28 | Closed drainage case 111027 | outlet class C | standing water fell from 334 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-29 | Closed drainage case 111028 | outlet class A | standing water fell from 442 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-30 | Closed drainage case 111029 | outlet class A | standing water fell from 180 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-01-31 | Closed drainage case 111030 | outlet class E | standing water fell from 576 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-01 | Closed drainage case 111031 | outlet class D | standing water fell from 578 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-02 | Closed drainage case 111032 | outlet class D | standing water fell from 646 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-03 | Closed drainage case 111033 | outlet class D | standing water fell from 603 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-04 | Closed drainage case 111034 | outlet class A | standing water fell from 645 mm to 11 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-05 | Closed drainage case 111035 | outlet class E | standing water fell from 479 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-06 | Closed drainage case 111036 | outlet class C | standing water fell from 395 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-07 | Closed drainage case 111037 | outlet class A | standing water fell from 56 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-08 | Closed drainage case 111038 | outlet class B | standing water fell from 368 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-09 | Closed drainage case 111039 | outlet class C | standing water fell from 206 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-10 | Closed drainage case 111040 | outlet class E | standing water fell from 598 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-11 | Closed drainage case 111041 | outlet class C | standing water fell from 497 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-12 | Closed drainage case 111042 | outlet class C | standing water fell from 336 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-13 | Closed drainage case 111043 | outlet class C | standing water fell from 78 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-14 | Closed drainage case 111044 | outlet class B | standing water fell from 614 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-15 | Closed drainage case 111045 | outlet class A | standing water fell from 322 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-16 | Closed drainage case 111046 | outlet class B | standing water fell from 562 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-17 | Closed drainage case 111047 | outlet class C | standing water fell from 278 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-18 | Closed drainage case 111048 | outlet class E | standing water fell from 454 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-19 | Closed drainage case 111049 | outlet class A | standing water fell from 161 mm to 11 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-20 | Closed drainage case 111050 | outlet class D | standing water fell from 470 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-21 | Closed drainage case 111051 | outlet class E | standing water fell from 483 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-22 | Closed drainage case 111052 | outlet class E | standing water fell from 617 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-23 | Closed drainage case 111053 | outlet class B | standing water fell from 265 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-24 | Closed drainage case 111054 | outlet class C | standing water fell from 485 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-25 | Closed drainage case 111055 | outlet class A | standing water fell from 540 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-26 | Closed drainage case 111056 | outlet class D | standing water fell from 197 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-27 | Closed drainage case 111057 | outlet class E | standing water fell from 257 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-02-28 | Closed drainage case 111058 | outlet class D | standing water fell from 334 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-01 | Closed drainage case 111059 | outlet class E | standing water fell from 317 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-02 | Closed drainage case 111060 | outlet class B | standing water fell from 290 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-03 | Closed drainage case 111061 | outlet class B | standing water fell from 483 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-04 | Closed drainage case 111062 | outlet class A | standing water fell from 581 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-05 | Closed drainage case 111063 | outlet class D | standing water fell from 321 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-06 | Closed drainage case 111064 | outlet class C | standing water fell from 575 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-07 | Closed drainage case 111065 | outlet class A | standing water fell from 474 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-08 | Closed drainage case 111066 | outlet class B | standing water fell from 231 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-09 | Closed drainage case 111067 | outlet class E | standing water fell from 392 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-10 | Closed drainage case 111068 | outlet class A | standing water fell from 404 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-11 | Closed drainage case 111069 | outlet class B | standing water fell from 321 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-12 | Closed drainage case 111070 | outlet class D | standing water fell from 86 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-13 | Closed drainage case 111071 | outlet class B | standing water fell from 228 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-14 | Closed drainage case 111072 | outlet class B | standing water fell from 384 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-15 | Closed drainage case 111073 | outlet class A | standing water fell from 568 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-16 | Closed drainage case 111074 | outlet class D | standing water fell from 601 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-17 | Closed drainage case 111075 | outlet class D | standing water fell from 392 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-18 | Closed drainage case 111076 | outlet class E | standing water fell from 584 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-19 | Closed drainage case 111077 | outlet class D | standing water fell from 34 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-20 | Closed drainage case 111078 | outlet class B | standing water fell from 310 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-21 | Closed drainage case 111079 | outlet class C | standing water fell from 187 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-22 | Closed drainage case 111080 | outlet class B | standing water fell from 513 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-23 | Closed drainage case 111081 | outlet class E | standing water fell from 278 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-24 | Closed drainage case 111082 | outlet class D | standing water fell from 115 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-25 | Closed drainage case 111083 | outlet class C | standing water fell from 334 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-26 | Closed drainage case 111084 | outlet class D | standing water fell from 194 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-27 | Closed drainage case 111085 | outlet class C | standing water fell from 504 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-28 | Closed drainage case 111086 | outlet class E | standing water fell from 584 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-29 | Closed drainage case 111087 | outlet class D | standing water fell from 411 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-30 | Closed drainage case 111088 | outlet class C | standing water fell from 467 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-03-31 | Closed drainage case 111089 | outlet class B | standing water fell from 279 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-01 | Closed drainage case 111090 | outlet class B | standing water fell from 83 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-02 | Closed drainage case 111091 | outlet class E | standing water fell from 82 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-03 | Closed drainage case 111092 | outlet class A | standing water fell from 225 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-04 | Closed drainage case 111093 | outlet class D | standing water fell from 40 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-05 | Closed drainage case 111094 | outlet class B | standing water fell from 623 mm to 11 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-06 | Closed drainage case 111095 | outlet class A | standing water fell from 258 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-07 | Closed drainage case 111096 | outlet class A | standing water fell from 60 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-08 | Closed drainage case 111097 | outlet class D | standing water fell from 268 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-09 | Closed drainage case 111098 | outlet class A | standing water fell from 299 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-10 | Closed drainage case 111099 | outlet class E | standing water fell from 344 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-11 | Closed drainage case 111100 | outlet class B | standing water fell from 187 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-12 | Closed drainage case 111101 | outlet class B | standing water fell from 535 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-13 | Closed drainage case 111102 | outlet class D | standing water fell from 364 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-14 | Closed drainage case 111103 | outlet class B | standing water fell from 240 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-15 | Closed drainage case 111104 | outlet class E | standing water fell from 269 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-16 | Closed drainage case 111105 | outlet class B | standing water fell from 44 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-17 | Closed drainage case 111106 | outlet class A | standing water fell from 394 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-18 | Closed drainage case 111107 | outlet class D | standing water fell from 196 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-19 | Closed drainage case 111108 | outlet class B | standing water fell from 165 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-20 | Closed drainage case 111109 | outlet class A | standing water fell from 344 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-21 | Closed drainage case 111110 | outlet class D | standing water fell from 334 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-22 | Closed drainage case 111111 | outlet class B | standing water fell from 162 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-23 | Closed drainage case 111112 | outlet class C | standing water fell from 544 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-24 | Closed drainage case 111113 | outlet class B | standing water fell from 316 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-25 | Closed drainage case 111114 | outlet class E | standing water fell from 383 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-26 | Closed drainage case 111115 | outlet class D | standing water fell from 293 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-27 | Closed drainage case 111116 | outlet class B | standing water fell from 51 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-28 | Closed drainage case 111117 | outlet class B | standing water fell from 411 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-29 | Closed drainage case 111118 | outlet class D | standing water fell from 116 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-04-30 | Closed drainage case 111119 | outlet class E | standing water fell from 603 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-01 | Closed drainage case 111120 | outlet class A | standing water fell from 170 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-02 | Closed drainage case 111121 | outlet class E | standing water fell from 460 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-03 | Closed drainage case 111122 | outlet class E | standing water fell from 251 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-04 | Closed drainage case 111123 | outlet class E | standing water fell from 222 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-05 | Closed drainage case 111124 | outlet class A | standing water fell from 259 mm to 11 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-06 | Closed drainage case 111125 | outlet class B | standing water fell from 512 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-07 | Closed drainage case 111126 | outlet class E | standing water fell from 268 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-08 | Closed drainage case 111127 | outlet class B | standing water fell from 449 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-09 | Closed drainage case 111128 | outlet class A | standing water fell from 568 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-10 | Closed drainage case 111129 | outlet class D | standing water fell from 243 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-11 | Closed drainage case 111130 | outlet class B | standing water fell from 586 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-12 | Closed drainage case 111131 | outlet class E | standing water fell from 70 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-13 | Closed drainage case 111132 | outlet class E | standing water fell from 288 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-14 | Closed drainage case 111133 | outlet class C | standing water fell from 565 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-15 | Closed drainage case 111134 | outlet class C | standing water fell from 30 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-16 | Closed drainage case 111135 | outlet class C | standing water fell from 556 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-17 | Closed drainage case 111136 | outlet class B | standing water fell from 437 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-18 | Closed drainage case 111137 | outlet class D | standing water fell from 495 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-19 | Closed drainage case 111138 | outlet class E | standing water fell from 79 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-20 | Closed drainage case 111139 | outlet class C | standing water fell from 647 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-21 | Closed drainage case 111140 | outlet class B | standing water fell from 319 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-22 | Closed drainage case 111141 | outlet class C | standing water fell from 253 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-23 | Closed drainage case 111142 | outlet class E | standing water fell from 406 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-24 | Closed drainage case 111143 | outlet class C | standing water fell from 139 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-25 | Closed drainage case 111144 | outlet class D | standing water fell from 199 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-26 | Closed drainage case 111145 | outlet class E | standing water fell from 217 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-27 | Closed drainage case 111146 | outlet class D | standing water fell from 495 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-28 | Closed drainage case 111147 | outlet class A | standing water fell from 65 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-29 | Closed drainage case 111148 | outlet class B | standing water fell from 352 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-30 | Closed drainage case 111149 | outlet class B | standing water fell from 640 mm to 11 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-05-31 | Closed drainage case 111150 | outlet class B | standing water fell from 212 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-01 | Closed drainage case 111151 | outlet class E | standing water fell from 514 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-02 | Closed drainage case 111152 | outlet class D | standing water fell from 353 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-03 | Closed drainage case 111153 | outlet class E | standing water fell from 232 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-04 | Closed drainage case 111154 | outlet class A | standing water fell from 265 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-05 | Closed drainage case 111155 | outlet class A | standing water fell from 437 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-06 | Closed drainage case 111156 | outlet class A | standing water fell from 176 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-07 | Closed drainage case 111157 | outlet class A | standing water fell from 369 mm to 19 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-08 | Closed drainage case 111158 | outlet class E | standing water fell from 150 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-09 | Closed drainage case 111159 | outlet class B | standing water fell from 635 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-10 | Closed drainage case 111160 | outlet class C | standing water fell from 210 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-11 | Closed drainage case 111161 | outlet class C | standing water fell from 472 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-12 | Closed drainage case 111162 | outlet class C | standing water fell from 169 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-13 | Closed drainage case 111163 | outlet class E | standing water fell from 24 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-14 | Closed drainage case 111164 | outlet class E | standing water fell from 316 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-15 | Closed drainage case 111165 | outlet class E | standing water fell from 209 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-16 | Closed drainage case 111166 | outlet class D | standing water fell from 609 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-17 | Closed drainage case 111167 | outlet class E | standing water fell from 499 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-18 | Closed drainage case 111168 | outlet class C | standing water fell from 249 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-19 | Closed drainage case 111169 | outlet class B | standing water fell from 288 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-20 | Closed drainage case 111170 | outlet class E | standing water fell from 590 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-21 | Closed drainage case 111171 | outlet class C | standing water fell from 69 mm to 5 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-22 | Closed drainage case 111172 | outlet class C | standing water fell from 542 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-23 | Closed drainage case 111173 | outlet class A | standing water fell from 176 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-24 | Closed drainage case 111174 | outlet class C | standing water fell from 459 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-25 | Closed drainage case 111175 | outlet class C | standing water fell from 405 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-26 | Closed drainage case 111176 | outlet class E | standing water fell from 428 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-27 | Closed drainage case 111177 | outlet class E | standing water fell from 34 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-28 | Closed drainage case 111178 | outlet class E | standing water fell from 258 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-29 | Closed drainage case 111179 | outlet class A | standing water fell from 549 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-06-30 | Closed drainage case 111180 | outlet class D | standing water fell from 637 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-01 | Closed drainage case 111181 | outlet class E | standing water fell from 102 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-02 | Closed drainage case 111182 | outlet class B | standing water fell from 566 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-03 | Closed drainage case 111183 | outlet class E | standing water fell from 580 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-04 | Closed drainage case 111184 | outlet class E | standing water fell from 343 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-05 | Closed drainage case 111185 | outlet class C | standing water fell from 181 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-06 | Closed drainage case 111186 | outlet class C | standing water fell from 200 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-07 | Closed drainage case 111187 | outlet class A | standing water fell from 207 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-08 | Closed drainage case 111188 | outlet class E | standing water fell from 477 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-09 | Closed drainage case 111189 | outlet class B | standing water fell from 532 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-10 | Closed drainage case 111190 | outlet class E | standing water fell from 633 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-11 | Closed drainage case 111191 | outlet class D | standing water fell from 139 mm to 2 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-12 | Closed drainage case 111192 | outlet class D | standing water fell from 96 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-13 | Closed drainage case 111193 | outlet class D | standing water fell from 455 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-14 | Closed drainage case 111194 | outlet class B | standing water fell from 571 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-15 | Closed drainage case 111195 | outlet class B | standing water fell from 354 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-16 | Closed drainage case 111196 | outlet class E | standing water fell from 533 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-17 | Closed drainage case 111197 | outlet class A | standing water fell from 341 mm to 4 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-18 | Closed drainage case 111198 | outlet class A | standing water fell from 150 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-19 | Closed drainage case 111199 | outlet class C | standing water fell from 432 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-20 | Closed drainage case 111200 | outlet class B | standing water fell from 49 mm to 9 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-21 | Closed drainage case 111201 | outlet class D | standing water fell from 607 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-22 | Closed drainage case 111202 | outlet class D | standing water fell from 271 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-23 | Closed drainage case 111203 | outlet class C | standing water fell from 373 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-24 | Closed drainage case 111204 | outlet class A | standing water fell from 310 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-25 | Closed drainage case 111205 | outlet class C | standing water fell from 247 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-26 | Closed drainage case 111206 | outlet class A | standing water fell from 171 mm to 14 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-27 | Closed drainage case 111207 | outlet class B | standing water fell from 138 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-28 | Closed drainage case 111208 | outlet class D | standing water fell from 494 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-29 | Closed drainage case 111209 | outlet class A | standing water fell from 589 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-30 | Closed drainage case 111210 | outlet class C | standing water fell from 518 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-07-31 | Closed drainage case 111211 | outlet class B | standing water fell from 323 mm to 11 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-01 | Closed drainage case 111212 | outlet class E | standing water fell from 521 mm to 6 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-02 | Closed drainage case 111213 | outlet class C | standing water fell from 152 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-03 | Closed drainage case 111214 | outlet class C | standing water fell from 359 mm to 3 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-04 | Closed drainage case 111215 | outlet class D | standing water fell from 175 mm to 18 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-05 | Closed drainage case 111216 | outlet class B | standing water fell from 477 mm to 7 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-06 | Closed drainage case 111217 | outlet class A | standing water fell from 80 mm to 17 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-07 | Closed drainage case 111218 | outlet class B | standing water fell from 249 mm to 11 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-08 | Closed drainage case 111219 | outlet class B | standing water fell from 405 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-09 | Closed drainage case 111220 | outlet class B | standing water fell from 311 mm to 15 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-10 | Closed drainage case 111221 | outlet class A | standing water fell from 605 mm to 8 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-11 | Closed drainage case 111222 | outlet class D | standing water fell from 270 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-12 | Closed drainage case 111223 | outlet class D | standing water fell from 485 mm to 12 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-13 | Closed drainage case 111224 | outlet class E | standing water fell from 38 mm to 10 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-14 | Closed drainage case 111225 | outlet class E | standing water fell from 30 mm to 13 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-15 | Closed drainage case 111226 | outlet class D | standing water fell from 614 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-16 | Closed drainage case 111227 | outlet class B | standing water fell from 287 mm to 1 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+2018-08-17 | Closed drainage case 111228 | outlet class A | standing water fell from 173 mm to 16 mm after the sump screen was cleared | inspection accepted and maintenance ticket retired.
+
+$ bedbook list --house G7 --view irrigation
+BED     CROP             ROOT AREA   TRIGGER   FULL DOSE
+Aster   basil            12 m²       24%       2.0 L/m²
+Birch   leaf lettuce     10 m²       28%       1.8 L/m²
+Clover  parsley           8 m²       25%       2.5 L/m²
+Dune    dwarf peppers    14 m²       22%       2.0 L/m²
+
+Trigger values are volumetric water content. Areas exclude aisle margins.
+Use planted area for the water estimate.
+
+$ probehub assignments --house G7 --snapshot 05:42
+Assignment cache | refreshed 2026-05-17 18:00
+P-11  Aster   socket A2
+P-14  Birch   socket B1
+P-19  Clover  socket C2
+P-23  Dune    socket D1
+Cache refresh schedule: daily at 06:30
+The dashboard still carries yesterday's bed labels.
+
+$ growctl policy read irrigation-first-pass --revision active
+FIRST PASS / revision 6 / effective 2026-04-01
+1. Admit a bed only when its valid reading is strictly below its crop trigger.
+2. Rank admitted beds by trigger minus reading, largest percentage-point gap first. Resolve equal gaps by shorter travel distance from the dock.
+3. Skip any bed under an active access hold or lacking a valid reading.
+4. Allocate the full bed dose when possible. If the remaining allowance is smaller, a reduced dose is permitted only when it covers at least 75% of the full dose. Otherwise skip that bed and evaluate the next candidate.
+5. Never dispense above the remaining allowance. No second visit to a bed during the first pass.
+A reading exactly at the crop threshold does not qualify.
+
+$ climatebench completed --house H3 --category vent-linkage
+Historical report. Closed jobs only.
+Vent service 111000 completed 2018-01-01 | linkage family E | measured opening 246 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111001 completed 2018-01-02 | linkage family E | measured opening 451 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111002 completed 2018-01-03 | linkage family E | measured opening 256 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111003 completed 2018-01-04 | linkage family C | measured opening 247 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111004 completed 2018-01-05 | linkage family E | measured opening 548 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111005 completed 2018-01-06 | linkage family D | measured opening 124 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111006 completed 2018-01-07 | linkage family B | measured opening 170 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111007 completed 2018-01-08 | linkage family B | measured opening 360 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111008 completed 2018-01-09 | linkage family A | measured opening 571 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111009 completed 2018-01-10 | linkage family E | measured opening 165 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111010 completed 2018-01-11 | linkage family C | measured opening 339 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111011 completed 2018-01-12 | linkage family B | measured opening 329 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111012 completed 2018-01-13 | linkage family B | measured opening 530 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111013 completed 2018-01-14 | linkage family D | measured opening 303 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111014 completed 2018-01-15 | linkage family D | measured opening 414 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111015 completed 2018-01-16 | linkage family B | measured opening 259 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111016 completed 2018-01-17 | linkage family B | measured opening 367 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111017 completed 2018-01-18 | linkage family A | measured opening 186 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111018 completed 2018-01-19 | linkage family D | measured opening 354 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111019 completed 2018-01-20 | linkage family C | measured opening 224 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111020 completed 2018-01-21 | linkage family B | measured opening 612 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111021 completed 2018-01-22 | linkage family A | measured opening 642 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111022 completed 2018-01-23 | linkage family B | measured opening 303 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111023 completed 2018-01-24 | linkage family E | measured opening 549 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111024 completed 2018-01-25 | linkage family E | measured opening 126 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111025 completed 2018-01-26 | linkage family E | measured opening 350 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111026 completed 2018-01-27 | linkage family D | measured opening 372 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111027 completed 2018-01-28 | linkage family A | measured opening 536 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111028 completed 2018-01-29 | linkage family D | measured opening 557 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111029 completed 2018-01-30 | linkage family B | measured opening 397 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111030 completed 2018-01-31 | linkage family E | measured opening 264 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111031 completed 2018-02-01 | linkage family A | measured opening 82 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111032 completed 2018-02-02 | linkage family C | measured opening 347 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111033 completed 2018-02-03 | linkage family C | measured opening 265 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111034 completed 2018-02-04 | linkage family A | measured opening 602 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111035 completed 2018-02-05 | linkage family A | measured opening 270 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111036 completed 2018-02-06 | linkage family A | measured opening 150 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111037 completed 2018-02-07 | linkage family C | measured opening 617 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111038 completed 2018-02-08 | linkage family B | measured opening 419 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111039 completed 2018-02-09 | linkage family B | measured opening 403 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111040 completed 2018-02-10 | linkage family E | measured opening 561 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111041 completed 2018-02-11 | linkage family D | measured opening 20 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111042 completed 2018-02-12 | linkage family E | measured opening 101 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111043 completed 2018-02-13 | linkage family D | measured opening 69 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111044 completed 2018-02-14 | linkage family A | measured opening 94 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111045 completed 2018-02-15 | linkage family B | measured opening 562 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111046 completed 2018-02-16 | linkage family E | measured opening 74 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111047 completed 2018-02-17 | linkage family C | measured opening 217 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111048 completed 2018-02-18 | linkage family D | measured opening 508 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111049 completed 2018-02-19 | linkage family E | measured opening 310 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111050 completed 2018-02-20 | linkage family A | measured opening 323 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111051 completed 2018-02-21 | linkage family E | measured opening 224 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111052 completed 2018-02-22 | linkage family A | measured opening 302 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111053 completed 2018-02-23 | linkage family D | measured opening 372 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111054 completed 2018-02-24 | linkage family C | measured opening 648 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111055 completed 2018-02-25 | linkage family E | measured opening 317 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111056 completed 2018-02-26 | linkage family C | measured opening 527 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111057 completed 2018-02-27 | linkage family E | measured opening 510 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111058 completed 2018-02-28 | linkage family D | measured opening 460 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111059 completed 2018-03-01 | linkage family A | measured opening 633 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111060 completed 2018-03-02 | linkage family C | measured opening 177 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111061 completed 2018-03-03 | linkage family A | measured opening 87 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111062 completed 2018-03-04 | linkage family B | measured opening 447 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111063 completed 2018-03-05 | linkage family C | measured opening 414 degrees before adjustment and 16 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111064 completed 2018-03-06 | linkage family D | measured opening 351 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111065 completed 2018-03-07 | linkage family E | measured opening 428 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111066 completed 2018-03-08 | linkage family C | measured opening 35 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111067 completed 2018-03-09 | linkage family A | measured opening 437 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111068 completed 2018-03-10 | linkage family B | measured opening 21 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111069 completed 2018-03-11 | linkage family E | measured opening 281 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111070 completed 2018-03-12 | linkage family B | measured opening 235 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111071 completed 2018-03-13 | linkage family B | measured opening 444 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111072 completed 2018-03-14 | linkage family D | measured opening 376 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111073 completed 2018-03-15 | linkage family E | measured opening 419 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111074 completed 2018-03-16 | linkage family E | measured opening 164 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111075 completed 2018-03-17 | linkage family D | measured opening 542 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111076 completed 2018-03-18 | linkage family A | measured opening 377 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111077 completed 2018-03-19 | linkage family B | measured opening 331 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111078 completed 2018-03-20 | linkage family B | measured opening 297 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111079 completed 2018-03-21 | linkage family E | measured opening 57 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111080 completed 2018-03-22 | linkage family E | measured opening 160 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111081 completed 2018-03-23 | linkage family D | measured opening 68 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111082 completed 2018-03-24 | linkage family B | measured opening 616 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111083 completed 2018-03-25 | linkage family E | measured opening 534 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111084 completed 2018-03-26 | linkage family A | measured opening 542 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111085 completed 2018-03-27 | linkage family E | measured opening 550 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111086 completed 2018-03-28 | linkage family B | measured opening 120 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111087 completed 2018-03-29 | linkage family B | measured opening 429 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111088 completed 2018-03-30 | linkage family E | measured opening 274 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111089 completed 2018-03-31 | linkage family A | measured opening 57 degrees before adjustment and 16 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111090 completed 2018-04-01 | linkage family C | measured opening 100 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111091 completed 2018-04-02 | linkage family B | measured opening 109 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111092 completed 2018-04-03 | linkage family A | measured opening 77 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111093 completed 2018-04-04 | linkage family B | measured opening 563 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111094 completed 2018-04-05 | linkage family B | measured opening 188 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111095 completed 2018-04-06 | linkage family E | measured opening 558 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111096 completed 2018-04-07 | linkage family A | measured opening 25 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111097 completed 2018-04-08 | linkage family A | measured opening 549 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111098 completed 2018-04-09 | linkage family C | measured opening 475 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111099 completed 2018-04-10 | linkage family B | measured opening 607 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111100 completed 2018-04-11 | linkage family A | measured opening 66 degrees before adjustment and 16 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111101 completed 2018-04-12 | linkage family D | measured opening 610 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111102 completed 2018-04-13 | linkage family E | measured opening 638 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111103 completed 2018-04-14 | linkage family B | measured opening 305 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111104 completed 2018-04-15 | linkage family E | measured opening 284 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111105 completed 2018-04-16 | linkage family A | measured opening 442 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111106 completed 2018-04-17 | linkage family E | measured opening 54 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111107 completed 2018-04-18 | linkage family E | measured opening 473 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111108 completed 2018-04-19 | linkage family E | measured opening 628 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111109 completed 2018-04-20 | linkage family E | measured opening 77 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111110 completed 2018-04-21 | linkage family A | measured opening 226 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111111 completed 2018-04-22 | linkage family B | measured opening 374 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111112 completed 2018-04-23 | linkage family A | measured opening 228 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111113 completed 2018-04-24 | linkage family E | measured opening 489 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111114 completed 2018-04-25 | linkage family A | measured opening 490 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111115 completed 2018-04-26 | linkage family B | measured opening 587 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111116 completed 2018-04-27 | linkage family B | measured opening 227 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111117 completed 2018-04-28 | linkage family D | measured opening 262 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111118 completed 2018-04-29 | linkage family B | measured opening 307 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111119 completed 2018-04-30 | linkage family A | measured opening 466 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111120 completed 2018-05-01 | linkage family A | measured opening 334 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111121 completed 2018-05-02 | linkage family A | measured opening 84 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111122 completed 2018-05-03 | linkage family D | measured opening 431 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111123 completed 2018-05-04 | linkage family E | measured opening 240 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111124 completed 2018-05-05 | linkage family B | measured opening 434 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111125 completed 2018-05-06 | linkage family B | measured opening 261 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111126 completed 2018-05-07 | linkage family B | measured opening 641 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111127 completed 2018-05-08 | linkage family B | measured opening 502 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111128 completed 2018-05-09 | linkage family E | measured opening 204 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111129 completed 2018-05-10 | linkage family D | measured opening 308 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111130 completed 2018-05-11 | linkage family E | measured opening 431 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111131 completed 2018-05-12 | linkage family A | measured opening 108 degrees before adjustment and 16 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111132 completed 2018-05-13 | linkage family A | measured opening 413 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111133 completed 2018-05-14 | linkage family E | measured opening 462 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111134 completed 2018-05-15 | linkage family A | measured opening 290 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111135 completed 2018-05-16 | linkage family A | measured opening 582 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111136 completed 2018-05-17 | linkage family A | measured opening 627 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111137 completed 2018-05-18 | linkage family E | measured opening 76 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111138 completed 2018-05-19 | linkage family A | measured opening 209 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111139 completed 2018-05-20 | linkage family D | measured opening 273 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111140 completed 2018-05-21 | linkage family E | measured opening 416 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111141 completed 2018-05-22 | linkage family C | measured opening 610 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111142 completed 2018-05-23 | linkage family C | measured opening 608 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111143 completed 2018-05-24 | linkage family B | measured opening 237 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111144 completed 2018-05-25 | linkage family E | measured opening 466 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111145 completed 2018-05-26 | linkage family E | measured opening 581 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111146 completed 2018-05-27 | linkage family D | measured opening 342 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111147 completed 2018-05-28 | linkage family B | measured opening 478 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111148 completed 2018-05-29 | linkage family A | measured opening 44 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111149 completed 2018-05-30 | linkage family A | measured opening 341 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111150 completed 2018-05-31 | linkage family B | measured opening 613 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111151 completed 2018-06-01 | linkage family E | measured opening 368 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111152 completed 2018-06-02 | linkage family D | measured opening 538 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111153 completed 2018-06-03 | linkage family E | measured opening 525 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111154 completed 2018-06-04 | linkage family E | measured opening 56 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111155 completed 2018-06-05 | linkage family A | measured opening 157 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111156 completed 2018-06-06 | linkage family B | measured opening 463 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111157 completed 2018-06-07 | linkage family C | measured opening 556 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111158 completed 2018-06-08 | linkage family B | measured opening 527 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111159 completed 2018-06-09 | linkage family D | measured opening 29 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111160 completed 2018-06-10 | linkage family A | measured opening 554 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111161 completed 2018-06-11 | linkage family A | measured opening 572 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111162 completed 2018-06-12 | linkage family E | measured opening 366 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111163 completed 2018-06-13 | linkage family C | measured opening 167 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111164 completed 2018-06-14 | linkage family B | measured opening 317 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111165 completed 2018-06-15 | linkage family E | measured opening 52 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111166 completed 2018-06-16 | linkage family D | measured opening 145 degrees before adjustment and 1 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111167 completed 2018-06-17 | linkage family E | measured opening 229 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111168 completed 2018-06-18 | linkage family C | measured opening 136 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111169 completed 2018-06-19 | linkage family E | measured opening 487 degrees before adjustment and 16 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111170 completed 2018-06-20 | linkage family E | measured opening 136 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111171 completed 2018-06-21 | linkage family A | measured opening 620 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111172 completed 2018-06-22 | linkage family A | measured opening 462 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111173 completed 2018-06-23 | linkage family B | measured opening 446 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111174 completed 2018-06-24 | linkage family A | measured opening 184 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111175 completed 2018-06-25 | linkage family E | measured opening 307 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111176 completed 2018-06-26 | linkage family E | measured opening 293 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111177 completed 2018-06-27 | linkage family E | measured opening 189 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111178 completed 2018-06-28 | linkage family D | measured opening 548 degrees before adjustment and 17 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111179 completed 2018-06-29 | linkage family D | measured opening 209 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111180 completed 2018-06-30 | linkage family A | measured opening 170 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111181 completed 2018-07-01 | linkage family B | measured opening 44 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111182 completed 2018-07-02 | linkage family E | measured opening 417 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111183 completed 2018-07-03 | linkage family A | measured opening 247 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111184 completed 2018-07-04 | linkage family A | measured opening 62 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111185 completed 2018-07-05 | linkage family E | measured opening 638 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111186 completed 2018-07-06 | linkage family D | measured opening 58 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111187 completed 2018-07-07 | linkage family E | measured opening 181 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111188 completed 2018-07-08 | linkage family E | measured opening 535 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111189 completed 2018-07-09 | linkage family B | measured opening 534 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111190 completed 2018-07-10 | linkage family E | measured opening 158 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111191 completed 2018-07-11 | linkage family E | measured opening 632 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111192 completed 2018-07-12 | linkage family D | measured opening 240 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111193 completed 2018-07-13 | linkage family B | measured opening 491 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111194 completed 2018-07-14 | linkage family B | measured opening 138 degrees before adjustment and 3 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111195 completed 2018-07-15 | linkage family B | measured opening 409 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111196 completed 2018-07-16 | linkage family E | measured opening 110 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111197 completed 2018-07-17 | linkage family B | measured opening 133 degrees before adjustment and 7 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111198 completed 2018-07-18 | linkage family E | measured opening 646 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111199 completed 2018-07-19 | linkage family E | measured opening 585 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111200 completed 2018-07-20 | linkage family E | measured opening 536 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111201 completed 2018-07-21 | linkage family C | measured opening 187 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111202 completed 2018-07-22 | linkage family B | measured opening 618 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111203 completed 2018-07-23 | linkage family E | measured opening 52 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111204 completed 2018-07-24 | linkage family B | measured opening 621 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111205 completed 2018-07-25 | linkage family A | measured opening 451 degrees before adjustment and 13 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111206 completed 2018-07-26 | linkage family C | measured opening 402 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111207 completed 2018-07-27 | linkage family C | measured opening 646 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111208 completed 2018-07-28 | linkage family C | measured opening 422 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111209 completed 2018-07-29 | linkage family D | measured opening 304 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111210 completed 2018-07-30 | linkage family A | measured opening 308 degrees before adjustment and 11 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111211 completed 2018-07-31 | linkage family A | measured opening 85 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111212 completed 2018-08-01 | linkage family A | measured opening 109 degrees before adjustment and 19 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111213 completed 2018-08-02 | linkage family A | measured opening 146 degrees before adjustment and 14 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111214 completed 2018-08-03 | linkage family D | measured opening 67 degrees before adjustment and 2 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111215 completed 2018-08-04 | linkage family C | measured opening 145 degrees before adjustment and 8 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111216 completed 2018-08-05 | linkage family A | measured opening 185 degrees before adjustment and 10 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111217 completed 2018-08-06 | linkage family A | measured opening 216 degrees before adjustment and 9 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111218 completed 2018-08-07 | linkage family B | measured opening 548 degrees before adjustment and 5 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111219 completed 2018-08-08 | linkage family B | measured opening 591 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111220 completed 2018-08-09 | linkage family E | measured opening 286 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111221 completed 2018-08-10 | linkage family C | measured opening 476 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111222 completed 2018-08-11 | linkage family C | measured opening 420 degrees before adjustment and 18 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111223 completed 2018-08-12 | linkage family B | measured opening 539 degrees before adjustment and 4 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111224 completed 2018-08-13 | linkage family B | measured opening 632 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111225 completed 2018-08-14 | linkage family E | measured opening 41 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111226 completed 2018-08-15 | linkage family B | measured opening 360 degrees before adjustment and 6 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111227 completed 2018-08-16 | linkage family B | measured opening 259 degrees before adjustment and 15 degrees after adjustment | end-stop travel verified, work order closed.
+Vent service 111228 completed 2018-08-17 | linkage family A | measured opening 33 degrees before adjustment and 12 degrees after adjustment | end-stop travel verified, work order closed.
+
+$ waterdesk allocation show IR-318 --as-of 05:45
+Allocation notice W-71 | issued 05:30
+Source: east recovery tank
+Morning job allowance: 46 L
+Accounting: total discharged at crop emitters
+Opening discharge meter: 0.0 L
+Losses during docking checks are charged to maintenance.
+Status at 05:45: ACTIVE
+Started a pencil plan using the opening allowance.
+
+$ maintlog ticket inspect MX-804 --include-signoff
+MX-804   G7   PROBE EXCHANGE
+05:12  Removed P-14 from B1 and P-19 from C2 for cable inspection.
+05:24  Installed P-14 at C2 in Clover. Installed P-19 at B1 in Birch.
+05:29  Both probes passed reference-block check. Root-depth placement verified.
+05:31  Work signed complete by maintenance desk.
+Mapping effective immediately. Use physical placements until the next assignment refresh. Aster and Dune unchanged.
+Marked the two new positions on the working bed sheet.
+
+$ aislectl restrictions --house G7 --at 05:49
+ACTIVE ACCESS REGISTER
+Dune | HOLD H-16 | 05:20 until explicit release
+Reason: overhead trellis repair, tools suspended above lane.
+Entry by any mobile equipment is prohibited, including transit with the pump off. Only the repair lead may release H-16 through this register.
+Aster, Birch, Clover | clear
+Keep the south crossing out of the route while the repair is open.
+
+$ roverctl inspect Reed-4 --brief --distances-from north-dock
+05:51:08  REED-4  PARKED
+Tank usable volume      39.0 L
+Battery                  82%
+Pump calibration         3.0 L/min
+Emitter meter            0.0 L
+Valve self-test          PASS
+
+SHORTEST CLEAR PATHS
+Aster    18 m  west spine
+Birch    26 m  center spine
+Clover   32 m  east spine
+Dune      —    excluded by H-16
+Distances include the approach to each bed's inlet.
+The three accessible inlets can each be reached without passing through Dune.
+
+$ nurserylog audit --sector propagation-west --closed-batches
+Historical report. Closed jobs only.
+2018-01-01,batch-111000,tray type A,601 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-02,batch-111001,tray type A,594 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-03,batch-111002,tray type E,549 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-04,batch-111003,tray type D,257 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-05,batch-111004,tray type A,245 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-06,batch-111005,tray type E,412 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-07,batch-111006,tray type A,213 seedlings counted at intake,6 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-08,batch-111007,tray type C,260 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-09,batch-111008,tray type D,618 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-10,batch-111009,tray type C,113 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-11,batch-111010,tray type D,116 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-12,batch-111011,tray type A,317 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-13,batch-111012,tray type E,440 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-14,batch-111013,tray type D,124 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-15,batch-111014,tray type A,307 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-16,batch-111015,tray type A,422 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-17,batch-111016,tray type A,496 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-18,batch-111017,tray type C,255 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-19,batch-111018,tray type A,333 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-20,batch-111019,tray type D,552 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-21,batch-111020,tray type E,166 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-22,batch-111021,tray type D,298 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-23,batch-111022,tray type C,139 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-24,batch-111023,tray type E,413 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-25,batch-111024,tray type B,232 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-26,batch-111025,tray type B,392 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-27,batch-111026,tray type C,157 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-28,batch-111027,tray type A,418 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-29,batch-111028,tray type B,275 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-30,batch-111029,tray type A,499 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-01-31,batch-111030,tray type C,500 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-01,batch-111031,tray type E,458 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-02,batch-111032,tray type D,558 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-03,batch-111033,tray type D,114 seedlings counted at intake,14 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-04,batch-111034,tray type D,289 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-05,batch-111035,tray type D,95 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-06,batch-111036,tray type C,76 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-07,batch-111037,tray type D,177 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-08,batch-111038,tray type D,77 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-09,batch-111039,tray type C,386 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-10,batch-111040,tray type A,94 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-11,batch-111041,tray type B,294 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-12,batch-111042,tray type C,276 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-13,batch-111043,tray type B,361 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-14,batch-111044,tray type E,85 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-15,batch-111045,tray type D,39 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-16,batch-111046,tray type D,648 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-17,batch-111047,tray type B,282 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-18,batch-111048,tray type E,515 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-19,batch-111049,tray type B,157 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-20,batch-111050,tray type B,620 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-21,batch-111051,tray type C,341 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-22,batch-111052,tray type C,104 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-23,batch-111053,tray type A,203 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-24,batch-111054,tray type B,450 seedlings counted at intake,6 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-25,batch-111055,tray type E,47 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-26,batch-111056,tray type D,413 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-27,batch-111057,tray type C,476 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-02-28,batch-111058,tray type D,377 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-01,batch-111059,tray type C,93 seedlings counted at intake,6 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-02,batch-111060,tray type C,48 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-03,batch-111061,tray type B,144 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-04,batch-111062,tray type A,527 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-05,batch-111063,tray type C,236 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-06,batch-111064,tray type E,178 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-07,batch-111065,tray type C,442 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-08,batch-111066,tray type C,162 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-09,batch-111067,tray type A,611 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-10,batch-111068,tray type E,632 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-11,batch-111069,tray type A,518 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-12,batch-111070,tray type A,384 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-13,batch-111071,tray type C,185 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-14,batch-111072,tray type A,194 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-15,batch-111073,tray type C,336 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-16,batch-111074,tray type C,42 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-17,batch-111075,tray type E,174 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-18,batch-111076,tray type A,264 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-19,batch-111077,tray type D,284 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-20,batch-111078,tray type D,120 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-21,batch-111079,tray type C,605 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-22,batch-111080,tray type C,521 seedlings counted at intake,14 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-23,batch-111081,tray type E,629 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-24,batch-111082,tray type E,54 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-25,batch-111083,tray type C,125 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-26,batch-111084,tray type C,260 seedlings counted at intake,14 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-27,batch-111085,tray type B,199 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-28,batch-111086,tray type E,36 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-29,batch-111087,tray type E,546 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-30,batch-111088,tray type C,347 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-03-31,batch-111089,tray type E,310 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-01,batch-111090,tray type B,107 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-02,batch-111091,tray type B,306 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-03,batch-111092,tray type E,553 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-04,batch-111093,tray type D,354 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-05,batch-111094,tray type D,450 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-06,batch-111095,tray type A,572 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-07,batch-111096,tray type E,118 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-08,batch-111097,tray type E,603 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-09,batch-111098,tray type E,309 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-10,batch-111099,tray type B,587 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-11,batch-111100,tray type C,29 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-12,batch-111101,tray type E,139 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-13,batch-111102,tray type A,634 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-14,batch-111103,tray type A,99 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-15,batch-111104,tray type A,273 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-16,batch-111105,tray type B,605 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-17,batch-111106,tray type E,334 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-18,batch-111107,tray type D,173 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-19,batch-111108,tray type D,227 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-20,batch-111109,tray type B,367 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-21,batch-111110,tray type E,593 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-22,batch-111111,tray type D,192 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-23,batch-111112,tray type E,546 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-24,batch-111113,tray type E,368 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-25,batch-111114,tray type A,437 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-26,batch-111115,tray type D,636 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-27,batch-111116,tray type C,559 seedlings counted at intake,6 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-28,batch-111117,tray type E,392 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-29,batch-111118,tray type B,125 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-04-30,batch-111119,tray type E,311 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-01,batch-111120,tray type A,452 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-02,batch-111121,tray type B,533 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-03,batch-111122,tray type C,260 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-04,batch-111123,tray type C,444 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-05,batch-111124,tray type E,380 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-06,batch-111125,tray type C,21 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-07,batch-111126,tray type E,207 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-08,batch-111127,tray type B,343 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-09,batch-111128,tray type B,61 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-10,batch-111129,tray type C,164 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-11,batch-111130,tray type C,63 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-12,batch-111131,tray type C,571 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-13,batch-111132,tray type E,418 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-14,batch-111133,tray type E,426 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-15,batch-111134,tray type B,272 seedlings counted at intake,14 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-16,batch-111135,tray type E,30 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-17,batch-111136,tray type E,99 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-18,batch-111137,tray type B,236 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-19,batch-111138,tray type D,331 seedlings counted at intake,6 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-20,batch-111139,tray type D,373 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-21,batch-111140,tray type E,234 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-22,batch-111141,tray type E,448 seedlings counted at intake,6 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-23,batch-111142,tray type B,463 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-24,batch-111143,tray type E,297 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-25,batch-111144,tray type C,387 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-26,batch-111145,tray type C,330 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-27,batch-111146,tray type D,370 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-28,batch-111147,tray type D,154 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-29,batch-111148,tray type D,646 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-30,batch-111149,tray type D,160 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-05-31,batch-111150,tray type D,618 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-01,batch-111151,tray type B,436 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-02,batch-111152,tray type B,406 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-03,batch-111153,tray type D,554 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-04,batch-111154,tray type D,91 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-05,batch-111155,tray type A,114 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-06,batch-111156,tray type C,240 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-07,batch-111157,tray type A,185 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-08,batch-111158,tray type D,272 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-09,batch-111159,tray type C,627 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-10,batch-111160,tray type A,186 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-11,batch-111161,tray type A,271 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-12,batch-111162,tray type A,628 seedlings counted at intake,6 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-13,batch-111163,tray type B,402 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-14,batch-111164,tray type B,216 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-15,batch-111165,tray type A,447 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-16,batch-111166,tray type E,160 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-17,batch-111167,tray type D,565 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-18,batch-111168,tray type B,124 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-19,batch-111169,tray type E,196 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-20,batch-111170,tray type E,629 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-21,batch-111171,tray type B,184 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-22,batch-111172,tray type E,518 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-23,batch-111173,tray type C,135 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-24,batch-111174,tray type D,475 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-25,batch-111175,tray type C,468 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-26,batch-111176,tray type D,558 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-27,batch-111177,tray type C,571 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-28,batch-111178,tray type E,87 seedlings counted at intake,14 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-29,batch-111179,tray type D,625 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-06-30,batch-111180,tray type B,562 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-01,batch-111181,tray type C,503 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-02,batch-111182,tray type E,217 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-03,batch-111183,tray type B,86 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-04,batch-111184,tray type D,337 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-05,batch-111185,tray type C,371 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-06,batch-111186,tray type B,89 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-07,batch-111187,tray type E,350 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-08,batch-111188,tray type E,71 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-09,batch-111189,tray type E,94 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-10,batch-111190,tray type D,196 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-11,batch-111191,tray type D,71 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-12,batch-111192,tray type B,50 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-13,batch-111193,tray type C,560 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-14,batch-111194,tray type D,410 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-15,batch-111195,tray type E,475 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-16,batch-111196,tray type B,226 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-17,batch-111197,tray type A,256 seedlings counted at intake,2 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-18,batch-111198,tray type B,524 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-19,batch-111199,tray type A,546 seedlings counted at intake,14 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-20,batch-111200,tray type B,179 seedlings counted at intake,12 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-21,batch-111201,tray type D,198 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-22,batch-111202,tray type C,247 seedlings counted at intake,9 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-23,batch-111203,tray type E,86 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-24,batch-111204,tray type A,483 seedlings counted at intake,17 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-25,batch-111205,tray type E,460 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-26,batch-111206,tray type B,219 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-27,batch-111207,tray type D,361 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-28,batch-111208,tray type D,505 seedlings counted at intake,11 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-29,batch-111209,tray type C,75 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-30,batch-111210,tray type A,137 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-07-31,batch-111211,tray type A,61 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-01,batch-111212,tray type C,97 seedlings counted at intake,18 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-02,batch-111213,tray type D,151 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-03,batch-111214,tray type C,486 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-04,batch-111215,tray type B,307 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-05,batch-111216,tray type C,575 seedlings counted at intake,4 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-06,batch-111217,tray type E,542 seedlings counted at intake,8 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-07,batch-111218,tray type B,480 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-08,batch-111219,tray type C,591 seedlings counted at intake,19 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-09,batch-111220,tray type A,480 seedlings counted at intake,7 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-10,batch-111221,tray type C,380 seedlings counted at intake,3 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-11,batch-111222,tray type A,286 seedlings counted at intake,16 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-12,batch-111223,tray type E,308 seedlings counted at intake,15 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-13,batch-111224,tray type B,514 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-14,batch-111225,tray type B,570 seedlings counted at intake,10 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-15,batch-111226,tray type D,476 seedlings counted at intake,13 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-16,batch-111227,tray type A,614 seedlings counted at intake,5 seedlings counted at transfer,transfer inspection signed,batch closed
+2018-08-17,batch-111228,tray type C,613 seedlings counted at intake,1 seedlings counted at transfer,transfer inspection signed,batch closed
+
+$ shiftpad read --job IR-318 --channel floor --since 05:50
+05:53 | packing bench | verbal relay
+Someone on the early round thought the lettuce looked freshly watered. There may have been a hand hose running near the center spine before first light. No bed tag or meter entry was checked.
+05:54 | irrigation desk
+Treat as unconfirmed. Keep the instrumentation rule in force unless a manual watering entry is verified.
+No adjustment to the bed sheet from the relay.
+
+$ probehub samples --house G7 --latest --raw --at 05:56
+sample_time,probe,vwc_pct,quality,age_seconds
+05:55:42,P-11,20.0,VALID,18
+05:55:44,P-14,18.0,VALID,16
+05:55:47,P-19,22.0,VALID,13
+05:55:48,P-23,12.0,VALID,12
+
+Quality gate: settled reading, reference check current, no open circuit. Raw export omits cached bed names.
+Copied the readings by probe serial to avoid carrying over the old dashboard labels.
+
+$ waterdesk notices --job IR-318 --latest --show-revisions
+05:58:10 | W-74 | APPROVED | effective immediately
+Replaces W-71 in full for this morning's work.
+Revised total emitter discharge ceiling: 17.0 L for IR-318.
+Reason: recovery tank water reserved for propagation trays.
+This is the complete job allowance, not an additional draw. No top-up is authorized for this window.
+W-71 | SUPERSEDED
+Crossed out the earlier volume on the pencil plan.
+
+$ filterlab reports --loop mist-east --status resolved
+Historical report. Closed jobs only.
+Resolved report 111000 dated 2018-01-01 — cartridge grade A. Differential pressure measured 395 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111001 dated 2018-01-02 — cartridge grade B. Differential pressure measured 600 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111002 dated 2018-01-03 — cartridge grade A. Differential pressure measured 63 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111003 dated 2018-01-04 — cartridge grade A. Differential pressure measured 252 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111004 dated 2018-01-05 — cartridge grade A. Differential pressure measured 242 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111005 dated 2018-01-06 — cartridge grade D. Differential pressure measured 577 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111006 dated 2018-01-07 — cartridge grade E. Differential pressure measured 316 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111007 dated 2018-01-08 — cartridge grade A. Differential pressure measured 564 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111008 dated 2018-01-09 — cartridge grade A. Differential pressure measured 229 kPa on arrival and 3 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111009 dated 2018-01-10 — cartridge grade A. Differential pressure measured 92 kPa on arrival and 6 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111010 dated 2018-01-11 — cartridge grade A. Differential pressure measured 180 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111011 dated 2018-01-12 — cartridge grade E. Differential pressure measured 387 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111012 dated 2018-01-13 — cartridge grade E. Differential pressure measured 460 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111013 dated 2018-01-14 — cartridge grade D. Differential pressure measured 125 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111014 dated 2018-01-15 — cartridge grade C. Differential pressure measured 471 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111015 dated 2018-01-16 — cartridge grade E. Differential pressure measured 568 kPa on arrival and 17 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111016 dated 2018-01-17 — cartridge grade D. Differential pressure measured 45 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111017 dated 2018-01-18 — cartridge grade A. Differential pressure measured 499 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111018 dated 2018-01-19 — cartridge grade E. Differential pressure measured 621 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111019 dated 2018-01-20 — cartridge grade B. Differential pressure measured 53 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111020 dated 2018-01-21 — cartridge grade A. Differential pressure measured 244 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111021 dated 2018-01-22 — cartridge grade A. Differential pressure measured 438 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111022 dated 2018-01-23 — cartridge grade E. Differential pressure measured 463 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111023 dated 2018-01-24 — cartridge grade B. Differential pressure measured 87 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111024 dated 2018-01-25 — cartridge grade E. Differential pressure measured 141 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111025 dated 2018-01-26 — cartridge grade B. Differential pressure measured 555 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111026 dated 2018-01-27 — cartridge grade C. Differential pressure measured 639 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111027 dated 2018-01-28 — cartridge grade C. Differential pressure measured 506 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111028 dated 2018-01-29 — cartridge grade B. Differential pressure measured 273 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111029 dated 2018-01-30 — cartridge grade C. Differential pressure measured 590 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111030 dated 2018-01-31 — cartridge grade D. Differential pressure measured 642 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111031 dated 2018-02-01 — cartridge grade A. Differential pressure measured 121 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111032 dated 2018-02-02 — cartridge grade C. Differential pressure measured 169 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111033 dated 2018-02-03 — cartridge grade D. Differential pressure measured 513 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111034 dated 2018-02-04 — cartridge grade A. Differential pressure measured 200 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111035 dated 2018-02-05 — cartridge grade E. Differential pressure measured 191 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111036 dated 2018-02-06 — cartridge grade D. Differential pressure measured 138 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111037 dated 2018-02-07 — cartridge grade B. Differential pressure measured 193 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111038 dated 2018-02-08 — cartridge grade C. Differential pressure measured 246 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111039 dated 2018-02-09 — cartridge grade D. Differential pressure measured 504 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111040 dated 2018-02-10 — cartridge grade D. Differential pressure measured 293 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111041 dated 2018-02-11 — cartridge grade D. Differential pressure measured 423 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111042 dated 2018-02-12 — cartridge grade D. Differential pressure measured 568 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111043 dated 2018-02-13 — cartridge grade C. Differential pressure measured 247 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111044 dated 2018-02-14 — cartridge grade B. Differential pressure measured 501 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111045 dated 2018-02-15 — cartridge grade B. Differential pressure measured 546 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111046 dated 2018-02-16 — cartridge grade B. Differential pressure measured 116 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111047 dated 2018-02-17 — cartridge grade D. Differential pressure measured 326 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111048 dated 2018-02-18 — cartridge grade B. Differential pressure measured 551 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111049 dated 2018-02-19 — cartridge grade B. Differential pressure measured 144 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111050 dated 2018-02-20 — cartridge grade A. Differential pressure measured 637 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111051 dated 2018-02-21 — cartridge grade B. Differential pressure measured 464 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111052 dated 2018-02-22 — cartridge grade D. Differential pressure measured 271 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111053 dated 2018-02-23 — cartridge grade B. Differential pressure measured 52 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111054 dated 2018-02-24 — cartridge grade A. Differential pressure measured 264 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111055 dated 2018-02-25 — cartridge grade D. Differential pressure measured 202 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111056 dated 2018-02-26 — cartridge grade E. Differential pressure measured 387 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111057 dated 2018-02-27 — cartridge grade D. Differential pressure measured 568 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111058 dated 2018-02-28 — cartridge grade A. Differential pressure measured 172 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111059 dated 2018-03-01 — cartridge grade D. Differential pressure measured 253 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111060 dated 2018-03-02 — cartridge grade C. Differential pressure measured 168 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111061 dated 2018-03-03 — cartridge grade B. Differential pressure measured 275 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111062 dated 2018-03-04 — cartridge grade B. Differential pressure measured 561 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111063 dated 2018-03-05 — cartridge grade A. Differential pressure measured 414 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111064 dated 2018-03-06 — cartridge grade D. Differential pressure measured 313 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111065 dated 2018-03-07 — cartridge grade A. Differential pressure measured 633 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111066 dated 2018-03-08 — cartridge grade E. Differential pressure measured 31 kPa on arrival and 6 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111067 dated 2018-03-09 — cartridge grade D. Differential pressure measured 109 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111068 dated 2018-03-10 — cartridge grade A. Differential pressure measured 552 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111069 dated 2018-03-11 — cartridge grade A. Differential pressure measured 371 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111070 dated 2018-03-12 — cartridge grade E. Differential pressure measured 64 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111071 dated 2018-03-13 — cartridge grade B. Differential pressure measured 179 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111072 dated 2018-03-14 — cartridge grade E. Differential pressure measured 614 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111073 dated 2018-03-15 — cartridge grade D. Differential pressure measured 506 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111074 dated 2018-03-16 — cartridge grade A. Differential pressure measured 606 kPa on arrival and 17 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111075 dated 2018-03-17 — cartridge grade C. Differential pressure measured 419 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111076 dated 2018-03-18 — cartridge grade B. Differential pressure measured 481 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111077 dated 2018-03-19 — cartridge grade A. Differential pressure measured 305 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111078 dated 2018-03-20 — cartridge grade C. Differential pressure measured 163 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111079 dated 2018-03-21 — cartridge grade A. Differential pressure measured 253 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111080 dated 2018-03-22 — cartridge grade B. Differential pressure measured 627 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111081 dated 2018-03-23 — cartridge grade A. Differential pressure measured 42 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111082 dated 2018-03-24 — cartridge grade A. Differential pressure measured 154 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111083 dated 2018-03-25 — cartridge grade E. Differential pressure measured 160 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111084 dated 2018-03-26 — cartridge grade E. Differential pressure measured 585 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111085 dated 2018-03-27 — cartridge grade B. Differential pressure measured 326 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111086 dated 2018-03-28 — cartridge grade C. Differential pressure measured 592 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111087 dated 2018-03-29 — cartridge grade D. Differential pressure measured 414 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111088 dated 2018-03-30 — cartridge grade D. Differential pressure measured 119 kPa on arrival and 6 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111089 dated 2018-03-31 — cartridge grade D. Differential pressure measured 192 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111090 dated 2018-04-01 — cartridge grade C. Differential pressure measured 293 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111091 dated 2018-04-02 — cartridge grade A. Differential pressure measured 117 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111092 dated 2018-04-03 — cartridge grade D. Differential pressure measured 289 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111093 dated 2018-04-04 — cartridge grade C. Differential pressure measured 140 kPa on arrival and 6 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111094 dated 2018-04-05 — cartridge grade C. Differential pressure measured 405 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111095 dated 2018-04-06 — cartridge grade B. Differential pressure measured 444 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111096 dated 2018-04-07 — cartridge grade B. Differential pressure measured 245 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111097 dated 2018-04-08 — cartridge grade B. Differential pressure measured 477 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111098 dated 2018-04-09 — cartridge grade E. Differential pressure measured 150 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111099 dated 2018-04-10 — cartridge grade B. Differential pressure measured 614 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111100 dated 2018-04-11 — cartridge grade E. Differential pressure measured 416 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111101 dated 2018-04-12 — cartridge grade B. Differential pressure measured 596 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111102 dated 2018-04-13 — cartridge grade C. Differential pressure measured 181 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111103 dated 2018-04-14 — cartridge grade E. Differential pressure measured 316 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111104 dated 2018-04-15 — cartridge grade D. Differential pressure measured 353 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111105 dated 2018-04-16 — cartridge grade D. Differential pressure measured 302 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111106 dated 2018-04-17 — cartridge grade A. Differential pressure measured 483 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111107 dated 2018-04-18 — cartridge grade D. Differential pressure measured 390 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111108 dated 2018-04-19 — cartridge grade B. Differential pressure measured 272 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111109 dated 2018-04-20 — cartridge grade A. Differential pressure measured 74 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111110 dated 2018-04-21 — cartridge grade A. Differential pressure measured 178 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111111 dated 2018-04-22 — cartridge grade C. Differential pressure measured 229 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111112 dated 2018-04-23 — cartridge grade E. Differential pressure measured 526 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111113 dated 2018-04-24 — cartridge grade B. Differential pressure measured 152 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111114 dated 2018-04-25 — cartridge grade E. Differential pressure measured 254 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111115 dated 2018-04-26 — cartridge grade E. Differential pressure measured 149 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111116 dated 2018-04-27 — cartridge grade D. Differential pressure measured 464 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111117 dated 2018-04-28 — cartridge grade B. Differential pressure measured 460 kPa on arrival and 3 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111118 dated 2018-04-29 — cartridge grade A. Differential pressure measured 42 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111119 dated 2018-04-30 — cartridge grade B. Differential pressure measured 386 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111120 dated 2018-05-01 — cartridge grade A. Differential pressure measured 196 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111121 dated 2018-05-02 — cartridge grade E. Differential pressure measured 366 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111122 dated 2018-05-03 — cartridge grade C. Differential pressure measured 324 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111123 dated 2018-05-04 — cartridge grade D. Differential pressure measured 73 kPa on arrival and 3 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111124 dated 2018-05-05 — cartridge grade C. Differential pressure measured 234 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111125 dated 2018-05-06 — cartridge grade E. Differential pressure measured 331 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111126 dated 2018-05-07 — cartridge grade D. Differential pressure measured 125 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111127 dated 2018-05-08 — cartridge grade C. Differential pressure measured 229 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111128 dated 2018-05-09 — cartridge grade D. Differential pressure measured 371 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111129 dated 2018-05-10 — cartridge grade C. Differential pressure measured 473 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111130 dated 2018-05-11 — cartridge grade C. Differential pressure measured 299 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111131 dated 2018-05-12 — cartridge grade A. Differential pressure measured 348 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111132 dated 2018-05-13 — cartridge grade D. Differential pressure measured 376 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111133 dated 2018-05-14 — cartridge grade A. Differential pressure measured 24 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111134 dated 2018-05-15 — cartridge grade E. Differential pressure measured 567 kPa on arrival and 3 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111135 dated 2018-05-16 — cartridge grade B. Differential pressure measured 135 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111136 dated 2018-05-17 — cartridge grade C. Differential pressure measured 146 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111137 dated 2018-05-18 — cartridge grade E. Differential pressure measured 190 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111138 dated 2018-05-19 — cartridge grade B. Differential pressure measured 610 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111139 dated 2018-05-20 — cartridge grade B. Differential pressure measured 166 kPa on arrival and 17 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111140 dated 2018-05-21 — cartridge grade B. Differential pressure measured 85 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111141 dated 2018-05-22 — cartridge grade B. Differential pressure measured 596 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111142 dated 2018-05-23 — cartridge grade B. Differential pressure measured 180 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111143 dated 2018-05-24 — cartridge grade A. Differential pressure measured 547 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111144 dated 2018-05-25 — cartridge grade E. Differential pressure measured 626 kPa on arrival and 6 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111145 dated 2018-05-26 — cartridge grade B. Differential pressure measured 434 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111146 dated 2018-05-27 — cartridge grade B. Differential pressure measured 226 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111147 dated 2018-05-28 — cartridge grade E. Differential pressure measured 385 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111148 dated 2018-05-29 — cartridge grade A. Differential pressure measured 204 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111149 dated 2018-05-30 — cartridge grade C. Differential pressure measured 229 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111150 dated 2018-05-31 — cartridge grade E. Differential pressure measured 71 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111151 dated 2018-06-01 — cartridge grade D. Differential pressure measured 556 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111152 dated 2018-06-02 — cartridge grade B. Differential pressure measured 315 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111153 dated 2018-06-03 — cartridge grade D. Differential pressure measured 448 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111154 dated 2018-06-04 — cartridge grade B. Differential pressure measured 559 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111155 dated 2018-06-05 — cartridge grade D. Differential pressure measured 379 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111156 dated 2018-06-06 — cartridge grade C. Differential pressure measured 249 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111157 dated 2018-06-07 — cartridge grade A. Differential pressure measured 152 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111158 dated 2018-06-08 — cartridge grade B. Differential pressure measured 362 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111159 dated 2018-06-09 — cartridge grade B. Differential pressure measured 144 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111160 dated 2018-06-10 — cartridge grade C. Differential pressure measured 606 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111161 dated 2018-06-11 — cartridge grade D. Differential pressure measured 116 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111162 dated 2018-06-12 — cartridge grade E. Differential pressure measured 312 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111163 dated 2018-06-13 — cartridge grade E. Differential pressure measured 527 kPa on arrival and 6 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111164 dated 2018-06-14 — cartridge grade E. Differential pressure measured 532 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111165 dated 2018-06-15 — cartridge grade A. Differential pressure measured 385 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111166 dated 2018-06-16 — cartridge grade A. Differential pressure measured 363 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111167 dated 2018-06-17 — cartridge grade D. Differential pressure measured 164 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111168 dated 2018-06-18 — cartridge grade D. Differential pressure measured 353 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111169 dated 2018-06-19 — cartridge grade A. Differential pressure measured 507 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111170 dated 2018-06-20 — cartridge grade A. Differential pressure measured 469 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111171 dated 2018-06-21 — cartridge grade E. Differential pressure measured 120 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111172 dated 2018-06-22 — cartridge grade C. Differential pressure measured 236 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111173 dated 2018-06-23 — cartridge grade E. Differential pressure measured 144 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111174 dated 2018-06-24 — cartridge grade C. Differential pressure measured 556 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111175 dated 2018-06-25 — cartridge grade E. Differential pressure measured 414 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111176 dated 2018-06-26 — cartridge grade E. Differential pressure measured 93 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111177 dated 2018-06-27 — cartridge grade E. Differential pressure measured 35 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111178 dated 2018-06-28 — cartridge grade C. Differential pressure measured 154 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111179 dated 2018-06-29 — cartridge grade B. Differential pressure measured 356 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111180 dated 2018-06-30 — cartridge grade C. Differential pressure measured 418 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111181 dated 2018-07-01 — cartridge grade C. Differential pressure measured 41 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111182 dated 2018-07-02 — cartridge grade A. Differential pressure measured 439 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111183 dated 2018-07-03 — cartridge grade A. Differential pressure measured 92 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111184 dated 2018-07-04 — cartridge grade E. Differential pressure measured 462 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111185 dated 2018-07-05 — cartridge grade E. Differential pressure measured 389 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111186 dated 2018-07-06 — cartridge grade D. Differential pressure measured 142 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111187 dated 2018-07-07 — cartridge grade B. Differential pressure measured 339 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111188 dated 2018-07-08 — cartridge grade D. Differential pressure measured 57 kPa on arrival and 17 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111189 dated 2018-07-09 — cartridge grade A. Differential pressure measured 400 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111190 dated 2018-07-10 — cartridge grade A. Differential pressure measured 225 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111191 dated 2018-07-11 — cartridge grade A. Differential pressure measured 372 kPa on arrival and 3 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111192 dated 2018-07-12 — cartridge grade E. Differential pressure measured 631 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111193 dated 2018-07-13 — cartridge grade D. Differential pressure measured 575 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111194 dated 2018-07-14 — cartridge grade E. Differential pressure measured 484 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111195 dated 2018-07-15 — cartridge grade B. Differential pressure measured 98 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111196 dated 2018-07-16 — cartridge grade C. Differential pressure measured 95 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111197 dated 2018-07-17 — cartridge grade C. Differential pressure measured 531 kPa on arrival and 1 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111198 dated 2018-07-18 — cartridge grade E. Differential pressure measured 603 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111199 dated 2018-07-19 — cartridge grade B. Differential pressure measured 99 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111200 dated 2018-07-20 — cartridge grade B. Differential pressure measured 277 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111201 dated 2018-07-21 — cartridge grade A. Differential pressure measured 232 kPa on arrival and 8 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111202 dated 2018-07-22 — cartridge grade C. Differential pressure measured 32 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111203 dated 2018-07-23 — cartridge grade D. Differential pressure measured 389 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111204 dated 2018-07-24 — cartridge grade E. Differential pressure measured 196 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111205 dated 2018-07-25 — cartridge grade B. Differential pressure measured 648 kPa on arrival and 4 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111206 dated 2018-07-26 — cartridge grade A. Differential pressure measured 378 kPa on arrival and 15 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111207 dated 2018-07-27 — cartridge grade A. Differential pressure measured 69 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111208 dated 2018-07-28 — cartridge grade A. Differential pressure measured 529 kPa on arrival and 14 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111209 dated 2018-07-29 — cartridge grade D. Differential pressure measured 608 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111210 dated 2018-07-30 — cartridge grade D. Differential pressure measured 526 kPa on arrival and 7 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111211 dated 2018-07-31 — cartridge grade E. Differential pressure measured 581 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111212 dated 2018-08-01 — cartridge grade E. Differential pressure measured 31 kPa on arrival and 12 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111213 dated 2018-08-02 — cartridge grade B. Differential pressure measured 180 kPa on arrival and 17 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111214 dated 2018-08-03 — cartridge grade B. Differential pressure measured 516 kPa on arrival and 10 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111215 dated 2018-08-04 — cartridge grade D. Differential pressure measured 281 kPa on arrival and 13 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111216 dated 2018-08-05 — cartridge grade A. Differential pressure measured 639 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111217 dated 2018-08-06 — cartridge grade E. Differential pressure measured 282 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111218 dated 2018-08-07 — cartridge grade C. Differential pressure measured 587 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111219 dated 2018-08-08 — cartridge grade C. Differential pressure measured 472 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111220 dated 2018-08-09 — cartridge grade A. Differential pressure measured 147 kPa on arrival and 11 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111221 dated 2018-08-10 — cartridge grade A. Differential pressure measured 230 kPa on arrival and 17 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111222 dated 2018-08-11 — cartridge grade B. Differential pressure measured 591 kPa on arrival and 16 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111223 dated 2018-08-12 — cartridge grade A. Differential pressure measured 595 kPa on arrival and 3 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111224 dated 2018-08-13 — cartridge grade A. Differential pressure measured 195 kPa on arrival and 19 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111225 dated 2018-08-14 — cartridge grade E. Differential pressure measured 228 kPa on arrival and 5 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111226 dated 2018-08-15 — cartridge grade A. Differential pressure measured 375 kPa on arrival and 9 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111227 dated 2018-08-16 — cartridge grade D. Differential pressure measured 79 kPa on arrival and 2 kPa after replacement. Mist-line flow was restored and the service case was closed.
+Resolved report 111228 dated 2018-08-17 — cartridge grade E. Differential pressure measured 73 kPa on arrival and 18 kPa after replacement. Mist-line flow was restored and the service case was closed.
+
+$ roverctl dispatch status Reed-4 --job IR-318
+06:00:03 local | IR-318
+Position          North dock
+Dispatch state    Awaiting route selection
+Motion lock       Operator start required
+Job discharge     0.0 L
+Pending routes    0
+Access sync       H-16 active
+Meter resolution  0.1 L
+Dose control      Stop automatically at programmed volume
+Left the start control untouched.

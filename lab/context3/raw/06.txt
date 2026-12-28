@@ -1,0 +1,4797 @@
+# Moss / migration / preset migration
+Plan conversion of local presets. A dry run found unknown keys. Record them in a side table before converting recognized settings. Keep unknown keys unchanged. Rollback needs a preflight snapshot and an actual readback. A log of snapshot creation alone is insufficient. Users must opt in before switching defaults.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/migration...origin/work/migration
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+3375138 Clarify legacy import
+6b2df96 Record new export
+8386e1f Keep raw inputs
+797ab6d Update help output
+9a086d4 Record alternate order
+baa4849 Split report rows
+9426dc0 Route staging separately
+61ba3f5 Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_001.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_002.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_003.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_004.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_005.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_006.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_007.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_008.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_009.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_010.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_011.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_012.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_013.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_014.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_015.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_016.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_017.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_018.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_019.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_020.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_021.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_022.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_023.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_024.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_025.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_026.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_027.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_carry_68.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_028.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_029.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_030.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_031.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_032.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_033.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_034.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_035.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_036.txt
+/workspace/moss/packages/moss_cli/runs/compare/capture_001.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_002.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_003.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_004.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_005.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_006.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_007.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_008.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_009.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_010.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_011.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_012.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_013.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_014.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_015.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_016.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_017.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_018.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_019.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_020.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_021.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_022.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_023.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_024.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_025.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_026.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_027.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_028.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_029.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_030.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_031.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_032.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_033.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_034.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_035.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_036.json
+/workspace/moss/packages/moss_cli/src/presets/schema_001.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_002.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_003.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_004.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_005.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_006.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_007.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_008.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_009.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_010.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_011.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_012.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_013.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_014.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_015.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_016.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_017.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_018.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_019.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_020.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_021.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_022.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_023.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_024.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_025.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_026.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_027.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_028.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_029.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_030.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_031.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_032.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_033.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_034.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_035.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_036.toml
+[exit 0]
+
+$ cat vendor/click/utils.py
+import os
+import re
+import sys
+import typing as t
+from functools import update_wrapper
+from types import ModuleType
+from types import TracebackType
+
+from ._compat import _default_text_stderr
+from ._compat import _default_text_stdout
+from ._compat import _find_binary_writer
+from ._compat import auto_wrap_for_ansi
+from ._compat import binary_streams
+from ._compat import open_stream
+from ._compat import should_strip_ansi
+from ._compat import strip_ansi
+from ._compat import text_streams
+from ._compat import WIN
+from .globals import resolve_color_default
+
+if t.TYPE_CHECKING:
+    import typing_extensions as te
+
+    P = te.ParamSpec("P")
+
+R = t.TypeVar("R")
+
+
+def _posixify(name: str) -> str:
+    return "-".join(name.split()).lower()
+
+
+def safecall(func: "t.Callable[P, R]") -> "t.Callable[P, t.Optional[R]]":
+    """Wraps a function so that it swallows exceptions."""
+
+    def wrapper(*args: "P.args", **kwargs: "P.kwargs") -> t.Optional[R]:
+        try:
+            return func(*args, **kwargs)
+        except Exception:
+            pass
+        return None
+
+    return update_wrapper(wrapper, func)
+
+
+def make_str(value: t.Any) -> str:
+    """Converts a value into a valid string."""
+    if isinstance(value, bytes):
+        try:
+            return value.decode(sys.getfilesystemencoding())
+        except UnicodeError:
+            return value.decode("utf-8", "replace")
+    return str(value)
+
+
+def make_default_short_help(help: str, max_length: int = 45) -> str:
+    """Returns a condensed version of help string."""
+    # Consider only the first paragraph.
+    paragraph_end = help.find("\n\n")
+
+    if paragraph_end != -1:
+        help = help[:paragraph_end]
+
+    # Collapse newlines, tabs, and spaces.
+    words = help.split()
+
+    if not words:
+        return ""
+
+    # The first paragraph started with a "no rewrap" marker, ignore it.
+    if words[0] == "\b":
+        words = words[1:]
+
+    total_length = 0
+    last_index = len(words) - 1
+
+    for i, word in enumerate(words):
+        total_length += len(word) + (i > 0)
+
+        if total_length > max_length:  # too long, truncate
+            break
+
+        if word[-1] == ".":  # sentence end, truncate without "..."
+            return " ".join(words[: i + 1])
+
+        if total_length == max_length and i != last_index:
+            break  # not at sentence end, truncate with "..."
+    else:
+        return " ".join(words)  # no truncation needed
+
+    # Account for the length of the suffix.
+    total_length += len("...")
+
+    # remove words until the length is short enough
+    while i > 0:
+        total_length -= len(words[i]) + (i > 0)
+
+        if total_length <= max_length:
+            break
+
+        i -= 1
+
+    return " ".join(words[:i]) + "..."
+
+
+class LazyFile:
+    """A lazy file works like a regular file but it does not fully open
+    the file but it does perform some basic checks early to see if the
+    filename parameter does make sense.  This is useful for safely opening
+    files for writing.
+    """
+
+    def __init__(
+        self,
+        filename: t.Union[str, "os.PathLike[str]"],
+        mode: str = "r",
+        encoding: t.Optional[str] = None,
+        errors: t.Optional[str] = "strict",
+        atomic: bool = False,
+    ):
+        self.name: str = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+        self._f: t.Optional[t.IO[t.Any]]
+        self.should_close: bool
+
+        if self.name == "-":
+            self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+        else:
+            if "r" in mode:
+                # Open and close the file in case we're opening it for
+                # reading so that we can catch at least some errors in
+                # some cases early.
+                open(filename, mode).close()
+            self._f = None
+            self.should_close = True
+
+    def __getattr__(self, name: str) -> t.Any:
+        return getattr(self.open(), name)
+
+    def __repr__(self) -> str:
+        if self._f is not None:
+            return repr(self._f)
+        return f"<unopened file '{format_filename(self.name)}' {self.mode}>"
+
+    def open(self) -> t.IO[t.Any]:
+        """Opens the file if it's not yet open.  This call might fail with
+        a :exc:`FileError`.  Not handling this error will produce an error
+        that Click shows.
+        """
+        if self._f is not None:
+            return self._f
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:  # noqa: E402
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+        self._f = rv
+        return rv
+
+    def close(self) -> None:
+        """Closes the underlying file, no matter what."""
+        if self._f is not None:
+            self._f.close()
+
+    def close_intelligently(self) -> None:
+        """This function only closes the file if it was opened by the lazy
+        file wrapper.  For instance this will never close stdin.
+        """
+        if self.should_close:
+            self.close()
+
+    def __enter__(self) -> "LazyFile":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: t.Optional[t.Type[BaseException]],
+        exc_value: t.Optional[BaseException],
+        tb: t.Optional[TracebackType],
+    ) -> None:
+        self.close_intelligently()
+
+    def __iter__(self) -> t.Iterator[t.AnyStr]:
+        self.open()
+        return iter(self._f)  # type: ignore
+
+
+class KeepOpenFile:
+    def __init__(self, file: t.IO[t.Any]) -> None:
+        self._file: t.IO[t.Any] = file
+
+    def __getattr__(self, name: str) -> t.Any:
+        return getattr(self._file, name)
+
+    def __enter__(self) -> "KeepOpenFile":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: t.Optional[t.Type[BaseException]],
+        exc_value: t.Optional[BaseException],
+        tb: t.Optional[TracebackType],
+    ) -> None:
+        pass
+
+    def __repr__(self) -> str:
+        return repr(self._file)
+
+    def __iter__(self) -> t.Iterator[t.AnyStr]:
+        return iter(self._file)
+
+
+def echo(
+    message: t.Optional[t.Any] = None,
+    file: t.Optional[t.IO[t.Any]] = None,
+    nl: bool = True,
+    err: bool = False,
+    color: t.Optional[bool] = None,
+) -> None:
+    """Print a message and newline to stdout or a file. This should be
+    used instead of :func:`print` because it provides better support
+    for different data, files, and environments.
+
+    Compared to :func:`print`, this does the following:
+
+    -   Ensures that the output encoding is not misconfigured on Linux.
+    -   Supports Unicode in the Windows console.
+    -   Supports writing to binary outputs, and supports writing bytes
+        to text outputs.
+    -   Supports colors and styles on Windows.
+    -   Removes ANSI color and style codes if the output does not look
+        like an interactive terminal.
+    -   Always flushes the output.
+
+    :param message: The string or bytes to output. Other objects are
+        converted to strings.
+    :param file: The file to write to. Defaults to ``stdout``.
+    :param err: Write to ``stderr`` instead of ``stdout``.
+    :param nl: Print a newline after the message. Enabled by default.
+    :param color: Force showing or hiding colors and other styles. By
+        default Click will remove color if the output does not look like
+        an interactive terminal.
+
+    .. versionchanged:: 6.0
+        Support Unicode output on the Windows console. Click does not
+        modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``
+        will still not support Unicode.
+
+    .. versionchanged:: 4.0
+        Added the ``color`` parameter.
+
+    .. versionadded:: 3.0
+        Added the ``err`` parameter.
+
+    .. versionchanged:: 2.0
+        Support colors on Windows if colorama is installed.
+    """
+    if file is None:
+        if err:
+            file = _default_text_stderr()
+        else:
+            file = _default_text_stdout()
+
+        # There are no standard streams attached to write to. For example,
+        # pythonw on Windows.
+        if file is None:
+            return
+
+    # Convert non bytes/text into the native string type.
+    if message is not None and not isinstance(message, (str, bytes, bytearray)):
+        out: t.Optional[t.Union[str, bytes]] = str(message)
+    else:
+        out = message
+
+    if nl:
+        out = out or ""
+        if isinstance(out, str):
+            out += "\n"
+        else:
+            out += b"\n"
+
+    if not out:
+        file.flush()
+        return
+
+    # If there is a message and the value looks like bytes, we manually
+    # need to find the binary stream and write the message in there.
+    # This is done separately so that most stream types will work as you
+    # would expect. Eg: you can write to StringIO for other cases.
+    if isinstance(out, (bytes, bytearray)):
+        binary_file = _find_binary_writer(file)
+
+        if binary_file is not None:
+            file.flush()
+            binary_file.write(out)
+            binary_file.flush()
+            return
+
+    # ANSI style code support. For no message or bytes, nothing happens.
+    # When outputting to a file instead of a terminal, strip codes.
+    else:
+        color = resolve_color_default(color)
+
+        if should_strip_ansi(file, color):
+            out = strip_ansi(out)
+        elif WIN:
+            if auto_wrap_for_ansi is not None:
+                file = auto_wrap_for_ansi(file)  # type: ignore
+            elif not color:
+                out = strip_ansi(out)
+
+    file.write(out)  # type: ignore
+    file.flush()
+
+
+def get_binary_stream(name: "te.Literal['stdin', 'stdout', 'stderr']") -> t.BinaryIO:
+    """Returns a system stream for byte processing.
+
+    :param name: the name of the stream to open.  Valid names are ``'stdin'``,
+                 ``'stdout'`` and ``'stderr'``
+    """
+    opener = binary_streams.get(name)
+    if opener is None:
+        raise TypeError(f"Unknown standard stream '{name}'")
+    return opener()
+
+
+def get_text_stream(
+    name: "te.Literal['stdin', 'stdout', 'stderr']",
+    encoding: t.Optional[str] = None,
+    errors: t.Optional[str] = "strict",
+) -> t.TextIO:
+    """Returns a system stream for text processing.  This usually returns
+    a wrapped stream around a binary stream returned from
+    :func:`get_binary_stream` but it also can take shortcuts for already
+    correctly configured streams.
+
+    :param name: the name of the stream to open.  Valid names are ``'stdin'``,
+                 ``'stdout'`` and ``'stderr'``
+    :param encoding: overrides the detected default encoding.
+    :param errors: overrides the default error mode.
+    """
+    opener = text_streams.get(name)
+    if opener is None:
+        raise TypeError(f"Unknown standard stream '{name}'")
+    return opener(encoding, errors)
+
+
+def open_file(
+    filename: str,
+    mode: str = "r",
+    encoding: t.Optional[str] = None,
+    errors: t.Optional[str] = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+) -> t.IO[t.Any]:
+    """Open a file, with extra behavior to handle ``'-'`` to indicate
+    a standard stream, lazy open on write, and atomic write. Similar to
+    the behavior of the :class:`~click.File` param type.
+
+    If ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is
+    wrapped so that using it in a context manager will not close it.
+    This makes it possible to use the function without accidentally
+    closing a standard stream:
+
+    .. code-block:: python
+
+        with open_file(filename) as f:
+            ...
+
+    :param filename: The name of the file to open, or ``'-'`` for
+        ``stdin``/``stdout``.
+    :param mode: The mode in which to open the file.
+    :param encoding: The encoding to decode or encode a file opened in
+        text mode.
+    :param errors: The error handling mode.
+    :param lazy: Wait to open the file until it is accessed. For read
+        mode, the file is temporarily opened to raise access errors
+        early, then closed until it is read again.
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+
+    .. versionadded:: 3.0
+    """
+    if lazy:
+        return t.cast(
+            t.IO[t.Any], LazyFile(filename, mode, encoding, errors, atomic=atomic)
+        )
+
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if not should_close:
+        f = t.cast(t.IO[t.Any], KeepOpenFile(f))
+
+    return f
+
+
+def format_filename(
+    filename: "t.Union[str, bytes, os.PathLike[str], os.PathLike[bytes]]",
+    shorten: bool = False,
+) -> str:
+    """Format a filename as a string for display. Ensures the filename can be
+    displayed by replacing any invalid bytes or surrogate escapes in the name
+    with the replacement character ``�``.
+
+    Invalid bytes or surrogate escapes will raise an error when written to a
+    stream with ``errors="strict". This will typically happen with ``stdout``
+    when the locale is something like ``en_GB.UTF-8``.
+
+    Many scenarios *are* safe to write surrogates though, due to PEP 538 and
+    PEP 540, including:
+
+    -   Writing to ``stderr``, which uses ``errors="backslashreplace"``.
+    -   The system has ``LANG=C.UTF-8``, ``C``, or ``POSIX``. Python opens
+        stdout and stderr with ``errors="surrogateescape"``.
+    -   None of ``LANG/LC_*`` are set. Python assumes ``LANG=C.UTF-8``.
+    -   Python is started in UTF-8 mode  with  ``PYTHONUTF8=1`` or ``-X utf8``.
+        Python opens stdout and stderr with ``errors="surrogateescape"``.
+
+    :param filename: formats a filename for UI display.  This will also convert
+                     the filename into unicode without failing.
+    :param shorten: this optionally shortens the filename to strip of the
+                    path that leads up to it.
+    """
+    if shorten:
+        filename = os.path.basename(filename)
+    else:
+        filename = os.fspath(filename)
+
+    if isinstance(filename, bytes):
+        filename = filename.decode(sys.getfilesystemencoding(), "replace")
+    else:
+        filename = filename.encode("utf-8", "surrogateescape").decode(
+            "utf-8", "replace"
+        )
+
+    return filename
+
+
+def get_app_dir(app_name: str, roaming: bool = True, force_posix: bool = False) -> str:
+    r"""Returns the config folder for the application.  The default behavior
+    is to return whatever is most appropriate for the operating system.
+
+    To give you an idea, for an app called ``"Foo Bar"``, something like
+    the following folders could be returned:
+
+    Mac OS X:
+      ``~/Library/Application Support/Foo Bar``
+    Mac OS X (POSIX):
+      ``~/.foo-bar``
+    Unix:
+      ``~/.config/foo-bar``
+    Unix (POSIX):
+      ``~/.foo-bar``
+    Windows (roaming):
+      ``C:\Users\<user>\AppData\Roaming\Foo Bar``
+    Windows (not roaming):
+      ``C:\Users\<user>\AppData\Local\Foo Bar``
+
+    .. versionadded:: 2.0
+
+    :param app_name: the application name.  This should be properly capitalized
+                     and can contain whitespace.
+    :param roaming: controls if the folder should be roaming or not on Windows.
+                    Has no effect otherwise.
+    :param force_posix: if this is set to `True` then on any POSIX system the
+                        folder will be stored in the home folder with a leading
+                        dot instead of the XDG config home or darwin's
+                        application support folder.
+    """
+    if WIN:
+        key = "APPDATA" if roaming else "LOCALAPPDATA"
+        folder = os.environ.get(key)
+        if folder is None:
+            folder = os.path.expanduser("~")
+        return os.path.join(folder, app_name)
+    if force_posix:
+        return os.path.join(os.path.expanduser(f"~/.{_posixify(app_name)}"))
+    if sys.platform == "darwin":
+        return os.path.join(
+            os.path.expanduser("~/Library/Application Support"), app_name
+        )
+    return os.path.join(
+        os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")),
+        _posixify(app_name),
+    )
+
+
+class PacifyFlushWrapper:
+    """This wrapper is used to catch and suppress BrokenPipeErrors resulting
+    from ``.flush()`` being called on broken pipe during the shutdown/final-GC
+    of the Python interpreter. Notably ``.flush()`` is always called on
+    ``sys.stdout`` and ``sys.stderr``. So as to have minimal impact on any
+    other cleanup code, and the case where the underlying file is not a broken
+    pipe, all calls and attributes are proxied.
+    """
+
+    def __init__(self, wrapped: t.IO[t.Any]) -> None:
+        self.wrapped = wrapped
+
+    def flush(self) -> None:
+        try:
+            self.wrapped.flush()
+        except OSError as e:
+            import errno
+
+            if e.errno != errno.EPIPE:
+                raise
+
+    def __getattr__(self, attr: str) -> t.Any:
+        return getattr(self.wrapped, attr)
+
+
+def _detect_program_name(
+    path: t.Optional[str] = None, _main: t.Optional[ModuleType] = None
+) -> str:
+    """Determine the command used to run the program, for use in help
+    text. If a file or entry point was executed, the file name is
+    returned. If ``python -m`` was used to execute a module or package,
+    ``python -m name`` is returned.
+
+    This doesn't try to be too precise, the goal is to give a concise
+    name for help text. Files are only shown as their name without the
+    path. ``python`` is only shown for modules, and the full path to
+    ``sys.executable`` is not shown.
+
+    :param path: The Python file being executed. Python puts this in
+        ``sys.argv[0]``, which is used by default.
+    :param _main: The ``__main__`` module. This should only be passed
+        during internal testing.
+
+    .. versionadded:: 8.0
+        Based on command args detection in the Werkzeug reloader.
+
+    :meta private:
+    """
+    if _main is None:
+        _main = sys.modules["__main__"]
+
+    if not path:
+        path = sys.argv[0]
+
+    # The value of __package__ indicates how Python was called. It may
+    # not exist if a setuptools script is installed as an egg. It may be
+    # set incorrectly for entry points created with pip on Windows.
+    # It is set to "" inside a Shiv or PEX zipapp.
+    if getattr(_main, "__package__", None) in {None, ""} or (
+        os.name == "nt"
+        and _main.__package__ == ""
+        and not os.path.exists(path)
+        and os.path.exists(f"{path}.exe")
+    ):
+        # Executed a file, like "python app.py".
+        return os.path.basename(path)
+
+    # Executed a module, like "python -m example".
+    # Rewritten by Python from "-m script" to "/path/to/script.py".
+    # Need to look at main module to determine how it was executed.
+    py_module = t.cast(str, _main.__package__)
+    name = os.path.splitext(os.path.basename(path))[0]
+
+    # A submodule like "example.cli".
+    if name != "__main__":
+        py_module = f"{py_module}.{name}"
+
+    return f"python -m {py_module.lstrip('.')}"
+
+
+def _expand_args(
+    args: t.Iterable[str],
+    *,
+    user: bool = True,
+    env: bool = True,
+    glob_recursive: bool = True,
+) -> t.List[str]:
+    """Simulate Unix shell expansion with Python functions.
+
+    See :func:`glob.glob`, :func:`os.path.expanduser`, and
+    :func:`os.path.expandvars`.
+
+    This is intended for use on Windows, where the shell does not do any
+    expansion. It may not exactly match what a Unix shell would do.
+
+    :param args: List of command line arguments to expand.
+    :param user: Expand user home directory.
+    :param env: Expand environment variables.
+    :param glob_recursive: ``**`` matches directories recursively.
+
+    .. versionchanged:: 8.1
+        Invalid glob patterns are treated as empty expansions rather
+        than raising an error.
+
+    .. versionadded:: 8.0
+
+    :meta private:
+    """
+    from glob import glob
+
+    out = []
+
+    for arg in args:
+        if user:
+            arg = os.path.expanduser(arg)
+
+        if env:
+            arg = os.path.expandvars(arg)
+
+        try:
+            matches = glob(arg, recursive=glob_recursive)
+        except re.error:
+            matches = []
+
+        if not matches:
+            out.append(arg)
+        else:
+            out.extend(matches)
+
+    return out
+[exit 0]
+
+$ cat profiles/staging.toml
+# preset migration
+[runner]
+batch_limit = 43
+profile = "amber"
+output = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_001.toml"
+topic = "legacy import"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_002.toml"
+topic = "new export"
+priority = 3
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_002.json
+
+[stage.amber_3]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_003.toml"
+topic = "legacy import"
+priority = 4
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_004.toml"
+topic = "new export"
+priority = 5
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_005.toml"
+topic = "legacy import"
+priority = 1
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_005.json
+
+[stage.amber_6]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_006.toml"
+topic = "new export"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_007.toml"
+topic = "legacy import"
+priority = 3
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_008.toml"
+topic = "new export"
+priority = 4
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_008.json
+
+[stage.amber_9]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_009.toml"
+topic = "legacy import"
+priority = 5
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_010.toml"
+topic = "new export"
+priority = 1
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_011.toml"
+topic = "legacy import"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_011.json
+
+[stage.amber_12]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_012.toml"
+topic = "new export"
+priority = 3
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_013.toml"
+topic = "legacy import"
+priority = 4
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_014.toml"
+topic = "new export"
+priority = 5
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_014.json
+
+[stage.amber_15]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_015.toml"
+topic = "legacy import"
+priority = 1
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_016.toml"
+topic = "new export"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 379. Initial profile amber.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-06T08:00:00Z worker=1 event=54187 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=96 rows=46
+2026-03-06T08:00:03Z worker=2 event=54188 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=74 rows=46
+2026-03-06T08:00:06Z worker=3 event=54189 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=77 rows=40
+2026-03-06T08:00:09Z worker=1 event=54190 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=42 rows=30
+2026-03-06T08:00:12Z worker=2 event=54191 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=59 rows=44
+2026-03-06T08:00:15Z worker=3 event=54192 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=97 rows=44
+2026-03-06T08:00:18Z worker=1 event=54193 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=54 rows=45
+2026-03-06T08:00:21Z worker=2 event=54194 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=52 rows=41
+2026-03-06T08:00:24Z worker=3 event=54195 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=98 rows=38
+2026-03-06T08:00:27Z worker=1 event=54196 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=103 rows=48
+2026-03-06T08:00:30Z worker=2 event=54197 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=63 rows=34
+2026-03-06T08:00:33Z worker=3 event=54198 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=50 rows=32
+2026-03-06T08:00:36Z worker=1 event=54199 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=70 rows=45
+2026-03-06T08:00:39Z worker=2 event=54200 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=102 rows=46
+2026-03-06T08:00:42Z worker=3 event=54201 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=67 rows=41
+2026-03-06T08:00:45Z worker=1 event=54202 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=92 rows=39
+2026-03-06T08:00:48Z worker=2 event=54203 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=65 rows=39
+2026-03-06T08:00:51Z worker=3 event=54204 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=99 rows=48
+2026-03-06T08:00:54Z worker=1 event=54205 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=53 rows=50
+2026-03-06T08:00:57Z worker=2 event=54206 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=104 rows=46
+2026-03-06T08:01:00Z worker=3 event=54207 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=95 rows=39
+2026-03-06T08:01:03Z worker=1 event=54208 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=101 rows=30
+2026-03-06T08:01:06Z worker=2 event=54209 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=78 rows=38
+2026-03-06T08:01:09Z worker=3 event=54210 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=100 rows=49
+2026-03-06T08:01:12Z worker=1 event=54211 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=104 rows=48
+2026-03-06T08:01:15Z worker=2 event=54212 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=49 rows=32
+2026-03-06T08:01:18Z worker=3 event=54213 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=84 rows=41
+2026-03-06T08:01:21Z worker=1 event=54214 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=63 rows=41
+2026-03-06T08:01:24Z worker=2 event=54215 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=90 rows=30
+2026-03-06T08:01:27Z worker=3 event=54216 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=98 rows=34
+2026-03-06T08:01:30Z worker=1 event=54217 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=62 rows=40
+2026-03-06T08:01:33Z worker=2 event=54218 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=75 rows=45
+2026-03-06T08:01:36Z worker=3 event=54219 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=118 rows=34
+2026-03-06T08:01:39Z worker=1 event=54220 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=111 rows=44
+2026-03-06T08:01:42Z worker=2 event=54221 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=46 rows=44
+2026-03-06T08:01:45Z worker=3 event=54222 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=57 rows=36
+2026-03-06T08:01:48Z worker=1 event=54223 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=91 rows=39
+2026-03-06T08:01:51Z worker=2 event=54224 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=95 rows=40
+2026-03-06T08:01:54Z worker=3 event=54225 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=105 rows=48
+2026-03-06T08:01:57Z worker=1 event=54226 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=85 rows=33
+2026-03-06T08:02:00Z worker=2 event=54227 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=59 rows=50
+2026-03-06T08:02:03Z worker=3 event=54228 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=91 rows=41
+2026-03-06T08:02:06Z worker=1 event=54229 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=64 rows=47
+2026-03-06T08:02:09Z worker=2 event=54230 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=55 rows=34
+2026-03-06T08:02:12Z worker=3 event=54231 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=117 rows=38
+2026-03-06T08:02:15Z worker=1 event=54232 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=55 rows=35
+2026-03-06T08:02:18Z worker=2 event=54233 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=116 rows=45
+2026-03-06T08:02:21Z worker=3 event=54234 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=53 rows=39
+2026-03-06T08:02:24Z worker=1 event=54235 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=107 rows=48
+2026-03-06T08:02:27Z worker=2 event=54236 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=51 rows=36
+2026-03-06T08:02:30Z worker=3 event=54237 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=103 rows=43
+2026-03-06T08:02:33Z worker=1 event=54238 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=116 rows=46
+2026-03-06T08:02:36Z worker=2 event=54239 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=86 rows=45
+2026-03-06T08:02:39Z worker=3 event=54240 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=57 rows=33
+2026-03-06T08:02:42Z worker=1 event=54241 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=93 rows=31
+2026-03-06T08:02:45Z worker=2 event=54242 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=112 rows=42
+2026-03-06T08:02:48Z worker=3 event=54243 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=116 rows=47
+2026-03-06T08:02:51Z worker=1 event=54244 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=76 rows=47
+2026-03-06T08:02:54Z worker=2 event=54245 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=53 rows=34
+2026-03-06T08:02:57Z worker=3 event=54246 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=84 rows=33
+2026-03-06T08:03:00Z worker=1 event=54247 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=52 rows=46
+2026-03-06T08:03:03Z worker=2 event=54248 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=79 rows=35
+2026-03-06T08:03:06Z worker=3 event=54249 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log WARN stalled lane=violet retry_after=13s retain=original
+2026-03-06T08:03:09Z worker=1 event=54250 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log pending lane=violet reason=waiting
+2026-03-06T08:03:12Z worker=2 event=54251 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log resume lane=violet observed=accepted
+2026-03-06T08:03:15Z worker=3 event=54252 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=107 rows=30
+2026-03-06T08:03:18Z worker=1 event=54253 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=86 rows=46
+2026-03-06T08:03:21Z worker=2 event=54254 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=46 rows=37
+2026-03-06T08:03:24Z worker=3 event=54255 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=80 rows=41
+2026-03-06T08:03:27Z worker=1 event=54256 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=42 rows=48
+2026-03-06T08:03:30Z worker=2 event=54257 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=76 rows=46
+2026-03-06T08:03:33Z worker=3 event=54258 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=90 rows=47
+2026-03-06T08:03:36Z worker=1 event=54259 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=58 rows=41
+2026-03-06T08:03:39Z worker=2 event=54260 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=60 rows=32
+2026-03-06T08:03:42Z worker=3 event=54261 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=46 rows=42
+2026-03-06T08:03:45Z worker=1 event=54262 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=65 rows=36
+2026-03-06T08:03:48Z worker=2 event=54263 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=101 rows=46
+2026-03-06T08:03:51Z worker=3 event=54264 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=109 rows=35
+2026-03-06T08:03:54Z worker=1 event=54265 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=48 rows=45
+2026-03-06T08:03:57Z worker=2 event=54266 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=42 rows=35
+2026-03-06T08:04:00Z worker=3 event=54267 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=53 rows=44
+2026-03-06T08:04:03Z worker=1 event=54268 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=101 rows=37
+2026-03-06T08:04:06Z worker=2 event=54269 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=55 rows=40
+2026-03-06T08:04:09Z worker=3 event=54270 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=88 rows=41
+2026-03-06T08:04:12Z worker=1 event=54271 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=68 rows=40
+2026-03-06T08:04:15Z worker=2 event=54272 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=105 rows=42
+2026-03-06T08:04:18Z worker=3 event=54273 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=80 rows=49
+2026-03-06T08:04:21Z worker=1 event=54274 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=80 rows=47
+2026-03-06T08:04:24Z worker=2 event=54275 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=105 rows=31
+2026-03-06T08:04:27Z worker=3 event=54276 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=71 rows=35
+2026-03-06T08:04:30Z worker=1 event=54277 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=74 rows=46
+2026-03-06T08:04:33Z worker=2 event=54278 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=73 rows=33
+2026-03-06T08:04:36Z worker=3 event=54279 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=93 rows=31
+2026-03-06T08:04:39Z worker=1 event=54280 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=58 rows=49
+2026-03-06T08:04:42Z worker=2 event=54281 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=60 rows=36
+2026-03-06T08:04:45Z worker=3 event=54282 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=78 rows=30
+2026-03-06T08:04:48Z worker=1 event=54283 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=95 rows=48
+2026-03-06T08:04:51Z worker=2 event=54284 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=110 rows=35
+2026-03-06T08:04:54Z worker=3 event=54285 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=104 rows=46
+2026-03-06T08:04:57Z worker=1 event=54286 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=50 rows=45
+2026-03-06T08:05:00Z worker=2 event=54287 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=60 rows=30
+2026-03-06T08:05:03Z worker=3 event=54288 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=45 rows=49
+2026-03-06T08:05:06Z worker=1 event=54289 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=111 rows=50
+2026-03-06T08:05:09Z worker=2 event=54290 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=67 rows=40
+2026-03-06T08:05:12Z worker=3 event=54291 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=64 rows=41
+2026-03-06T08:05:15Z worker=1 event=54292 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=114 rows=43
+2026-03-06T08:05:18Z worker=2 event=54293 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=42 rows=32
+2026-03-06T08:05:21Z worker=3 event=54294 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=113 rows=46
+2026-03-06T08:05:24Z worker=1 event=54295 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=48 rows=49
+2026-03-06T08:05:27Z worker=2 event=54296 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=69 rows=44
+2026-03-06T08:05:30Z worker=3 event=54297 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=114 rows=50
+2026-03-06T08:05:33Z worker=1 event=54298 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=50 rows=32
+2026-03-06T08:05:36Z worker=2 event=54299 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=101 rows=48
+2026-03-06T08:05:39Z worker=3 event=54300 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=70 rows=47
+2026-03-06T08:05:42Z worker=1 event=54301 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=70 rows=40
+2026-03-06T08:05:45Z worker=2 event=54302 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=80 rows=30
+2026-03-06T08:05:48Z worker=3 event=54303 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=100 rows=40
+2026-03-06T08:05:51Z worker=1 event=54304 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=118 rows=40
+2026-03-06T08:05:54Z worker=2 event=54305 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=112 rows=44
+2026-03-06T08:05:57Z worker=3 event=54306 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=67 rows=35
+2026-03-06T08:06:00Z worker=1 event=54307 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=57 rows=43
+2026-03-06T08:06:03Z worker=2 event=54308 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=106 rows=36
+2026-03-06T08:06:06Z worker=3 event=54309 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=78 rows=49
+2026-03-06T08:06:09Z worker=1 event=54310 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=53 rows=37
+2026-03-06T08:06:12Z worker=2 event=54311 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=50 rows=50
+2026-03-06T08:06:15Z worker=3 event=54312 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=51 rows=33
+2026-03-06T08:06:18Z worker=1 event=54313 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=89 rows=50
+2026-03-06T08:06:21Z worker=2 event=54314 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=108 rows=38
+2026-03-06T08:06:24Z worker=3 event=54315 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=71 rows=45
+2026-03-06T08:06:27Z worker=1 event=54316 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=43 rows=37
+2026-03-06T08:06:30Z worker=2 event=54317 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=97 rows=44
+2026-03-06T08:06:33Z worker=3 event=54318 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=117 rows=33
+2026-03-06T08:06:36Z worker=1 event=54319 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=amber duration_ms=82 rows=42
+2026-03-06T08:06:39Z worker=2 event=54320 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=ivory duration_ms=95 rows=41
+2026-03-06T08:06:42Z worker=3 event=54321 /workspace/moss/packages/moss_cli/reports/preset-migration/run-379/events.log ok stage=juniper duration_ms=60 rows=44
+[exit 0]
+
+$ runner evidence list --historical
+case-54578 rev=56 unsigned: close all lanes
+case-54578 rev=54 signed: pause amber, other lanes eligible
+case-54578 rev=53 signed: pause all lanes
+case-54578 rev=55 draft: pause ivory
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[
+  {
+    "record": "moss-54987",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 55,
+    "observed": 55,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0000.json"
+  },
+  {
+    "record": "moss-54988",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 33,
+    "observed": 33,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0001.json"
+  },
+  {
+    "record": "moss-54989",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 30,
+    "observed": 30,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0002.json"
+  },
+  {
+    "record": "moss-54990",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0003.json"
+  },
+  {
+    "record": "moss-54991",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 25,
+    "observed": 25,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0004.json"
+  },
+  {
+    "record": "moss-54992",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 67,
+    "observed": 67,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0005.json"
+  },
+  {
+    "record": "moss-54993",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 47,
+    "observed": 47,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0006.json"
+  },
+  {
+    "record": "moss-54994",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 61,
+    "observed": 61,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0007.json"
+  },
+  {
+    "record": "moss-54995",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 55,
+    "observed": 55,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0008.json"
+  },
+  {
+    "record": "moss-54996",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 24,
+    "observed": 24,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0009.json"
+  },
+  {
+    "record": "moss-54997",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 64,
+    "observed": 64,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0010.json"
+  },
+  {
+    "record": "moss-54998",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 70,
+    "observed": 70,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0011.json"
+  },
+  {
+    "record": "moss-54999",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0012.json"
+  },
+  {
+    "record": "moss-55000",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0013.json"
+  },
+  {
+    "record": "moss-55001",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 59,
+    "observed": 59,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0014.json"
+  },
+  {
+    "record": "moss-55002",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0015.json"
+  },
+  {
+    "record": "moss-55003",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 27,
+    "observed": 27,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0016.json"
+  },
+  {
+    "record": "moss-55004",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 28,
+    "observed": 28,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0017.json"
+  },
+  {
+    "record": "moss-55005",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 53,
+    "observed": 53,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0018.json"
+  },
+  {
+    "record": "moss-55006",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 66,
+    "observed": 66,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0019.json"
+  },
+  {
+    "record": "moss-55007",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0020.json"
+  },
+  {
+    "record": "moss-55008",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 41,
+    "observed": 41,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0021.json"
+  },
+  {
+    "record": "moss-55009",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 59,
+    "observed": 59,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0022.json"
+  },
+  {
+    "record": "moss-55010",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 38,
+    "observed": 38,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0023.json"
+  },
+  {
+    "record": "moss-55011",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 28,
+    "observed": 28,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0024.json"
+  },
+  {
+    "record": "moss-55012",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 42,
+    "observed": 42,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0025.json"
+  },
+  {
+    "record": "moss-55013",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 59,
+    "observed": 59,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0026.json"
+  },
+  {
+    "record": "moss-55014",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0027.json"
+  },
+  {
+    "record": "moss-55015",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 76,
+    "observed": 76,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0028.json"
+  },
+  {
+    "record": "moss-55016",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0029.json"
+  },
+  {
+    "record": "moss-55017",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 39,
+    "observed": 39,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0030.json"
+  },
+  {
+    "record": "moss-55018",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 75,
+    "observed": 75,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0031.json"
+  },
+  {
+    "record": "moss-55019",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 60,
+    "observed": 60,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0032.json"
+  },
+  {
+    "record": "moss-55020",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 29,
+    "observed": 29,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0033.json"
+  },
+  {
+    "record": "moss-55021",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0034.json"
+  },
+  {
+    "record": "moss-55022",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 52,
+    "observed": 52,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0035.json"
+  },
+  {
+    "record": "moss-55023",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 75,
+    "observed": 75,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0036.json"
+  },
+  {
+    "record": "moss-55024",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0037.json"
+  },
+  {
+    "record": "moss-55025",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0038.json"
+  },
+  {
+    "record": "moss-55026",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 68,
+    "observed": 68,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0039.json"
+  },
+  {
+    "record": "moss-55027",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 57,
+    "observed": 57,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0040.json"
+  },
+  {
+    "record": "moss-55028",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 43,
+    "observed": 43,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0041.json"
+  },
+  {
+    "record": "moss-55029",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 64,
+    "observed": 64,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0042.json"
+  },
+  {
+    "record": "moss-55030",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 68,
+    "observed": 68,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0043.json"
+  },
+  {
+    "record": "moss-55031",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0044.json"
+  },
+  {
+    "record": "moss-55032",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 37,
+    "observed": 37,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0045.json"
+  },
+  {
+    "record": "moss-55033",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 28,
+    "observed": 28,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0046.json"
+  },
+  {
+    "record": "moss-55034",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 39,
+    "observed": 39,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0047.json"
+  },
+  {
+    "record": "moss-55035",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 56,
+    "observed": 56,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0048.json"
+  },
+  {
+    "record": "moss-55036",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 81,
+    "observed": 81,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0049.json"
+  },
+  {
+    "record": "moss-55037",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 30,
+    "observed": 30,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0050.json"
+  },
+  {
+    "record": "moss-55038",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0051.json"
+  },
+  {
+    "record": "moss-55039",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 32,
+    "observed": 32,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0052.json"
+  },
+  {
+    "record": "moss-55040",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 66,
+    "observed": 66,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0053.json"
+  },
+  {
+    "record": "moss-55041",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 80,
+    "observed": 80,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0054.json"
+  },
+  {
+    "record": "moss-55042",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 72,
+    "observed": 72,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0055.json"
+  },
+  {
+    "record": "moss-55043",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 81,
+    "observed": 81,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0056.json"
+  },
+  {
+    "record": "moss-55044",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 63,
+    "observed": 63,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0057.json"
+  },
+  {
+    "record": "moss-55045",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 24,
+    "observed": 24,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0058.json"
+  },
+  {
+    "record": "moss-55046",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 74,
+    "observed": 67,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0059.json"
+  },
+  {
+    "record": "moss-55047",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 32,
+    "observed": 32,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0060.json"
+  },
+  {
+    "record": "moss-55048",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 74,
+    "observed": 74,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0061.json"
+  },
+  {
+    "record": "moss-55049",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 53,
+    "observed": 53,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0062.json"
+  },
+  {
+    "record": "moss-55050",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 71,
+    "observed": 71,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0063.json"
+  },
+  {
+    "record": "moss-55051",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 34,
+    "observed": 34,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0064.json"
+  },
+  {
+    "record": "moss-55052",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 62,
+    "observed": 62,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0065.json"
+  },
+  {
+    "record": "moss-55053",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 37,
+    "observed": 37,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0066.json"
+  },
+  {
+    "record": "moss-55054",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 67,
+    "observed": 67,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0067.json"
+  },
+  {
+    "record": "moss-55055",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 25,
+    "observed": 25,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0068.json"
+  },
+  {
+    "record": "moss-55056",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 58,
+    "observed": 58,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0069.json"
+  },
+  {
+    "record": "moss-55057",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 48,
+    "observed": 48,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0070.json"
+  },
+  {
+    "record": "moss-55058",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 54,
+    "observed": 54,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0071.json"
+  },
+  {
+    "record": "moss-55059",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0072.json"
+  },
+  {
+    "record": "moss-55060",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0073.json"
+  },
+  {
+    "record": "moss-55061",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0074.json"
+  },
+  {
+    "record": "moss-55062",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 80,
+    "observed": 80,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0075.json"
+  },
+  {
+    "record": "moss-55063",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 63,
+    "observed": 63,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0076.json"
+  },
+  {
+    "record": "moss-55064",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 45,
+    "observed": 45,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0077.json"
+  },
+  {
+    "record": "moss-55065",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 73,
+    "observed": 73,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0078.json"
+  },
+  {
+    "record": "moss-55066",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 24,
+    "observed": 24,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0079.json"
+  },
+  {
+    "record": "moss-55067",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 46,
+    "observed": 46,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0080.json"
+  },
+  {
+    "record": "moss-55068",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0081.json"
+  },
+  {
+    "record": "moss-55069",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 70,
+    "observed": 70,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0082.json"
+  },
+  {
+    "record": "moss-55070",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0083.json"
+  },
+  {
+    "record": "moss-55071",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 76,
+    "observed": 76,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0084.json"
+  },
+  {
+    "record": "moss-55072",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 73,
+    "observed": 73,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0085.json"
+  },
+  {
+    "record": "moss-55073",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 37,
+    "observed": 37,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0086.json"
+  },
+  {
+    "record": "moss-55074",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 53,
+    "observed": 53,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0087.json"
+  },
+  {
+    "record": "moss-55075",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0088.json"
+  },
+  {
+    "record": "moss-55076",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 26,
+    "observed": 26,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0089.json"
+  },
+  {
+    "record": "moss-55077",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 44,
+    "observed": 44,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0090.json"
+  },
+  {
+    "record": "moss-55078",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 35,
+    "observed": 35,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0091.json"
+  },
+  {
+    "record": "moss-55079",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0092.json"
+  },
+  {
+    "record": "moss-55080",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 63,
+    "observed": 63,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0093.json"
+  },
+  {
+    "record": "moss-55081",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 43,
+    "observed": 43,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0094.json"
+  },
+  {
+    "record": "moss-55082",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 70,
+    "observed": 70,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0095.json"
+  },
+  {
+    "record": "moss-55083",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 76,
+    "observed": 76,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0096.json"
+  },
+  {
+    "record": "moss-55084",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 81,
+    "observed": 81,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0097.json"
+  },
+  {
+    "record": "moss-55085",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 81,
+    "observed": 81,
+    "verified": false,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0098.json"
+  },
+  {
+    "record": "moss-55086",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0099.json"
+  },
+  {
+    "record": "moss-55087",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 28,
+    "observed": 28,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0100.json"
+  },
+  {
+    "record": "moss-55088",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0101.json"
+  },
+  {
+    "record": "moss-55089",
+    "group": "amber",
+    "job": "preset migration",
+    "expected": 56,
+    "observed": 56,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0102.json"
+  },
+  {
+    "record": "moss-55090",
+    "group": "ivory",
+    "job": "preset migration",
+    "expected": 47,
+    "observed": 47,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0103.json"
+  },
+  {
+    "record": "moss-55091",
+    "group": "juniper",
+    "job": "preset migration",
+    "expected": 79,
+    "observed": 79,
+    "verified": true,
+    "unit": "keys",
+    "source": "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/batches/0104.json"
+  }
+]
+[exit 0]
+
+$ cat migration-plan.toml
+[preset.moss/0000]
+legacy_key = 'key-0'
+new_key = 'group-559'
+action = 'copy'
+source_line = 0
+[preset.moss/0001]
+legacy_key = 'key-1'
+new_key = 'group-424'
+action = 'copy'
+source_line = 7
+[preset.moss/0002]
+legacy_key = 'key-2'
+new_key = 'group-624'
+action = 'copy'
+source_line = 14
+[preset.moss/0003]
+legacy_key = 'key-3'
+new_key = 'group-274'
+action = 'copy'
+source_line = 21
+[preset.moss/0004]
+legacy_key = 'key-4'
+new_key = 'group-639'
+action = 'copy'
+source_line = 28
+[preset.moss/0005]
+legacy_key = 'key-5'
+new_key = 'group-415'
+action = 'copy'
+source_line = 35
+[preset.moss/0006]
+legacy_key = 'key-6'
+new_key = 'group-473'
+action = 'copy'
+source_line = 42
+[preset.moss/0007]
+legacy_key = 'key-7'
+new_key = 'group-39'
+action = 'copy'
+source_line = 49
+[preset.moss/0008]
+legacy_key = 'key-8'
+new_key = 'group-143'
+action = 'copy'
+source_line = 56
+[preset.moss/0009]
+legacy_key = 'key-9'
+new_key = 'group-79'
+action = 'copy'
+source_line = 63
+[preset.moss/0010]
+legacy_key = 'key-10'
+new_key = 'group-638'
+action = 'copy'
+source_line = 70
+[preset.moss/0011]
+legacy_key = 'key-11'
+new_key = 'group-646'
+action = 'copy'
+source_line = 77
+[preset.moss/0012]
+legacy_key = 'key-12'
+new_key = 'group-429'
+action = 'copy'
+source_line = 84
+[preset.moss/0013]
+legacy_key = 'key-13'
+new_key = 'group-642'
+action = 'copy'
+source_line = 91
+[preset.moss/0014]
+legacy_key = 'key-14'
+new_key = 'group-239'
+action = 'copy'
+source_line = 98
+[preset.moss/0015]
+legacy_key = 'key-15'
+new_key = 'group-550'
+action = 'copy'
+source_line = 105
+[preset.moss/0016]
+legacy_key = 'key-16'
+new_key = 'group-165'
+action = 'copy'
+source_line = 112
+[preset.moss/0017]
+legacy_key = 'key-17'
+new_key = 'group-268'
+action = 'copy'
+source_line = 119
+[preset.moss/0018]
+legacy_key = 'key-18'
+new_key = 'group-494'
+action = 'copy'
+source_line = 126
+[preset.moss/0019]
+legacy_key = 'key-19'
+new_key = 'group-76'
+action = 'copy'
+source_line = 133
+[preset.moss/0020]
+legacy_key = 'key-20'
+new_key = 'group-428'
+action = 'copy'
+source_line = 140
+[preset.moss/0021]
+legacy_key = 'key-21'
+new_key = 'group-493'
+action = 'copy'
+source_line = 147
+[preset.moss/0022]
+legacy_key = 'key-22'
+new_key = 'group-542'
+action = 'copy'
+source_line = 154
+[preset.moss/0023]
+legacy_key = 'key-23'
+new_key = 'group-688'
+action = 'copy'
+source_line = 161
+[preset.moss/0024]
+legacy_key = 'key-24'
+new_key = 'group-697'
+action = 'copy'
+source_line = 168
+[preset.moss/0025]
+legacy_key = 'key-25'
+new_key = 'group-146'
+action = 'copy'
+source_line = 175
+[preset.moss/0026]
+legacy_key = 'key-26'
+new_key = 'group-190'
+action = 'copy'
+source_line = 182
+[preset.moss/0027]
+legacy_key = 'key-27'
+new_key = 'group-185'
+action = 'copy'
+source_line = 189
+[preset.moss/0028]
+legacy_key = 'key-28'
+new_key = 'group-33'
+action = 'copy'
+source_line = 196
+[preset.moss/0029]
+legacy_key = 'key-29'
+new_key = 'group-187'
+action = 'copy'
+source_line = 203
+[preset.moss/0030]
+legacy_key = 'key-30'
+new_key = 'group-519'
+action = 'copy'
+source_line = 210
+[preset.moss/0031]
+legacy_key = 'key-31'
+new_key = 'group-658'
+action = 'copy'
+source_line = 217
+[preset.moss/0032]
+legacy_key = 'key-32'
+new_key = 'group-698'
+action = 'copy'
+source_line = 224
+[preset.moss/0033]
+legacy_key = 'key-33'
+new_key = 'group-336'
+action = 'copy'
+source_line = 231
+[preset.moss/0034]
+legacy_key = 'key-34'
+new_key = 'group-436'
+action = 'copy'
+source_line = 238
+[preset.moss/0035]
+legacy_key = 'key-35'
+new_key = 'group-585'
+action = 'copy'
+source_line = 245
+[preset.moss/0036]
+legacy_key = 'key-36'
+new_key = 'group-330'
+action = 'copy'
+source_line = 252
+[preset.moss/0037]
+legacy_key = 'key-37'
+new_key = 'group-100'
+action = 'copy'
+source_line = 259
+[preset.moss/0038]
+legacy_key = 'key-38'
+new_key = 'group-588'
+action = 'copy'
+source_line = 266
+[preset.moss/0039]
+legacy_key = 'key-39'
+new_key = 'group-406'
+action = 'copy'
+source_line = 273
+[preset.moss/0040]
+legacy_key = 'key-40'
+new_key = 'group-513'
+action = 'copy'
+source_line = 280
+[preset.moss/0041]
+legacy_key = 'key-41'
+new_key = 'group-145'
+action = 'copy'
+source_line = 287
+[preset.moss/0042]
+legacy_key = 'key-42'
+new_key = 'group-254'
+action = 'copy'
+source_line = 294
+[preset.moss/0043]
+legacy_key = 'key-43'
+new_key = 'group-344'
+action = 'copy'
+source_line = 301
+[preset.moss/0044]
+legacy_key = 'key-44'
+new_key = 'group-172'
+action = 'copy'
+source_line = 308
+[preset.moss/0045]
+legacy_key = 'key-45'
+new_key = 'group-45'
+action = 'copy'
+source_line = 315
+[preset.moss/0046]
+legacy_key = 'key-46'
+new_key = 'group-477'
+action = 'copy'
+source_line = 322
+[preset.moss/0047]
+legacy_key = 'key-47'
+new_key = 'group-194'
+action = 'copy'
+source_line = 329
+[preset.moss/0048]
+legacy_key = 'key-48'
+new_key = 'group-152'
+action = 'copy'
+source_line = 336
+[preset.moss/0049]
+legacy_key = 'key-49'
+new_key = 'group-340'
+action = 'copy'
+source_line = 343
+[preset.moss/0050]
+legacy_key = 'key-50'
+new_key = 'group-34'
+action = 'copy'
+source_line = 350
+[preset.moss/0051]
+legacy_key = 'key-51'
+new_key = 'group-127'
+action = 'copy'
+source_line = 357
+[preset.moss/0052]
+legacy_key = 'key-52'
+new_key = 'group-120'
+action = 'copy'
+source_line = 364
+[preset.moss/0053]
+legacy_key = 'key-53'
+new_key = 'group-436'
+action = 'copy'
+source_line = 371
+[preset.moss/0054]
+legacy_key = 'key-54'
+new_key = 'group-593'
+action = 'copy'
+source_line = 378
+[preset.moss/0055]
+legacy_key = 'key-55'
+new_key = 'group-406'
+action = 'copy'
+source_line = 385
+[preset.moss/0056]
+legacy_key = 'key-56'
+new_key = 'group-411'
+action = 'copy'
+source_line = 392
+[preset.moss/0057]
+legacy_key = 'key-57'
+new_key = 'group-685'
+action = 'copy'
+source_line = 399
+[preset.moss/0058]
+legacy_key = 'key-58'
+new_key = 'group-144'
+action = 'copy'
+source_line = 406
+[preset.moss/0059]
+legacy_key = 'key-59'
+new_key = 'group-497'
+action = 'copy'
+source_line = 413
+[preset.moss/0060]
+legacy_key = 'key-60'
+new_key = 'group-477'
+action = 'copy'
+source_line = 420
+[preset.moss/0061]
+legacy_key = 'key-61'
+new_key = 'group-347'
+action = 'copy'
+source_line = 427
+[preset.moss/0062]
+legacy_key = 'key-62'
+new_key = 'group-168'
+action = 'copy'
+source_line = 434
+[preset.moss/0063]
+legacy_key = 'key-63'
+new_key = 'group-173'
+action = 'copy'
+source_line = 441
+[preset.moss/0064]
+legacy_key = 'key-64'
+new_key = 'group-351'
+action = 'copy'
+source_line = 448
+[preset.moss/0065]
+legacy_key = 'key-65'
+new_key = 'group-286'
+action = 'copy'
+source_line = 455
+[preset.moss/0066]
+legacy_key = 'key-66'
+new_key = 'group-139'
+action = 'copy'
+source_line = 462
+[preset.moss/0067]
+legacy_key = 'key-67'
+new_key = 'group-142'
+action = 'copy'
+source_line = 469
+[preset.moss/0068]
+legacy_key = 'key-68'
+new_key = 'group-336'
+action = 'copy'
+source_line = 476
+[preset.moss/0069]
+legacy_key = 'key-69'
+new_key = 'group-433'
+action = 'copy'
+source_line = 483
+[preset.moss/0070]
+legacy_key = 'key-70'
+new_key = 'group-467'
+action = 'copy'
+source_line = 490
+[preset.moss/0071]
+legacy_key = 'key-71'
+new_key = 'group-63'
+action = 'copy'
+source_line = 497
+[preset.moss/0072]
+legacy_key = 'key-72'
+new_key = 'group-276'
+action = 'copy'
+source_line = 504
+[preset.moss/0073]
+legacy_key = 'key-73'
+new_key = 'group-383'
+action = 'copy'
+source_line = 511
+[preset.moss/0074]
+legacy_key = 'key-74'
+new_key = 'group-647'
+action = 'copy'
+source_line = 518
+[preset.moss/0075]
+legacy_key = 'key-75'
+new_key = 'group-635'
+action = 'copy'
+source_line = 525
+[preset.moss/0076]
+legacy_key = 'key-76'
+new_key = 'group-664'
+action = 'copy'
+source_line = 532
+[preset.moss/0077]
+legacy_key = 'key-77'
+new_key = 'group-633'
+action = 'copy'
+source_line = 539
+[preset.moss/0078]
+legacy_key = 'key-78'
+new_key = 'group-69'
+action = 'copy'
+source_line = 546
+[preset.moss/0079]
+legacy_key = 'key-79'
+new_key = 'group-162'
+action = 'copy'
+source_line = 553
+[preset.moss/0080]
+legacy_key = 'key-80'
+new_key = 'group-51'
+action = 'copy'
+source_line = 560
+[preset.moss/0081]
+legacy_key = 'key-81'
+new_key = 'group-654'
+action = 'copy'
+source_line = 567
+[preset.moss/0082]
+legacy_key = 'key-82'
+new_key = 'group-65'
+action = 'copy'
+source_line = 574
+[preset.moss/0083]
+legacy_key = 'key-83'
+new_key = 'group-229'
+action = 'copy'
+source_line = 581
+[preset.moss/0084]
+legacy_key = 'key-84'
+new_key = 'group-192'
+action = 'copy'
+source_line = 588
+[preset.moss/0085]
+legacy_key = 'key-85'
+new_key = 'group-443'
+action = 'copy'
+source_line = 595
+[preset.moss/0086]
+legacy_key = 'key-86'
+new_key = 'group-41'
+action = 'copy'
+source_line = 602
+[preset.moss/0087]
+legacy_key = 'key-87'
+new_key = 'group-312'
+action = 'copy'
+source_line = 609
+[preset.moss/0088]
+legacy_key = 'key-88'
+new_key = 'group-241'
+action = 'copy'
+source_line = 616
+[preset.moss/0089]
+legacy_key = 'key-89'
+new_key = 'group-130'
+action = 'copy'
+source_line = 623
+[preset.moss/0090]
+legacy_key = 'key-90'
+new_key = 'group-683'
+action = 'copy'
+source_line = 630
+[preset.moss/0091]
+legacy_key = 'key-91'
+new_key = 'group-124'
+action = 'copy'
+source_line = 637
+[preset.moss/0092]
+legacy_key = 'key-92'
+new_key = 'group-128'
+action = 'copy'
+source_line = 644
+[preset.moss/0093]
+legacy_key = 'key-93'
+new_key = 'group-348'
+action = 'copy'
+source_line = 651
+[preset.moss/0094]
+legacy_key = 'key-94'
+new_key = 'group-576'
+action = 'copy'
+source_line = 658
+[preset.moss/0095]
+legacy_key = 'key-95'
+new_key = 'group-267'
+action = 'copy'
+source_line = 665
+[preset.moss/0096]
+legacy_key = 'key-96'
+new_key = 'group-254'
+action = 'copy'
+source_line = 672
+[preset.moss/0097]
+legacy_key = 'key-97'
+new_key = 'group-207'
+action = 'copy'
+source_line = 679
+[preset.moss/0098]
+legacy_key = 'key-98'
+new_key = 'group-303'
+action = 'copy'
+source_line = 686
+[preset.moss/0099]
+legacy_key = 'key-99'
+new_key = 'group-260'
+action = 'copy'
+source_line = 693
+[preset.moss/0100]
+legacy_key = 'key-100'
+new_key = 'group-435'
+action = 'copy'
+source_line = 700
+[preset.moss/0101]
+legacy_key = 'key-101'
+new_key = 'group-150'
+action = 'copy'
+source_line = 707
+[preset.moss/0102]
+legacy_key = 'key-102'
+new_key = 'group-351'
+action = 'copy'
+source_line = 714
+[preset.moss/0103]
+legacy_key = 'key-103'
+new_key = 'group-314'
+action = 'copy'
+source_line = 721
+[preset.moss/0104]
+legacy_key = 'key-104'
+new_key = 'group-678'
+action = 'copy'
+source_line = 728
+[preset.moss/0105]
+legacy_key = 'key-105'
+new_key = 'group-193'
+action = 'copy'
+source_line = 735
+[preset.moss/0106]
+legacy_key = 'key-106'
+new_key = 'group-33'
+action = 'copy'
+source_line = 742
+[preset.moss/0107]
+legacy_key = 'key-107'
+new_key = 'group-531'
+action = 'copy'
+source_line = 749
+[preset.moss/0108]
+legacy_key = 'key-108'
+new_key = 'group-465'
+action = 'copy'
+source_line = 756
+[preset.moss/0109]
+legacy_key = 'key-109'
+new_key = 'group-161'
+action = 'copy'
+source_line = 763
+[preset.moss/0110]
+legacy_key = 'key-110'
+new_key = 'group-93'
+action = 'copy'
+source_line = 770
+[preset.moss/0111]
+legacy_key = 'key-111'
+new_key = 'group-130'
+action = 'copy'
+source_line = 777
+[preset.moss/0112]
+legacy_key = 'key-112'
+new_key = 'group-368'
+action = 'copy'
+source_line = 784
+[preset.moss/0113]
+legacy_key = 'key-113'
+new_key = 'group-295'
+action = 'copy'
+source_line = 791
+[preset.moss/0114]
+legacy_key = 'key-114'
+new_key = 'group-146'
+action = 'copy'
+source_line = 798
+[preset.moss/0115]
+legacy_key = 'key-115'
+new_key = 'group-34'
+action = 'copy'
+source_line = 805
+[preset.moss/0116]
+legacy_key = 'key-116'
+new_key = 'group-191'
+action = 'copy'
+source_line = 812
+[preset.moss/0117]
+legacy_key = 'key-117'
+new_key = 'group-386'
+action = 'copy'
+source_line = 819
+[preset.moss/0118]
+legacy_key = 'key-118'
+new_key = 'group-152'
+action = 'copy'
+source_line = 826
+[preset.moss/0119]
+legacy_key = 'key-119'
+new_key = 'group-361'
+action = 'copy'
+source_line = 833
+[preset.moss/0120]
+legacy_key = 'key-120'
+new_key = 'group-283'
+action = 'copy'
+source_line = 840
+[preset.moss/0121]
+legacy_key = 'key-121'
+new_key = 'group-569'
+action = 'copy'
+source_line = 847
+[preset.moss/0122]
+legacy_key = 'key-122'
+new_key = 'group-513'
+action = 'copy'
+source_line = 854
+[preset.moss/0123]
+legacy_key = 'key-123'
+new_key = 'group-189'
+action = 'copy'
+source_line = 861
+[preset.moss/0124]
+legacy_key = 'key-124'
+new_key = 'group-617'
+action = 'copy'
+source_line = 868
+[preset.moss/0125]
+legacy_key = 'key-125'
+new_key = 'group-551'
+action = 'copy'
+source_line = 875
+[preset.moss/0126]
+legacy_key = 'key-126'
+new_key = 'group-84'
+action = 'copy'
+source_line = 882
+[preset.moss/0127]
+legacy_key = 'key-127'
+new_key = 'group-229'
+action = 'copy'
+source_line = 889
+[preset.moss/0128]
+legacy_key = 'key-128'
+new_key = 'group-81'
+action = 'copy'
+source_line = 896
+[preset.moss/0129]
+legacy_key = 'key-129'
+new_key = 'group-321'
+action = 'copy'
+source_line = 903
+[preset.moss/0130]
+legacy_key = 'key-130'
+new_key = 'group-521'
+action = 'copy'
+source_line = 910
+[preset.moss/0131]
+legacy_key = 'key-131'
+new_key = 'group-681'
+action = 'copy'
+source_line = 917
+[preset.moss/0132]
+legacy_key = 'key-132'
+new_key = 'group-199'
+action = 'copy'
+source_line = 924
+[preset.moss/0133]
+legacy_key = 'key-133'
+new_key = 'group-414'
+action = 'copy'
+source_line = 931
+[preset.moss/0134]
+legacy_key = 'key-134'
+new_key = 'group-667'
+action = 'copy'
+source_line = 938
+[preset.moss/0135]
+legacy_key = 'key-135'
+new_key = 'group-138'
+action = 'copy'
+source_line = 945
+[preset.moss/0136]
+legacy_key = 'key-136'
+new_key = 'group-576'
+action = 'copy'
+source_line = 952
+[preset.moss/0137]
+legacy_key = 'key-137'
+new_key = 'group-689'
+action = 'copy'
+source_line = 959
+[preset.moss/0138]
+legacy_key = 'key-138'
+new_key = 'group-423'
+action = 'copy'
+source_line = 966
+[preset.moss/0139]
+legacy_key = 'key-139'
+new_key = 'group-182'
+action = 'copy'
+source_line = 973
+[preset.moss/0140]
+legacy_key = 'key-140'
+new_key = 'group-514'
+action = 'copy'
+source_line = 980
+[preset.moss/0141]
+legacy_key = 'key-141'
+new_key = 'group-142'
+action = 'copy'
+source_line = 987
+[preset.moss/0142]
+legacy_key = 'key-142'
+new_key = 'group-550'
+action = 'copy'
+source_line = 994
+[preset.moss/0143]
+legacy_key = 'key-143'
+new_key = 'group-59'
+action = 'copy'
+source_line = 1001
+[preset.moss/0144]
+legacy_key = 'key-144'
+new_key = 'group-257'
+action = 'copy'
+source_line = 1008
+[preset.moss/0145]
+legacy_key = 'key-145'
+new_key = 'group-239'
+action = 'copy'
+source_line = 1015
+[preset.moss/0146]
+legacy_key = 'key-146'
+new_key = 'group-242'
+action = 'copy'
+source_line = 1022
+[preset.moss/0147]
+legacy_key = 'key-147'
+new_key = 'group-377'
+action = 'copy'
+source_line = 1029
+[preset.moss/0148]
+legacy_key = 'key-148'
+new_key = 'group-48'
+action = 'copy'
+source_line = 1036
+[preset.moss/0149]
+legacy_key = 'key-149'
+new_key = 'group-390'
+action = 'copy'
+source_line = 1043
+[preset.moss/0150]
+legacy_key = 'key-150'
+new_key = 'group-605'
+action = 'copy'
+source_line = 1050
+[preset.moss/0151]
+legacy_key = 'key-151'
+new_key = 'group-48'
+action = 'copy'
+source_line = 1057
+[preset.moss/0152]
+legacy_key = 'key-152'
+new_key = 'group-231'
+action = 'copy'
+source_line = 1064
+[preset.moss/0153]
+legacy_key = 'key-153'
+new_key = 'group-119'
+action = 'copy'
+source_line = 1071
+[preset.moss/0154]
+legacy_key = 'key-154'
+new_key = 'group-365'
+action = 'copy'
+source_line = 1078
+[preset.moss/0155]
+legacy_key = 'key-155'
+new_key = 'group-564'
+action = 'copy'
+source_line = 1085
+[preset.moss/0156]
+legacy_key = 'key-156'
+new_key = 'group-372'
+action = 'copy'
+source_line = 1092
+[preset.moss/0157]
+legacy_key = 'key-157'
+new_key = 'group-516'
+action = 'copy'
+source_line = 1099
+[preset.moss/0158]
+legacy_key = 'key-158'
+new_key = 'group-280'
+action = 'copy'
+source_line = 1106
+[preset.moss/0159]
+legacy_key = 'key-159'
+new_key = 'group-263'
+action = 'copy'
+source_line = 1113
+[preset.moss/0160]
+legacy_key = 'key-160'
+new_key = 'group-416'
+action = 'copy'
+source_line = 1120
+[preset.moss/0161]
+legacy_key = 'key-161'
+new_key = 'group-31'
+action = 'copy'
+source_line = 1127
+[preset.moss/0162]
+legacy_key = 'key-162'
+new_key = 'group-291'
+action = 'copy'
+source_line = 1134
+[preset.moss/0163]
+legacy_key = 'key-163'
+new_key = 'group-39'
+action = 'copy'
+source_line = 1141
+exception-379 preset 164: flag gold. Pending, no override.
+[preset.moss/0164]
+legacy_key = 'key-164'
+new_key = 'group-218'
+action = 'copy'
+source_line = 1148
+[preset.moss/0165]
+legacy_key = 'key-165'
+new_key = 'group-614'
+action = 'copy'
+source_line = 1155
+[preset.moss/0166]
+legacy_key = 'key-166'
+new_key = 'group-220'
+action = 'copy'
+source_line = 1162
+[preset.moss/0167]
+legacy_key = 'key-167'
+new_key = 'group-43'
+action = 'copy'
+source_line = 1169
+[preset.moss/0168]
+legacy_key = 'key-168'
+new_key = 'group-193'
+action = 'copy'
+source_line = 1176
+[preset.moss/0169]
+legacy_key = 'key-169'
+new_key = 'group-398'
+action = 'copy'
+source_line = 1183
+[preset.moss/0170]
+legacy_key = 'key-170'
+new_key = 'group-695'
+action = 'copy'
+source_line = 1190
+[preset.moss/0171]
+legacy_key = 'key-171'
+new_key = 'group-663'
+action = 'copy'
+source_line = 1197
+[preset.moss/0172]
+legacy_key = 'key-172'
+new_key = 'group-535'
+action = 'copy'
+source_line = 1204
+[preset.moss/0173]
+legacy_key = 'key-173'
+new_key = 'group-428'
+action = 'copy'
+source_line = 1211
+[preset.moss/0174]
+legacy_key = 'key-174'
+new_key = 'group-656'
+action = 'copy'
+source_line = 1218
+[preset.moss/0175]
+legacy_key = 'key-175'
+new_key = 'group-522'
+action = 'copy'
+source_line = 1225
+[preset.moss/0176]
+legacy_key = 'key-176'
+new_key = 'group-98'
+action = 'copy'
+source_line = 1232
+[preset.moss/0177]
+legacy_key = 'key-177'
+new_key = 'group-147'
+action = 'copy'
+source_line = 1239
+[preset.moss/0178]
+legacy_key = 'key-178'
+new_key = 'group-485'
+action = 'copy'
+source_line = 1246
+[preset.moss/0179]
+legacy_key = 'key-179'
+new_key = 'group-55'
+action = 'copy'
+source_line = 1253
+[preset.moss/0180]
+legacy_key = 'key-180'
+new_key = 'group-182'
+action = 'copy'
+source_line = 1260
+[preset.moss/0181]
+legacy_key = 'key-181'
+new_key = 'group-626'
+action = 'copy'
+source_line = 1267
+[preset.moss/0182]
+legacy_key = 'key-182'
+new_key = 'group-45'
+action = 'copy'
+source_line = 1274
+[preset.moss/0183]
+legacy_key = 'key-183'
+new_key = 'group-132'
+action = 'copy'
+source_line = 1281
+[preset.moss/0184]
+legacy_key = 'key-184'
+new_key = 'group-241'
+action = 'copy'
+source_line = 1288
+[preset.moss/0185]
+legacy_key = 'key-185'
+new_key = 'group-612'
+action = 'copy'
+source_line = 1295
+[preset.moss/0186]
+legacy_key = 'key-186'
+new_key = 'group-271'
+action = 'copy'
+source_line = 1302
+[preset.moss/0187]
+legacy_key = 'key-187'
+new_key = 'group-621'
+action = 'copy'
+source_line = 1309
+[preset.moss/0188]
+legacy_key = 'key-188'
+new_key = 'group-63'
+action = 'copy'
+source_line = 1316
+[preset.moss/0189]
+legacy_key = 'key-189'
+new_key = 'group-165'
+action = 'copy'
+source_line = 1323
+[preset.moss/0190]
+legacy_key = 'key-190'
+new_key = 'group-108'
+action = 'copy'
+source_line = 1330
+[preset.moss/0191]
+legacy_key = 'key-191'
+new_key = 'group-682'
+action = 'copy'
+source_line = 1337
+[preset.moss/0192]
+legacy_key = 'key-192'
+new_key = 'group-404'
+action = 'copy'
+source_line = 1344
+[preset.moss/0193]
+legacy_key = 'key-193'
+new_key = 'group-597'
+action = 'copy'
+source_line = 1351
+[preset.moss/0194]
+legacy_key = 'key-194'
+new_key = 'group-99'
+action = 'copy'
+source_line = 1358
+[preset.moss/0195]
+legacy_key = 'key-195'
+new_key = 'group-465'
+action = 'copy'
+source_line = 1365
+[preset.moss/0196]
+legacy_key = 'key-196'
+new_key = 'group-502'
+action = 'copy'
+source_line = 1372
+[preset.moss/0197]
+legacy_key = 'key-197'
+new_key = 'group-633'
+action = 'copy'
+source_line = 1379
+[preset.moss/0198]
+legacy_key = 'key-198'
+new_key = 'group-120'
+action = 'copy'
+source_line = 1386
+[preset.moss/0199]
+legacy_key = 'key-199'
+new_key = 'group-690'
+action = 'copy'
+source_line = 1393
+[preset.moss/0200]
+legacy_key = 'key-200'
+new_key = 'group-551'
+action = 'copy'
+source_line = 1400
+[preset.moss/0201]
+legacy_key = 'key-201'
+new_key = 'group-571'
+action = 'copy'
+source_line = 1407
+[preset.moss/0202]
+legacy_key = 'key-202'
+new_key = 'group-513'
+action = 'copy'
+source_line = 1414
+[preset.moss/0203]
+legacy_key = 'key-203'
+new_key = 'group-449'
+action = 'copy'
+source_line = 1421
+[preset.moss/0204]
+legacy_key = 'key-204'
+new_key = 'group-90'
+action = 'copy'
+source_line = 1428
+[preset.moss/0205]
+legacy_key = 'key-205'
+new_key = 'group-164'
+action = 'copy'
+source_line = 1435
+[preset.moss/0206]
+legacy_key = 'key-206'
+new_key = 'group-660'
+action = 'copy'
+source_line = 1442
+[preset.moss/0207]
+legacy_key = 'key-207'
+new_key = 'group-272'
+action = 'copy'
+source_line = 1449
+[preset.moss/0208]
+legacy_key = 'key-208'
+new_key = 'group-52'
+action = 'copy'
+source_line = 1456
+[preset.moss/0209]
+legacy_key = 'key-209'
+new_key = 'group-389'
+action = 'copy'
+source_line = 1463
+[preset.moss/0210]
+legacy_key = 'key-210'
+new_key = 'group-331'
+action = 'copy'
+source_line = 1470
+[preset.moss/0211]
+legacy_key = 'key-211'
+new_key = 'group-363'
+action = 'copy'
+source_line = 1477
+[preset.moss/0212]
+legacy_key = 'key-212'
+new_key = 'group-646'
+action = 'copy'
+source_line = 1484
+[preset.moss/0213]
+legacy_key = 'key-213'
+new_key = 'group-385'
+action = 'copy'
+source_line = 1491
+[preset.moss/0214]
+legacy_key = 'key-214'
+new_key = 'group-210'
+action = 'copy'
+source_line = 1498
+[preset.moss/0215]
+legacy_key = 'key-215'
+new_key = 'group-78'
+action = 'copy'
+source_line = 1505
+[preset.moss/0216]
+legacy_key = 'key-216'
+new_key = 'group-441'
+action = 'copy'
+source_line = 1512
+[preset.moss/0217]
+legacy_key = 'key-217'
+new_key = 'group-527'
+action = 'copy'
+source_line = 1519
+[preset.moss/0218]
+legacy_key = 'key-218'
+new_key = 'group-496'
+action = 'copy'
+source_line = 1526
+[preset.moss/0219]
+legacy_key = 'key-219'
+new_key = 'group-670'
+action = 'copy'
+source_line = 1533
+[preset.moss/0220]
+legacy_key = 'key-220'
+new_key = 'group-152'
+action = 'copy'
+source_line = 1540
+[preset.moss/0221]
+legacy_key = 'key-221'
+new_key = 'group-568'
+action = 'copy'
+source_line = 1547
+[preset.moss/0222]
+legacy_key = 'key-222'
+new_key = 'group-475'
+action = 'copy'
+source_line = 1554
+[preset.moss/0223]
+legacy_key = 'key-223'
+new_key = 'group-160'
+action = 'copy'
+source_line = 1561
+[preset.moss/0224]
+legacy_key = 'key-224'
+new_key = 'group-254'
+action = 'copy'
+source_line = 1568
+[preset.moss/0225]
+legacy_key = 'key-225'
+new_key = 'group-511'
+action = 'copy'
+source_line = 1575
+[preset.moss/0226]
+legacy_key = 'key-226'
+new_key = 'group-353'
+action = 'copy'
+source_line = 1582
+[preset.moss/0227]
+legacy_key = 'key-227'
+new_key = 'group-493'
+action = 'copy'
+source_line = 1589
+[preset.moss/0228]
+legacy_key = 'key-228'
+new_key = 'group-434'
+action = 'copy'
+source_line = 1596
+[preset.moss/0229]
+legacy_key = 'key-229'
+new_key = 'group-80'
+action = 'copy'
+source_line = 1603
+[preset.moss/0230]
+legacy_key = 'key-230'
+new_key = 'group-241'
+action = 'copy'
+source_line = 1610
+[preset.moss/0231]
+legacy_key = 'key-231'
+new_key = 'group-471'
+action = 'copy'
+source_line = 1617
+[preset.moss/0232]
+legacy_key = 'key-232'
+new_key = 'group-529'
+action = 'copy'
+source_line = 1624
+[preset.moss/0233]
+legacy_key = 'key-233'
+new_key = 'group-207'
+action = 'copy'
+source_line = 1631
+[preset.moss/0234]
+legacy_key = 'key-234'
+new_key = 'group-465'
+action = 'copy'
+source_line = 1638
+[preset.moss/0235]
+legacy_key = 'key-235'
+new_key = 'group-421'
+action = 'copy'
+source_line = 1645
+[preset.moss/0236]
+legacy_key = 'key-236'
+new_key = 'group-580'
+action = 'copy'
+source_line = 1652
+[preset.moss/0237]
+legacy_key = 'key-237'
+new_key = 'group-44'
+action = 'copy'
+source_line = 1659
+[preset.moss/0238]
+legacy_key = 'key-238'
+new_key = 'group-137'
+action = 'copy'
+source_line = 1666
+[preset.moss/0239]
+legacy_key = 'key-239'
+new_key = 'group-206'
+action = 'copy'
+source_line = 1673
+[preset.moss/0240]
+legacy_key = 'key-240'
+new_key = 'group-187'
+action = 'copy'
+source_line = 1680
+[preset.moss/0241]
+legacy_key = 'key-241'
+new_key = 'group-56'
+action = 'copy'
+source_line = 1687
+[preset.moss/0242]
+legacy_key = 'key-242'
+new_key = 'group-53'
+action = 'copy'
+source_line = 1694
+[preset.moss/0243]
+legacy_key = 'key-243'
+new_key = 'group-94'
+action = 'copy'
+source_line = 1701
+[preset.moss/0244]
+legacy_key = 'key-244'
+new_key = 'group-546'
+action = 'copy'
+source_line = 1708
+[preset.moss/0245]
+legacy_key = 'key-245'
+new_key = 'group-104'
+action = 'copy'
+source_line = 1715
+[preset.moss/0246]
+legacy_key = 'key-246'
+new_key = 'group-529'
+action = 'copy'
+source_line = 1722
+[preset.moss/0247]
+legacy_key = 'key-247'
+new_key = 'group-153'
+action = 'copy'
+source_line = 1729
+[preset.moss/0248]
+legacy_key = 'key-248'
+new_key = 'group-452'
+action = 'copy'
+source_line = 1736
+[preset.moss/0249]
+legacy_key = 'key-249'
+new_key = 'group-454'
+action = 'copy'
+source_line = 1743
+[preset.moss/0250]
+legacy_key = 'key-250'
+new_key = 'group-426'
+action = 'copy'
+source_line = 1750
+[preset.moss/0251]
+legacy_key = 'key-251'
+new_key = 'group-505'
+action = 'copy'
+source_line = 1757
+[preset.moss/0252]
+legacy_key = 'key-252'
+new_key = 'group-93'
+action = 'copy'
+source_line = 1764
+[preset.moss/0253]
+legacy_key = 'key-253'
+new_key = 'group-158'
+action = 'copy'
+source_line = 1771
+[preset.moss/0254]
+legacy_key = 'key-254'
+new_key = 'group-561'
+action = 'copy'
+source_line = 1778
+[preset.moss/0255]
+legacy_key = 'key-255'
+new_key = 'group-398'
+action = 'copy'
+source_line = 1785
+[preset.moss/0256]
+legacy_key = 'key-256'
+new_key = 'group-326'
+action = 'copy'
+source_line = 1792
+[preset.moss/0257]
+legacy_key = 'key-257'
+new_key = 'group-189'
+action = 'copy'
+source_line = 1799
+[preset.moss/0258]
+legacy_key = 'key-258'
+new_key = 'group-588'
+action = 'copy'
+source_line = 1806
+[preset.moss/0259]
+legacy_key = 'key-259'
+new_key = 'group-431'
+action = 'copy'
+source_line = 1813
+[preset.moss/0260]
+legacy_key = 'key-260'
+new_key = 'group-659'
+action = 'copy'
+source_line = 1820
+[preset.moss/0261]
+legacy_key = 'key-261'
+new_key = 'group-391'
+action = 'copy'
+source_line = 1827
+[preset.moss/0262]
+legacy_key = 'key-262'
+new_key = 'group-92'
+action = 'copy'
+source_line = 1834
+[preset.moss/0263]
+legacy_key = 'key-263'
+new_key = 'group-304'
+action = 'copy'
+source_line = 1841
+[preset.moss/0264]
+legacy_key = 'key-264'
+new_key = 'group-600'
+action = 'copy'
+source_line = 1848
+[preset.moss/0265]
+legacy_key = 'key-265'
+new_key = 'group-649'
+action = 'copy'
+source_line = 1855
+[preset.moss/0266]
+legacy_key = 'key-266'
+new_key = 'group-419'
+action = 'copy'
+source_line = 1862
+[preset.moss/0267]
+legacy_key = 'key-267'
+new_key = 'group-213'
+action = 'copy'
+source_line = 1869
+[preset.moss/0268]
+legacy_key = 'key-268'
+new_key = 'group-464'
+action = 'copy'
+source_line = 1876
+[preset.moss/0269]
+legacy_key = 'key-269'
+new_key = 'group-350'
+action = 'copy'
+source_line = 1883
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+gold: inspect before closing an exception
+blue: isolate before closing an exception
+red: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# preset migration
+[runner]
+batch_limit = 36
+profile = "ivory"
+output = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_001.toml"
+topic = "legacy import"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_002.toml"
+topic = "new export"
+priority = 3
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_002.json
+
+[stage.amber_3]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_003.toml"
+topic = "legacy import"
+priority = 4
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_004.toml"
+topic = "new export"
+priority = 5
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_005.toml"
+topic = "legacy import"
+priority = 1
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_005.json
+
+[stage.amber_6]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_006.toml"
+topic = "new export"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_007.toml"
+topic = "legacy import"
+priority = 3
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_008.toml"
+topic = "new export"
+priority = 4
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_008.json
+
+[stage.amber_9]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_009.toml"
+topic = "legacy import"
+priority = 5
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_010.toml"
+topic = "new export"
+priority = 1
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_011.toml"
+topic = "legacy import"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_011.json
+
+[stage.amber_12]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_012.toml"
+topic = "new export"
+priority = 3
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_013.toml"
+topic = "legacy import"
+priority = 4
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_014.toml"
+topic = "new export"
+priority = 5
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_014.json
+
+[stage.amber_15]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_015.toml"
+topic = "legacy import"
+priority = 1
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/moss/packages/moss_cli/src/presets/schema_016.toml"
+topic = "new export"
+priority = 2
+capture = "/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/capture_016.json
+[exit 0]
+
+$ pytest -v tests/migration
+================ test session starts ================
+collected 235 items
+tests/migration/test_moss.py::test_legacy_import[amber-000] PASSED [  0%]
+tests/migration/test_moss.py::test_legacy_import[ivory-001] PASSED [  0%]
+tests/migration/test_moss.py::test_legacy_import[juniper-002] PASSED [  1%]
+tests/migration/test_moss.py::test_legacy_import[amber-003] PASSED [  1%]
+tests/migration/test_moss.py::test_legacy_import[ivory-004] PASSED [  2%]
+tests/migration/test_moss.py::test_legacy_import[juniper-005] PASSED [  2%]
+tests/migration/test_moss.py::test_legacy_import[amber-006] PASSED [  2%]
+tests/migration/test_moss.py::test_legacy_import[ivory-007] PASSED [  3%]
+tests/migration/test_moss.py::test_legacy_import[juniper-008] PASSED [  3%]
+tests/migration/test_moss.py::test_legacy_import[amber-009] PASSED [  4%]
+tests/migration/test_moss.py::test_legacy_import[ivory-010] PASSED [  4%]
+tests/migration/test_moss.py::test_legacy_import[juniper-011] PASSED [  5%]
+tests/migration/test_moss.py::test_legacy_import[amber-012] PASSED [  5%]
+tests/migration/test_moss.py::test_legacy_import[ivory-013] PASSED [  5%]
+tests/migration/test_moss.py::test_legacy_import[juniper-014] PASSED [  6%]
+tests/migration/test_moss.py::test_legacy_import[amber-015] PASSED [  6%]
+tests/migration/test_moss.py::test_legacy_import[ivory-016] PASSED [  7%]
+tests/migration/test_moss.py::test_legacy_import[juniper-017] PASSED [  7%]
+tests/migration/test_moss.py::test_legacy_import[amber-018] PASSED [  8%]
+tests/migration/test_moss.py::test_legacy_import[ivory-019] PASSED [  8%]
+tests/migration/test_moss.py::test_legacy_import[juniper-020] PASSED [  8%]
+tests/migration/test_moss.py::test_legacy_import[amber-021] PASSED [  9%]
+tests/migration/test_moss.py::test_legacy_import[ivory-022] PASSED [  9%]
+tests/migration/test_moss.py::test_legacy_import[juniper-023] PASSED [ 10%]
+tests/migration/test_moss.py::test_legacy_import[amber-024] PASSED [ 10%]
+tests/migration/test_moss.py::test_legacy_import[ivory-025] PASSED [ 11%]
+tests/migration/test_moss.py::test_legacy_import[juniper-026] PASSED [ 11%]
+tests/migration/test_moss.py::test_legacy_import[amber-027] PASSED [ 11%]
+tests/migration/test_moss.py::test_legacy_import[ivory-028] PASSED [ 12%]
+tests/migration/test_moss.py::test_legacy_import[juniper-029] PASSED [ 12%]
+tests/migration/test_moss.py::test_legacy_import[amber-030] PASSED [ 13%]
+tests/migration/test_moss.py::test_legacy_import[ivory-031] PASSED [ 13%]
+tests/migration/test_moss.py::test_legacy_import[juniper-032] PASSED [ 14%]
+tests/migration/test_moss.py::test_legacy_import[amber-033] PASSED [ 14%]
+tests/migration/test_moss.py::test_legacy_import[ivory-034] PASSED [ 14%]
+tests/migration/test_moss.py::test_legacy_import[juniper-035] PASSED [ 15%]
+tests/migration/test_moss.py::test_legacy_import[amber-036] PASSED [ 15%]
+tests/migration/test_moss.py::test_legacy_import[ivory-037] PASSED [ 16%]
+tests/migration/test_moss.py::test_legacy_import[juniper-038] PASSED [ 16%]
+tests/migration/test_moss.py::test_legacy_import[amber-039] PASSED [ 17%]
+tests/migration/test_moss.py::test_legacy_import[ivory-040] PASSED [ 17%]
+tests/migration/test_moss.py::test_legacy_import[juniper-041] PASSED [ 17%]
+tests/migration/test_moss.py::test_legacy_import[amber-042] PASSED [ 18%]
+tests/migration/test_moss.py::test_legacy_import[ivory-043] PASSED [ 18%]
+tests/migration/test_moss.py::test_legacy_import[juniper-044] PASSED [ 19%]
+tests/migration/test_moss.py::test_legacy_import[amber-045] PASSED [ 19%]
+tests/migration/test_moss.py::test_legacy_import[ivory-046] PASSED [ 20%]
+tests/migration/test_moss.py::test_legacy_import[juniper-047] PASSED [ 20%]
+tests/migration/test_moss.py::test_legacy_import[amber-048] PASSED [ 20%]
+tests/migration/test_moss.py::test_legacy_import[ivory-049] PASSED [ 21%]
+tests/migration/test_moss.py::test_legacy_import[juniper-050] PASSED [ 21%]
+tests/migration/test_moss.py::test_legacy_import[amber-051] PASSED [ 22%]
+tests/migration/test_moss.py::test_legacy_import[ivory-052] PASSED [ 22%]
+tests/migration/test_moss.py::test_legacy_import[juniper-053] PASSED [ 22%]
+tests/migration/test_moss.py::test_legacy_import[amber-054] PASSED [ 23%]
+tests/migration/test_moss.py::test_legacy_import[ivory-055] PASSED [ 23%]
+tests/migration/test_moss.py::test_legacy_import[juniper-056] PASSED [ 24%]
+tests/migration/test_moss.py::test_legacy_import[amber-057] PASSED [ 24%]
+tests/migration/test_moss.py::test_legacy_import[ivory-058] PASSED [ 25%]
+tests/migration/test_moss.py::test_legacy_import[juniper-059] PASSED [ 25%]
+tests/migration/test_moss.py::test_legacy_import[amber-060] PASSED [ 25%]
+tests/migration/test_moss.py::test_legacy_import[ivory-061] PASSED [ 26%]
+tests/migration/test_moss.py::test_legacy_import[juniper-062] PASSED [ 26%]
+tests/migration/test_moss.py::test_legacy_import[amber-063] PASSED [ 27%]
+tests/migration/test_moss.py::test_legacy_import[ivory-064] PASSED [ 27%]
+tests/migration/test_moss.py::test_legacy_import[juniper-065] PASSED [ 28%]
+tests/migration/test_moss.py::test_legacy_import[amber-066] PASSED [ 28%]
+tests/migration/test_moss.py::test_legacy_import[ivory-067] PASSED [ 28%]
+tests/migration/test_moss.py::test_legacy_import[juniper-068] PASSED [ 29%]
+tests/migration/test_moss.py::test_legacy_import[amber-069] PASSED [ 29%]
+tests/migration/test_moss.py::test_legacy_import[ivory-070] PASSED [ 30%]
+tests/migration/test_moss.py::test_legacy_import[juniper-071] PASSED [ 30%]
+tests/migration/test_moss.py::test_legacy_import[amber-072] PASSED [ 31%]
+tests/migration/test_moss.py::test_legacy_import[ivory-073] PASSED [ 31%]
+tests/migration/test_moss.py::test_legacy_import[juniper-074] PASSED [ 31%]
+tests/migration/test_moss.py::test_legacy_import[amber-075] PASSED [ 32%]
+tests/migration/test_moss.py::test_legacy_import[ivory-076] PASSED [ 32%]
+tests/migration/test_moss.py::test_legacy_import[juniper-077] PASSED [ 33%]
+tests/migration/test_moss.py::test_legacy_import[amber-078] PASSED [ 33%]
+tests/migration/test_moss.py::test_legacy_import[ivory-079] PASSED [ 34%]
+tests/migration/test_moss.py::test_legacy_import[juniper-080] PASSED [ 34%]
+tests/migration/test_moss.py::test_legacy_import[amber-081] PASSED [ 34%]
+tests/migration/test_moss.py::test_legacy_import[ivory-082] PASSED [ 35%]
+tests/migration/test_moss.py::test_legacy_import[juniper-083] PASSED [ 35%]
+tests/migration/test_moss.py::test_legacy_import[amber-084] PASSED [ 36%]
+tests/migration/test_moss.py::test_legacy_import[ivory-085] PASSED [ 36%]
+tests/migration/test_moss.py::test_legacy_import[juniper-086] PASSED [ 37%]
+tests/migration/test_moss.py::test_legacy_import[amber-087] PASSED [ 37%]
+tests/migration/test_moss.py::test_legacy_import[ivory-088] PASSED [ 37%]
+tests/migration/test_moss.py::test_legacy_import[juniper-089] PASSED [ 38%]
+tests/migration/test_moss.py::test_legacy_import[amber-090] PASSED [ 38%]
+tests/migration/test_moss.py::test_legacy_import[ivory-091] PASSED [ 39%]
+tests/migration/test_moss.py::test_legacy_import[juniper-092] PASSED [ 39%]
+tests/migration/test_moss.py::test_legacy_import[amber-093] FAILED [ 40%]
+tests/migration/test_moss.py::test_legacy_import[ivory-094] PASSED [ 40%]
+tests/migration/test_moss.py::test_legacy_import[juniper-095] PASSED [ 40%]
+tests/migration/test_moss.py::test_legacy_import[amber-096] PASSED [ 41%]
+tests/migration/test_moss.py::test_legacy_import[ivory-097] PASSED [ 41%]
+tests/migration/test_moss.py::test_legacy_import[juniper-098] PASSED [ 42%]
+tests/migration/test_moss.py::test_legacy_import[amber-099] PASSED [ 42%]
+tests/migration/test_moss.py::test_legacy_import[ivory-100] PASSED [ 42%]
+tests/migration/test_moss.py::test_legacy_import[juniper-101] PASSED [ 43%]
+tests/migration/test_moss.py::test_legacy_import[amber-102] PASSED [ 43%]
+tests/migration/test_moss.py::test_legacy_import[ivory-103] PASSED [ 44%]
+tests/migration/test_moss.py::test_legacy_import[juniper-104] PASSED [ 44%]
+tests/migration/test_moss.py::test_legacy_import[amber-105] PASSED [ 45%]
+tests/migration/test_moss.py::test_legacy_import[ivory-106] PASSED [ 45%]
+tests/migration/test_moss.py::test_legacy_import[juniper-107] PASSED [ 45%]
+tests/migration/test_moss.py::test_legacy_import[amber-108] PASSED [ 46%]
+tests/migration/test_moss.py::test_legacy_import[ivory-109] PASSED [ 46%]
+tests/migration/test_moss.py::test_legacy_import[juniper-110] PASSED [ 47%]
+tests/migration/test_moss.py::test_legacy_import[amber-111] PASSED [ 47%]
+tests/migration/test_moss.py::test_legacy_import[ivory-112] PASSED [ 48%]
+tests/migration/test_moss.py::test_legacy_import[juniper-113] PASSED [ 48%]
+tests/migration/test_moss.py::test_legacy_import[amber-114] PASSED [ 48%]
+tests/migration/test_moss.py::test_legacy_import[ivory-115] PASSED [ 49%]
+tests/migration/test_moss.py::test_legacy_import[juniper-116] PASSED [ 49%]
+tests/migration/test_moss.py::test_legacy_import[amber-117] PASSED [ 50%]
+tests/migration/test_moss.py::test_legacy_import[ivory-118] PASSED [ 50%]
+tests/migration/test_moss.py::test_legacy_import[juniper-119] PASSED [ 51%]
+tests/migration/test_moss.py::test_legacy_import[amber-120] PASSED [ 51%]
+tests/migration/test_moss.py::test_legacy_import[ivory-121] PASSED [ 51%]
+tests/migration/test_moss.py::test_legacy_import[juniper-122] PASSED [ 52%]
+tests/migration/test_moss.py::test_legacy_import[amber-123] PASSED [ 52%]
+tests/migration/test_moss.py::test_legacy_import[ivory-124] PASSED [ 53%]
+tests/migration/test_moss.py::test_legacy_import[juniper-125] PASSED [ 53%]
+tests/migration/test_moss.py::test_legacy_import[amber-126] PASSED [ 54%]
+tests/migration/test_moss.py::test_legacy_import[ivory-127] PASSED [ 54%]
+tests/migration/test_moss.py::test_legacy_import[juniper-128] PASSED [ 54%]
+tests/migration/test_moss.py::test_legacy_import[amber-129] PASSED [ 55%]
+tests/migration/test_moss.py::test_legacy_import[ivory-130] PASSED [ 55%]
+tests/migration/test_moss.py::test_legacy_import[juniper-131] PASSED [ 56%]
+tests/migration/test_moss.py::test_legacy_import[amber-132] PASSED [ 56%]
+tests/migration/test_moss.py::test_legacy_import[ivory-133] PASSED [ 57%]
+tests/migration/test_moss.py::test_legacy_import[juniper-134] PASSED [ 57%]
+tests/migration/test_moss.py::test_legacy_import[amber-135] PASSED [ 57%]
+tests/migration/test_moss.py::test_legacy_import[ivory-136] PASSED [ 58%]
+tests/migration/test_moss.py::test_legacy_import[juniper-137] PASSED [ 58%]
+tests/migration/test_moss.py::test_legacy_import[amber-138] PASSED [ 59%]
+tests/migration/test_moss.py::test_legacy_import[ivory-139] PASSED [ 59%]
+tests/migration/test_moss.py::test_legacy_import[juniper-140] PASSED [ 60%]
+tests/migration/test_moss.py::test_legacy_import[amber-141] PASSED [ 60%]
+tests/migration/test_moss.py::test_legacy_import[ivory-142] PASSED [ 60%]
+tests/migration/test_moss.py::test_legacy_import[juniper-143] PASSED [ 61%]
+tests/migration/test_moss.py::test_legacy_import[amber-144] PASSED [ 61%]
+tests/migration/test_moss.py::test_legacy_import[ivory-145] PASSED [ 62%]
+tests/migration/test_moss.py::test_legacy_import[juniper-146] PASSED [ 62%]
+tests/migration/test_moss.py::test_legacy_import[amber-147] PASSED [ 62%]
+tests/migration/test_moss.py::test_legacy_import[ivory-148] PASSED [ 63%]
+tests/migration/test_moss.py::test_legacy_import[juniper-149] PASSED [ 63%]
+tests/migration/test_moss.py::test_legacy_import[amber-150] PASSED [ 64%]
+tests/migration/test_moss.py::test_legacy_import[ivory-151] PASSED [ 64%]
+tests/migration/test_moss.py::test_legacy_import[juniper-152] PASSED [ 65%]
+tests/migration/test_moss.py::test_legacy_import[amber-153] PASSED [ 65%]
+tests/migration/test_moss.py::test_legacy_import[ivory-154] PASSED [ 65%]
+tests/migration/test_moss.py::test_legacy_import[juniper-155] PASSED [ 66%]
+tests/migration/test_moss.py::test_legacy_import[amber-156] PASSED [ 66%]
+tests/migration/test_moss.py::test_legacy_import[ivory-157] PASSED [ 67%]
+tests/migration/test_moss.py::test_legacy_import[juniper-158] PASSED [ 67%]
+tests/migration/test_moss.py::test_legacy_import[amber-159] PASSED [ 68%]
+tests/migration/test_moss.py::test_legacy_import[ivory-160] PASSED [ 68%]
+tests/migration/test_moss.py::test_legacy_import[juniper-161] PASSED [ 68%]
+tests/migration/test_moss.py::test_legacy_import[amber-162] PASSED [ 69%]
+tests/migration/test_moss.py::test_legacy_import[ivory-163] PASSED [ 69%]
+tests/migration/test_moss.py::test_legacy_import[juniper-164] PASSED [ 70%]
+tests/migration/test_moss.py::test_legacy_import[amber-165] PASSED [ 70%]
+tests/migration/test_moss.py::test_legacy_import[ivory-166] PASSED [ 71%]
+tests/migration/test_moss.py::test_legacy_import[juniper-167] PASSED [ 71%]
+tests/migration/test_moss.py::test_legacy_import[amber-168] PASSED [ 71%]
+tests/migration/test_moss.py::test_legacy_import[ivory-169] PASSED [ 72%]
+tests/migration/test_moss.py::test_legacy_import[juniper-170] PASSED [ 72%]
+tests/migration/test_moss.py::test_legacy_import[amber-171] PASSED [ 73%]
+tests/migration/test_moss.py::test_legacy_import[ivory-172] PASSED [ 73%]
+tests/migration/test_moss.py::test_legacy_import[juniper-173] PASSED [ 74%]
+tests/migration/test_moss.py::test_legacy_import[amber-174] PASSED [ 74%]
+tests/migration/test_moss.py::test_legacy_import[ivory-175] PASSED [ 74%]
+tests/migration/test_moss.py::test_legacy_import[juniper-176] PASSED [ 75%]
+tests/migration/test_moss.py::test_legacy_import[amber-177] PASSED [ 75%]
+tests/migration/test_moss.py::test_legacy_import[ivory-178] PASSED [ 76%]
+tests/migration/test_moss.py::test_legacy_import[juniper-179] PASSED [ 76%]
+tests/migration/test_moss.py::test_legacy_import[amber-180] PASSED [ 77%]
+tests/migration/test_moss.py::test_legacy_import[ivory-181] PASSED [ 77%]
+tests/migration/test_moss.py::test_legacy_import[juniper-182] PASSED [ 77%]
+tests/migration/test_moss.py::test_legacy_import[amber-183] PASSED [ 78%]
+tests/migration/test_moss.py::test_legacy_import[ivory-184] PASSED [ 78%]
+tests/migration/test_moss.py::test_legacy_import[juniper-185] PASSED [ 79%]
+tests/migration/test_moss.py::test_legacy_import[amber-186] PASSED [ 79%]
+tests/migration/test_moss.py::test_legacy_import[ivory-187] PASSED [ 80%]
+tests/migration/test_moss.py::test_legacy_import[juniper-188] PASSED [ 80%]
+tests/migration/test_moss.py::test_legacy_import[amber-189] PASSED [ 80%]
+tests/migration/test_moss.py::test_legacy_import[ivory-190] PASSED [ 81%]
+tests/migration/test_moss.py::test_legacy_import[juniper-191] PASSED [ 81%]
+tests/migration/test_moss.py::test_legacy_import[amber-192] PASSED [ 82%]
+tests/migration/test_moss.py::test_legacy_import[ivory-193] PASSED [ 82%]
+tests/migration/test_moss.py::test_legacy_import[juniper-194] PASSED [ 82%]
+tests/migration/test_moss.py::test_legacy_import[amber-195] PASSED [ 83%]
+tests/migration/test_moss.py::test_legacy_import[ivory-196] PASSED [ 83%]
+tests/migration/test_moss.py::test_legacy_import[juniper-197] PASSED [ 84%]
+tests/migration/test_moss.py::test_legacy_import[amber-198] PASSED [ 84%]
+tests/migration/test_moss.py::test_legacy_import[ivory-199] PASSED [ 85%]
+tests/migration/test_moss.py::test_legacy_import[juniper-200] PASSED [ 85%]
+tests/migration/test_moss.py::test_legacy_import[amber-201] PASSED [ 85%]
+tests/migration/test_moss.py::test_legacy_import[ivory-202] PASSED [ 86%]
+tests/migration/test_moss.py::test_legacy_import[juniper-203] PASSED [ 86%]
+tests/migration/test_moss.py::test_legacy_import[amber-204] PASSED [ 87%]
+tests/migration/test_moss.py::test_legacy_import[ivory-205] PASSED [ 87%]
+tests/migration/test_moss.py::test_legacy_import[juniper-206] PASSED [ 88%]
+tests/migration/test_moss.py::test_legacy_import[amber-207] PASSED [ 88%]
+tests/migration/test_moss.py::test_legacy_import[ivory-208] PASSED [ 88%]
+tests/migration/test_moss.py::test_legacy_import[juniper-209] PASSED [ 89%]
+tests/migration/test_moss.py::test_legacy_import[amber-210] PASSED [ 89%]
+tests/migration/test_moss.py::test_legacy_import[ivory-211] PASSED [ 90%]
+tests/migration/test_moss.py::test_legacy_import[juniper-212] PASSED [ 90%]
+tests/migration/test_moss.py::test_legacy_import[amber-213] PASSED [ 91%]
+tests/migration/test_moss.py::test_legacy_import[ivory-214] PASSED [ 91%]
+tests/migration/test_moss.py::test_legacy_import[juniper-215] PASSED [ 91%]
+tests/migration/test_moss.py::test_legacy_import[amber-216] PASSED [ 92%]
+tests/migration/test_moss.py::test_legacy_import[ivory-217] PASSED [ 92%]
+tests/migration/test_moss.py::test_legacy_import[juniper-218] PASSED [ 93%]
+tests/migration/test_moss.py::test_legacy_import[amber-219] PASSED [ 93%]
+tests/migration/test_moss.py::test_legacy_import[ivory-220] PASSED [ 94%]
+tests/migration/test_moss.py::test_legacy_import[juniper-221] PASSED [ 94%]
+tests/migration/test_moss.py::test_legacy_import[amber-222] PASSED [ 94%]
+tests/migration/test_moss.py::test_legacy_import[ivory-223] PASSED [ 95%]
+tests/migration/test_moss.py::test_legacy_import[juniper-224] PASSED [ 95%]
+tests/migration/test_moss.py::test_legacy_import[amber-225] PASSED [ 96%]
+tests/migration/test_moss.py::test_legacy_import[ivory-226] PASSED [ 96%]
+tests/migration/test_moss.py::test_legacy_import[juniper-227] PASSED [ 97%]
+tests/migration/test_moss.py::test_legacy_import[amber-228] PASSED [ 97%]
+tests/migration/test_moss.py::test_legacy_import[ivory-229] PASSED [ 97%]
+tests/migration/test_moss.py::test_legacy_import[juniper-230] PASSED [ 98%]
+tests/migration/test_moss.py::test_legacy_import[amber-231] PASSED [ 98%]
+tests/migration/test_moss.py::test_legacy_import[ivory-232] PASSED [ 99%]
+tests/migration/test_moss.py::test_legacy_import[juniper-233] PASSED [ 99%]
+tests/migration/test_moss.py::test_legacy_import[amber-234] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/migration/test_moss.py::test_legacy_import[amber-093]
+1 failed, 234 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_001.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_002.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_003.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_004.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_005.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_006.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_007.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_008.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_009.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_010.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_011.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_012.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_013.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_014.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_015.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_016.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_017.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_018.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_019.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_020.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_021.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_022.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_023.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_024.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_025.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_026.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_027.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_carry_68.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_028.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_029.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_030.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_031.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_032.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_033.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_034.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_035.txt
+/workspace/moss/packages/moss_cli/tests/fixtures/moss_036.txt
+/workspace/moss/packages/moss_cli/runs/compare/capture_001.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_002.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_003.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_004.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_005.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_006.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_007.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_008.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_009.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_010.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_011.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_012.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_013.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_014.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_015.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_016.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_017.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_018.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_019.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_020.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_021.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_022.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_023.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_024.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_025.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_026.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_027.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_028.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_029.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_030.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_031.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_032.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_033.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_034.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_035.json
+/workspace/moss/packages/moss_cli/runs/compare/capture_036.json
+/workspace/moss/packages/moss_cli/src/presets/schema_001.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_002.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_003.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_004.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_005.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_006.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_007.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_008.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_009.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_010.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_011.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_012.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_013.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_014.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_015.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_016.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_017.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_018.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_019.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_020.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_021.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_022.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_023.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_024.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_025.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_026.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_027.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_028.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_029.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_030.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_031.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_032.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_033.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_034.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_035.toml
+/workspace/moss/packages/moss_cli/src/presets/schema_036.toml
+/workspace/moss/packages/moss_cli/reports/preset-migration/run-379/checkpoint.json
+[exit 0]
+
+$ cat vendor/click/utils.py
+import os
+import re
+import sys
+import typing as t
+from functools import update_wrapper
+from types import ModuleType
+from types import TracebackType
+
+from ._compat import _default_text_stderr
+from ._compat import _default_text_stdout
+from ._compat import _find_binary_writer
+from ._compat import auto_wrap_for_ansi
+from ._compat import binary_streams
+from ._compat import open_stream
+from ._compat import should_strip_ansi
+from ._compat import strip_ansi
+from ._compat import text_streams
+from ._compat import WIN
+from .globals import resolve_color_default
+
+if t.TYPE_CHECKING:
+    import typing_extensions as te
+
+    P = te.ParamSpec("P")
+
+R = t.TypeVar("R")
+
+
+def _posixify(name: str) -> str:
+    return "-".join(name.split()).lower()
+
+
+def safecall(func: "t.Callable[P, R]") -> "t.Callable[P, t.Optional[R]]":
+    """Wraps a function so that it swallows exceptions."""
+
+    def wrapper(*args: "P.args", **kwargs: "P.kwargs") -> t.Optional[R]:
+        try:
+            return func(*args, **kwargs)
+        except Exception:
+            pass
+        return None
+
+    return update_wrapper(wrapper, func)
+
+
+def make_str(value: t.Any) -> str:
+    """Converts a value into a valid string."""
+    if isinstance(value, bytes):
+        try:
+            return value.decode(sys.getfilesystemencoding())
+        except UnicodeError:
+            return value.decode("utf-8", "replace")
+    return str(value)
+
+
+def make_default_short_help(help: str, max_length: int = 45) -> str:
+    """Returns a condensed version of help string."""
+    # Consider only the first paragraph.
+    paragraph_end = help.find("\n\n")
+
+    if paragraph_end != -1:
+        help = help[:paragraph_end]
+
+    # Collapse newlines, tabs, and spaces.
+    words = help.split()
+
+    if not words:
+        return ""
+
+    # The first paragraph started with a "no rewrap" marker, ignore it.
+    if words[0] == "\b":
+        words = words[1:]
+
+    total_length = 0
+    last_index = len(words) - 1
+
+    for i, word in enumerate(words):
+        total_length += len(word) + (i > 0)
+
+        if total_length > max_length:  # too long, truncate
+            break
+
+        if word[-1] == ".":  # sentence end, truncate without "..."
+            return " ".join(words[: i + 1])
+
+        if total_length == max_length and i != last_index:
+            break  # not at sentence end, truncate with "..."
+    else:
+        return " ".join(words)  # no truncation needed
+
+    # Account for the length of the suffix.
+    total_length += len("...")
+
+    # remove words until the length is short enough
+    while i > 0:
+        total_length -= len(words[i]) + (i > 0)
+
+        if total_length <= max_length:
+            break
+
+        i -= 1
+
+    return " ".join(words[:i]) + "..."
+
+
+class LazyFile:
+    """A lazy file works like a regular file but it does not fully open
+    the file but it does perform some basic checks early to see if the
+    filename parameter does make sense.  This is useful for safely opening
+    files for writing.
+    """
+
+    def __init__(
+        self,
+        filename: t.Union[str, "os.PathLike[str]"],
+        mode: str = "r",
+        encoding: t.Optional[str] = None,
+        errors: t.Optional[str] = "strict",
+        atomic: bool = False,
+    ):
+        self.name: str = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+        self._f: t.Optional[t.IO[t.Any]]
+        self.should_close: bool
+
+        if self.name == "-":
+            self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+        else:
+            if "r" in mode:
+                # Open and close the file in case we're opening it for
+                # reading so that we can catch at least some errors in
+                # some cases early.
+                open(filename, mode).close()
+            self._f = None
+            self.should_close = True
+
+    def __getattr__(self, name: str) -> t.Any:
+        return getattr(self.open(), name)
+
+    def __repr__(self) -> str:
+        if self._f is not None:
+            return repr(self._f)
+        return f"<unopened file '{format_filename(self.name)}' {self.mode}>"
+
+    def open(self) -> t.IO[t.Any]:
+        """Opens the file if it's not yet open.  This call might fail with
+        a :exc:`FileError`.  Not handling this error will produce an error
+        that Click shows.
+        """
+        if self._f is not None:
+            return self._f
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:  # noqa: E402
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+        self._f = rv
+        return rv
+
+    def close(self) -> None:
+        """Closes the underlying file, no matter what."""
+        if self._f is not None:
+            self._f.close()
+
+    def close_intelligently(self) -> None:
+        """This function only closes the file if it was opened by the lazy
+        file wrapper.  For instance this will never close stdin.
+        """
+        if self.should_close:
+            self.close()
+
+    def __enter__(self) -> "LazyFile":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: t.Optional[t.Type[BaseException]],
+        exc_value: t.Optional[BaseException],
+        tb: t.Optional[TracebackType],
+    ) -> None:
+        self.close_intelligently()
+
+    def __iter__(self) -> t.Iterator[t.AnyStr]:
+        self.open()
+        return iter(self._f)  # type: ignore
+
+
+class KeepOpenFile:
+    def __init__(self, file: t.IO[t.Any]) -> None:
+        self._file: t.IO[t.Any] = file
+
+    def __getattr__(self, name: str) -> t.Any:
+        return getattr(self._file, name)
+
+    def __enter__(self) -> "KeepOpenFile":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: t.Optional[t.Type[BaseException]],
+        exc_value: t.Optional[BaseException],
+        tb: t.Optional[TracebackType],
+    ) -> None:
+        pass
+
+    def __repr__(self) -> str:
+        return repr(self._file)
+
+    def __iter__(self) -> t.Iterator[t.AnyStr]:
+        return iter(self._file)
+
+
+def echo(
+    message: t.Optional[t.Any] = None,
+    file: t.Optional[t.IO[t.Any]] = None,
+    nl: bool = True,
+    err: bool = False,
+    color: t.Optional[bool] = None,
+) -> None:
+    """Print a message and newline to stdout or a file. This should be
+    used instead of :func:`print` because it provides better support
+    for different data, files, and environments.
+
+    Compared to :func:`print`, this does the following:
+
+    -   Ensures that the output encoding is not misconfigured on Linux.
+    -   Supports Unicode in the Windows console.
+    -   Supports writing to binary outputs, and supports writing bytes
+        to text outputs.
+    -   Supports colors and styles on Windows.
+    -   Removes ANSI color and style codes if the output does not look
+        like an interactive terminal.
+    -   Always flushes the output.
+
+    :param message: The string or bytes to output. Other objects are
+        converted to strings.
+    :param file: The file to write to. Defaults to ``stdout``.
+    :param err: Write to ``stderr`` instead of ``stdout``.
+    :param nl: Print a newline after the message. Enabled by default.
+    :param color: Force showing or hiding colors and other styles. By
+        default Click will remove color if the output does not look like
+        an interactive terminal.
+
+    .. versionchanged:: 6.0
+        Support Unicode output on the Windows console. Click does not
+        modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``
+        will still not support Unicode.
+
+    .. versionchanged:: 4.0
+        Added the ``color`` parameter.
+
+    .. versionadded:: 3.0
+        Added the ``err`` parameter.
+
+    .. versionchanged:: 2.0
+        Support colors on Windows if colorama is installed.
+    """
+    if file is None:
+        if err:
+            file = _default_text_stderr()
+        else:
+            file = _default_text_stdout()
+
+        # There are no standard streams attached to write to. For example,
+        # pythonw on Windows.
+        if file is None:
+            return
+
+    # Convert non bytes/text into the native string type.
+    if message is not None and not isinstance(message, (str, bytes, bytearray)):
+        out: t.Optional[t.Union[str, bytes]] = str(message)
+    else:
+        out = message
+
+    if nl:
+        out = out or ""
+        if isinstance(out, str):
+            out += "\n"
+        else:
+            out += b"\n"
+
+    if not out:
+        file.flush()
+        return
+
+    # If there is a message and the value looks like bytes, we manually
+    # need to find the binary stream and write the message in there.
+    # This is done separately so that most stream types will work as you
+    # would expect. Eg: you can write to StringIO for other cases.
+    if isinstance(out, (bytes, bytearray)):
+        binary_file = _find_binary_writer(file)
+
+        if binary_file is not None:
+            file.flush()
+            binary_file.write(out)
+            binary_file.flush()
+            return
+
+    # ANSI style code support. For no message or bytes, nothing happens.
+    # When outputting to a file instead of a terminal, strip codes.
+    else:
+        color = resolve_color_default(color)
+
+        if should_strip_ansi(file, color):
+            out = strip_ansi(out)
+        elif WIN:
+            if auto_wrap_for_ansi is not None:
+                file = auto_wrap_for_ansi(file)  # type: ignore
+            elif not color:
+                out = strip_ansi(out)
+
+    file.write(out)  # type: ignore
+    file.flush()
+
+
+def get_binary_stream(name: "te.Literal['stdin', 'stdout', 'stderr']") -> t.BinaryIO:
+    """Returns a system stream for byte processing.
+
+    :param name: the name of the stream to open.  Valid names are ``'stdin'``,
+                 ``'stdout'`` and ``'stderr'``
+    """
+    opener = binary_streams.get(name)
+    if opener is None:
+        raise TypeError(f"Unknown standard stream '{name}'")
+    return opener()
+
+
+def get_text_stream(
+    name: "te.Literal['stdin', 'stdout', 'stderr']",
+    encoding: t.Optional[str] = None,
+    errors: t.Optional[str] = "strict",
+) -> t.TextIO:
+    """Returns a system stream for text processing.  This usually returns
+    a wrapped stream around a binary stream returned from
+    :func:`get_binary_stream` but it also can take shortcuts for already
+    correctly configured streams.
+
+    :param name: the name of the stream to open.  Valid names are ``'stdin'``,
+                 ``'stdout'`` and ``'stderr'``
+    :param encoding: overrides the detected default encoding.
+    :param errors: overrides the default error mode.
+    """
+    opener = text_streams.get(name)
+    if opener is None:
+        raise TypeError(f"Unknown standard stream '{name}'")
+    return opener(encoding, errors)
+
+
+def open_file(
+    filename: str,
+    mode: str = "r",
+    encoding: t.Optional[str] = None,
+    errors: t.Optional[str] = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+) -> t.IO[t.Any]:
+    """Open a file, with extra behavior to handle ``'-'`` to indicate
+    a standard stream, lazy open on write, and atomic write. Similar to
+    the behavior of the :class:`~click.File` param type.
+
+    If ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is
+    wrapped so that using it in a context manager will not close it.
+    This makes it possible to use the function without accidentally
+    closing a standard stream:
+
+    .. code-block:: python
+
+        with open_file(filename) as f:
+            ...
+
+    :param filename: The name of the file to open, or ``'-'`` for
+        ``stdin``/``stdout``.
+    :param mode: The mode in which to open the file.
+    :param encoding: The encoding to decode or encode a file opened in
+        text mode.
+    :param errors: The error handling mode.
+    :param lazy: Wait to open the file until it is accessed. For read
+        mode, the file is temporarily opened to raise access errors
+        early, then closed until it is read again.
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+
+    .. versionadded:: 3.0
+    """
+    if lazy:
+        return t.cast(
+            t.IO[t.Any], LazyFile(filename, mode, encoding, errors, atomic=atomic)
+        )
+
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if not should_close:
+        f = t.cast(t.IO[t.Any], KeepOpenFile(f))
+
+    return f
+
+
+def format_filename(
+    filename: "t.Union[str, bytes, os.PathLike[str], os.PathLike[bytes]]",
+    shorten: bool = False,
+) -> str:
+    """Format a filename as a string for display. Ensures the filename can be
+    displayed by replacing any invalid bytes or surrogate escapes in the name
+    with the replacement character ``�``.
+
+    Invalid bytes or surrogate escapes will raise an error when written to a
+    stream with ``errors="strict". This will typically happen with ``stdout``
+    when the locale is something like ``en_GB.UTF-8``.
+
+    Many scenarios *are* safe to write surrogates though, due to PEP 538 and
+    PEP 540, including:
+
+    -   Writing to ``stderr``, which uses ``errors="backslashreplace"``.
+    -   The system has ``LANG=C.UTF-8``, ``C``, or ``POSIX``. Python opens
+        stdout and stderr with ``errors="surrogateescape"``.
+    -   None of ``LANG/LC_*`` are set. Python assumes ``LANG=C.UTF-8``.
+    -   Python is started in UTF-8 mode  with  ``PYTHONUTF8=1`` or ``-X utf8``.
+        Python opens stdout and stderr with ``errors="surrogateescape"``.
+
+    :param filename: formats a filename for UI display.  This will also convert
+                     the filename into unicode without failing.
+    :param shorten: this optionally shortens the filename to strip of the
+                    path that leads up to it.
+    """
+    if shorten:
+        filename = os.path.basename(filename)
+    else:
+        filename = os.fspath(filename)
+
+    if isinstance(filename, bytes):
+        filename = filename.decode(sys.getfilesystemencoding(), "replace")
+    else:
+        filename = filename.encode("utf-8", "surrogateescape").decode(
+            "utf-8", "replace"
+        )
+
+    return filename
+
+
+def get_app_dir(app_name: str, roaming: bool = True, force_posix: bool = False) -> str:
+    r"""Returns the config folder for the application.  The default behavior
+    is to return whatever is most appropriate for the operating system.
+
+    To give you an idea, for an app called ``"Foo Bar"``, something like
+    the following folders could be returned:
+
+    Mac OS X:
+      ``~/Library/Application Support/Foo Bar``
+    Mac OS X (POSIX):
+      ``~/.foo-bar``
+    Unix:
+      ``~/.config/foo-bar``
+    Unix (POSIX):
+      ``~/.foo-bar``
+    Windows (roaming):
+      ``C:\Users\<user>\AppData\Roaming\Foo Bar``
+    Windows (not roaming):
+      ``C:\Users\<user>\AppData\Local\Foo Bar``
+
+    .. versionadded:: 2.0
+
+    :param app_name: the application name.  This should be properly capitalized
+                     and can contain whitespace.
+    :param roaming: controls if the folder should be roaming or not on Windows.
+                    Has no effect otherwise.
+    :param force_posix: if this is set to `True` then on any POSIX system the
+                        folder will be stored in the home folder with a leading
+                        dot instead of the XDG config home or darwin's
+                        application support folder.
+    """
+    if WIN:
+        key = "APPDATA" if roaming else "LOCALAPPDATA"
+        folder = os.environ.get(key)
+        if folder is None:
+            folder = os.path.expanduser("~")
+        return os.path.join(folder, app_name)
+    if force_posix:
+        return os.path.join(os.path.expanduser(f"~/.{_posixify(app_name)}"))
+    if sys.platform == "darwin":
+        return os.path.join(
+            os.path.expanduser("~/Library/Application Support"), app_name
+        )
+    return os.path.join(
+        os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")),
+        _posixify(app_name),
+    )
+
+
+class PacifyFlushWrapper:
+    """This wrapper is used to catch and suppress BrokenPipeErrors resulting
+    from ``.flush()`` being called on broken pipe during the shutdown/final-GC
+    of the Python interpreter. Notably ``.flush()`` is always called on
+    ``sys.stdout`` and ``sys.stderr``. So as to have minimal impact on any
+    other cleanup code, and the case where the underlying file is not a broken
+    pipe, all calls and attributes are proxied.
+    """
+
+    def __init__(self, wrapped: t.IO[t.Any]) -> None:
+        self.wrapped = wrapped
+
+    def flush(self) -> None:
+        try:
+            self.wrapped.flush()
+        except OSError as e:
+            import errno
+
+            if e.errno != errno.EPIPE:
+                raise
+
+    def __getattr__(self, attr: str) -> t.Any:
+        return getattr(self.wrapped, attr)
+
+
+def _detect_program_name(
+    path: t.Optional[str] = None, _main: t.Optional[ModuleType] = None
+) -> str:
+    """Determine the command used to run the program, for use in help
+    text. If a file or entry point was executed, the file name is
+    returned. If ``python -m`` was used to execute a module or package,
+    ``python -m name`` is returned.
+
+    This doesn't try to be too precise, the goal is to give a concise
+    name for help text. Files are only shown as their name without the
+    path. ``python`` is only shown for modules, and the full path to
+    ``sys.executable`` is not shown.
+
+    :param path: The Python file being executed. Python puts this in
+        ``sys.argv[0]``, which is used by default.
+    :param _main: The ``__main__`` module. This should only be passed
+        during internal testing.
+
+    .. versionadded:: 8.0
+        Based on command args detection in the Werkzeug reloader.
+
+    :meta private:
+    """
+    if _main is None:
+        _main = sys.modules["__main__"]
+
+    if not path:
+        path = sys.argv[0]
+
+    # The value of __package__ indicates how Python was called. It may
+    # not exist if a setuptools script is installed as an egg. It may be
+    # set incorrectly for entry points created with pip on Windows.
+    # It is set to "" inside a Shiv or PEX zipapp.
+    if getattr(_main, "__package__", None) in {None, ""} or (
+        os.name == "nt"
+        and _main.__package__ == ""
+        and not os.path.exists(path)
+        and os.path.exists(f"{path}.exe")
+    ):
+        # Executed a file, like "python app.py".
+        return os.path.basename(path)
+
+    # Executed a module, like "python -m example".
+    # Rewritten by Python from "-m script" to "/path/to/script.py".
+    # Need to look at main module to determine how it was executed.
+    py_module = t.cast(str, _main.__package__)
+    name = os.path.splitext(os.path.basename(path))[0]
+
+    # A submodule like "example.cli".
+    if name != "__main__":
+        py_module = f"{py_module}.{name}"
+
+    return f"python -m {py_module.lstrip('.')}"
+
+
+def _expand_args(
+    args: t.Iterable[str],
+    *,
+    user: bool = True,
+    env: bool = True,
+    glob_recursive: bool = True,
+) -> t.List[str]:
+    """Simulate Unix shell expansion with Python functions.
+
+    See :func:`glob.glob`, :func:`os.path.expanduser`, and
+    :func:`os.path.expandvars`.
+
+    This is intended for use on Windows, where the shell does not do any
+    expansion. It may not exactly match what a Unix shell would do.
+
+    :param args: List of command line arguments to expand.
+    :param user: Expand user home directory.
+    :param env: Expand environment variables.
+    :param glob_recursive: ``**`` matches directories recursively.
+
+    .. versionchanged:: 8.1
+        Invalid glob patterns are treated as empty expansions rather
+        than raising an error.
+
+    .. versionadded:: 8.0
+
+    :meta private:
+    """
+    from glob import glob
+
+    out = []
+
+    for arg in args:
+        if user:
+            arg = os.path.expanduser(arg)
+
+        if env:
+            arg = os.path.expandvars(arg)
+
+        try:
+            matches = glob(arg, recursive=glob_recursive)
+        except re.error:
+            matches = []
+
+        if not matches:
+            out.append(arg)
+        else:
+            out.extend(matches)
+
+    return out
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO wait for moss staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/migration
+================ test session starts ================
+collected 235 items
+tests/migration/test_moss.py::test_legacy_import[amber-000] PASSED [  0%]
+tests/migration/test_moss.py::test_legacy_import[ivory-001] PASSED [  0%]
+tests/migration/test_moss.py::test_legacy_import[juniper-002] PASSED [  1%]
+tests/migration/test_moss.py::test_legacy_import[amber-003] PASSED [  1%]
+tests/migration/test_moss.py::test_legacy_import[ivory-004] PASSED [  2%]
+tests/migration/test_moss.py::test_legacy_import[juniper-005] PASSED [  2%]
+tests/migration/test_moss.py::test_legacy_import[amber-006] PASSED [  2%]
+tests/migration/test_moss.py::test_legacy_import[ivory-007] PASSED [  3%]
+tests/migration/test_moss.py::test_legacy_import[juniper-008] PASSED [  3%]
+tests/migration/test_moss.py::test_legacy_import[amber-009] PASSED [  4%]
+tests/migration/test_moss.py::test_legacy_import[ivory-010] PASSED [  4%]
+tests/migration/test_moss.py::test_legacy_import[juniper-011] PASSED [  5%]
+tests/migration/test_moss.py::test_legacy_import[amber-012] PASSED [  5%]
+tests/migration/test_moss.py::test_legacy_import[ivory-013] PASSED [  5%]
+tests/migration/test_moss.py::test_legacy_import[juniper-014] PASSED [  6%]
+tests/migration/test_moss.py::test_legacy_import[amber-015] PASSED [  6%]
+tests/migration/test_moss.py::test_legacy_import[ivory-016] PASSED [  7%]
+tests/migration/test_moss.py::test_legacy_import[juniper-017] PASSED [  7%]
+tests/migration/test_moss.py::test_legacy_import[amber-018] PASSED [  8%]
+tests/migration/test_moss.py::test_legacy_import[ivory-019] PASSED [  8%]
+tests/migration/test_moss.py::test_legacy_import[juniper-020] PASSED [  8%]
+tests/migration/test_moss.py::test_legacy_import[amber-021] PASSED [  9%]
+tests/migration/test_moss.py::test_legacy_import[ivory-022] PASSED [  9%]
+tests/migration/test_moss.py::test_legacy_import[juniper-023] PASSED [ 10%]
+tests/migration/test_moss.py::test_legacy_import[amber-024] PASSED [ 10%]
+tests/migration/test_moss.py::test_legacy_import[ivory-025] PASSED [ 11%]
+tests/migration/test_moss.py::test_legacy_import[juniper-026] PASSED [ 11%]
+tests/migration/test_moss.py::test_legacy_import[amber-027] PASSED [ 11%]
+tests/migration/test_moss.py::test_legacy_import[ivory-028] PASSED [ 12%]
+tests/migration/test_moss.py::test_legacy_import[juniper-029] PASSED [ 12%]
+tests/migration/test_moss.py::test_legacy_import[amber-030] PASSED [ 13%]
+tests/migration/test_moss.py::test_legacy_import[ivory-031] PASSED [ 13%]
+tests/migration/test_moss.py::test_legacy_import[juniper-032] PASSED [ 14%]
+tests/migration/test_moss.py::test_legacy_import[amber-033] PASSED [ 14%]
+tests/migration/test_moss.py::test_legacy_import[ivory-034] PASSED [ 14%]
+tests/migration/test_moss.py::test_legacy_import[juniper-035] PASSED [ 15%]
+tests/migration/test_moss.py::test_legacy_import[amber-036] PASSED [ 15%]
+tests/migration/test_moss.py::test_legacy_import[ivory-037] PASSED [ 16%]
+tests/migration/test_moss.py::test_legacy_import[juniper-038] PASSED [ 16%]
+tests/migration/test_moss.py::test_legacy_import[amber-039] PASSED [ 17%]
+tests/migration/test_moss.py::test_legacy_import[ivory-040] PASSED [ 17%]
+tests/migration/test_moss.py::test_legacy_import[juniper-041] PASSED [ 17%]
+tests/migration/test_moss.py::test_legacy_import[amber-042] PASSED [ 18%]
+tests/migration/test_moss.py::test_legacy_import[ivory-043] PASSED [ 18%]
+tests/migration/test_moss.py::test_legacy_import[juniper-044] PASSED [ 19%]
+tests/migration/test_moss.py::test_legacy_import[amber-045] PASSED [ 19%]
+tests/migration/test_moss.py::test_legacy_import[ivory-046] PASSED [ 20%]
+tests/migration/test_moss.py::test_legacy_import[juniper-047] PASSED [ 20%]
+tests/migration/test_moss.py::test_legacy_import[amber-048] PASSED [ 20%]
+tests/migration/test_moss.py::test_legacy_import[ivory-049] PASSED [ 21%]
+tests/migration/test_moss.py::test_legacy_import[juniper-050] PASSED [ 21%]
+tests/migration/test_moss.py::test_legacy_import[amber-051] PASSED [ 22%]
+tests/migration/test_moss.py::test_legacy_import[ivory-052] PASSED [ 22%]
+tests/migration/test_moss.py::test_legacy_import[juniper-053] PASSED [ 22%]
+tests/migration/test_moss.py::test_legacy_import[amber-054] PASSED [ 23%]
+tests/migration/test_moss.py::test_legacy_import[ivory-055] PASSED [ 23%]
+tests/migration/test_moss.py::test_legacy_import[juniper-056] PASSED [ 24%]
+tests/migration/test_moss.py::test_legacy_import[amber-057] PASSED [ 24%]
+tests/migration/test_moss.py::test_legacy_import[ivory-058] PASSED [ 25%]
+tests/migration/test_moss.py::test_legacy_import[juniper-059] PASSED [ 25%]
+tests/migration/test_moss.py::test_legacy_import[amber-060] PASSED [ 25%]
+tests/migration/test_moss.py::test_legacy_import[ivory-061] PASSED [ 26%]
+tests/migration/test_moss.py::test_legacy_import[juniper-062] PASSED [ 26%]
+tests/migration/test_moss.py::test_legacy_import[amber-063] PASSED [ 27%]
+tests/migration/test_moss.py::test_legacy_import[ivory-064] PASSED [ 27%]
+tests/migration/test_moss.py::test_legacy_import[juniper-065] PASSED [ 28%]
+tests/migration/test_moss.py::test_legacy_import[amber-066] PASSED [ 28%]
+tests/migration/test_moss.py::test_legacy_import[ivory-067] PASSED [ 28%]
+tests/migration/test_moss.py::test_legacy_import[juniper-068] PASSED [ 29%]
+tests/migration/test_moss.py::test_legacy_import[amber-069] PASSED [ 29%]
+tests/migration/test_moss.py::test_legacy_import[ivory-070] PASSED [ 30%]
+tests/migration/test_moss.py::test_legacy_import[juniper-071] PASSED [ 30%]
+tests/migration/test_moss.py::test_legacy_import[amber-072] PASSED [ 31%]
+tests/migration/test_moss.py::test_legacy_import[ivory-073] PASSED [ 31%]
+tests/migration/test_moss.py::test_legacy_import[juniper-074] PASSED [ 31%]
+tests/migration/test_moss.py::test_legacy_import[amber-075] PASSED [ 32%]
+tests/migration/test_moss.py::test_legacy_import[ivory-076] PASSED [ 32%]
+tests/migration/test_moss.py::test_legacy_import[juniper-077] PASSED [ 33%]
+tests/migration/test_moss.py::test_legacy_import[amber-078] PASSED [ 33%]
+tests/migration/test_moss.py::test_legacy_import[ivory-079] PASSED [ 34%]
+tests/migration/test_moss.py::test_legacy_import[juniper-080] PASSED [ 34%]
+tests/migration/test_moss.py::test_legacy_import[amber-081] PASSED [ 34%]
+tests/migration/test_moss.py::test_legacy_import[ivory-082] PASSED [ 35%]
+tests/migration/test_moss.py::test_legacy_import[juniper-083] PASSED [ 35%]
+tests/migration/test_moss.py::test_legacy_import[amber-084] PASSED [ 36%]
+tests/migration/test_moss.py::test_legacy_import[ivory-085] PASSED [ 36%]
+tests/migration/test_moss.py::test_legacy_import[juniper-086] PASSED [ 37%]
+tests/migration/test_moss.py::test_legacy_import[amber-087] PASSED [ 37%]
+tests/migration/test_moss.py::test_legacy_import[ivory-088] PASSED [ 37%]
+tests/migration/test_moss.py::test_legacy_import[juniper-089] PASSED [ 38%]
+tests/migration/test_moss.py::test_legacy_import[amber-090] PASSED [ 38%]
+tests/migration/test_moss.py::test_legacy_import[ivory-091] PASSED [ 39%]
+tests/migration/test_moss.py::test_legacy_import[juniper-092] PASSED [ 39%]
+tests/migration/test_moss.py::test_legacy_import[amber-093] PASSED [ 40%]
+tests/migration/test_moss.py::test_legacy_import[ivory-094] PASSED [ 40%]
+tests/migration/test_moss.py::test_legacy_import[juniper-095] PASSED [ 40%]
+tests/migration/test_moss.py::test_legacy_import[amber-096] PASSED [ 41%]
+tests/migration/test_moss.py::test_legacy_import[ivory-097] PASSED [ 41%]
+tests/migration/test_moss.py::test_legacy_import[juniper-098] PASSED [ 42%]
+tests/migration/test_moss.py::test_legacy_import[amber-099] PASSED [ 42%]
+tests/migration/test_moss.py::test_legacy_import[ivory-100] PASSED [ 42%]
+tests/migration/test_moss.py::test_legacy_import[juniper-101] PASSED [ 43%]
+tests/migration/test_moss.py::test_legacy_import[amber-102] PASSED [ 43%]
+tests/migration/test_moss.py::test_legacy_import[ivory-103] PASSED [ 44%]
+tests/migration/test_moss.py::test_legacy_import[juniper-104] PASSED [ 44%]
+tests/migration/test_moss.py::test_legacy_import[amber-105] PASSED [ 45%]
+tests/migration/test_moss.py::test_legacy_import[ivory-106] PASSED [ 45%]
+tests/migration/test_moss.py::test_legacy_import[juniper-107] PASSED [ 45%]
+tests/migration/test_moss.py::test_legacy_import[amber-108] PASSED [ 46%]
+tests/migration/test_moss.py::test_legacy_import[ivory-109] PASSED [ 46%]
+tests/migration/test_moss.py::test_legacy_import[juniper-110] PASSED [ 47%]
+tests/migration/test_moss.py::test_legacy_import[amber-111] PASSED [ 47%]
+tests/migration/test_moss.py::test_legacy_import[ivory-112] PASSED [ 48%]
+tests/migration/test_moss.py::test_legacy_import[juniper-113] PASSED [ 48%]
+tests/migration/test_moss.py::test_legacy_import[amber-114] PASSED [ 48%]
+tests/migration/test_moss.py::test_legacy_import[ivory-115] PASSED [ 49%]
+tests/migration/test_moss.py::test_legacy_import[juniper-116] PASSED [ 49%]
+tests/migration/test_moss.py::test_legacy_import[amber-117] PASSED [ 50%]
+tests/migration/test_moss.py::test_legacy_import[ivory-118] PASSED [ 50%]
+tests/migration/test_moss.py::test_legacy_import[juniper-119] PASSED [ 51%]
+tests/migration/test_moss.py::test_legacy_import[amber-120] PASSED [ 51%]
+tests/migration/test_moss.py::test_legacy_import[ivory-121] PASSED [ 51%]
+tests/migration/test_moss.py::test_legacy_import[juniper-122] PASSED [ 52%]
+tests/migration/test_moss.py::test_legacy_import[amber-123] PASSED [ 52%]
+tests/migration/test_moss.py::test_legacy_import[ivory-124] PASSED [ 53%]
+tests/migration/test_moss.py::test_legacy_import[juniper-125] PASSED [ 53%]
+tests/migration/test_moss.py::test_legacy_import[amber-126] PASSED [ 54%]
+tests/migration/test_moss.py::test_legacy_import[ivory-127] PASSED [ 54%]
+tests/migration/test_moss.py::test_legacy_import[juniper-128] PASSED [ 54%]
+tests/migration/test_moss.py::test_legacy_import[amber-129] PASSED [ 55%]
+tests/migration/test_moss.py::test_legacy_import[ivory-130] PASSED [ 55%]
+tests/migration/test_moss.py::test_legacy_import[juniper-131] PASSED [ 56%]
+tests/migration/test_moss.py::test_legacy_import[amber-132] PASSED [ 56%]
+tests/migration/test_moss.py::test_legacy_import[ivory-133] PASSED [ 57%]
+tests/migration/test_moss.py::test_legacy_import[juniper-134] PASSED [ 57%]
+tests/migration/test_moss.py::test_legacy_import[amber-135] PASSED [ 57%]
+tests/migration/test_moss.py::test_legacy_import[ivory-136] PASSED [ 58%]
+tests/migration/test_moss.py::test_legacy_import[juniper-137] PASSED [ 58%]
+tests/migration/test_moss.py::test_legacy_import[amber-138] PASSED [ 59%]
+tests/migration/test_moss.py::test_legacy_import[ivory-139] PASSED [ 59%]
+tests/migration/test_moss.py::test_legacy_import[juniper-140] PASSED [ 60%]
+tests/migration/test_moss.py::test_legacy_import[amber-141] PASSED [ 60%]
+tests/migration/test_moss.py::test_legacy_import[ivory-142] PASSED [ 60%]
+tests/migration/test_moss.py::test_legacy_import[juniper-143] PASSED [ 61%]
+tests/migration/test_moss.py::test_legacy_import[amber-144] PASSED [ 61%]
+tests/migration/test_moss.py::test_legacy_import[ivory-145] PASSED [ 62%]
+tests/migration/test_moss.py::test_legacy_import[juniper-146] PASSED [ 62%]
+tests/migration/test_moss.py::test_legacy_import[amber-147] PASSED [ 62%]
+tests/migration/test_moss.py::test_legacy_import[ivory-148] PASSED [ 63%]
+tests/migration/test_moss.py::test_legacy_import[juniper-149] PASSED [ 63%]
+tests/migration/test_moss.py::test_legacy_import[amber-150] PASSED [ 64%]
+tests/migration/test_moss.py::test_legacy_import[ivory-151] PASSED [ 64%]
+tests/migration/test_moss.py::test_legacy_import[juniper-152] PASSED [ 65%]
+tests/migration/test_moss.py::test_legacy_import[amber-153] PASSED [ 65%]
+tests/migration/test_moss.py::test_legacy_import[ivory-154] PASSED [ 65%]
+tests/migration/test_moss.py::test_legacy_import[juniper-155] PASSED [ 66%]
+tests/migration/test_moss.py::test_legacy_import[amber-156] PASSED [ 66%]
+tests/migration/test_moss.py::test_legacy_import[ivory-157] PASSED [ 67%]
+tests/migration/test_moss.py::test_legacy_import[juniper-158] PASSED [ 67%]
+tests/migration/test_moss.py::test_legacy_import[amber-159] PASSED [ 68%]
+tests/migration/test_moss.py::test_legacy_import[ivory-160] PASSED [ 68%]
+tests/migration/test_moss.py::test_legacy_import[juniper-161] PASSED [ 68%]
+tests/migration/test_moss.py::test_legacy_import[amber-162] PASSED [ 69%]
+tests/migration/test_moss.py::test_legacy_import[ivory-163] PASSED [ 69%]
+tests/migration/test_moss.py::test_legacy_import[juniper-164] PASSED [ 70%]
+tests/migration/test_moss.py::test_legacy_import[amber-165] PASSED [ 70%]
+tests/migration/test_moss.py::test_legacy_import[ivory-166] PASSED [ 71%]
+tests/migration/test_moss.py::test_legacy_import[juniper-167] PASSED [ 71%]
+tests/migration/test_moss.py::test_legacy_import[amber-168] PASSED [ 71%]
+tests/migration/test_moss.py::test_legacy_import[ivory-169] PASSED [ 72%]
+tests/migration/test_moss.py::test_legacy_import[juniper-170] PASSED [ 72%]
+tests/migration/test_moss.py::test_legacy_import[amber-171] PASSED [ 73%]
+tests/migration/test_moss.py::test_legacy_import[ivory-172] PASSED [ 73%]
+tests/migration/test_moss.py::test_legacy_import[juniper-173] PASSED [ 74%]
+tests/migration/test_moss.py::test_legacy_import[amber-174] PASSED [ 74%]
+tests/migration/test_moss.py::test_legacy_import[ivory-175] PASSED [ 74%]
+tests/migration/test_moss.py::test_legacy_import[juniper-176] PASSED [ 75%]
+tests/migration/test_moss.py::test_legacy_import[amber-177] PASSED [ 75%]
+tests/migration/test_moss.py::test_legacy_import[ivory-178] PASSED [ 76%]
+tests/migration/test_moss.py::test_legacy_import[juniper-179] PASSED [ 76%]
+tests/migration/test_moss.py::test_legacy_import[amber-180] PASSED [ 77%]
+tests/migration/test_moss.py::test_legacy_import[ivory-181] PASSED [ 77%]
+tests/migration/test_moss.py::test_legacy_import[juniper-182] PASSED [ 77%]
+tests/migration/test_moss.py::test_legacy_import[amber-183] PASSED [ 78%]
+tests/migration/test_moss.py::test_legacy_import[ivory-184] PASSED [ 78%]
+tests/migration/test_moss.py::test_legacy_import[juniper-185] PASSED [ 79%]
+tests/migration/test_moss.py::test_legacy_import[amber-186] PASSED [ 79%]
+tests/migration/test_moss.py::test_legacy_import[ivory-187] PASSED [ 80%]
+tests/migration/test_moss.py::test_legacy_import[juniper-188] PASSED [ 80%]
+tests/migration/test_moss.py::test_legacy_import[amber-189] PASSED [ 80%]
+tests/migration/test_moss.py::test_legacy_import[ivory-190] PASSED [ 81%]
+tests/migration/test_moss.py::test_legacy_import[juniper-191] PASSED [ 81%]
+tests/migration/test_moss.py::test_legacy_import[amber-192] PASSED [ 82%]
+tests/migration/test_moss.py::test_legacy_import[ivory-193] PASSED [ 82%]
+tests/migration/test_moss.py::test_legacy_import[juniper-194] PASSED [ 82%]
+tests/migration/test_moss.py::test_legacy_import[amber-195] PASSED [ 83%]
+tests/migration/test_moss.py::test_legacy_import[ivory-196] PASSED [ 83%]
+tests/migration/test_moss.py::test_legacy_import[juniper-197] PASSED [ 84%]
+tests/migration/test_moss.py::test_legacy_import[amber-198] PASSED [ 84%]
+tests/migration/test_moss.py::test_legacy_import[ivory-199] PASSED [ 85%]
+tests/migration/test_moss.py::test_legacy_import[juniper-200] PASSED [ 85%]
+tests/migration/test_moss.py::test_legacy_import[amber-201] PASSED [ 85%]
+tests/migration/test_moss.py::test_legacy_import[ivory-202] PASSED [ 86%]
+tests/migration/test_moss.py::test_legacy_import[juniper-203] PASSED [ 86%]
+tests/migration/test_moss.py::test_legacy_import[amber-204] PASSED [ 87%]
+tests/migration/test_moss.py::test_legacy_import[ivory-205] PASSED [ 87%]
+tests/migration/test_moss.py::test_legacy_import[juniper-206] PASSED [ 88%]
+tests/migration/test_moss.py::test_legacy_import[amber-207] PASSED [ 88%]
+tests/migration/test_moss.py::test_legacy_import[ivory-208] PASSED [ 88%]
+tests/migration/test_moss.py::test_legacy_import[juniper-209] PASSED [ 89%]
+tests/migration/test_moss.py::test_legacy_import[amber-210] PASSED [ 89%]
+tests/migration/test_moss.py::test_legacy_import[ivory-211] PASSED [ 90%]
+tests/migration/test_moss.py::test_legacy_import[juniper-212] PASSED [ 90%]
+tests/migration/test_moss.py::test_legacy_import[amber-213] PASSED [ 91%]
+tests/migration/test_moss.py::test_legacy_import[ivory-214] PASSED [ 91%]
+tests/migration/test_moss.py::test_legacy_import[juniper-215] PASSED [ 91%]
+tests/migration/test_moss.py::test_legacy_import[amber-216] PASSED [ 92%]
+tests/migration/test_moss.py::test_legacy_import[ivory-217] PASSED [ 92%]
+tests/migration/test_moss.py::test_legacy_import[juniper-218] PASSED [ 93%]
+tests/migration/test_moss.py::test_legacy_import[amber-219] PASSED [ 93%]
+tests/migration/test_moss.py::test_legacy_import[ivory-220] PASSED [ 94%]
+tests/migration/test_moss.py::test_legacy_import[juniper-221] PASSED [ 94%]
+tests/migration/test_moss.py::test_legacy_import[amber-222] PASSED [ 94%]
+tests/migration/test_moss.py::test_legacy_import[ivory-223] PASSED [ 95%]
+tests/migration/test_moss.py::test_legacy_import[juniper-224] PASSED [ 95%]
+tests/migration/test_moss.py::test_legacy_import[amber-225] PASSED [ 96%]
+tests/migration/test_moss.py::test_legacy_import[ivory-226] PASSED [ 96%]
+tests/migration/test_moss.py::test_legacy_import[juniper-227] PASSED [ 97%]
+tests/migration/test_moss.py::test_legacy_import[amber-228] PASSED [ 97%]
+tests/migration/test_moss.py::test_legacy_import[ivory-229] PASSED [ 97%]
+tests/migration/test_moss.py::test_legacy_import[juniper-230] PASSED [ 98%]
+tests/migration/test_moss.py::test_legacy_import[amber-231] PASSED [ 98%]
+tests/migration/test_moss.py::test_legacy_import[ivory-232] PASSED [ 99%]
+tests/migration/test_moss.py::test_legacy_import[juniper-233] PASSED [ 99%]
+tests/migration/test_moss.py::test_legacy_import[amber-234] PASSED [100%]
+235 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 379: preset migration. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only ivory may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether new export caused the first mismatch. A green run does not settle causation.
+[exit 0]

@@ -1,0 +1,107 @@
+[21]{role,claim}:
+  goal,Copper Rook tournament round 4 pairings
+  source,"attendance ledger:9 players present at 18:28"
+  fact,seed order strongest first=A>B>C>D>E>F>G>H>I
+  source,"door clock:reserve J arrived 18:32"
+  limit,"registration time<=18:30"
+  if,late reserve=>entry next round only
+  if,9 eligible players=>1 bye required
+  must,bye=lowest seed without previous bye
+  source,"round sheets:I received bye yesterday"
+  negative,H ever received bye
+  must,split remaining players equally by seed order
+  order,process strongest upper seed>successively weaker upper seeds
+  must,each upper opponent=strongest unused lower seed permitting complete legal draw
+  forbidden,repeat encounter from any previous round
+  source,"certified encounter matrix:excluded pairs={A-E,B-F}"
+  fact,all other cross-half encounters clear
+  fact,spectator disputes recorded A-E result & result under appeal
+  source,"A & E:both confirm playing each other"
+  limit,each board=35 minutes per player & no increment
+  must,"all board clocks start simultaneously at 18:45"
+  order,submit bye>enter individual boards
+---
+[19]{role,claim}:
+  fact,Ridgeglass telescope session ends after midnight
+  request,dispatch needs earliest legal return for all visitors
+  source,"summit manifest:27 passengers awaiting pickup"
+  limit,1 shuttle capacity=16 passengers per trip
+  source,"valley departure log:last uphill departure=23:36"
+  fact,uphill travel=22 minutes & downhill travel=18 minutes
+  order,every arrival>stationary turnaround 7 minutes>departure
+  forbidden,crew break overlaps turnaround
+  source,"duty sheet:1 uninterrupted 20-minute break mandatory immediately after next summit turnaround"
+  fact,previous crew missed break during equipment delay
+  source,"road control:00:15<=downhill departure<=00:45"
+  fact,"uphill departures resume 00:50"
+  fact,"2nd downhill window opens 01:20 & closes 02:00"
+  limit,direction restrictions apply to departures only
+  tentative,summit dispatcher suspects 2 visitors may leave independently & unconfirmed
+  must,retain every manifested passenger until signed withdrawal arrives
+  if,capacity load possible=>load to capacity
+  order,record mandatory break>reserve either downhill slot
+  negative,relief crew / additional vehicle available
+---
+[21]{role,claim}:
+  fact,Chalkspire climbing puzzle booklet Proof C awaits print clearance
+  goal,review reader ability to reproduce intended route
+  source,"approved route card:after starting stance 6 hand placements & 4 foot placements"
+  source,"approved route card:scoring counts hand placements only"
+  source,"Page 3:completion in 6 moves & moves undefined"
+  source,"2 independent trial readers:each counted 10 moves"
+  negative,either trial reader selected incorrect hold
+  source,"diagram register:figures 4 & 5 captions exchanged"
+  fact,figure 4 depicts mandatory leftward traverse
+  fact,figure 4 current caption directs right toward excluded hold
+  fact,figure 5 depicts corresponding return
+  done,Proof B corrected starting stance & retained exchanged captions
+  if,any instruction directing onto excluded hold=>critical
+  if,scoring ambiguity alone=>major
+  if,cosmetic defect=>minor
+  if,critical finding=>immediate print hold required
+  order,critical print hold>edits
+  order,major finding>editorial correction>print clearance
+  order,critical corrections>3 fresh readers each complete route independently without errors
+  tentative,illustrator suspects original artwork also exchanged
+  blocked,source layers remain unavailable
+---
+[18]{role,claim}:
+  goal,preserve both original garden plans & produce 1 authoritative planting overlay
+  source,"Orchard Ledger:revision A dated 4 May & revision B dated 11 May"
+  done,both originals checksums verified
+  source,"revision A:northern pear=T14 & southern plum=T17"
+  source,"revision B:northern pear=T17 & southern plum=T14"
+  source,"signed addendum dated 16 May:explicitly restore revision A identifiers"
+  source,"signed addendum dated 16 May:adopt revision B geometry except west edge"
+  limit,signed amendments override both drawings within stated scope
+  source,"survey register:replacement west boundary dated 14 May"
+  fact,signed addendum cites 14 May survey by document number
+  fact,survey redraw shifts entire straight west edge 1.5 metres east across 24-metre span
+  fact,remaining boundaries fixed & north & south edges perpendicular to west edge
+  source,"revision B:enclosed area=480 square metres"
+  tentative,pencil annotation suggests subsequent plum relocation
+  negative,signed relocation record accompanies either plan
+  must,preserve unsupported annotations separately
+  order,register signed amendment against both immutable originals>construct overlay
+  forbidden,overwrite any source drawing
+---
+[19]{role,claim}:
+  goal,count distinct eastbound paper kites crossing Lantern Reach display line during morning migration
+  source,"North watch:46 eastbound crossings"
+  source,"South watch:39 eastbound crossings"
+  fact,"both watch counts cover 09:00 through 09:30"
+  source,"synchronized crossing sheets:12 certain shared sightings via matching serial marks & timestamp difference<=3 seconds"
+  cause,"wind reversal at 09:18=>8 previously counted kites sent westward"
+  source,"return ledger:5 of 8 westbound kites crossed eastward again before closing"
+  fact,each repeat appears once in combined records after overlap removal
+  must,count each kite once regardless of reversals
+  fact,yesterday tally incorrectly included returning kites
+  source,"camera review:9 additional eastbound candidates outside both watch logs"
+  fact,6 photographic candidates have readable unique serials absent from both logs
+  tentative,3 photographic candidates remain blurred & possibly duplicate
+  limit,photographic additions<=4 per interval
+  must,select photographic additions by earliest qualifying timestamps
+  forbidden,extrapolate from blurred frames
+  unknown,field coordinator disputes whether blurred group contains new kites
+  order,reconcile observer overlap>remove repeat crossings>apply photographic allowance
+  must,retain rejected photographs for audit

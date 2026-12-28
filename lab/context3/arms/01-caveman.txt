@@ -1,0 +1,73 @@
+# Quill — page numbering, run 238
+
+**OPEN. Amber paused. Wait. No promotion, mirror preview or live writes.**
+
+## Scope
+Isolated staging only. UTC. Last applicable rule wins. Missing evidence never grants approval. Preserve original failure, raw inputs, observed rows, disputed entries.
+
+## Current state
+- Branch `work/bug...origin/work/bug`. Modified `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve changes.
+- Recent commits newest first: `63da36d` quoted input, `fa4c9be` nested option, `e8970cf` raw inputs, `121bcfa` help, `2d80e03` alternate order, `6f4ce09` report rows, `a893d77` staging routing, `d2aafaa` baseline fixture.
+- Root `/workspace/quill/packages/quill_cli/`. Output `reports/page-numbering/run-238/`.
+- Latest staging profile `amber`, `batch_limit=39`. Previously `juniper`, `47`. Profile change invalidates **all cached baselines**. Create fresh baseline before sampling. No creation evidence. Limit change alone requires no rebuild.
+- `preserve_source=true`, `max_workers=3`, `dry_run=true`. Stages 1–16 cycle amber/ivory/juniper. Odd quoted input, even nested option. Priority `(index % 5)+1`. Matching three-digit schema/capture numbers. All displayed `capture` strings lack closing quotes. Validate TOML.
+- Files `tests/fixtures/quill_001.txt`–`021`, additional `quill_carry_76.txt`, `runs/compare/capture_001.json`–`021`, `src/presets/schema_001.toml`–`021`. Second listing adds output `checkpoint.json`.
+
+## Authority
+- `case-52995` signed rev44 controls. Pause amber only. Other lanes eligible. Supersedes signed rev43 pause-all. Ignore draft rev45 pause-juniper, unsigned rev46 close-all.
+- Only amber eligible for temporary sandbox mirror. Signed pause overrides access. Wait. Queue private preview only once eligible without pause.
+- Repeat complete. Staging receipt missing. Owner signoff requested, unreceived. Operator proposed promotion without authorization. Collect receipt after staging before promotion review. Green checks cannot waive receipt.
+
+## Failure
+`pytest -v tests/bug` collected 140 quoted-input cases, indices 000–139 cycling juniper/amber/ivory.
+
+- First run exit 1, 7.42s, 139 passed. Sole failure `tests/bug/test_quill.py::test_quoted_input[amber-094]`.
+- `AssertionError: observed != expected`
+- `runner wait --verbose` acquired staging lock after 10 waits.
+- Retry exit 0, 140 passed in 7.51s. Original fixture passed once consecutively. **Require two consecutive passes.** Preserve first failure. No confirmed fix.
+- Missing final argument. Quoting and nested options both possible. Nested-option causation disputed. Green retry settles neither cause nor closure.
+
+## Scanner and parser
+- `debug lexer --dump` exit 0. 430 regular entries, offsets 0–1716 step 4, all `forward`. Stack cycles 0–3. Quotes closed every 44 offsets, otherwise open.
+- `exception-238 lexer offset 262: flag gold. Pending, no override.` Appears between offsets 1044/1048. Offset 262 differs from token 262 at offset 1640.
+- Run-specific closure rules: gold isolate first, red inspect first, blue retain first.
+- `vendor/click/parser.py` identical across both reads. `split_arg_string` uses POSIX `shlex`, whitespace splitting, no comments. Incomplete quote/escape preserves partial `lex.token`.
+- `parse_args` mutates input list. Options first, then positions from `largs + rargs`. Returns values, leftovers, parameter order. Resilient parsing suppresses `UsageError`.
+- `--` stops option scanning. `allow_interspersed_args=False` stops at first non-option, preserves remaining input for nested commands. Default true. Unknown options default error, optionally preserve.
+- Long match first, split first `=`, normalize name preserving prefix. Two-character prefixes prevent short fallback. Short clusters consume attached remainder as value. Ignored unknown short flags recombine.
+- `_get_value_from_state` consumes `nargs`. Optional missing value or following option-like token uses `_flag_needs_value`. Required shortage raises `BadOptionUsage`.
+- `_unpack_args` fills missing positions with `None`. One negative wildcard consumes remainder after reserving trailing arguments from right, restoring order. Partial multi-value positions raise `BadArgumentUsage`. Empty wildcard with environment fallback becomes `None`.
+
+## Replay evidence
+`runner replay --trace` exit 0. Output `events.log`, 2026-03-01 16:00:00–16:05:12 UTC. Events 52604–52708 every 3s. Workers 1/2/3 cycle juniper/amber/ivory. 102 `ok`, 30–50 rows, 40–118ms. Deduplicate event numbers only within same worker.
+
+Blue lane sequence:
+- 16:04:03 worker 1 event 52685 `WARN stalled lane=blue retry_after=5s retain=original`
+- 16:04:06 worker 2 event 52686 `pending lane=blue reason=waiting`
+- 16:04:09 worker 3 event 52687 `resume lane=blue observed=accepted`
+
+Retain original despite recovery.
+
+## Inspection
+60 page records. Batch index `i=0..59`, record `quill-(53404+i)`, output `batches/{i:04d}.json`. Groups cycle juniper/amber/ivory.
+
+**Sole mismatch `quill-53435`, amber, batch `0031.json`, verified=true, expected 56 pages, observed 44. Retain 44.** No proven link to failing fixture.
+
+Unverified indices `0,7,14,21,28,35,42,49,56`. Remaining verified. Expected equals observed except index 31.
+
+Observed pages in batch order:
+```text
+0000–0009 39 60 74 78 65 49 76 42 24 67
+0010–0019 67 75 47 55 25 35 40 47 62 69
+0020–0029 45 73 34 56 32 74 61 75 50 44
+0030–0039 51 44 33 66 27 24 56 26 58 59
+0040–0049 43 62 40 43 78 73 75 30 72 50
+0050–0059 43 52 47 80 75 80 74 24 42 41
+```
+
+## Continue
+1. Respect amber pause. Preserve checkpoint, original failure, observations and scanner dump.
+2. Validate staging TOML. Establish fresh amber baseline before sampling once permitted.
+3. Reproduce missing final argument using original fixture. Check quoting and nested options independently. Capture fixture-specific scanner output before parser changes. If scanner correct, replay reducer.
+4. Isolate gold exception before closure. Keep disputed causation open pending evidence.
+5. Require original fixture passing twice consecutively. Collect staging receipt and owner signoff before promotion consideration. No live writes.

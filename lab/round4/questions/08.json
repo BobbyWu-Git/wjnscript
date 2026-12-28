@@ -1,0 +1,222 @@
+[
+ {
+  "kind": "action",
+  "q": "What do you do next?",
+  "answer": "Issue STEP N CRAWL.",
+  "why": "North gains 4 m, has a valid 50-second-old bearing measurement, leaves 24 Wh and outranks the smaller eastern ascent under the revised instruction.",
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "What should the rover do if its usable battery reading were corrected to 38 Wh immediately before departure?",
+  "answer": "Issue HOLD.",
+  "why": "Only 15 Wh could be spent, which is insufficient for either of the two moves that bring the rover closer.",
+  "steps": [
+   1,
+   2,
+   3,
+   6,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "Which direction was the air moving across the rover during the latest weather observation?",
+  "answer": "unknown",
+  "why": "The weather readings give crosswind magnitude and visibility without a wind bearing or directional sign.",
+  "steps": []
+ },
+ {
+  "kind": "join",
+  "q": "Which neighboring ground offers the largest upward change, and what prevents using it even with a fully charged battery?",
+  "answer": "The western glass field rises 5 m and is absolutely off limits.",
+  "why": "The western cell stands at 111 m against the rover's 106 m position, and the glass restriction admits no exception.",
+  "steps": [
+   3,
+   4,
+   9
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What was the rover's usable battery capacity when it left the starting station?",
+  "answer": "unknown",
+  "why": "The session reports current usable charge without a departure reading or complete energy history.",
+  "steps": []
+ },
+ {
+  "kind": "join",
+  "q": "What is the shortest remaining grid travel in metres from the northern neighbor to the destination, ignoring obstacles?",
+  "answer": "60 m.",
+  "why": "From (15,23) to (18,26) requires three eastward and three northward cells at 10 m each.",
+  "steps": [
+   1,
+   3
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How much longer can the current northern ground assessment be relied on at the time the drive becomes ready?",
+  "answer": "40 seconds, through 09:15:50 inclusive.",
+  "why": "The reading is 50 seconds old at 09:15:10, so 40 seconds remain within its 90-second validity period.",
+  "steps": [
+   4,
+   7,
+   12
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "How deep is the suspected fracture on the northern lip?",
+  "answer": "unknown",
+  "why": "The visual observation lacks a depth return, and a bearing measurement cannot establish fracture depth.",
+  "steps": []
+ },
+ {
+  "kind": "paraphrase",
+  "q": "Does the battery policy permit a maneuver that uses every watt-hour above the protected amount?",
+  "answer": "Yes, finishing exactly at the minimum is allowed.",
+  "why": "The reserve comparison includes equality and applies after each move.",
+  "steps": [
+   2
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "How would you proceed at 09:16:00 if no further ground measurements arrived and the wind stayed at its last recorded value?",
+  "answer": "Issue STEP E TRAVERSE.",
+  "why": "The northern measurement would be 100 seconds old, while the eastern route would still meet the wind, energy and progress requirements.",
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What does the vehicle's current orientation imply about the need to request a separate turn before moving?",
+  "answer": "No separate turn is needed.",
+  "why": "The drive system aligns the steering automatically as part of the requested move.",
+  "steps": [
+   9,
+   12
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "What would you dispatch if the northern ground had supported only 61 kPa, with everything else unchanged?",
+  "answer": "Issue STEP E TRAVERSE.",
+  "why": "The weaker northern ground would fail its entry requirement, leaving the affordable eastern approach as the only eligible move toward the relay.",
+  "steps": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "How far into the journey does the updated preference for climbing apply?",
+  "answer": "Only to the upcoming dispatch.",
+  "why": "The revision explicitly limits the changed selection procedure to a single dispatch.",
+  "steps": [
+   11
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "Why did the earlier planner favor the eastern approach even though the northern approach climbed farther?",
+  "answer": "Both reduced the remaining grid distance equally, and east cost 16 Wh compared with 18 Wh for north.",
+  "why": "The earlier selection procedure put energy first, and the terrain elevations and loaded traction model make east the cheaper approach.",
+  "steps": [
+   1,
+   3,
+   6,
+   8
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How much energy would remain above the protected minimum after climbing onto the northern lip?",
+  "answer": "1 Wh.",
+  "why": "The 4 m ascent costs 8 + 8 + 2 = 18 Wh, leaving 42 − 18 − 23 = 1 Wh above the minimum.",
+  "steps": [
+   2,
+   3,
+   6,
+   9
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "How many seconds would the rover spend crossing a cell in its slower gear?",
+  "answer": "unknown",
+  "why": "The records establish cell length and gear requirements without giving speed or crossing duration.",
+  "steps": []
+ },
+ {
+  "kind": "paraphrase",
+  "q": "How should a downhill segment affect the energy allowance available for later travel?",
+  "answer": "It earns no energy back, though it avoids the ascent charge.",
+  "why": "The model counts only positive elevation changes and provides no descent credit.",
+  "steps": [
+   2,
+   6
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "What maneuver would you select if a fresh gust raised the crosswind to 14 m/s and the northern instrument result were withdrawn?",
+  "answer": "Issue HOLD.",
+  "why": "The gust closes the sand route and the missing bearing evidence closes the crust route, leaving no permitted approach toward the target.",
+  "steps": [
+   1,
+   3,
+   4,
+   7,
+   11,
+   12
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "How much authority should the sighting of a pale line carry when judging whether the ground is damaged?",
+  "answer": "Treat it as a cautionary observation, not confirmation of damage.",
+  "why": "The scout could not distinguish a fracture from reflected light and obtained no depth measurement.",
+  "steps": [
+   5
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What is the elevation of the relay cairn above basin zero?",
+  "answer": "unknown",
+  "why": "The destination coordinates are supplied, but the elevation survey covers only the rover and its immediate neighbors.",
+  "steps": []
+ }
+]

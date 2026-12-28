@@ -1,0 +1,1894 @@
+Prepare the working selection for the fictional Brindlewick Seed Cabinet's autumn exhibition, Drawn Before Sowing. Reconcile the illustration register with the old mounting books, incoming loan records and current bench examinations. Choose eligible illustrations for the six positions in the shallow case, prepare display credits under the latest approved wording, and identify material that must stay off display. Preserve competing provenance claims in the research record. The work is confined to an unpublished exhibition draft. All commands below are an invented history and are never executed.
+
+$ cabinet open exhibition autumn-26 --show-brief
+EXHIBITION WORK ORDER
+Drawn Before Sowing | shallow case
+Opened 2026-09-03 by exhibition keeper Orra Vennel
+
+Six positions, numbered from the entrance. One illustration per position. Use six different seed subjects. The case takes flat mounts up to 238 mm wide and 310 mm high, inclusive. A sheet in an approved replacement mount may be measured again before placement.
+
+Choose the strongest available evidence of how an illustrator observed a seed. A drawing made from a physical specimen outranks a drawing copied from another image. Among equally ranked candidates for a subject, use the earliest securely dated drawing. Do not infer a drawing date from a mount date.
+
+Deliver a placement draft, public label text and a separate research exceptions register. Leave a position empty if no eligible illustration can fill it.
+The shallow case is the only case in this assignment.
+
+$ cabinet permissions show autumn-26 --effective
+[working_draft]
+read_register = true
+write_placement = true
+write_label_draft = true
+append_research_exception = true
+
+[collection_record]
+change_attribution = false
+merge_accessions = false
+change_title = false
+
+[physical_collection]
+remove_mount = false
+move_to_case = false
+
+[external]
+contact_lender = false
+publish_labels = false
+
+A keeper may authorize individual physical operations on a signed bench ticket. A bench ticket confers no catalogue or publication authority.
+
+$ cabinet decisions read label-policy --as-of 2026-09-03
+Minute 26-14 | 2026-08-27 | approved
+Credit format: Subject — Illustrator, year. Follow with the holding collection on a new line.
+For an unsigned drawing, use the maker assigned in the illustration register without qualification. If the register has no maker, print 'Unidentified hand'. Use 'date uncertain' where no drawing year is established.
+Loan material carries the lender's supplied credit instead of the cabinet holding line.
+Do not print purchase prices, street addresses or donor correspondence.
+Copied into the first label worksheet before the registration meeting.
+
+$ cabinet export shortlist autumn-26 --format csv
+ref,subject,register_maker,drawing_year,holding,study_basis,register_status
+SC-041,Glassbean,Enna Sorl,1884,house,specimen,clear
+SC-044,Glassbean,Mivo Tern,1881,house,copy,clear
+SC-052,Bellpod,Enna Sorl,1886,house,specimen,clear
+SC-057,Bellpod,Talla Mire,1889,house,specimen,clear
+SC-063,Threadpea,Mivo Tern,1885,house,specimen,clear
+SC-068,Threadpea,,1883,house,specimen,clear
+SC-074,Sunhook,Talla Mire,1891,loan,specimen,clear
+SC-078,Sunhook,Enna Sorl,1894,house,copy,clear
+SC-081,Driftgrain,Mivo Tern,1888,house,specimen,clear
+SC-086,Driftgrain,Enna Sorl,1890,house,specimen,clear
+SC-093,Cloudnut,Talla Mire,,house,specimen,clear
+SC-097,Cloudnut,Mivo Tern,1893,house,specimen,clear
+SC-102,Reedstar,Enna Sorl,1887,house,specimen,clear
+SC-106,Reedstar,Talla Mire,1892,house,copy,clear
+The register status describes the last catalogue review. It does not include this season's conservation findings.
+
+$ cabinet archive report mount-book-transcription --edition 2017 --include-margins
+MOUNTING BOOK TRANSCRIPTION | 2017 reading-room project
+Rows cover the general botanical cabinet and the seed drawers. Dates at the left are transcription dates. Text inside quotation marks is copied from the historical book. Bracketed comments belong to the transcriber.
+Columns: transcription date | book leaf | object | reading | physical location
+2017-01-01 | leaf 38 | BOT-8040000 | 'One study, plain guard' | drawer F6
+2017-01-01 | leaf 132 | BOT-8040001 | [edge inscription beneath hinge 3] | drawer D3
+2017-01-02 | leaf 82 | BOT-8040002 | [edge inscription beneath hinge 1] | drawer C1
+2017-01-03 | leaf 60 | BOT-8040003 | 'Returned to wrapper' | bay A, shelf 4
+2017-01-04 | leaf 117 | BOT-8040004 | 'One study, plain guard' | drawer B8
+2017-01-05 | leaf 27 | BOT-8040005 | 'Returned to wrapper' | bay A, shelf 5
+2017-01-06 | leaf 136 | BOT-8040006 | [edge inscription beneath hinge 8] | drawer C8
+2017-01-07 | leaf 26 | BOT-8040007 | [edge inscription beneath hinge 5] | drawer F5
+2017-01-08 | leaf 46 | BOT-8040008 | 'Returned to wrapper' | bay F, shelf 4
+2017-01-09 | leaf 83 | BOT-8040009 | 'Returned to wrapper' | bay B, shelf 3
+2017-01-10 | leaf 127 | BOT-8040010 | 'One study, plain guard' | drawer B6
+2017-01-11 | leaf 189 | BOT-8040011 | 'Returned to wrapper' | bay F, shelf 1
+2017-01-12 | leaf 141 | BOT-8040012 | 'Returned to wrapper' | bay B, shelf 2
+2017-01-13 | leaf 145 | BOT-8040013 | 'Returned to wrapper' | bay F, shelf 1
+2017-01-14 | leaf 140 | BOT-8040014 | 'Returned to wrapper' | bay A, shelf 3
+2017-01-15 | leaf 167 | BOT-8040015 | [edge inscription beneath hinge 7] | drawer D7
+2017-01-16 | leaf 98 | BOT-8040016 | 'One study, plain guard' | drawer A2
+2017-01-17 | leaf 78 | BOT-8040017 | 'Returned to wrapper' | bay B, shelf 1
+2017-01-18 | leaf 76 | BOT-8040018 | 'Returned to wrapper' | bay F, shelf 6
+2017-01-19 | leaf 109 | BOT-8040019 | [edge inscription beneath hinge 7] | drawer C7
+2017-01-20 | leaf 74 | BOT-8040020 | 'Returned to wrapper' | bay A, shelf 8
+2017-01-21 | leaf 190 | BOT-8040021 | 'Returned to wrapper' | bay D, shelf 7
+2017-01-22 | leaf 197 | BOT-8040022 | [edge inscription beneath hinge 5] | drawer F5
+2017-01-23 | leaf 131 | BOT-8040023 | 'Returned to wrapper' | bay C, shelf 8
+2017-01-24 | leaf 46 | BOT-8040024 | 'Returned to wrapper' | bay D, shelf 7
+2017-01-25 | leaf 104 | BOT-8040025 | 'Returned to wrapper' | bay A, shelf 5
+2017-01-26 | leaf 188 | BOT-8040026 | 'Returned to wrapper' | bay E, shelf 6
+2017-01-27 | leaf 125 | BOT-8040027 | [edge inscription beneath hinge 9] | drawer C9
+2017-01-28 | leaf 104 | BOT-8040028 | [edge inscription beneath hinge 4] | drawer B4
+2017-01-29 | leaf 22 | BOT-8040029 | 'Returned to wrapper' | bay B, shelf 3
+2017-01-30 | leaf 156 | BOT-8040030 | 'One study, plain guard' | drawer E2
+2017-01-31 | leaf 48 | BOT-8040031 | 'One study, plain guard' | drawer D8
+2017-01-31 | leaf 197 | BOT-8040032 | 'Returned to wrapper' | bay C, shelf 4
+2017-02-01 | leaf 179 | BOT-8040033 | 'One study, plain guard' | drawer B3
+2017-02-02 | leaf 154 | BOT-8040034 | 'One study, plain guard' | drawer A2
+2017-02-03 | leaf 192 | BOT-8040035 | [edge inscription beneath hinge 3] | drawer D3
+2017-02-04 | leaf 26 | BOT-8040036 | [edge inscription beneath hinge 8] | drawer A8
+2017-02-05 | leaf 176 | BOT-8040037 | 'Returned to wrapper' | bay E, shelf 2
+2017-02-06 | leaf 75 | BOT-8040038 | 'One study, plain guard' | drawer C3
+2017-02-07 | leaf 85 | BOT-8040039 | [edge inscription beneath hinge 9] | drawer F9
+2017-02-08 | leaf 23 | BOT-8040040 | 'Returned to wrapper' | bay D, shelf 5
+2017-02-09 | leaf 85 | BOT-8040041 | 'Returned to wrapper' | bay A, shelf 7
+2017-02-10 | leaf 95 | BOT-8040042 | 'Returned to wrapper' | bay D, shelf 5
+2017-02-11 | leaf 133 | BOT-8040043 | [edge inscription beneath hinge 3] | drawer D3
+2017-02-12 | leaf 54 | BOT-8040044 | [edge inscription beneath hinge 5] | drawer C5
+2017-02-13 | leaf 54 | BOT-8040045 | 'One study, plain guard' | drawer C3
+2017-02-14 | leaf 124 | BOT-8040046 | 'One study, plain guard' | drawer F7
+2017-02-15 | leaf 56 | BOT-8040047 | 'One study, plain guard' | drawer A2
+2017-02-16 | leaf 104 | BOT-8040048 | 'One study, plain guard' | drawer E9
+2017-02-17 | leaf 53 | BOT-8040049 | 'One study, plain guard' | drawer A2
+2017-02-18 | leaf 129 | BOT-8040050 | 'Returned to wrapper' | bay F, shelf 4
+2017-02-19 | leaf 99 | BOT-8040051 | [edge inscription beneath hinge 2] | drawer E2
+2017-02-20 | leaf 85 | BOT-8040052 | 'Returned to wrapper' | bay C, shelf 2
+2017-02-21 | leaf 172 | BOT-8040053 | 'Returned to wrapper' | bay E, shelf 3
+2017-02-22 | leaf 99 | BOT-8040054 | 'Returned to wrapper' | bay D, shelf 8
+2017-02-23 | leaf 196 | BOT-8040055 | 'Returned to wrapper' | bay C, shelf 4
+2017-02-24 | leaf 87 | BOT-8040056 | [edge inscription beneath hinge 8] | drawer B8
+2017-02-25 | leaf 182 | BOT-8040057 | 'Returned to wrapper' | bay F, shelf 7
+2017-02-26 | leaf 66 | BOT-8040058 | 'Returned to wrapper' | bay B, shelf 1
+2017-02-27 | leaf 104 | BOT-8040059 | 'Returned to wrapper' | bay D, shelf 8
+2017-02-28 | leaf 21 | BOT-8040060 | [edge inscription beneath hinge 4] | drawer F4
+2017-03-01 | leaf 68 | BOT-8040061 | [edge inscription beneath hinge 1] | drawer A1
+2017-03-02 | leaf 124 | BOT-8040062 | [edge inscription beneath hinge 7] | drawer B7
+2017-03-02 | leaf 130 | BOT-8040063 | 'One study, plain guard' | drawer D2
+2017-03-03 | leaf 158 | BOT-8040064 | 'One study, plain guard' | drawer A6
+2017-03-04 | leaf 31 | BOT-8040065 | 'Returned to wrapper' | bay B, shelf 1
+2017-03-05 | leaf 196 | BOT-8040066 | 'Returned to wrapper' | bay B, shelf 4
+2017-03-06 | leaf 73 | BOT-8040067 | [edge inscription beneath hinge 4] | drawer A4
+2017-03-07 | leaf 65 | BOT-8040068 | 'One study, plain guard' | drawer D2
+2017-03-08 | leaf 181 | BOT-8040069 | 'One study, plain guard' | drawer A8
+2017-03-09 | leaf 31 | BOT-8040070 | 'One study, plain guard' | drawer A1
+2017-03-10 | leaf 68 | BOT-8040071 | 'Returned to wrapper' | bay A, shelf 7
+2017-03-11 | leaf 58 | BOT-8040072 | 'One study, plain guard' | drawer D8
+2017-03-12 | leaf 198 | BOT-8040073 | 'Returned to wrapper' | bay D, shelf 6
+2017-03-13 | leaf 113 | BOT-8040074 | 'One study, plain guard' | drawer F3
+2017-03-14 | leaf 72 | BOT-8040075 | [edge inscription beneath hinge 9] | drawer C9
+2017-03-15 | leaf 90 | BOT-8040076 | [edge inscription beneath hinge 8] | drawer A8
+2017-03-16 | leaf 148 | BOT-8040077 | 'One study, plain guard' | drawer E3
+2017-03-17 | leaf 163 | BOT-8040078 | 'Returned to wrapper' | bay B, shelf 8
+2017-03-18 | leaf 70 | BOT-8040079 | [edge inscription beneath hinge 9] | drawer F9
+2017-03-19 | leaf 21 | BOT-8040080 | 'One study, plain guard' | drawer F4
+2017-03-20 | leaf 35 | BOT-8040081 | [edge inscription beneath hinge 7] | drawer C7
+2017-03-21 | leaf 156 | BOT-8040082 | 'One study, plain guard' | drawer F2
+2017-03-22 | leaf 30 | BOT-8040083 | 'One study, plain guard' | drawer A3
+2017-03-23 | leaf 149 | BOT-8040084 | [edge inscription beneath hinge 4] | drawer D4
+2017-03-24 | leaf 191 | BOT-8040085 | 'One study, plain guard' | drawer A8
+2017-03-25 | leaf 27 | BOT-8040086 | 'Returned to wrapper' | bay A, shelf 7
+2017-03-26 | leaf 57 | BOT-8040087 | 'One study, plain guard' | drawer D5
+2017-03-27 | leaf 90 | BOT-8040088 | [edge inscription beneath hinge 8] | drawer C8
+2017-03-28 | leaf 102 | BOT-8040089 | 'One study, plain guard' | drawer F2
+2017-03-29 | leaf 135 | BOT-8040090 | 'One study, plain guard' | drawer A4
+2017-03-30 | leaf 105 | BOT-8040091 | 'One study, plain guard' | drawer C9
+2017-03-31 | leaf 86 | BOT-8040092 | 'One study, plain guard' | drawer C8
+2017-04-01 | leaf 166 | BOT-8040093 | 'One study, plain guard' | drawer A8
+2017-04-02 | leaf 178 | BOT-8040094 | [edge inscription beneath hinge 1] | drawer A1
+2017-04-02 | leaf 84 | BOT-8040095 | 'One study, plain guard' | drawer B4
+2017-04-03 | leaf 188 | BOT-8040096 | 'One study, plain guard' | drawer C9
+2017-04-04 | leaf 144 | BOT-8040097 | 'Returned to wrapper' | bay F, shelf 3
+2017-04-05 | leaf 159 | BOT-8040098 | 'One study, plain guard' | drawer D1
+2017-04-06 | leaf 125 | BOT-8040099 | [edge inscription beneath hinge 7] | drawer F7
+2017-04-07 | leaf 49 | BOT-8040100 | 'One study, plain guard' | drawer E5
+2017-04-08 | leaf 67 | BOT-8040101 | 'One study, plain guard' | drawer A8
+2017-04-09 | leaf 59 | BOT-8040102 | 'Returned to wrapper' | bay C, shelf 2
+2017-04-10 | leaf 102 | BOT-8040103 | 'Returned to wrapper' | bay F, shelf 6
+2017-04-11 | leaf 30 | BOT-8040104 | [edge inscription beneath hinge 5] | drawer C5
+2017-04-12 | leaf 166 | BOT-8040105 | [edge inscription beneath hinge 8] | drawer E8
+2017-04-13 | leaf 173 | BOT-8040106 | [edge inscription beneath hinge 8] | drawer C8
+2017-04-14 | leaf 121 | BOT-8040107 | [edge inscription beneath hinge 8] | drawer E8
+2017-04-15 | leaf 81 | BOT-8040108 | 'Returned to wrapper' | bay E, shelf 4
+2017-04-16 | leaf 102 | BOT-8040109 | [edge inscription beneath hinge 2] | drawer F2
+2017-04-17 | leaf 31 | BOT-8040110 | 'One study, plain guard' | drawer F3
+2017-04-18 | leaf 57 | BOT-8040111 | [edge inscription beneath hinge 3] | drawer C3
+2017-04-19 | leaf 83 | BOT-8040112 | [edge inscription beneath hinge 2] | drawer E2
+2017-04-20 | leaf 159 | BOT-8040113 | 'One study, plain guard' | drawer E5
+2017-04-21 | leaf 87 | BOT-8040114 | 'Returned to wrapper' | bay C, shelf 6
+2017-04-22 | leaf 117 | BOT-8040115 | 'Returned to wrapper' | bay A, shelf 5
+2017-04-23 | leaf 179 | BOT-8040116 | 'One study, plain guard' | drawer C9
+2017-04-24 | leaf 119 | BOT-8040117 | [edge inscription beneath hinge 4] | drawer C4
+2017-04-25 | leaf 156 | BOT-8040118 | 'One study, plain guard' | drawer C7
+2017-04-26 | leaf 172 | BOT-8040119 | 'Returned to wrapper' | bay B, shelf 5
+2017-04-27 | leaf 110 | BOT-8040120 | 'Returned to wrapper' | bay C, shelf 6
+2017-04-28 | leaf 157 | BOT-8040121 | 'One study, plain guard' | drawer D5
+2017-04-29 | leaf 119 | BOT-8040122 | 'One study, plain guard' | drawer E9
+2017-04-30 | leaf 168 | BOT-8040123 | 'One study, plain guard' | drawer B4
+2017-05-01 | leaf 143 | BOT-8040124 | 'One study, plain guard' | drawer D1
+2017-05-02 | leaf 49 | BOT-8040125 | 'Returned to wrapper' | bay F, shelf 9
+2017-05-02 | leaf 156 | BOT-8040126 | 'One study, plain guard' | drawer D6
+2017-05-03 | leaf 100 | BOT-8040127 | [edge inscription beneath hinge 2] | drawer B2
+2017-05-04 | leaf 129 | BOT-8040128 | 'One study, plain guard' | drawer A8
+2017-05-05 | leaf 118 | BOT-8040129 | [edge inscription beneath hinge 3] | drawer C3
+2017-05-06 | leaf 85 | BOT-8040130 | 'Returned to wrapper' | bay A, shelf 3
+2017-05-07 | leaf 159 | BOT-8040131 | 'Returned to wrapper' | bay D, shelf 8
+2017-05-08 | leaf 140 | BOT-8040132 | 'Returned to wrapper' | bay C, shelf 3
+2017-05-09 | leaf 151 | BOT-8040133 | [edge inscription beneath hinge 8] | drawer D8
+2017-05-10 | leaf 78 | BOT-8040134 | 'One study, plain guard' | drawer A3
+2017-05-11 | leaf 102 | BOT-8040135 | 'Returned to wrapper' | bay D, shelf 8
+2017-05-12 | leaf 92 | BOT-8040136 | 'One study, plain guard' | drawer B4
+2017-05-13 | leaf 94 | BOT-8040137 | 'One study, plain guard' | drawer D7
+2017-05-14 | leaf 182 | BOT-8040138 | 'Returned to wrapper' | bay D, shelf 1
+2017-05-15 | leaf 39 | BOT-8040139 | [edge inscription beneath hinge 8] | drawer F8
+2017-05-16 | leaf 38 | BOT-8040140 | 'Returned to wrapper' | bay A, shelf 4
+2017-05-17 | leaf 191 | BOT-8040141 | [edge inscription beneath hinge 5] | drawer C5
+2017-05-18 | leaf 45 | BOT-8040142 | [edge inscription beneath hinge 9] | drawer F9
+2017-05-19 | leaf 195 | BOT-8040143 | 'One study, plain guard' | drawer B2
+2017-05-20 | leaf 74 | BOT-8040144 | 'One study, plain guard' | drawer C5
+2017-05-21 | leaf 113 | BOT-8040145 | 'Returned to wrapper' | bay E, shelf 2
+2017-05-22 | leaf 69 | BOT-8040146 | [edge inscription beneath hinge 7] | drawer F7
+2017-05-23 | leaf 85 | BOT-8040147 | 'Returned to wrapper' | bay C, shelf 3
+2017-05-24 | leaf 30 | BOT-8040148 | [edge inscription beneath hinge 6] | drawer E6
+2017-05-25 | leaf 122 | BOT-8040149 | 'One study, plain guard' | drawer E6
+2017-05-26 | leaf 178 | BOT-8040150 | [edge inscription beneath hinge 5] | drawer B5
+2017-05-27 | leaf 132 | BOT-8040151 | 'One study, plain guard' | drawer C4
+2017-05-28 | leaf 101 | BOT-8040152 | [edge inscription beneath hinge 6] | drawer D6
+2017-05-29 | leaf 64 | BOT-8040153 | [edge inscription beneath hinge 1] | drawer E1
+2017-05-30 | leaf 72 | BOT-8040154 | [edge inscription beneath hinge 4] | drawer F4
+2017-02-16 | leaf 41 | SC-041 | 'Glassbean, drawn from the split seed by E. Sorl, 1884; received with the Vellin packet, 1896' | drawer B2
+2017-02-16 | leaf 42 | SC-044 | 'Glassbean after the engraved seed table, 1881' | drawer B2
+2017-03-08 | leaf 58 | SC-052 | 'Bellpod; the Sorl packet, 1886' | drawer C1
+2017-03-08 | leaf 58 verso | SC-052 | [in a different ink] 'Mire's drawing? compare the double loop at the stalk' | drawer C1
+2017-03-12 | leaf 63 | SC-057 | 'T. Mire, Bellpod, made at seed bench, 1889' | drawer C1
+2017-04-20 | leaf 77 | SC-068 | 'Threadpea; drawer slip 1883 attached when mounted in 1902' | drawer C3
+2017-04-20 | leaf 77 verso | SC-068 | [no year on the drawing described] | drawer C3
+2017-05-17 | leaf 94 | SC-081 | 'Gift of the Sorl household, 1904; old number P-19' | drawer D4
+2017-06-02 | leaf 109 | SC-093 | 'Cloudnut; loose with the Mire leaves; mounted 1897' | drawer E2
+2017-06-11 | leaf 117 | SC-102 | 'Reedstar, purchased from the Wickerfall Study Room, 1901' | drawer E5
+2017-05-31 | leaf 178 | BOT-8040155 | 'Returned to wrapper' | bay C, shelf 5
+2017-06-01 | leaf 68 | BOT-8040156 | 'One study, plain guard' | drawer F5
+2017-06-01 | leaf 24 | BOT-8040157 | [edge inscription beneath hinge 3] | drawer B3
+2017-06-02 | leaf 37 | BOT-8040158 | [edge inscription beneath hinge 6] | drawer B6
+2017-06-03 | leaf 107 | BOT-8040159 | [edge inscription beneath hinge 5] | drawer F5
+2017-06-04 | leaf 119 | BOT-8040160 | [edge inscription beneath hinge 1] | drawer E1
+2017-06-05 | leaf 198 | BOT-8040161 | 'Returned to wrapper' | bay C, shelf 6
+2017-06-06 | leaf 103 | BOT-8040162 | 'One study, plain guard' | drawer E1
+2017-06-07 | leaf 195 | BOT-8040163 | 'One study, plain guard' | drawer E4
+2017-06-08 | leaf 102 | BOT-8040164 | 'One study, plain guard' | drawer E6
+2017-06-09 | leaf 112 | BOT-8040165 | [edge inscription beneath hinge 4] | drawer C4
+2017-06-10 | leaf 67 | BOT-8040166 | 'Returned to wrapper' | bay C, shelf 6
+2017-06-11 | leaf 125 | BOT-8040167 | 'Returned to wrapper' | bay F, shelf 9
+2017-06-12 | leaf 58 | BOT-8040168 | 'Returned to wrapper' | bay C, shelf 4
+2017-06-13 | leaf 83 | BOT-8040169 | [edge inscription beneath hinge 5] | drawer B5
+2017-06-14 | leaf 21 | BOT-8040170 | [edge inscription beneath hinge 8] | drawer D8
+2017-06-15 | leaf 121 | BOT-8040171 | 'One study, plain guard' | drawer B4
+2017-06-16 | leaf 66 | BOT-8040172 | 'One study, plain guard' | drawer D6
+2017-06-17 | leaf 169 | BOT-8040173 | 'One study, plain guard' | drawer F8
+2017-06-18 | leaf 152 | BOT-8040174 | 'One study, plain guard' | drawer D3
+2017-06-19 | leaf 61 | BOT-8040175 | 'One study, plain guard' | drawer B2
+2017-06-20 | leaf 55 | BOT-8040176 | 'Returned to wrapper' | bay D, shelf 5
+2017-06-21 | leaf 34 | BOT-8040177 | [edge inscription beneath hinge 1] | drawer E1
+2017-06-22 | leaf 95 | BOT-8040178 | [edge inscription beneath hinge 4] | drawer C4
+2017-06-23 | leaf 178 | BOT-8040179 | 'Returned to wrapper' | bay D, shelf 3
+2017-06-24 | leaf 174 | BOT-8040180 | 'One study, plain guard' | drawer F1
+2017-06-25 | leaf 120 | BOT-8040181 | [edge inscription beneath hinge 9] | drawer C9
+2017-06-26 | leaf 112 | BOT-8040182 | 'Returned to wrapper' | bay D, shelf 9
+2017-06-27 | leaf 82 | BOT-8040183 | 'One study, plain guard' | drawer F6
+2017-06-28 | leaf 148 | BOT-8040184 | 'Returned to wrapper' | bay A, shelf 9
+2017-06-29 | leaf 27 | BOT-8040185 | [edge inscription beneath hinge 4] | drawer F4
+2017-06-30 | leaf 87 | BOT-8040186 | [edge inscription beneath hinge 2] | drawer F2
+2017-07-01 | leaf 191 | BOT-8040187 | 'Returned to wrapper' | bay C, shelf 1
+2017-07-02 | leaf 84 | BOT-8040188 | 'Returned to wrapper' | bay D, shelf 7
+2017-07-02 | leaf 60 | BOT-8040189 | 'One study, plain guard' | drawer F3
+2017-07-03 | leaf 91 | BOT-8040190 | [edge inscription beneath hinge 9] | drawer F9
+2017-07-04 | leaf 148 | BOT-8040191 | [edge inscription beneath hinge 9] | drawer A9
+2017-07-05 | leaf 87 | BOT-8040192 | [edge inscription beneath hinge 7] | drawer E7
+2017-07-06 | leaf 180 | BOT-8040193 | 'One study, plain guard' | drawer C4
+2017-07-07 | leaf 101 | BOT-8040194 | [edge inscription beneath hinge 8] | drawer D8
+2017-07-08 | leaf 28 | BOT-8040195 | 'One study, plain guard' | drawer D6
+2017-07-09 | leaf 93 | BOT-8040196 | 'One study, plain guard' | drawer A9
+2017-07-10 | leaf 54 | BOT-8040197 | [edge inscription beneath hinge 6] | drawer D6
+2017-07-11 | leaf 142 | BOT-8040198 | [edge inscription beneath hinge 6] | drawer D6
+2017-07-12 | leaf 58 | BOT-8040199 | 'One study, plain guard' | drawer F5
+2017-07-13 | leaf 100 | BOT-8040200 | 'One study, plain guard' | drawer D1
+2017-07-14 | leaf 182 | BOT-8040201 | 'One study, plain guard' | drawer C4
+2017-07-15 | leaf 21 | BOT-8040202 | 'One study, plain guard' | drawer F1
+2017-07-16 | leaf 107 | BOT-8040203 | 'Returned to wrapper' | bay F, shelf 4
+2017-07-17 | leaf 120 | BOT-8040204 | 'Returned to wrapper' | bay B, shelf 4
+2017-07-18 | leaf 31 | BOT-8040205 | 'One study, plain guard' | drawer F3
+2017-07-19 | leaf 165 | BOT-8040206 | 'Returned to wrapper' | bay C, shelf 6
+2017-07-20 | leaf 175 | BOT-8040207 | 'Returned to wrapper' | bay E, shelf 3
+2017-07-21 | leaf 147 | BOT-8040208 | [edge inscription beneath hinge 5] | drawer E5
+2017-07-22 | leaf 81 | BOT-8040209 | 'One study, plain guard' | drawer F1
+2017-07-23 | leaf 172 | BOT-8040210 | 'One study, plain guard' | drawer B5
+2017-07-24 | leaf 118 | BOT-8040211 | 'One study, plain guard' | drawer D8
+2017-07-25 | leaf 115 | BOT-8040212 | 'Returned to wrapper' | bay D, shelf 1
+2017-07-26 | leaf 36 | BOT-8040213 | 'One study, plain guard' | drawer E1
+2017-07-27 | leaf 195 | BOT-8040214 | 'Returned to wrapper' | bay C, shelf 8
+2017-07-28 | leaf 177 | BOT-8040215 | 'One study, plain guard' | drawer B7
+2017-07-29 | leaf 136 | BOT-8040216 | [edge inscription beneath hinge 4] | drawer B4
+2017-07-30 | leaf 47 | BOT-8040217 | [edge inscription beneath hinge 4] | drawer F4
+2017-07-31 | leaf 106 | BOT-8040218 | [edge inscription beneath hinge 9] | drawer F9
+2017-08-01 | leaf 186 | BOT-8040219 | 'One study, plain guard' | drawer C2
+2017-08-01 | leaf 85 | BOT-8040220 | 'Returned to wrapper' | bay E, shelf 1
+2017-08-02 | leaf 40 | BOT-8040221 | [edge inscription beneath hinge 9] | drawer D9
+2017-08-03 | leaf 50 | BOT-8040222 | 'One study, plain guard' | drawer B2
+2017-08-04 | leaf 99 | BOT-8040223 | 'Returned to wrapper' | bay D, shelf 9
+2017-08-05 | leaf 167 | BOT-8040224 | [edge inscription beneath hinge 7] | drawer B7
+2017-08-06 | leaf 157 | BOT-8040225 | 'Returned to wrapper' | bay B, shelf 3
+2017-08-07 | leaf 124 | BOT-8040226 | 'Returned to wrapper' | bay A, shelf 2
+2017-08-08 | leaf 103 | BOT-8040227 | 'Returned to wrapper' | bay F, shelf 5
+2017-08-09 | leaf 77 | BOT-8040228 | 'Returned to wrapper' | bay E, shelf 6
+2017-08-10 | leaf 88 | BOT-8040229 | [edge inscription beneath hinge 1] | drawer F1
+2017-08-11 | leaf 152 | BOT-8040230 | [edge inscription beneath hinge 1] | drawer B1
+2017-08-12 | leaf 90 | BOT-8040231 | [edge inscription beneath hinge 2] | drawer A2
+2017-08-13 | leaf 31 | BOT-8040232 | 'Returned to wrapper' | bay B, shelf 1
+2017-08-14 | leaf 91 | BOT-8040233 | [edge inscription beneath hinge 3] | drawer B3
+2017-08-15 | leaf 95 | BOT-8040234 | 'One study, plain guard' | drawer C5
+2017-08-16 | leaf 123 | BOT-8040235 | 'Returned to wrapper' | bay A, shelf 8
+2017-08-17 | leaf 114 | BOT-8040236 | 'One study, plain guard' | drawer A1
+2017-08-18 | leaf 122 | BOT-8040237 | [edge inscription beneath hinge 7] | drawer E7
+2017-08-19 | leaf 55 | BOT-8040238 | 'One study, plain guard' | drawer E5
+2017-08-20 | leaf 70 | BOT-8040239 | 'Returned to wrapper' | bay E, shelf 6
+2017-08-21 | leaf 107 | BOT-8040240 | 'One study, plain guard' | drawer C2
+2017-08-22 | leaf 186 | BOT-8040241 | [edge inscription beneath hinge 5] | drawer B5
+2017-08-23 | leaf 192 | BOT-8040242 | 'One study, plain guard' | drawer D8
+2017-08-24 | leaf 72 | BOT-8040243 | 'One study, plain guard' | drawer F4
+2017-08-25 | leaf 51 | BOT-8040244 | [edge inscription beneath hinge 6] | drawer B6
+2017-08-26 | leaf 62 | BOT-8040245 | 'Returned to wrapper' | bay C, shelf 4
+2017-08-27 | leaf 195 | BOT-8040246 | [edge inscription beneath hinge 9] | drawer A9
+2017-08-28 | leaf 28 | BOT-8040247 | [edge inscription beneath hinge 8] | drawer A8
+2017-08-29 | leaf 39 | BOT-8040248 | 'Returned to wrapper' | bay C, shelf 1
+2017-08-30 | leaf 56 | BOT-8040249 | 'Returned to wrapper' | bay F, shelf 7
+2017-08-31 | leaf 74 | BOT-8040250 | [edge inscription beneath hinge 2] | drawer F2
+2017-08-31 | leaf 97 | BOT-8040251 | 'One study, plain guard' | drawer C5
+2017-09-01 | leaf 27 | BOT-8040252 | [edge inscription beneath hinge 3] | drawer A3
+2017-09-02 | leaf 186 | BOT-8040253 | [edge inscription beneath hinge 7] | drawer B7
+2017-09-03 | leaf 54 | BOT-8040254 | 'One study, plain guard' | drawer B5
+2017-09-04 | leaf 190 | BOT-8040255 | 'One study, plain guard' | drawer B7
+2017-09-05 | leaf 69 | BOT-8040256 | 'Returned to wrapper' | bay D, shelf 8
+2017-09-06 | leaf 143 | BOT-8040257 | [edge inscription beneath hinge 1] | drawer A1
+2017-09-07 | leaf 70 | BOT-8040258 | 'One study, plain guard' | drawer E2
+2017-09-08 | leaf 116 | BOT-8040259 | [edge inscription beneath hinge 6] | drawer E6
+2017-09-09 | leaf 91 | BOT-8040260 | [edge inscription beneath hinge 7] | drawer A7
+2017-09-10 | leaf 171 | BOT-8040261 | 'Returned to wrapper' | bay C, shelf 2
+2017-09-11 | leaf 112 | BOT-8040262 | 'One study, plain guard' | drawer C9
+2017-09-12 | leaf 175 | BOT-8040263 | [edge inscription beneath hinge 2] | drawer F2
+2017-09-13 | leaf 82 | BOT-8040264 | 'One study, plain guard' | drawer C2
+2017-09-14 | leaf 24 | BOT-8040265 | [edge inscription beneath hinge 9] | drawer E9
+2017-09-15 | leaf 62 | BOT-8040266 | [edge inscription beneath hinge 1] | drawer B1
+2017-09-16 | leaf 22 | BOT-8040267 | [edge inscription beneath hinge 2] | drawer B2
+2017-09-17 | leaf 80 | BOT-8040268 | 'Returned to wrapper' | bay A, shelf 4
+2017-09-18 | leaf 175 | BOT-8040269 | [edge inscription beneath hinge 2] | drawer E2
+2017-09-19 | leaf 195 | BOT-8040270 | 'One study, plain guard' | drawer E3
+2017-09-20 | leaf 169 | BOT-8040271 | 'Returned to wrapper' | bay A, shelf 3
+2017-09-21 | leaf 24 | BOT-8040272 | 'One study, plain guard' | drawer F4
+2017-09-22 | leaf 165 | BOT-8040273 | 'Returned to wrapper' | bay A, shelf 6
+2017-09-23 | leaf 186 | BOT-8040274 | 'Returned to wrapper' | bay F, shelf 4
+2017-09-24 | leaf 109 | BOT-8040275 | [edge inscription beneath hinge 7] | drawer A7
+2017-09-25 | leaf 129 | BOT-8040276 | 'Returned to wrapper' | bay E, shelf 2
+2017-09-26 | leaf 178 | BOT-8040277 | 'One study, plain guard' | drawer B7
+2017-09-27 | leaf 65 | BOT-8040278 | 'One study, plain guard' | drawer A5
+2017-09-28 | leaf 194 | BOT-8040279 | 'One study, plain guard' | drawer A1
+2017-09-29 | leaf 116 | BOT-8040280 | 'One study, plain guard' | drawer B9
+2017-09-30 | leaf 155 | BOT-8040281 | 'Returned to wrapper' | bay E, shelf 6
+2017-10-01 | leaf 113 | BOT-8040282 | 'One study, plain guard' | drawer D6
+2017-10-01 | leaf 26 | BOT-8040283 | [edge inscription beneath hinge 9] | drawer F9
+2017-10-02 | leaf 88 | BOT-8040284 | [edge inscription beneath hinge 9] | drawer B9
+2017-10-03 | leaf 69 | BOT-8040285 | 'One study, plain guard' | drawer C7
+2017-10-04 | leaf 76 | BOT-8040286 | 'Returned to wrapper' | bay C, shelf 8
+2017-10-05 | leaf 112 | BOT-8040287 | 'Returned to wrapper' | bay B, shelf 5
+2017-10-06 | leaf 72 | BOT-8040288 | 'Returned to wrapper' | bay F, shelf 6
+2017-10-07 | leaf 34 | BOT-8040289 | [edge inscription beneath hinge 5] | drawer D5
+2017-10-08 | leaf 132 | BOT-8040290 | [edge inscription beneath hinge 9] | drawer B9
+2017-10-09 | leaf 49 | BOT-8040291 | 'One study, plain guard' | drawer D7
+2017-10-10 | leaf 196 | BOT-8040292 | 'Returned to wrapper' | bay E, shelf 3
+2017-10-11 | leaf 105 | BOT-8040293 | [edge inscription beneath hinge 4] | drawer E4
+2017-10-12 | leaf 143 | BOT-8040294 | 'Returned to wrapper' | bay A, shelf 3
+2017-10-13 | leaf 185 | BOT-8040295 | [edge inscription beneath hinge 6] | drawer D6
+2017-10-14 | leaf 42 | BOT-8040296 | 'One study, plain guard' | drawer E6
+2017-10-15 | leaf 138 | BOT-8040297 | [edge inscription beneath hinge 3] | drawer F3
+2017-10-16 | leaf 66 | BOT-8040298 | 'One study, plain guard' | drawer D8
+2017-10-17 | leaf 60 | BOT-8040299 | 'One study, plain guard' | drawer D8
+2017-10-18 | leaf 40 | BOT-8040300 | [edge inscription beneath hinge 8] | drawer E8
+2017-10-19 | leaf 27 | BOT-8040301 | 'Returned to wrapper' | bay D, shelf 3
+2017-10-20 | leaf 103 | BOT-8040302 | [edge inscription beneath hinge 3] | drawer B3
+2017-10-21 | leaf 72 | BOT-8040303 | [edge inscription beneath hinge 8] | drawer D8
+2017-10-22 | leaf 198 | BOT-8040304 | 'Returned to wrapper' | bay F, shelf 1
+2017-10-23 | leaf 173 | BOT-8040305 | 'One study, plain guard' | drawer C8
+2017-10-24 | leaf 88 | BOT-8040306 | 'One study, plain guard' | drawer E5
+2017-10-25 | leaf 199 | BOT-8040307 | [edge inscription beneath hinge 6] | drawer A6
+2017-10-26 | leaf 21 | BOT-8040308 | 'Returned to wrapper' | bay F, shelf 9
+2017-10-27 | leaf 149 | BOT-8040309 | [edge inscription beneath hinge 7] | drawer A7
+2017-10-28 | leaf 145 | BOT-8040310 | [edge inscription beneath hinge 5] | drawer A5
+2017-10-29 | leaf 140 | BOT-8040311 | 'Returned to wrapper' | bay F, shelf 8
+2017-10-30 | leaf 108 | BOT-8040312 | [edge inscription beneath hinge 8] | drawer B8
+2017-10-31 | leaf 109 | BOT-8040313 | [edge inscription beneath hinge 3] | drawer B3
+2017-10-31 | leaf 41 | BOT-8040314 | 'Returned to wrapper' | bay C, shelf 6
+2017-11-01 | leaf 31 | BOT-8040315 | [edge inscription beneath hinge 4] | drawer A4
+2017-11-02 | leaf 103 | BOT-8040316 | 'One study, plain guard' | drawer A7
+2017-11-03 | leaf 103 | BOT-8040317 | 'One study, plain guard' | drawer B6
+2017-11-04 | leaf 166 | BOT-8040318 | 'Returned to wrapper' | bay D, shelf 7
+2017-11-05 | leaf 40 | BOT-8040319 | [edge inscription beneath hinge 5] | drawer B5
+2017-11-06 | leaf 47 | BOT-8040320 | [edge inscription beneath hinge 3] | drawer C3
+2017-11-07 | leaf 117 | BOT-8040321 | 'Returned to wrapper' | bay A, shelf 7
+2017-11-08 | leaf 36 | BOT-8040322 | 'One study, plain guard' | drawer E2
+2017-11-09 | leaf 41 | BOT-8040323 | 'Returned to wrapper' | bay B, shelf 7
+2017-11-10 | leaf 155 | BOT-8040324 | 'Returned to wrapper' | bay E, shelf 8
+2017-11-11 | leaf 74 | BOT-8040325 | 'One study, plain guard' | drawer B5
+2017-11-12 | leaf 108 | BOT-8040326 | 'Returned to wrapper' | bay D, shelf 1
+2017-11-13 | leaf 130 | BOT-8040327 | 'One study, plain guard' | drawer A3
+2017-11-14 | leaf 179 | BOT-8040328 | [edge inscription beneath hinge 6] | drawer A6
+2017-11-15 | leaf 108 | BOT-8040329 | 'Returned to wrapper' | bay A, shelf 5
+2017-11-16 | leaf 42 | BOT-8040330 | [edge inscription beneath hinge 3] | drawer C3
+2017-11-17 | leaf 22 | BOT-8040331 | 'Returned to wrapper' | bay E, shelf 2
+2017-11-18 | leaf 85 | BOT-8040332 | [edge inscription beneath hinge 8] | drawer F8
+2017-11-19 | leaf 178 | BOT-8040333 | 'One study, plain guard' | drawer E6
+2017-11-20 | leaf 196 | BOT-8040334 | [edge inscription beneath hinge 2] | drawer A2
+2017-11-21 | leaf 172 | BOT-8040335 | 'Returned to wrapper' | bay C, shelf 7
+2017-11-22 | leaf 158 | BOT-8040336 | [edge inscription beneath hinge 1] | drawer F1
+2017-11-23 | leaf 60 | BOT-8040337 | 'One study, plain guard' | drawer E2
+2017-11-24 | leaf 91 | BOT-8040338 | [edge inscription beneath hinge 7] | drawer E7
+2017-11-25 | leaf 83 | BOT-8040339 | 'One study, plain guard' | drawer D3
+2017-11-26 | leaf 138 | BOT-8040340 | [edge inscription beneath hinge 4] | drawer B4
+2017-11-27 | leaf 106 | BOT-8040341 | 'One study, plain guard' | drawer B2
+2017-11-28 | leaf 188 | BOT-8040342 | 'Returned to wrapper' | bay E, shelf 3
+2017-11-29 | leaf 57 | BOT-8040343 | 'Returned to wrapper' | bay C, shelf 7
+2017-11-30 | leaf 44 | BOT-8040344 | 'Returned to wrapper' | bay D, shelf 3
+2017-11-30 | leaf 44 | BOT-8040345 | 'Returned to wrapper' | bay A, shelf 9
+2017-12-01 | leaf 28 | BOT-8040346 | 'Returned to wrapper' | bay C, shelf 1
+2017-12-02 | leaf 79 | BOT-8040347 | [edge inscription beneath hinge 7] | drawer F7
+2017-12-03 | leaf 72 | BOT-8040348 | 'Returned to wrapper' | bay A, shelf 8
+2017-12-04 | leaf 63 | BOT-8040349 | 'Returned to wrapper' | bay B, shelf 3
+2017-12-05 | leaf 36 | BOT-8040350 | 'One study, plain guard' | drawer D3
+2017-12-06 | leaf 112 | BOT-8040351 | 'Returned to wrapper' | bay F, shelf 7
+2017-12-07 | leaf 174 | BOT-8040352 | 'One study, plain guard' | drawer A5
+2017-12-08 | leaf 174 | BOT-8040353 | 'One study, plain guard' | drawer D1
+2017-12-09 | leaf 69 | BOT-8040354 | 'One study, plain guard' | drawer E4
+2017-12-10 | leaf 155 | BOT-8040355 | [edge inscription beneath hinge 3] | drawer E3
+2017-12-11 | leaf 21 | BOT-8040356 | [edge inscription beneath hinge 9] | drawer F9
+2017-12-12 | leaf 65 | BOT-8040357 | [edge inscription beneath hinge 9] | drawer B9
+2017-12-13 | leaf 85 | BOT-8040358 | [edge inscription beneath hinge 4] | drawer E4
+2017-12-14 | leaf 30 | BOT-8040359 | 'Returned to wrapper' | bay F, shelf 8
+2017-12-15 | leaf 194 | BOT-8040360 | [edge inscription beneath hinge 1] | drawer A1
+2017-12-16 | leaf 156 | BOT-8040361 | [edge inscription beneath hinge 5] | drawer C5
+2017-12-17 | leaf 116 | BOT-8040362 | [edge inscription beneath hinge 2] | drawer F2
+2017-12-18 | leaf 104 | BOT-8040363 | [edge inscription beneath hinge 8] | drawer A8
+2017-12-19 | leaf 118 | BOT-8040364 | [edge inscription beneath hinge 6] | drawer E6
+2017-12-20 | leaf 83 | BOT-8040365 | 'Returned to wrapper' | bay E, shelf 9
+2017-12-21 | leaf 178 | BOT-8040366 | 'Returned to wrapper' | bay C, shelf 9
+2017-12-22 | leaf 165 | BOT-8040367 | [edge inscription beneath hinge 1] | drawer D1
+2017-12-23 | leaf 100 | BOT-8040368 | 'One study, plain guard' | drawer F1
+2017-12-24 | leaf 145 | BOT-8040369 | 'Returned to wrapper' | bay B, shelf 1
+2017-12-25 | leaf 181 | BOT-8040370 | 'Returned to wrapper' | bay A, shelf 5
+2017-12-26 | leaf 75 | BOT-8040371 | 'Returned to wrapper' | bay F, shelf 1
+2017-12-27 | leaf 108 | BOT-8040372 | 'Returned to wrapper' | bay B, shelf 3
+2017-12-28 | leaf 185 | BOT-8040373 | [edge inscription beneath hinge 1] | drawer C1
+2017-12-29 | leaf 25 | BOT-8040374 | [edge inscription beneath hinge 1] | drawer E1
+2017-12-30 | leaf 88 | BOT-8040375 | 'One study, plain guard' | drawer F2
+The old book distinguishes a packet received from a person from a drawing made by that person.
+
+$ cabinet archive report inscription-survey --edition 2017 --show-confidence
+INSCRIPTION SURVEY | autumn 2017
+Inspection under ordinary light before replacement of the drawer liners. The survey separates writing on the image sheet from writing on its support. 'Full' means the complete maker name is legible. Initials are transcribed literally. Confidence refers to the reading of the inscription, not the authorship of the drawing.
+Columns: object | surface | reading | confidence | survey date
+BOT-8050000 | support | circular stamp D2, impression incomplete | moderate | 2017-01-01
+BOT-8050001 | support | pencil shelf letter E, position 5 | high | 2017-01-02
+BOT-8050002 | sheet verso | former drawer number 197 | high | 2017-01-03
+BOT-8050003 | support | pencil shelf letter B, position 6 | high | 2017-01-04
+BOT-8050004 | support | pencil shelf letter B, position 1 | high | 2017-01-06
+BOT-8050005 | support | pencil shelf letter F, position 8 | high | 2017-01-07
+BOT-8050006 | support | circular stamp D3, impression incomplete | moderate | 2017-01-08
+BOT-8050007 | sheet verso | former drawer number 153 | high | 2017-01-10
+BOT-8050008 | support | pencil shelf letter F, position 7 | high | 2017-01-11
+BOT-8050009 | sheet verso | former drawer number 162 | high | 2017-01-12
+BOT-8050010 | support | pencil shelf letter B, position 5 | high | 2017-01-13
+BOT-8050011 | sheet verso | former drawer number 52 | high | 2017-01-15
+BOT-8050012 | support | circular stamp B9, impression incomplete | moderate | 2017-01-16
+BOT-8050013 | support | circular stamp A3, impression incomplete | moderate | 2017-01-17
+BOT-8050014 | sheet verso | former drawer number 86 | high | 2017-01-19
+BOT-8050015 | sheet verso | former drawer number 82 | high | 2017-01-20
+BOT-8050016 | support | circular stamp C8, impression incomplete | moderate | 2017-01-21
+BOT-8050017 | sheet verso | former drawer number 191 | high | 2017-01-22
+BOT-8050018 | support | circular stamp E5, impression incomplete | moderate | 2017-01-24
+BOT-8050019 | support | pencil shelf letter A, position 9 | high | 2017-01-25
+BOT-8050020 | sheet verso | former drawer number 48 | high | 2017-01-26
+BOT-8050021 | support | circular stamp C9, impression incomplete | moderate | 2017-01-28
+BOT-8050022 | support | pencil shelf letter C, position 5 | high | 2017-01-29
+BOT-8050023 | sheet verso | former drawer number 191 | high | 2017-01-30
+BOT-8050024 | sheet verso | former drawer number 160 | high | 2017-01-31
+BOT-8050025 | sheet verso | former drawer number 144 | high | 2017-02-02
+BOT-8050026 | sheet verso | former drawer number 167 | high | 2017-02-03
+BOT-8050027 | support | pencil shelf letter F, position 7 | high | 2017-02-04
+BOT-8050028 | support | pencil shelf letter C, position 2 | high | 2017-02-06
+BOT-8050029 | sheet verso | former drawer number 165 | high | 2017-02-07
+BOT-8050030 | sheet verso | former drawer number 96 | high | 2017-02-08
+BOT-8050031 | support | circular stamp E9, impression incomplete | moderate | 2017-02-10
+BOT-8050032 | support | pencil shelf letter E, position 6 | high | 2017-02-11
+BOT-8050033 | sheet verso | former drawer number 66 | high | 2017-02-12
+BOT-8050034 | support | circular stamp C5, impression incomplete | moderate | 2017-02-13
+BOT-8050035 | support | pencil shelf letter C, position 2 | high | 2017-02-15
+BOT-8050036 | sheet verso | former drawer number 189 | high | 2017-02-16
+BOT-8050037 | support | circular stamp D6, impression incomplete | moderate | 2017-02-17
+BOT-8050038 | sheet verso | former drawer number 104 | high | 2017-02-19
+BOT-8050039 | support | circular stamp C5, impression incomplete | moderate | 2017-02-20
+BOT-8050040 | support | circular stamp D6, impression incomplete | moderate | 2017-02-21
+BOT-8050041 | support | circular stamp C1, impression incomplete | moderate | 2017-02-22
+BOT-8050042 | support | circular stamp A1, impression incomplete | moderate | 2017-02-24
+BOT-8050043 | support | circular stamp E2, impression incomplete | moderate | 2017-02-25
+BOT-8050044 | support | circular stamp A4, impression incomplete | moderate | 2017-02-26
+BOT-8050045 | support | circular stamp D8, impression incomplete | moderate | 2017-02-28
+BOT-8050046 | sheet verso | former drawer number 138 | high | 2017-03-01
+BOT-8050047 | support | circular stamp C2, impression incomplete | moderate | 2017-03-02
+BOT-8050048 | support | pencil shelf letter F, position 3 | high | 2017-03-03
+BOT-8050049 | support | circular stamp A1, impression incomplete | moderate | 2017-03-05
+BOT-8050050 | sheet verso | former drawer number 158 | high | 2017-03-06
+BOT-8050051 | support | circular stamp A4, impression incomplete | moderate | 2017-03-07
+BOT-8050052 | support | pencil shelf letter A, position 3 | high | 2017-03-09
+BOT-8050053 | sheet verso | former drawer number 60 | high | 2017-03-10
+BOT-8050054 | sheet verso | former drawer number 187 | high | 2017-03-11
+BOT-8050055 | support | circular stamp D6, impression incomplete | moderate | 2017-03-12
+BOT-8050056 | sheet verso | former drawer number 67 | high | 2017-03-14
+BOT-8050057 | support | pencil shelf letter A, position 3 | high | 2017-03-15
+BOT-8050058 | sheet verso | former drawer number 124 | high | 2017-03-16
+BOT-8050059 | sheet verso | former drawer number 147 | high | 2017-03-18
+BOT-8050060 | support | pencil shelf letter C, position 5 | high | 2017-03-19
+BOT-8050061 | support | circular stamp C3, impression incomplete | moderate | 2017-03-20
+BOT-8050062 | sheet verso | former drawer number 127 | high | 2017-03-22
+BOT-8050063 | support | circular stamp E7, impression incomplete | moderate | 2017-03-23
+BOT-8050064 | support | circular stamp C8, impression incomplete | moderate | 2017-03-24
+BOT-8050065 | sheet verso | former drawer number 36 | high | 2017-03-25
+BOT-8050066 | support | circular stamp A8, impression incomplete | moderate | 2017-03-27
+BOT-8050067 | support | circular stamp E3, impression incomplete | moderate | 2017-03-28
+BOT-8050068 | support | pencil shelf letter E, position 2 | high | 2017-03-29
+BOT-8050069 | sheet verso | former drawer number 45 | high | 2017-03-31
+BOT-8050070 | support | circular stamp D9, impression incomplete | moderate | 2017-04-01
+BOT-8050071 | support | circular stamp D8, impression incomplete | moderate | 2017-04-02
+BOT-8050072 | sheet verso | former drawer number 47 | high | 2017-04-03
+BOT-8050073 | sheet verso | former drawer number 117 | high | 2017-04-05
+BOT-8050074 | support | circular stamp E9, impression incomplete | moderate | 2017-04-06
+BOT-8050075 | support | pencil shelf letter E, position 5 | high | 2017-04-07
+BOT-8050076 | support | circular stamp D4, impression incomplete | moderate | 2017-04-09
+BOT-8050077 | support | pencil shelf letter B, position 8 | high | 2017-04-10
+BOT-8050078 | support | circular stamp F3, impression incomplete | moderate | 2017-04-11
+BOT-8050079 | support | pencil shelf letter F, position 8 | high | 2017-04-12
+BOT-8050080 | sheet verso | former drawer number 123 | high | 2017-04-14
+BOT-8050081 | support | pencil shelf letter E, position 4 | high | 2017-04-15
+BOT-8050082 | support | pencil shelf letter B, position 4 | high | 2017-04-16
+BOT-8050083 | support | circular stamp D8, impression incomplete | moderate | 2017-04-18
+BOT-8050084 | support | circular stamp C5, impression incomplete | moderate | 2017-04-19
+BOT-8050085 | sheet verso | former drawer number 132 | high | 2017-04-20
+BOT-8050086 | sheet verso | former drawer number 153 | high | 2017-04-22
+BOT-8050087 | sheet verso | former drawer number 106 | high | 2017-04-23
+BOT-8050088 | sheet verso | former drawer number 138 | high | 2017-04-24
+BOT-8050089 | support | pencil shelf letter F, position 6 | high | 2017-04-25
+BOT-8050090 | sheet verso | former drawer number 182 | high | 2017-04-27
+BOT-8050091 | sheet verso | former drawer number 38 | high | 2017-04-28
+BOT-8050092 | support | pencil shelf letter B, position 8 | high | 2017-04-29
+BOT-8050093 | support | circular stamp D4, impression incomplete | moderate | 2017-05-01
+BOT-8050094 | support | pencil shelf letter E, position 1 | high | 2017-05-02
+BOT-8050095 | sheet verso | former drawer number 189 | high | 2017-05-03
+BOT-8050096 | support | pencil shelf letter E, position 7 | high | 2017-05-04
+BOT-8050097 | sheet verso | former drawer number 38 | high | 2017-05-06
+BOT-8050098 | support | circular stamp A8, impression incomplete | moderate | 2017-05-07
+BOT-8050099 | support | pencil shelf letter E, position 3 | high | 2017-05-08
+BOT-8050100 | support | circular stamp C8, impression incomplete | moderate | 2017-05-10
+BOT-8050101 | support | circular stamp A3, impression incomplete | moderate | 2017-05-11
+BOT-8050102 | sheet verso | former drawer number 153 | high | 2017-05-12
+BOT-8050103 | sheet verso | former drawer number 59 | high | 2017-05-13
+BOT-8050104 | support | circular stamp C2, impression incomplete | moderate | 2017-05-15
+BOT-8050105 | sheet verso | former drawer number 121 | high | 2017-05-16
+BOT-8050106 | sheet verso | former drawer number 46 | high | 2017-05-17
+BOT-8050107 | support | circular stamp C2, impression incomplete | moderate | 2017-05-19
+BOT-8050108 | sheet verso | former drawer number 199 | high | 2017-05-20
+BOT-8050109 | support | pencil shelf letter C, position 6 | high | 2017-05-21
+BOT-8050110 | sheet verso | former drawer number 96 | high | 2017-05-22
+BOT-8050111 | support | circular stamp D1, impression incomplete | moderate | 2017-05-24
+BOT-8050112 | support | circular stamp F9, impression incomplete | moderate | 2017-05-25
+BOT-8050113 | support | circular stamp E7, impression incomplete | moderate | 2017-05-26
+BOT-8050114 | support | pencil shelf letter C, position 3 | high | 2017-05-28
+BOT-8050115 | support | circular stamp C2, impression incomplete | moderate | 2017-05-29
+BOT-8050116 | support | pencil shelf letter F, position 1 | high | 2017-05-30
+BOT-8050117 | sheet verso | former drawer number 152 | high | 2017-06-01
+BOT-8050118 | support | circular stamp B2, impression incomplete | moderate | 2017-06-02
+BOT-8050119 | support | pencil shelf letter D, position 7 | high | 2017-06-03
+BOT-8050120 | sheet verso | former drawer number 20 | high | 2017-06-04
+BOT-8050121 | support | circular stamp E9, impression incomplete | moderate | 2017-06-06
+BOT-8050122 | sheet verso | former drawer number 62 | high | 2017-06-07
+BOT-8050123 | sheet verso | former drawer number 190 | high | 2017-06-08
+BOT-8050124 | support | circular stamp F9, impression incomplete | moderate | 2017-06-10
+BOT-8050125 | support | circular stamp E7, impression incomplete | moderate | 2017-06-11
+BOT-8050126 | sheet verso | former drawer number 77 | high | 2017-06-12
+BOT-8050127 | support | pencil shelf letter C, position 1 | high | 2017-06-13
+BOT-8050128 | support | pencil shelf letter E, position 9 | high | 2017-06-15
+BOT-8050129 | support | pencil shelf letter E, position 7 | high | 2017-06-16
+BOT-8050130 | sheet verso | former drawer number 190 | high | 2017-06-17
+BOT-8050131 | support | pencil shelf letter E, position 3 | high | 2017-06-19
+BOT-8050132 | support | circular stamp E1, impression incomplete | moderate | 2017-06-20
+BOT-8050133 | sheet verso | former drawer number 186 | high | 2017-06-21
+BOT-8050134 | support | pencil shelf letter C, position 9 | high | 2017-06-22
+BOT-8050135 | support | circular stamp C7, impression incomplete | moderate | 2017-06-24
+BOT-8050136 | sheet verso | former drawer number 165 | high | 2017-06-25
+BOT-8050137 | support | pencil shelf letter D, position 2 | high | 2017-06-26
+BOT-8050138 | support | circular stamp C8, impression incomplete | moderate | 2017-06-28
+BOT-8050139 | sheet verso | former drawer number 28 | high | 2017-06-29
+BOT-8050140 | support | pencil shelf letter E, position 5 | high | 2017-06-30
+BOT-8050141 | sheet verso | former drawer number 64 | high | 2017-07-02
+BOT-8050142 | sheet verso | former drawer number 136 | high | 2017-07-03
+BOT-8050143 | sheet verso | former drawer number 95 | high | 2017-07-04
+BOT-8050144 | support | pencil shelf letter A, position 8 | high | 2017-07-05
+BOT-8050145 | sheet verso | former drawer number 113 | high | 2017-07-07
+BOT-8050146 | support | circular stamp B6, impression incomplete | moderate | 2017-07-08
+BOT-8050147 | support | pencil shelf letter E, position 3 | high | 2017-07-09
+BOT-8050148 | support | pencil shelf letter E, position 3 | high | 2017-07-11
+BOT-8050149 | support | circular stamp E8, impression incomplete | moderate | 2017-07-12
+BOT-8050150 | support | pencil shelf letter B, position 2 | high | 2017-07-13
+BOT-8050151 | sheet verso | former drawer number 73 | high | 2017-07-14
+BOT-8050152 | support | pencil shelf letter C, position 6 | high | 2017-07-16
+BOT-8050153 | support | circular stamp E4, impression incomplete | moderate | 2017-07-17
+BOT-8050154 | support | pencil shelf letter D, position 8 | high | 2017-07-18
+BOT-8050155 | support | pencil shelf letter F, position 1 | high | 2017-07-20
+BOT-8050156 | support | pencil shelf letter C, position 7 | high | 2017-07-21
+BOT-8050157 | support | circular stamp D4, impression incomplete | moderate | 2017-07-22
+BOT-8050158 | sheet verso | former drawer number 167 | high | 2017-07-23
+BOT-8050159 | sheet verso | former drawer number 93 | high | 2017-07-25
+BOT-8050160 | support | circular stamp C4, impression incomplete | moderate | 2017-07-26
+BOT-8050161 | support | circular stamp B4, impression incomplete | moderate | 2017-07-27
+BOT-8050162 | sheet verso | former drawer number 125 | high | 2017-07-29
+BOT-8050163 | sheet verso | former drawer number 82 | high | 2017-07-30
+BOT-8050164 | support | circular stamp D1, impression incomplete | moderate | 2017-07-31
+BOT-8050165 | support | circular stamp E6, impression incomplete | moderate | 2017-08-01
+BOT-8050166 | sheet verso | former drawer number 174 | high | 2017-08-03
+BOT-8050167 | support | pencil shelf letter C, position 1 | high | 2017-08-04
+BOT-8050168 | sheet verso | former drawer number 30 | high | 2017-08-05
+BOT-8050169 | support | pencil shelf letter E, position 8 | high | 2017-08-07
+BOT-8050170 | sheet verso | former drawer number 179 | high | 2017-08-08
+BOT-8050171 | support | pencil shelf letter E, position 2 | high | 2017-08-09
+BOT-8050172 | support | circular stamp D1, impression incomplete | moderate | 2017-08-11
+BOT-8050173 | sheet verso | former drawer number 86 | high | 2017-08-12
+BOT-8050174 | support | circular stamp B9, impression incomplete | moderate | 2017-08-13
+BOT-8050175 | sheet verso | former drawer number 88 | high | 2017-08-14
+BOT-8050176 | support | pencil shelf letter B, position 8 | high | 2017-08-16
+BOT-8050177 | support | circular stamp A7, impression incomplete | moderate | 2017-08-17
+BOT-8050178 | support | circular stamp B3, impression incomplete | moderate | 2017-08-18
+BOT-8050179 | sheet verso | former drawer number 91 | high | 2017-08-20
+BOT-8050180 | support | circular stamp B1, impression incomplete | moderate | 2017-08-21
+BOT-8050181 | support | circular stamp D6, impression incomplete | moderate | 2017-08-22
+BOT-8050182 | support | pencil shelf letter E, position 9 | high | 2017-08-23
+BOT-8050183 | support | circular stamp B4, impression incomplete | moderate | 2017-08-25
+BOT-8050184 | support | pencil shelf letter B, position 8 | high | 2017-08-26
+BOT-8050185 | sheet verso | former drawer number 77 | high | 2017-08-27
+BOT-8050186 | sheet verso | former drawer number 63 | high | 2017-08-29
+BOT-8050187 | support | circular stamp F2, impression incomplete | moderate | 2017-08-30
+BOT-8050188 | sheet verso | former drawer number 168 | high | 2017-08-31
+BOT-8050189 | sheet verso | former drawer number 145 | high | 2017-09-01
+BOT-8050190 | support | pencil shelf letter F, position 4 | high | 2017-09-03
+BOT-8050191 | support | pencil shelf letter A, position 7 | high | 2017-09-04
+BOT-8050192 | support | pencil shelf letter E, position 5 | high | 2017-09-05
+BOT-8050193 | support | pencil shelf letter F, position 3 | high | 2017-09-07
+BOT-8050194 | sheet verso | former drawer number 20 | high | 2017-09-08
+BOT-8050195 | support | circular stamp F8, impression incomplete | moderate | 2017-09-09
+BOT-8050196 | support | pencil shelf letter E, position 5 | high | 2017-09-10
+BOT-8050197 | support | pencil shelf letter D, position 5 | high | 2017-09-12
+BOT-8050198 | support | pencil shelf letter A, position 2 | high | 2017-09-13
+BOT-8050199 | sheet verso | former drawer number 179 | high | 2017-09-14
+BOT-8050200 | support | pencil shelf letter E, position 8 | high | 2017-09-16
+BOT-8050201 | support | circular stamp A1, impression incomplete | moderate | 2017-09-17
+BOT-8050202 | support | circular stamp A7, impression incomplete | moderate | 2017-09-18
+BOT-8050203 | sheet verso | former drawer number 127 | high | 2017-09-20
+BOT-8050204 | sheet verso | former drawer number 159 | high | 2017-09-21
+BOT-8050205 | support | circular stamp A7, impression incomplete | moderate | 2017-09-22
+BOT-8050206 | support | circular stamp F6, impression incomplete | moderate | 2017-09-23
+BOT-8050207 | support | pencil shelf letter B, position 1 | high | 2017-09-25
+BOT-8050208 | support | circular stamp D5, impression incomplete | moderate | 2017-09-26
+BOT-8050209 | sheet verso | former drawer number 139 | high | 2017-09-27
+BOT-8050210 | support | pencil shelf letter B, position 2 | high | 2017-09-29
+BOT-8050211 | support | circular stamp E4, impression incomplete | moderate | 2017-09-30
+BOT-8050212 | support | circular stamp A4, impression incomplete | moderate | 2017-10-01
+BOT-8050213 | support | pencil shelf letter E, position 9 | high | 2017-10-02
+BOT-8050214 | support | circular stamp B9, impression incomplete | moderate | 2017-10-04
+BOT-8050215 | support | pencil shelf letter D, position 6 | high | 2017-10-05
+SC-041 | sheet recto | 'Enna Sorl 1884' full, lower right | high | 2017-09-06
+SC-052 | sheet recto | '1886' in brown ink; no signature | high | 2017-09-12
+SC-052 | support | 'E. Sorl' in graphite on the cut edge of the packet label | high | 2017-09-12
+SC-057 | sheet recto | 'Talla Mire 1889' full | high | 2017-09-13
+SC-063 | sheet verso | 'Mivo Tern, drawn 1885' full | high | 2017-09-15
+SC-068 | support | '1883' on a separate slip; sheet unmarked | high | 2017-09-15
+SC-078 | sheet recto | 'Enna Sorl 1894' full | high | 2017-09-19
+SC-081 | sheet recto | 'Mivo Tern 1888' full | high | 2017-09-22
+SC-086 | sheet recto | 'Enna Sorl 1890' full | high | 2017-09-22
+SC-093 | sheet verso | 'T.M.' in pale chalk; no date | moderate | 2017-09-27
+SC-097 | sheet recto | 'Mivo Tern 1893' full | high | 2017-09-27
+SC-102 | sheet recto | 'Enna Sorl 1887' full | high | 2017-10-03
+SC-106 | sheet recto | 'Talla Mire 1892' full | high | 2017-10-03
+BOT-8050216 | support | circular stamp B2, impression incomplete | moderate | 2017-10-06
+BOT-8050217 | support | pencil shelf letter D, position 2 | high | 2017-10-08
+BOT-8050218 | support | circular stamp B6, impression incomplete | moderate | 2017-10-09
+BOT-8050219 | support | circular stamp D9, impression incomplete | moderate | 2017-10-10
+BOT-8050220 | support | pencil shelf letter B, position 5 | high | 2017-10-11
+BOT-8050221 | support | pencil shelf letter F, position 3 | high | 2017-10-13
+BOT-8050222 | support | circular stamp A1, impression incomplete | moderate | 2017-10-14
+BOT-8050223 | support | circular stamp F8, impression incomplete | moderate | 2017-10-15
+BOT-8050224 | sheet verso | former drawer number 164 | high | 2017-10-17
+BOT-8050225 | support | pencil shelf letter F, position 6 | high | 2017-10-18
+BOT-8050226 | support | pencil shelf letter E, position 7 | high | 2017-10-19
+BOT-8050227 | support | pencil shelf letter F, position 8 | high | 2017-10-21
+BOT-8050228 | support | pencil shelf letter C, position 6 | high | 2017-10-22
+BOT-8050229 | support | pencil shelf letter E, position 9 | high | 2017-10-23
+BOT-8050230 | support | pencil shelf letter A, position 5 | high | 2017-10-24
+BOT-8050231 | support | circular stamp C5, impression incomplete | moderate | 2017-10-26
+BOT-8050232 | support | circular stamp E6, impression incomplete | moderate | 2017-10-27
+BOT-8050233 | support | pencil shelf letter A, position 6 | high | 2017-10-28
+BOT-8050234 | support | pencil shelf letter B, position 1 | high | 2017-10-30
+BOT-8050235 | support | circular stamp B2, impression incomplete | moderate | 2017-10-31
+BOT-8050236 | support | pencil shelf letter C, position 4 | high | 2017-11-01
+BOT-8050237 | sheet verso | former drawer number 80 | high | 2017-11-02
+BOT-8050238 | sheet verso | former drawer number 171 | high | 2017-11-04
+BOT-8050239 | support | circular stamp B5, impression incomplete | moderate | 2017-11-05
+BOT-8050240 | sheet verso | former drawer number 169 | high | 2017-11-06
+BOT-8050241 | support | circular stamp A4, impression incomplete | moderate | 2017-11-08
+BOT-8050242 | sheet verso | former drawer number 147 | high | 2017-11-09
+BOT-8050243 | support | pencil shelf letter A, position 5 | high | 2017-11-10
+BOT-8050244 | sheet verso | former drawer number 109 | high | 2017-11-11
+BOT-8050245 | support | circular stamp C6, impression incomplete | moderate | 2017-11-13
+BOT-8050246 | sheet verso | former drawer number 173 | high | 2017-11-14
+BOT-8050247 | sheet verso | former drawer number 40 | high | 2017-11-15
+BOT-8050248 | sheet verso | former drawer number 152 | high | 2017-11-17
+BOT-8050249 | sheet verso | former drawer number 32 | high | 2017-11-18
+BOT-8050250 | support | pencil shelf letter D, position 1 | high | 2017-11-19
+BOT-8050251 | sheet verso | former drawer number 127 | high | 2017-11-20
+BOT-8050252 | sheet verso | former drawer number 109 | high | 2017-11-22
+BOT-8050253 | support | circular stamp A1, impression incomplete | moderate | 2017-11-23
+BOT-8050254 | support | pencil shelf letter B, position 7 | high | 2017-11-24
+BOT-8050255 | sheet verso | former drawer number 160 | high | 2017-11-26
+BOT-8050256 | support | pencil shelf letter F, position 8 | high | 2017-11-27
+BOT-8050257 | sheet verso | former drawer number 76 | high | 2017-11-28
+BOT-8050258 | sheet verso | former drawer number 129 | high | 2017-11-30
+BOT-8050259 | support | circular stamp C6, impression incomplete | moderate | 2017-12-01
+BOT-8050260 | support | pencil shelf letter C, position 2 | high | 2017-12-02
+BOT-8050261 | support | pencil shelf letter C, position 3 | high | 2017-12-03
+BOT-8050262 | support | pencil shelf letter D, position 3 | high | 2017-12-05
+BOT-8050263 | support | pencil shelf letter D, position 6 | high | 2017-12-06
+BOT-8050264 | support | pencil shelf letter D, position 1 | high | 2017-12-07
+BOT-8050265 | support | pencil shelf letter A, position 9 | high | 2017-12-09
+BOT-8050266 | sheet verso | former drawer number 188 | high | 2017-12-10
+BOT-8050267 | support | pencil shelf letter D, position 3 | high | 2017-12-11
+BOT-8050268 | support | circular stamp E6, impression incomplete | moderate | 2017-12-12
+BOT-8050269 | sheet verso | former drawer number 161 | high | 2017-12-14
+BOT-8050270 | support | pencil shelf letter E, position 9 | high | 2017-12-15
+BOT-8050271 | support | pencil shelf letter E, position 2 | high | 2017-12-16
+BOT-8050272 | sheet verso | former drawer number 68 | high | 2017-12-18
+BOT-8050273 | support | circular stamp E9, impression incomplete | moderate | 2017-12-19
+BOT-8050274 | sheet verso | former drawer number 131 | high | 2017-12-20
+BOT-8050275 | sheet verso | former drawer number 100 | high | 2017-12-21
+BOT-8050276 | support | pencil shelf letter D, position 3 | high | 2017-12-23
+BOT-8050277 | sheet verso | former drawer number 128 | high | 2017-12-24
+BOT-8050278 | sheet verso | former drawer number 110 | high | 2017-12-25
+BOT-8050279 | support | pencil shelf letter A, position 5 | high | 2017-12-27
+BOT-8050280 | sheet verso | former drawer number 185 | high | 2017-12-28
+BOT-8050281 | sheet verso | former drawer number 122 | high | 2017-12-29
+
+$ cabinet read research/chain-of-custody --objects SC-052,SC-081,SC-102 --format yaml
+SC-052:
+  accession_card: 'Transferred from the Sorl teaching packet, 1908.'
+  later_inventory: 'Drawings retained by the Mire workshop until 1912.'
+  later_inventory_scope: 'Packet called Bellpod studies; individual sheets not numbered.'
+  registrar_note: 'Neither source establishes the identity of the illustrator. Keep both histories open.'
+SC-081:
+  accession_card: 'Purchased with the Tern study folio, 1906, former number P-19.'
+  surviving_receipt: 'Folio of seed studies, no item list.'
+  registrar_note: 'P-19 is unique in the numbered seed drawers. A transfer between 1904 and 1906 is possible but undocumented.'
+SC-102:
+  accession_card: 'Permanent deposit from the Wickerfall Study Room, 1901.'
+  ownership_review: 'Purchase and permanent deposit carry differing rights. Do not exhibit until title is resolved in writing.'
+  review_opened: '2026-09-04'
+A question about ownership can bar display even when the artist's signature is unambiguous.
+
+$ cabinet loans inspect incoming-74 --include-enclosures
+INCOMING LOAN | provisional receipt 74
+Received 2026-09-05 | subject Sunhook | drawing SC-074
+Lender: Fenbarrow Teaching Cabinet
+Object schedule: Talla Mire, Sunhook, 1891, drawn from a soaked seed.
+Signed sheet inspection: full name and year visible along lower edge.
+Required holding line: Lent by the Fenbarrow Teaching Cabinet
+Condition of use: lender's written consent to open-case display must be attached before selection. The shallow case is classified as open-case display under this agreement.
+Enclosures received: object schedule; incoming condition sheet; packing diagram.
+Consent correspondence: requested by keeper, 2026-09-05.
+Return arrangements: collection by lender's own carrier after exhibition close.
+The required credit has no terminal punctuation.
+
+$ cabinet bench report autumn-26 --all-drawers --units mm
+PAPER BENCH | current mounted dimensions and visible defects
+Measurements are overall width × height in millimetres, with the object in its intended viewing orientation. The dimensions include guards protruding beyond the backing. A red finding excludes the object until a signed release. Amber findings permit display subject to the stated condition. Other cabinets share this bench log.
+Columns: ticket | object | size | finding | examiner date
+PB-8080000 | FRUIT-8080000 | 57 × 215 mm | amber; use support board B | 2026-01-01
+PB-8080001 | LEAF-8080001 | 194 × 264 mm | green; hinge count 4 | 2026-01-01
+PB-8080002 | PETAL-8080002 | 204 × 240 mm | green; guard type A | 2026-01-02
+PB-8080003 | LEAF-8080003 | 193 × 263 mm | green; hinge count 3 | 2026-01-03
+PB-8080004 | HERB-8080004 | 63 × 241 mm | green; backing firm | 2026-01-04
+PB-8080005 | FRUIT-8080005 | 29 × 212 mm | amber; use support board A | 2026-01-05
+PB-8080006 | LEAF-8080006 | 194 × 264 mm | green; hinge count 4 | 2026-01-06
+PB-8080007 | FRUIT-8080007 | 78 × 213 mm | amber; use support board F | 2026-01-07
+PB-8080008 | FRUIT-8080008 | 184 × 217 mm | amber; use support board A | 2026-01-07
+PB-8080009 | LEAF-8080009 | 198 × 268 mm | green; hinge count 8 | 2026-01-08
+PB-8080010 | PETAL-8080010 | 201 × 210 mm | green; guard type C | 2026-01-09
+PB-8080011 | FRUIT-8080011 | 181 × 214 mm | amber; use support board C | 2026-01-10
+PB-8080012 | PETAL-8080012 | 206 × 260 mm | green; guard type E | 2026-01-11
+PB-8080013 | LEAF-8080013 | 191 × 261 mm | green; hinge count 1 | 2026-01-12
+PB-8080014 | LEAF-8080014 | 196 × 266 mm | green; hinge count 6 | 2026-01-13
+PB-8080015 | PETAL-8080015 | 208 × 280 mm | green; guard type E | 2026-01-13
+PB-8080016 | HERB-8080016 | 148 × 246 mm | green; backing firm | 2026-01-14
+PB-8080017 | LEAF-8080017 | 197 × 267 mm | green; hinge count 7 | 2026-01-15
+PB-8080018 | PETAL-8080018 | 202 × 220 mm | green; guard type C | 2026-01-16
+PB-8080019 | LEAF-8080019 | 198 × 268 mm | green; hinge count 8 | 2026-01-17
+PB-8080020 | PETAL-8080020 | 209 × 290 mm | green; guard type C | 2026-01-18
+PB-8080021 | PETAL-8080021 | 202 × 220 mm | green; guard type F | 2026-01-19
+PB-8080022 | HERB-8080022 | 89 × 249 mm | green; backing firm | 2026-01-19
+PB-8080023 | FRUIT-8080023 | 67 × 212 mm | amber; use support board B | 2026-01-20
+PB-8080024 | FRUIT-8080024 | 161 × 214 mm | amber; use support board C | 2026-01-21
+PB-8080025 | LEAF-8080025 | 193 × 263 mm | green; hinge count 3 | 2026-01-22
+PB-8080026 | LEAF-8080026 | 196 × 266 mm | green; hinge count 6 | 2026-01-23
+PB-8080027 | LEAF-8080027 | 191 × 261 mm | green; hinge count 1 | 2026-01-24
+PB-8080028 | LEAF-8080028 | 196 × 266 mm | green; hinge count 6 | 2026-01-25
+PB-8080029 | FRUIT-8080029 | 94 × 219 mm | amber; use support board C | 2026-01-25
+PB-8080030 | PETAL-8080030 | 209 × 290 mm | green; guard type C | 2026-01-26
+PB-8080031 | FRUIT-8080031 | 99 × 216 mm | amber; use support board A | 2026-01-27
+PB-8080032 | LEAF-8080032 | 195 × 265 mm | green; hinge count 5 | 2026-01-28
+PB-8080033 | LEAF-8080033 | 193 × 263 mm | green; hinge count 3 | 2026-01-29
+PB-8080034 | HERB-8080034 | 116 × 244 mm | green; backing firm | 2026-01-30
+PB-8080035 | PETAL-8080035 | 209 × 290 mm | green; guard type C | 2026-01-31
+PB-8080036 | LEAF-8080036 | 197 × 267 mm | green; hinge count 7 | 2026-01-31
+PB-8080037 | PETAL-8080037 | 207 × 270 mm | green; guard type F | 2026-02-01
+PB-8080038 | LEAF-8080038 | 197 × 267 mm | green; hinge count 7 | 2026-02-02
+PB-8080039 | LEAF-8080039 | 195 × 265 mm | green; hinge count 5 | 2026-02-03
+PB-8080040 | HERB-8080040 | 108 × 244 mm | green; backing firm | 2026-02-04
+PB-8080041 | FRUIT-8080041 | 129 × 213 mm | amber; use support board D | 2026-02-05
+PB-8080042 | FRUIT-8080042 | 77 × 219 mm | amber; use support board E | 2026-02-06
+PB-8080043 | PETAL-8080043 | 202 × 220 mm | green; guard type A | 2026-02-07
+PB-8080044 | FRUIT-8080044 | 20 × 218 mm | amber; use support board E | 2026-02-07
+PB-8080045 | FRUIT-8080045 | 163 × 217 mm | amber; use support board B | 2026-02-08
+PB-8080046 | HERB-8080046 | 168 × 246 mm | green; backing firm | 2026-02-09
+PB-8080047 | HERB-8080047 | 196 × 245 mm | green; backing firm | 2026-02-10
+PB-8080048 | LEAF-8080048 | 196 × 266 mm | green; hinge count 6 | 2026-02-11
+PB-8080049 | LEAF-8080049 | 194 × 264 mm | green; hinge count 4 | 2026-02-12
+PB-8080050 | HERB-8080050 | 164 × 241 mm | green; backing firm | 2026-02-13
+PB-8080051 | PETAL-8080051 | 206 × 260 mm | green; guard type C | 2026-02-13
+PB-8080052 | PETAL-8080052 | 206 × 260 mm | green; guard type A | 2026-02-14
+PB-8080053 | HERB-8080053 | 44 × 249 mm | green; backing firm | 2026-02-15
+PB-8080054 | PETAL-8080054 | 202 × 220 mm | green; guard type D | 2026-02-16
+PB-8080055 | LEAF-8080055 | 195 × 265 mm | green; hinge count 5 | 2026-02-17
+PB-8080056 | LEAF-8080056 | 195 × 265 mm | green; hinge count 5 | 2026-02-18
+PB-8080057 | FRUIT-8080057 | 140 × 218 mm | amber; use support board A | 2026-02-19
+PB-8080058 | PETAL-8080058 | 202 × 220 mm | green; guard type A | 2026-02-19
+PB-8080059 | FRUIT-8080059 | 111 × 211 mm | amber; use support board F | 2026-02-20
+PB-8080060 | FRUIT-8080060 | 131 × 216 mm | amber; use support board F | 2026-02-21
+PB-8080061 | PETAL-8080061 | 203 × 230 mm | green; guard type D | 2026-02-22
+PB-8080062 | HERB-8080062 | 137 × 248 mm | green; backing firm | 2026-02-23
+PB-8080063 | PETAL-8080063 | 209 × 290 mm | green; guard type F | 2026-02-24
+PB-8080064 | LEAF-8080064 | 194 × 264 mm | green; hinge count 4 | 2026-02-25
+PB-8080065 | LEAF-8080065 | 193 × 263 mm | green; hinge count 3 | 2026-02-25
+PB-8080066 | HERB-8080066 | 161 × 243 mm | green; backing firm | 2026-02-26
+PB-8080067 | LEAF-8080067 | 197 × 267 mm | green; hinge count 7 | 2026-02-27
+PB-8080068 | LEAF-8080068 | 192 × 262 mm | green; hinge count 2 | 2026-02-28
+PB-8080069 | PETAL-8080069 | 205 × 250 mm | green; guard type A | 2026-03-01
+PB-8080070 | LEAF-8080070 | 193 × 263 mm | green; hinge count 3 | 2026-03-02
+PB-8080071 | FRUIT-8080071 | 34 × 218 mm | amber; use support board C | 2026-03-03
+PB-8080072 | HERB-8080072 | 111 × 243 mm | green; backing firm | 2026-03-03
+PB-8080073 | PETAL-8080073 | 205 × 250 mm | green; guard type C | 2026-03-04
+PB-8080074 | HERB-8080074 | 124 × 247 mm | green; backing firm | 2026-03-05
+PB-8080075 | HERB-8080075 | 154 × 246 mm | green; backing firm | 2026-03-06
+PB-8080076 | HERB-8080076 | 126 × 247 mm | green; backing firm | 2026-03-07
+PB-8080077 | FRUIT-8080077 | 191 × 215 mm | amber; use support board A | 2026-03-08
+PB-8080078 | HERB-8080078 | 185 × 248 mm | green; backing firm | 2026-03-09
+PB-8080079 | PETAL-8080079 | 201 × 210 mm | green; guard type F | 2026-03-09
+PB-8080080 | HERB-8080080 | 112 × 242 mm | green; backing firm | 2026-03-10
+PB-8080081 | PETAL-8080081 | 206 × 260 mm | green; guard type E | 2026-03-11
+PB-8080082 | FRUIT-8080082 | 39 × 217 mm | amber; use support board D | 2026-03-12
+PB-8080083 | LEAF-8080083 | 198 × 268 mm | green; hinge count 8 | 2026-03-13
+PB-8080084 | FRUIT-8080084 | 190 × 211 mm | amber; use support board B | 2026-03-14
+PB-8080085 | HERB-8080085 | 90 × 247 mm | green; backing firm | 2026-03-15
+PB-8080086 | HERB-8080086 | 103 × 244 mm | green; backing firm | 2026-03-16
+PB-8080087 | FRUIT-8080087 | 69 × 218 mm | amber; use support board D | 2026-03-16
+PB-8080088 | PETAL-8080088 | 208 × 280 mm | green; guard type F | 2026-03-17
+PB-8080089 | FRUIT-8080089 | 159 × 211 mm | amber; use support board A | 2026-03-18
+PB-8080090 | HERB-8080090 | 134 × 247 mm | green; backing firm | 2026-03-19
+PB-8080091 | HERB-8080091 | 26 × 248 mm | green; backing firm | 2026-03-20
+PB-8080092 | LEAF-8080092 | 197 × 267 mm | green; hinge count 7 | 2026-03-21
+PB-8080093 | HERB-8080093 | 163 × 242 mm | green; backing firm | 2026-03-22
+PB-8080094 | HERB-8080094 | 23 × 247 mm | green; backing firm | 2026-03-22
+PB-8080095 | PETAL-8080095 | 207 × 270 mm | green; guard type D | 2026-03-23
+PB-8080096 | HERB-8080096 | 79 × 244 mm | green; backing firm | 2026-03-24
+PB-8080097 | LEAF-8080097 | 193 × 263 mm | green; hinge count 3 | 2026-03-25
+PB-8080098 | PETAL-8080098 | 208 × 280 mm | green; guard type B | 2026-03-26
+PB-8080099 | FRUIT-8080099 | 57 × 214 mm | amber; use support board E | 2026-03-27
+PB-8080100 | FRUIT-8080100 | 38 × 211 mm | amber; use support board B | 2026-03-28
+PB-8080101 | HERB-8080101 | 132 × 245 mm | green; backing firm | 2026-03-28
+PB-8080102 | FRUIT-8080102 | 169 × 218 mm | amber; use support board D | 2026-03-29
+PB-8080103 | FRUIT-8080103 | 32 × 218 mm | amber; use support board E | 2026-03-30
+PB-8080104 | LEAF-8080104 | 199 × 269 mm | green; hinge count 9 | 2026-03-31
+PB-8080105 | HERB-8080105 | 99 × 243 mm | green; backing firm | 2026-04-01
+PB-8080106 | FRUIT-8080106 | 76 × 217 mm | amber; use support board E | 2026-04-02
+PB-8080107 | HERB-8080107 | 90 × 244 mm | green; backing firm | 2026-04-03
+PB-8080108 | PETAL-8080108 | 203 × 230 mm | green; guard type C | 2026-04-03
+PB-8080109 | FRUIT-8080109 | 59 × 217 mm | amber; use support board A | 2026-04-04
+PB-8080110 | PETAL-8080110 | 209 × 290 mm | green; guard type D | 2026-04-05
+PB-8080111 | HERB-8080111 | 137 × 241 mm | green; backing firm | 2026-04-06
+PB-8080112 | PETAL-8080112 | 203 × 230 mm | green; guard type F | 2026-04-07
+PB-8080113 | PETAL-8080113 | 204 × 240 mm | green; guard type E | 2026-04-08
+PB-8080114 | FRUIT-8080114 | 112 × 219 mm | amber; use support board F | 2026-04-09
+PB-8080115 | FRUIT-8080115 | 52 × 218 mm | amber; use support board F | 2026-04-09
+PB-8080116 | LEAF-8080116 | 197 × 267 mm | green; hinge count 7 | 2026-04-10
+PB-8080117 | HERB-8080117 | 98 × 245 mm | green; backing firm | 2026-04-11
+PB-8080118 | LEAF-8080118 | 193 × 263 mm | green; hinge count 3 | 2026-04-12
+PB-8080119 | FRUIT-8080119 | 184 × 217 mm | amber; use support board B | 2026-04-13
+PB-8080120 | HERB-8080120 | 90 × 247 mm | green; backing firm | 2026-04-14
+PB-8080121 | FRUIT-8080121 | 60 × 214 mm | amber; use support board C | 2026-04-15
+PB-8080122 | LEAF-8080122 | 197 × 267 mm | green; hinge count 7 | 2026-04-15
+PB-8080123 | LEAF-8080123 | 192 × 262 mm | green; hinge count 2 | 2026-04-16
+PB-8080124 | LEAF-8080124 | 198 × 268 mm | green; hinge count 8 | 2026-04-17
+PB-8080125 | FRUIT-8080125 | 194 × 213 mm | amber; use support board E | 2026-04-18
+PB-8080126 | FRUIT-8080126 | 45 × 213 mm | amber; use support board B | 2026-04-19
+PB-8080127 | PETAL-8080127 | 206 × 260 mm | green; guard type C | 2026-04-20
+PB-8080128 | FRUIT-8080128 | 196 × 212 mm | amber; use support board A | 2026-04-21
+PB-8080129 | LEAF-8080129 | 193 × 263 mm | green; hinge count 3 | 2026-04-22
+PB-8080130 | FRUIT-8080130 | 187 × 217 mm | amber; use support board E | 2026-04-22
+PB-8080131 | FRUIT-8080131 | 130 × 212 mm | amber; use support board A | 2026-04-23
+PB-8080132 | LEAF-8080132 | 191 × 261 mm | green; hinge count 1 | 2026-04-24
+PB-8080133 | FRUIT-8080133 | 70 × 219 mm | amber; use support board A | 2026-04-25
+PB-8080134 | LEAF-8080134 | 199 × 269 mm | green; hinge count 9 | 2026-04-26
+PB-8080135 | HERB-8080135 | 100 × 243 mm | green; backing firm | 2026-04-27
+PB-8080136 | PETAL-8080136 | 203 × 230 mm | green; guard type B | 2026-04-28
+PB-8080137 | FRUIT-8080137 | 56 × 217 mm | amber; use support board F | 2026-04-28
+PB-8080138 | HERB-8080138 | 42 × 247 mm | green; backing firm | 2026-04-29
+PB-8080139 | FRUIT-8080139 | 164 × 219 mm | amber; use support board E | 2026-04-30
+PB-8080140 | HERB-8080140 | 24 × 249 mm | green; backing firm | 2026-05-01
+PB-8080141 | LEAF-8080141 | 191 × 261 mm | green; hinge count 1 | 2026-05-02
+PB-8080142 | PETAL-8080142 | 201 × 210 mm | green; guard type F | 2026-05-03
+PB-8080143 | HERB-8080143 | 134 × 242 mm | green; backing firm | 2026-05-04
+PB-8080144 | FRUIT-8080144 | 46 × 217 mm | amber; use support board E | 2026-05-04
+PB-8080145 | HERB-8080145 | 54 × 241 mm | green; backing firm | 2026-05-05
+PB-8080146 | FRUIT-8080146 | 51 × 215 mm | amber; use support board F | 2026-05-06
+PB-8080147 | LEAF-8080147 | 196 × 266 mm | green; hinge count 6 | 2026-05-07
+PB-8080148 | HERB-8080148 | 59 × 249 mm | green; backing firm | 2026-05-08
+PB-8080149 | HERB-8080149 | 73 × 243 mm | green; backing firm | 2026-05-09
+PB-8080150 | HERB-8080150 | 76 × 241 mm | green; backing firm | 2026-05-10
+PB-8080151 | LEAF-8080151 | 196 × 266 mm | green; hinge count 6 | 2026-05-10
+PB-8080152 | PETAL-8080152 | 208 × 280 mm | green; guard type D | 2026-05-11
+PB-8080153 | PETAL-8080153 | 203 × 230 mm | green; guard type C | 2026-05-12
+PB-8080154 | FRUIT-8080154 | 53 × 218 mm | amber; use support board A | 2026-05-13
+PB-8080155 | HERB-8080155 | 143 × 241 mm | green; backing firm | 2026-05-14
+PB-8080156 | FRUIT-8080156 | 156 × 214 mm | amber; use support board E | 2026-05-15
+PB-8080157 | HERB-8080157 | 126 × 246 mm | green; backing firm | 2026-05-16
+PB-8080158 | HERB-8080158 | 161 × 248 mm | green; backing firm | 2026-05-16
+PB-8080159 | LEAF-8080159 | 192 × 262 mm | green; hinge count 2 | 2026-05-17
+PB-8080160 | HERB-8080160 | 41 × 243 mm | green; backing firm | 2026-05-18
+PB-8080161 | HERB-8080161 | 116 × 242 mm | green; backing firm | 2026-05-19
+PB-8080162 | FRUIT-8080162 | 187 × 211 mm | amber; use support board E | 2026-05-20
+PB-8080163 | PETAL-8080163 | 204 × 240 mm | green; guard type F | 2026-05-21
+PB-8080164 | LEAF-8080164 | 197 × 267 mm | green; hinge count 7 | 2026-05-22
+PB-8080165 | PETAL-8080165 | 208 × 280 mm | green; guard type D | 2026-05-22
+PB-8080166 | LEAF-8080166 | 197 × 267 mm | green; hinge count 7 | 2026-05-23
+PB-8080167 | HERB-8080167 | 32 × 247 mm | green; backing firm | 2026-05-24
+PB-8080168 | HERB-8080168 | 52 × 248 mm | green; backing firm | 2026-05-25
+PB-8080169 | FRUIT-8080169 | 112 × 217 mm | amber; use support board B | 2026-05-26
+PB-8080170 | FRUIT-8080170 | 20 × 213 mm | amber; use support board E | 2026-05-27
+PB-8080171 | PETAL-8080171 | 206 × 260 mm | green; guard type A | 2026-05-28
+PB-8080172 | PETAL-8080172 | 201 × 210 mm | green; guard type F | 2026-05-29
+PB-8080173 | HERB-8080173 | 162 × 249 mm | green; backing firm | 2026-05-29
+PB-8080174 | FRUIT-8080174 | 122 × 214 mm | amber; use support board E | 2026-05-30
+PB-8080175 | HERB-8080175 | 116 × 247 mm | green; backing firm | 2026-05-31
+PB-8080176 | HERB-8080176 | 81 × 249 mm | green; backing firm | 2026-06-01
+PB-8080177 | LEAF-8080177 | 192 × 262 mm | green; hinge count 2 | 2026-06-02
+PB-8080178 | LEAF-8080178 | 198 × 268 mm | green; hinge count 8 | 2026-06-03
+PB-8080179 | FRUIT-8080179 | 95 × 213 mm | amber; use support board C | 2026-06-04
+PB-8080180 | LEAF-8080180 | 192 × 262 mm | green; hinge count 2 | 2026-06-04
+PB-8080181 | LEAF-8080181 | 194 × 264 mm | green; hinge count 4 | 2026-06-05
+PB-8080182 | PETAL-8080182 | 205 × 250 mm | green; guard type E | 2026-06-06
+PB-8080183 | LEAF-8080183 | 198 × 268 mm | green; hinge count 8 | 2026-06-07
+PB-8080184 | PETAL-8080184 | 206 × 260 mm | green; guard type A | 2026-06-08
+PB-8080185 | HERB-8080185 | 109 × 249 mm | green; backing firm | 2026-06-09
+PB-8080186 | LEAF-8080186 | 193 × 263 mm | green; hinge count 3 | 2026-06-10
+PB-8080187 | HERB-8080187 | 102 × 249 mm | green; backing firm | 2026-06-10
+PB-8080188 | HERB-8080188 | 32 × 249 mm | green; backing firm | 2026-06-11
+PB-8080189 | LEAF-8080189 | 196 × 266 mm | green; hinge count 6 | 2026-06-12
+PB-8080190 | LEAF-8080190 | 198 × 268 mm | green; hinge count 8 | 2026-06-13
+PB-8080191 | FRUIT-8080191 | 72 × 211 mm | amber; use support board D | 2026-06-14
+PB-8080192 | PETAL-8080192 | 206 × 260 mm | green; guard type C | 2026-06-15
+PB-8080193 | HERB-8080193 | 78 × 246 mm | green; backing firm | 2026-06-16
+PB-8080194 | PETAL-8080194 | 203 × 230 mm | green; guard type B | 2026-06-16
+PB-8080195 | PETAL-8080195 | 207 × 270 mm | green; guard type B | 2026-06-17
+PB-8080196 | FRUIT-8080196 | 96 × 215 mm | amber; use support board F | 2026-06-18
+PB-8080197 | FRUIT-8080197 | 141 × 212 mm | amber; use support board D | 2026-06-19
+PB-8080198 | FRUIT-8080198 | 30 × 217 mm | amber; use support board B | 2026-06-20
+PB-8080199 | PETAL-8080199 | 209 × 290 mm | green; guard type B | 2026-06-21
+PB-8080200 | LEAF-8080200 | 199 × 269 mm | green; hinge count 9 | 2026-06-22
+PB-8080201 | HERB-8080201 | 85 × 249 mm | green; backing firm | 2026-06-22
+PB-8080202 | LEAF-8080202 | 192 × 262 mm | green; hinge count 2 | 2026-06-23
+PB-8080203 | PETAL-8080203 | 207 × 270 mm | green; guard type C | 2026-06-24
+PB-8080204 | LEAF-8080204 | 193 × 263 mm | green; hinge count 3 | 2026-06-25
+PB-8080205 | HERB-8080205 | 51 × 248 mm | green; backing firm | 2026-06-26
+PB-8080206 | HERB-8080206 | 49 × 243 mm | green; backing firm | 2026-06-27
+PB-8080207 | LEAF-8080207 | 192 × 262 mm | green; hinge count 2 | 2026-06-28
+PB-8080208 | LEAF-8080208 | 194 × 264 mm | green; hinge count 4 | 2026-06-28
+PB-8080209 | FRUIT-8080209 | 43 × 216 mm | amber; use support board B | 2026-06-29
+PB-8080210 | LEAF-8080210 | 197 × 267 mm | green; hinge count 7 | 2026-06-30
+PB-8080211 | FRUIT-8080211 | 188 × 218 mm | amber; use support board D | 2026-07-01
+PB-8080212 | HERB-8080212 | 46 × 247 mm | green; backing firm | 2026-07-02
+PB-8080213 | PETAL-8080213 | 206 × 260 mm | green; guard type D | 2026-07-03
+PB-8080214 | FRUIT-8080214 | 68 × 219 mm | amber; use support board A | 2026-07-04
+PB-8080215 | HERB-8080215 | 102 × 244 mm | green; backing firm | 2026-07-05
+PB-6101 | SC-041 | 232 × 296 mm | green; stable | 2026-09-07
+PB-6102 | SC-044 | 221 × 285 mm | green; stable | 2026-09-07
+PB-6103 | SC-052 | 238 × 310 mm | green; stable | 2026-09-07
+PB-6104 | SC-057 | 230 × 300 mm | green; stable | 2026-09-07
+PB-6105 | SC-063 | 244 × 304 mm | green; broad outer guard, replacement possible | 2026-09-08
+PB-6106 | SC-068 | 231 × 299 mm | green; stable | 2026-09-08
+PB-6107 | SC-074 | 228 × 297 mm | green; stable | 2026-09-08
+PB-6108 | SC-078 | 228 × 302 mm | green; stable | 2026-09-08
+PB-6109 | SC-081 | 235 × 305 mm | amber; use dark backing board | 2026-09-09
+PB-6110 | SC-086 | 233 × 298 mm | green; stable | 2026-09-09
+PB-6111 | SC-093 | 225 × 291 mm | red; active flaking at seed rim | 2026-09-09
+PB-6112 | SC-097 | 236 × 309 mm | green; stable | 2026-09-09
+PB-6113 | SC-102 | 224 × 298 mm | green; stable | 2026-09-09
+PB-6114 | SC-106 | 227 × 296 mm | green; stable | 2026-09-09
+PB-8080216 | PETAL-8080216 | 203 × 230 mm | green; guard type C | 2026-07-05
+PB-8080217 | HERB-8080217 | 136 × 242 mm | green; backing firm | 2026-07-06
+PB-8080218 | LEAF-8080218 | 191 × 261 mm | green; hinge count 1 | 2026-07-07
+PB-8080219 | PETAL-8080219 | 202 × 220 mm | green; guard type A | 2026-07-08
+PB-8080220 | HERB-8080220 | 165 × 245 mm | green; backing firm | 2026-07-09
+PB-8080221 | FRUIT-8080221 | 112 × 216 mm | amber; use support board A | 2026-07-10
+PB-8080222 | FRUIT-8080222 | 130 × 214 mm | amber; use support board E | 2026-07-11
+PB-8080223 | PETAL-8080223 | 202 × 220 mm | green; guard type C | 2026-07-11
+PB-8080224 | FRUIT-8080224 | 36 × 216 mm | amber; use support board E | 2026-07-12
+PB-8080225 | LEAF-8080225 | 192 × 262 mm | green; hinge count 2 | 2026-07-13
+PB-8080226 | FRUIT-8080226 | 44 × 218 mm | amber; use support board A | 2026-07-14
+PB-8080227 | LEAF-8080227 | 193 × 263 mm | green; hinge count 3 | 2026-07-15
+PB-8080228 | PETAL-8080228 | 208 × 280 mm | green; guard type F | 2026-07-16
+PB-8080229 | PETAL-8080229 | 209 × 290 mm | green; guard type C | 2026-07-17
+PB-8080230 | HERB-8080230 | 109 × 246 mm | green; backing firm | 2026-07-17
+PB-8080231 | HERB-8080231 | 47 × 245 mm | green; backing firm | 2026-07-18
+PB-8080232 | HERB-8080232 | 37 × 248 mm | green; backing firm | 2026-07-19
+PB-8080233 | PETAL-8080233 | 209 × 290 mm | green; guard type C | 2026-07-20
+PB-8080234 | PETAL-8080234 | 201 × 210 mm | green; guard type B | 2026-07-21
+PB-8080235 | LEAF-8080235 | 192 × 262 mm | green; hinge count 2 | 2026-07-22
+PB-8080236 | HERB-8080236 | 89 × 247 mm | green; backing firm | 2026-07-23
+PB-8080237 | PETAL-8080237 | 204 × 240 mm | green; guard type D | 2026-07-23
+PB-8080238 | FRUIT-8080238 | 63 × 215 mm | amber; use support board B | 2026-07-24
+PB-8080239 | LEAF-8080239 | 191 × 261 mm | green; hinge count 1 | 2026-07-25
+PB-8080240 | HERB-8080240 | 191 × 249 mm | green; backing firm | 2026-07-26
+PB-8080241 | FRUIT-8080241 | 149 × 219 mm | amber; use support board D | 2026-07-27
+PB-8080242 | HERB-8080242 | 48 × 241 mm | green; backing firm | 2026-07-28
+PB-8080243 | LEAF-8080243 | 194 × 264 mm | green; hinge count 4 | 2026-07-29
+PB-8080244 | HERB-8080244 | 63 × 245 mm | green; backing firm | 2026-07-29
+PB-8080245 | PETAL-8080245 | 206 × 260 mm | green; guard type F | 2026-07-30
+PB-8080246 | HERB-8080246 | 82 × 244 mm | green; backing firm | 2026-07-31
+PB-8080247 | FRUIT-8080247 | 29 × 218 mm | amber; use support board A | 2026-08-01
+PB-8080248 | HERB-8080248 | 94 × 248 mm | green; backing firm | 2026-08-02
+PB-8080249 | FRUIT-8080249 | 103 × 214 mm | amber; use support board D | 2026-08-03
+PB-8080250 | FRUIT-8080250 | 35 × 219 mm | amber; use support board F | 2026-08-04
+PB-8080251 | FRUIT-8080251 | 165 × 214 mm | amber; use support board E | 2026-08-04
+PB-8080252 | PETAL-8080252 | 204 × 240 mm | green; guard type F | 2026-08-05
+PB-8080253 | FRUIT-8080253 | 21 × 213 mm | amber; use support board D | 2026-08-06
+PB-8080254 | FRUIT-8080254 | 120 × 216 mm | amber; use support board A | 2026-08-07
+PB-8080255 | PETAL-8080255 | 209 × 290 mm | green; guard type E | 2026-08-08
+PB-8080256 | HERB-8080256 | 188 × 242 mm | green; backing firm | 2026-08-09
+PB-8080257 | PETAL-8080257 | 205 × 250 mm | green; guard type F | 2026-08-10
+PB-8080258 | HERB-8080258 | 36 × 242 mm | green; backing firm | 2026-08-11
+PB-8080259 | HERB-8080259 | 157 × 242 mm | green; backing firm | 2026-08-11
+PB-8080260 | PETAL-8080260 | 209 × 290 mm | green; guard type D | 2026-08-12
+PB-8080261 | LEAF-8080261 | 193 × 263 mm | green; hinge count 3 | 2026-08-13
+PB-8080262 | PETAL-8080262 | 202 × 220 mm | green; guard type D | 2026-08-14
+PB-8080263 | HERB-8080263 | 132 × 246 mm | green; backing firm | 2026-08-15
+PB-8080264 | HERB-8080264 | 56 × 243 mm | green; backing firm | 2026-08-16
+PB-8080265 | FRUIT-8080265 | 116 × 217 mm | amber; use support board D | 2026-08-17
+PB-8080266 | PETAL-8080266 | 206 × 260 mm | green; guard type F | 2026-08-17
+PB-8080267 | LEAF-8080267 | 197 × 267 mm | green; hinge count 7 | 2026-08-18
+PB-8080268 | PETAL-8080268 | 201 × 210 mm | green; guard type A | 2026-08-19
+PB-8080269 | PETAL-8080269 | 209 × 290 mm | green; guard type E | 2026-08-20
+PB-8080270 | HERB-8080270 | 34 × 249 mm | green; backing firm | 2026-08-21
+PB-8080271 | LEAF-8080271 | 192 × 262 mm | green; hinge count 2 | 2026-08-22
+PB-8080272 | PETAL-8080272 | 209 × 290 mm | green; guard type B | 2026-08-23
+PB-8080273 | FRUIT-8080273 | 117 × 213 mm | amber; use support board A | 2026-08-23
+PB-8080274 | PETAL-8080274 | 206 × 260 mm | green; guard type C | 2026-08-24
+PB-8080275 | HERB-8080275 | 185 × 243 mm | green; backing firm | 2026-08-25
+PB-8080276 | HERB-8080276 | 53 × 245 mm | green; backing firm | 2026-08-26
+PB-8080277 | FRUIT-8080277 | 120 × 218 mm | amber; use support board E | 2026-08-27
+PB-8080278 | HERB-8080278 | 104 × 243 mm | green; backing firm | 2026-08-28
+PB-8080279 | FRUIT-8080279 | 129 × 214 mm | amber; use support board B | 2026-08-29
+PB-8080280 | PETAL-8080280 | 201 × 210 mm | green; guard type B | 2026-08-29
+PB-8080281 | LEAF-8080281 | 199 × 269 mm | green; hinge count 9 | 2026-08-30
+PB-8080282 | HERB-8080282 | 65 × 241 mm | green; backing firm | 2026-08-31
+PB-8080283 | LEAF-8080283 | 191 × 261 mm | green; hinge count 1 | 2026-09-01
+PB-8080284 | HERB-8080284 | 194 × 243 mm | green; backing firm | 2026-09-02
+PB-8080285 | FRUIT-8080285 | 107 × 212 mm | amber; use support board A | 2026-09-03
+PB-8080286 | PETAL-8080286 | 202 × 220 mm | green; guard type E | 2026-09-04
+PB-8080287 | FRUIT-8080287 | 120 × 219 mm | amber; use support board D | 2026-09-04
+PB-8080288 | HERB-8080288 | 131 × 241 mm | green; backing firm | 2026-09-05
+PB-8080289 | LEAF-8080289 | 199 × 269 mm | green; hinge count 9 | 2026-09-06
+PB-8080290 | HERB-8080290 | 64 × 246 mm | green; backing firm | 2026-09-07
+PB-8080291 | FRUIT-8080291 | 134 × 217 mm | amber; use support board C | 2026-09-08
+PB-8080292 | FRUIT-8080292 | 177 × 217 mm | amber; use support board D | 2026-09-09
+PB-8080293 | LEAF-8080293 | 199 × 269 mm | green; hinge count 9 | 2026-09-10
+PB-8080294 | LEAF-8080294 | 197 × 267 mm | green; hinge count 7 | 2026-09-10
+PB-8080295 | HERB-8080295 | 78 × 243 mm | green; backing firm | 2026-09-11
+PB-8080296 | PETAL-8080296 | 208 × 280 mm | green; guard type B | 2026-09-12
+PB-8080297 | PETAL-8080297 | 202 × 220 mm | green; guard type A | 2026-09-13
+PB-8080298 | PETAL-8080298 | 208 × 280 mm | green; guard type D | 2026-09-14
+PB-8080299 | HERB-8080299 | 83 × 249 mm | green; backing firm | 2026-09-15
+PB-8080300 | PETAL-8080300 | 209 × 290 mm | green; guard type B | 2026-09-16
+PB-8080301 | FRUIT-8080301 | 98 × 216 mm | amber; use support board E | 2026-09-17
+PB-8080302 | FRUIT-8080302 | 145 × 217 mm | amber; use support board B | 2026-09-17
+PB-8080303 | FRUIT-8080303 | 181 × 212 mm | amber; use support board B | 2026-09-18
+PB-8080304 | LEAF-8080304 | 199 × 269 mm | green; hinge count 9 | 2026-09-19
+PB-8080305 | HERB-8080305 | 60 × 249 mm | green; backing firm | 2026-09-20
+PB-8080306 | HERB-8080306 | 146 × 241 mm | green; backing firm | 2026-09-21
+PB-8080307 | HERB-8080307 | 22 × 246 mm | green; backing firm | 2026-09-22
+PB-8080308 | HERB-8080308 | 95 × 244 mm | green; backing firm | 2026-09-23
+PB-8080309 | LEAF-8080309 | 193 × 263 mm | green; hinge count 3 | 2026-09-23
+PB-8080310 | LEAF-8080310 | 198 × 268 mm | green; hinge count 8 | 2026-09-24
+PB-8080311 | LEAF-8080311 | 197 × 267 mm | green; hinge count 7 | 2026-09-25
+PB-8080312 | HERB-8080312 | 77 × 248 mm | green; backing firm | 2026-09-26
+PB-8080313 | FRUIT-8080313 | 113 × 214 mm | amber; use support board A | 2026-09-27
+PB-8080314 | FRUIT-8080314 | 163 × 212 mm | amber; use support board A | 2026-09-28
+PB-8080315 | FRUIT-8080315 | 20 × 214 mm | amber; use support board B | 2026-09-29
+PB-8080316 | HERB-8080316 | 129 × 246 mm | green; backing firm | 2026-09-29
+PB-8080317 | HERB-8080317 | 51 × 241 mm | green; backing firm | 2026-09-30
+PB-8080318 | LEAF-8080318 | 196 × 266 mm | green; hinge count 6 | 2026-10-01
+PB-8080319 | FRUIT-8080319 | 130 × 213 mm | amber; use support board C | 2026-10-02
+PB-8080320 | FRUIT-8080320 | 162 × 212 mm | amber; use support board C | 2026-10-03
+PB-8080321 | FRUIT-8080321 | 90 × 213 mm | amber; use support board A | 2026-10-04
+PB-8080322 | FRUIT-8080322 | 24 × 213 mm | amber; use support board C | 2026-10-05
+PB-8080323 | FRUIT-8080323 | 172 × 219 mm | amber; use support board A | 2026-10-05
+PB-8080324 | HERB-8080324 | 158 × 247 mm | green; backing firm | 2026-10-06
+PB-8080325 | FRUIT-8080325 | 126 × 217 mm | amber; use support board E | 2026-10-07
+PB-8080326 | PETAL-8080326 | 205 × 250 mm | green; guard type E | 2026-10-08
+PB-8080327 | FRUIT-8080327 | 107 × 219 mm | amber; use support board A | 2026-10-09
+PB-8080328 | LEAF-8080328 | 195 × 265 mm | green; hinge count 5 | 2026-10-10
+PB-8080329 | FRUIT-8080329 | 36 × 211 mm | amber; use support board A | 2026-10-11
+PB-8080330 | PETAL-8080330 | 201 × 210 mm | green; guard type D | 2026-10-11
+PB-8080331 | FRUIT-8080331 | 193 × 212 mm | amber; use support board D | 2026-10-12
+PB-8080332 | FRUIT-8080332 | 164 × 214 mm | amber; use support board A | 2026-10-13
+PB-8080333 | LEAF-8080333 | 196 × 266 mm | green; hinge count 6 | 2026-10-14
+PB-8080334 | FRUIT-8080334 | 159 × 216 mm | amber; use support board D | 2026-10-15
+PB-8080335 | FRUIT-8080335 | 33 × 216 mm | amber; use support board A | 2026-10-16
+PB-8080336 | FRUIT-8080336 | 127 × 214 mm | amber; use support board B | 2026-10-17
+PB-8080337 | HERB-8080337 | 37 × 246 mm | green; backing firm | 2026-10-17
+PB-8080338 | FRUIT-8080338 | 172 × 214 mm | amber; use support board C | 2026-10-18
+PB-8080339 | PETAL-8080339 | 206 × 260 mm | green; guard type D | 2026-10-19
+PB-8080340 | LEAF-8080340 | 193 × 263 mm | green; hinge count 3 | 2026-10-20
+PB-8080341 | FRUIT-8080341 | 102 × 218 mm | amber; use support board D | 2026-10-21
+PB-8080342 | LEAF-8080342 | 198 × 268 mm | green; hinge count 8 | 2026-10-22
+PB-8080343 | FRUIT-8080343 | 91 × 219 mm | amber; use support board E | 2026-10-23
+PB-8080344 | FRUIT-8080344 | 62 × 213 mm | amber; use support board E | 2026-10-24
+PB-8080345 | HERB-8080345 | 103 × 243 mm | green; backing firm | 2026-10-24
+PB-8080346 | PETAL-8080346 | 207 × 270 mm | green; guard type E | 2026-10-25
+PB-8080347 | HERB-8080347 | 101 × 249 mm | green; backing firm | 2026-10-26
+PB-8080348 | FRUIT-8080348 | 84 × 216 mm | amber; use support board C | 2026-10-27
+PB-8080349 | PETAL-8080349 | 207 × 270 mm | green; guard type A | 2026-10-28
+PB-8080350 | HERB-8080350 | 105 × 247 mm | green; backing firm | 2026-10-29
+PB-8080351 | LEAF-8080351 | 198 × 268 mm | green; hinge count 8 | 2026-10-30
+PB-8080352 | PETAL-8080352 | 204 × 240 mm | green; guard type F | 2026-10-30
+PB-8080353 | HERB-8080353 | 75 × 241 mm | green; backing firm | 2026-10-31
+PB-8080354 | FRUIT-8080354 | 48 × 213 mm | amber; use support board E | 2026-11-01
+PB-8080355 | HERB-8080355 | 48 × 245 mm | green; backing firm | 2026-11-02
+PB-8080356 | HERB-8080356 | 110 × 247 mm | green; backing firm | 2026-11-03
+PB-8080357 | FRUIT-8080357 | 40 × 211 mm | amber; use support board E | 2026-11-04
+PB-8080358 | LEAF-8080358 | 191 × 261 mm | green; hinge count 1 | 2026-11-05
+PB-8080359 | FRUIT-8080359 | 86 × 218 mm | amber; use support board E | 2026-11-05
+PB-8080360 | HERB-8080360 | 156 × 247 mm | green; backing firm | 2026-11-06
+PB-8080361 | FRUIT-8080361 | 173 × 211 mm | amber; use support board F | 2026-11-07
+PB-8080362 | LEAF-8080362 | 197 × 267 mm | green; hinge count 7 | 2026-11-08
+PB-8080363 | LEAF-8080363 | 198 × 268 mm | green; hinge count 8 | 2026-11-09
+PB-8080364 | FRUIT-8080364 | 33 × 214 mm | amber; use support board D | 2026-11-10
+PB-8080365 | LEAF-8080365 | 196 × 266 mm | green; hinge count 6 | 2026-11-11
+PB-8080366 | FRUIT-8080366 | 137 × 218 mm | amber; use support board B | 2026-11-11
+PB-8080367 | PETAL-8080367 | 206 × 260 mm | green; guard type A | 2026-11-12
+PB-8080368 | HERB-8080368 | 137 × 248 mm | green; backing firm | 2026-11-13
+PB-8080369 | FRUIT-8080369 | 163 × 217 mm | amber; use support board D | 2026-11-14
+PB-8080370 | FRUIT-8080370 | 23 × 214 mm | amber; use support board F | 2026-11-15
+PB-8080371 | HERB-8080371 | 38 × 246 mm | green; backing firm | 2026-11-16
+PB-8080372 | PETAL-8080372 | 209 × 290 mm | green; guard type B | 2026-11-17
+PB-8080373 | HERB-8080373 | 134 × 247 mm | green; backing firm | 2026-11-17
+PB-8080374 | FRUIT-8080374 | 117 × 214 mm | amber; use support board E | 2026-11-18
+PB-8080375 | LEAF-8080375 | 194 × 264 mm | green; hinge count 4 | 2026-11-19
+PB-8080376 | FRUIT-8080376 | 34 × 217 mm | amber; use support board C | 2026-11-20
+PB-8080377 | LEAF-8080377 | 192 × 262 mm | green; hinge count 2 | 2026-11-21
+PB-8080378 | HERB-8080378 | 122 × 242 mm | green; backing firm | 2026-11-22
+PB-8080379 | FRUIT-8080379 | 130 × 214 mm | amber; use support board B | 2026-11-23
+PB-8080380 | FRUIT-8080380 | 193 × 213 mm | amber; use support board A | 2026-11-23
+PB-8080381 | PETAL-8080381 | 205 × 250 mm | green; guard type B | 2026-11-24
+PB-8080382 | PETAL-8080382 | 201 × 210 mm | green; guard type C | 2026-11-25
+PB-8080383 | HERB-8080383 | 170 × 244 mm | green; backing firm | 2026-11-26
+PB-8080384 | PETAL-8080384 | 201 × 210 mm | green; guard type F | 2026-11-27
+PB-8080385 | PETAL-8080385 | 203 × 230 mm | green; guard type F | 2026-11-28
+PB-8080386 | FRUIT-8080386 | 182 × 211 mm | amber; use support board C | 2026-11-29
+PB-8080387 | FRUIT-8080387 | 149 × 212 mm | amber; use support board E | 2026-11-30
+PB-8080388 | HERB-8080388 | 95 × 243 mm | green; backing firm | 2026-11-30
+PB-8080389 | HERB-8080389 | 42 × 246 mm | green; backing firm | 2026-12-01
+PB-8080390 | HERB-8080390 | 149 × 249 mm | green; backing firm | 2026-12-02
+PB-8080391 | FRUIT-8080391 | 148 × 213 mm | amber; use support board D | 2026-12-03
+PB-8080392 | PETAL-8080392 | 206 × 260 mm | green; guard type C | 2026-12-04
+PB-8080393 | PETAL-8080393 | 202 × 220 mm | green; guard type C | 2026-12-05
+PB-8080394 | HERB-8080394 | 48 × 248 mm | green; backing firm | 2026-12-06
+PB-8080395 | LEAF-8080395 | 195 × 265 mm | green; hinge count 5 | 2026-12-06
+PB-8080396 | PETAL-8080396 | 203 × 230 mm | green; guard type D | 2026-12-07
+PB-8080397 | FRUIT-8080397 | 90 × 211 mm | amber; use support board E | 2026-12-08
+PB-8080398 | LEAF-8080398 | 191 × 261 mm | green; hinge count 1 | 2026-12-09
+PB-8080399 | FRUIT-8080399 | 128 × 213 mm | amber; use support board A | 2026-12-10
+PB-8080400 | PETAL-8080400 | 203 × 230 mm | green; guard type F | 2026-12-11
+PB-8080401 | LEAF-8080401 | 192 × 262 mm | green; hinge count 2 | 2026-12-12
+PB-8080402 | PETAL-8080402 | 205 × 250 mm | green; guard type A | 2026-12-12
+PB-8080403 | HERB-8080403 | 131 × 249 mm | green; backing firm | 2026-12-13
+PB-8080404 | HERB-8080404 | 38 × 242 mm | green; backing firm | 2026-12-14
+PB-8080405 | HERB-8080405 | 149 × 245 mm | green; backing firm | 2026-12-15
+PB-8080406 | HERB-8080406 | 55 × 249 mm | green; backing firm | 2026-12-16
+PB-8080407 | PETAL-8080407 | 203 × 230 mm | green; guard type B | 2026-12-17
+PB-8080408 | HERB-8080408 | 168 × 246 mm | green; backing firm | 2026-12-18
+PB-8080409 | FRUIT-8080409 | 176 × 212 mm | amber; use support board F | 2026-12-18
+PB-8080410 | FRUIT-8080410 | 181 × 212 mm | amber; use support board F | 2026-12-19
+PB-8080411 | LEAF-8080411 | 198 × 268 mm | green; hinge count 8 | 2026-12-20
+PB-8080412 | FRUIT-8080412 | 126 × 217 mm | amber; use support board C | 2026-12-21
+PB-8080413 | PETAL-8080413 | 205 × 250 mm | green; guard type F | 2026-12-22
+PB-8080414 | LEAF-8080414 | 196 × 266 mm | green; hinge count 6 | 2026-12-23
+PB-8080415 | HERB-8080415 | 76 × 243 mm | green; backing firm | 2026-12-24
+PB-8080416 | PETAL-8080416 | 207 × 270 mm | green; guard type E | 2026-12-24
+PB-8080417 | LEAF-8080417 | 194 × 264 mm | green; hinge count 4 | 2026-12-25
+PB-8080418 | LEAF-8080418 | 196 × 266 mm | green; hinge count 6 | 2026-12-26
+PB-8080419 | PETAL-8080419 | 203 × 230 mm | green; guard type E | 2026-12-27
+PB-8080420 | FRUIT-8080420 | 81 × 217 mm | amber; use support board E | 2026-12-28
+PB-8080421 | HERB-8080421 | 93 × 249 mm | green; backing firm | 2026-12-29
+PB-8080422 | LEAF-8080422 | 193 × 263 mm | green; hinge count 3 | 2026-12-30
+The case tolerances apply to the measured outer edges.
+
+$ cabinet minutes show registration-meeting-09-10 --approved-only
+REGISTRATION MEETING | 2026-09-10 | minute 26-19
+Present: Orra Vennel, keeper; Pellis Nore, registrar; Iven Dask, paper conservator.
+
+1. Keep Glassbean, Bellpod, Threadpea, Sunhook, Driftgrain and Cloudnut in that order from the entrance. Hold Reedstar as a reserve subject only if an entire named subject has no eligible sheet. The reserve takes the vacated position.
+2. A study with no secure drawing year may be shown if it is the only eligible specimen study for its subject. Where dated and undated eligible specimen studies compete, prefer the dated study.
+3. A disagreement about past custody alone does not prevent display of an established cabinet holding. An explicit title hold does. Do not silently reconcile either kind of disagreement.
+4. A signed work can retain its maker's credit despite uncertainty about its passage into the cabinet.
+5. The paper conservator may replace the guard on SC-063 under a separate bench ticket. Use the actual finished measurement for selection.
+
+$ cabinet decisions read label-policy --effective 2026-09-11 --include-amendments
+Minute 26-21 | adopted 2026-09-11 | effective immediately for all autumn drafts
+AMENDMENT to minute 26-14. Replaces the entire unsigned-maker instruction. The format, holding lines, date fallback and privacy exclusions remain in force.
+
+A complete, legible maker signature on the illustration sheet supports an unqualified maker credit. For an unsigned sheet, print 'Attributed to ' followed by the registered maker only when two independent object-specific contemporary sources name that maker as illustrator and neither is contradicted by another object-specific contemporary source. A packet name, a seller, a donor and a later catalogue opinion do not qualify. Initials alone count as unsigned. Where the test fails print 'Unidentified hand', including when rival names survive. Do not expose rival names on the display label.
+
+Use a year written on the sheet or established by an object-specific contemporary account of the drawing. A year confined to a detached slip, backing, acquisition or mounting entry is insufficient.
+
+House holding line, exactly: Brindlewick Seed Cabinet
+Apply the amendment to sheets already drafted. Retain the old reading in the private research record.
+The registrar marked the amendment approved, with no grace period for labels already set.
+
+$ cabinet research report autumn-26 --series object-witnesses --include-rejected
+OBJECT WITNESS REVIEW | 2026-09-12
+Review of workshop daybooks, drawing orders and teaching packets. The witness column identifies the historical source, not the person who entered the review. Independent means the source was created separately rather than copied from another entry. A contemporary source must date from the period of the drawing's production. The review does not change master catalogue fields.
+Columns: object | witness | assessment | extract
+FRUIT-8110000 | notebook D, page 49 | independent | study numbered 8 in page margin
+HERB-8110001 | teaching list F7 | object identity uncertain | grouping of 35 loose sheets
+HERB-8110002 | teaching list D4 | object identity uncertain | grouping of 60 loose sheets
+FRUIT-8110003 | notebook A, page 27 | independent | study numbered 6 in page margin
+FRUIT-8110004 | notebook F, page 72 | independent | study numbered 7 in page margin
+BOT-8110005 | wrapper B, leaf 37 | rejected as maker evidence | shelf mark repeated in hand 4
+FRUIT-8110006 | notebook D, page 71 | independent | study numbered 3 in page margin
+BOT-8110007 | wrapper B, leaf 181 | rejected as maker evidence | shelf mark repeated in hand 7
+BOT-8110008 | wrapper B, leaf 71 | rejected as maker evidence | shelf mark repeated in hand 7
+FRUIT-8110009 | notebook A, page 169 | independent | study numbered 2 in page margin
+BOT-8110010 | wrapper F, leaf 199 | rejected as maker evidence | shelf mark repeated in hand 7
+BOT-8110011 | wrapper C, leaf 108 | rejected as maker evidence | shelf mark repeated in hand 7
+BOT-8110012 | wrapper C, leaf 74 | rejected as maker evidence | shelf mark repeated in hand 8
+HERB-8110013 | teaching list B5 | object identity uncertain | grouping of 70 loose sheets
+BOT-8110014 | wrapper B, leaf 54 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110015 | teaching list E1 | object identity uncertain | grouping of 49 loose sheets
+FRUIT-8110016 | notebook B, page 146 | independent | study numbered 8 in page margin
+HERB-8110017 | teaching list B4 | object identity uncertain | grouping of 158 loose sheets
+BOT-8110018 | wrapper B, leaf 154 | rejected as maker evidence | shelf mark repeated in hand 6
+HERB-8110019 | teaching list B4 | object identity uncertain | grouping of 176 loose sheets
+FRUIT-8110020 | notebook A, page 25 | independent | study numbered 6 in page margin
+FRUIT-8110021 | notebook A, page 117 | independent | study numbered 1 in page margin
+FRUIT-8110022 | notebook C, page 174 | independent | study numbered 8 in page margin
+BOT-8110023 | wrapper B, leaf 109 | rejected as maker evidence | shelf mark repeated in hand 8
+FRUIT-8110024 | notebook D, page 156 | independent | study numbered 4 in page margin
+HERB-8110025 | teaching list F2 | object identity uncertain | grouping of 89 loose sheets
+BOT-8110026 | wrapper B, leaf 30 | rejected as maker evidence | shelf mark repeated in hand 7
+BOT-8110027 | wrapper E, leaf 162 | rejected as maker evidence | shelf mark repeated in hand 8
+HERB-8110028 | teaching list B8 | object identity uncertain | grouping of 48 loose sheets
+BOT-8110029 | wrapper F, leaf 52 | rejected as maker evidence | shelf mark repeated in hand 9
+HERB-8110030 | teaching list C1 | object identity uncertain | grouping of 131 loose sheets
+BOT-8110031 | wrapper A, leaf 57 | rejected as maker evidence | shelf mark repeated in hand 6
+BOT-8110032 | wrapper B, leaf 39 | rejected as maker evidence | shelf mark repeated in hand 4
+BOT-8110033 | wrapper A, leaf 97 | rejected as maker evidence | shelf mark repeated in hand 8
+FRUIT-8110034 | notebook B, page 27 | independent | study numbered 4 in page margin
+BOT-8110035 | wrapper A, leaf 52 | rejected as maker evidence | shelf mark repeated in hand 6
+HERB-8110036 | teaching list B2 | object identity uncertain | grouping of 69 loose sheets
+HERB-8110037 | teaching list B4 | object identity uncertain | grouping of 124 loose sheets
+BOT-8110038 | wrapper F, leaf 188 | rejected as maker evidence | shelf mark repeated in hand 4
+HERB-8110039 | teaching list C1 | object identity uncertain | grouping of 133 loose sheets
+HERB-8110040 | teaching list A8 | object identity uncertain | grouping of 185 loose sheets
+HERB-8110041 | teaching list F5 | object identity uncertain | grouping of 102 loose sheets
+BOT-8110042 | wrapper A, leaf 100 | rejected as maker evidence | shelf mark repeated in hand 2
+BOT-8110043 | wrapper F, leaf 164 | rejected as maker evidence | shelf mark repeated in hand 4
+FRUIT-8110044 | notebook F, page 125 | independent | study numbered 8 in page margin
+FRUIT-8110045 | notebook C, page 135 | independent | study numbered 1 in page margin
+FRUIT-8110046 | notebook E, page 126 | independent | study numbered 8 in page margin
+BOT-8110047 | wrapper F, leaf 67 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110048 | teaching list E3 | object identity uncertain | grouping of 123 loose sheets
+BOT-8110049 | wrapper F, leaf 64 | rejected as maker evidence | shelf mark repeated in hand 9
+HERB-8110050 | teaching list C3 | object identity uncertain | grouping of 36 loose sheets
+HERB-8110051 | teaching list D4 | object identity uncertain | grouping of 97 loose sheets
+HERB-8110052 | teaching list E9 | object identity uncertain | grouping of 67 loose sheets
+BOT-8110053 | wrapper B, leaf 159 | rejected as maker evidence | shelf mark repeated in hand 2
+HERB-8110054 | teaching list A4 | object identity uncertain | grouping of 143 loose sheets
+HERB-8110055 | teaching list A2 | object identity uncertain | grouping of 55 loose sheets
+HERB-8110056 | teaching list F2 | object identity uncertain | grouping of 118 loose sheets
+HERB-8110057 | teaching list E2 | object identity uncertain | grouping of 95 loose sheets
+BOT-8110058 | wrapper C, leaf 177 | rejected as maker evidence | shelf mark repeated in hand 9
+HERB-8110059 | teaching list E7 | object identity uncertain | grouping of 109 loose sheets
+FRUIT-8110060 | notebook A, page 147 | independent | study numbered 8 in page margin
+HERB-8110061 | teaching list A1 | object identity uncertain | grouping of 199 loose sheets
+BOT-8110062 | wrapper F, leaf 30 | rejected as maker evidence | shelf mark repeated in hand 8
+HERB-8110063 | teaching list A9 | object identity uncertain | grouping of 64 loose sheets
+BOT-8110064 | wrapper C, leaf 196 | rejected as maker evidence | shelf mark repeated in hand 9
+FRUIT-8110065 | notebook A, page 20 | independent | study numbered 4 in page margin
+BOT-8110066 | wrapper F, leaf 133 | rejected as maker evidence | shelf mark repeated in hand 3
+BOT-8110067 | wrapper F, leaf 23 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110068 | wrapper C, leaf 189 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110069 | wrapper B, leaf 149 | rejected as maker evidence | shelf mark repeated in hand 6
+FRUIT-8110070 | notebook C, page 48 | independent | study numbered 9 in page margin
+HERB-8110071 | teaching list A5 | object identity uncertain | grouping of 68 loose sheets
+BOT-8110072 | wrapper A, leaf 123 | rejected as maker evidence | shelf mark repeated in hand 7
+FRUIT-8110073 | notebook A, page 58 | independent | study numbered 2 in page margin
+FRUIT-8110074 | notebook A, page 39 | independent | study numbered 3 in page margin
+FRUIT-8110075 | notebook A, page 100 | independent | study numbered 5 in page margin
+FRUIT-8110076 | notebook D, page 123 | independent | study numbered 8 in page margin
+BOT-8110077 | wrapper F, leaf 27 | rejected as maker evidence | shelf mark repeated in hand 3
+HERB-8110078 | teaching list F6 | object identity uncertain | grouping of 188 loose sheets
+BOT-8110079 | wrapper C, leaf 137 | rejected as maker evidence | shelf mark repeated in hand 7
+HERB-8110080 | teaching list F8 | object identity uncertain | grouping of 125 loose sheets
+FRUIT-8110081 | notebook E, page 79 | independent | study numbered 1 in page margin
+HERB-8110082 | teaching list C5 | object identity uncertain | grouping of 162 loose sheets
+BOT-8110083 | wrapper E, leaf 140 | rejected as maker evidence | shelf mark repeated in hand 7
+FRUIT-8110084 | notebook E, page 192 | independent | study numbered 9 in page margin
+BOT-8110085 | wrapper A, leaf 165 | rejected as maker evidence | shelf mark repeated in hand 2
+FRUIT-8110086 | notebook E, page 171 | independent | study numbered 1 in page margin
+FRUIT-8110087 | notebook C, page 106 | independent | study numbered 2 in page margin
+HERB-8110088 | teaching list C5 | object identity uncertain | grouping of 187 loose sheets
+BOT-8110089 | wrapper C, leaf 140 | rejected as maker evidence | shelf mark repeated in hand 3
+HERB-8110090 | teaching list F9 | object identity uncertain | grouping of 82 loose sheets
+HERB-8110091 | teaching list F8 | object identity uncertain | grouping of 109 loose sheets
+HERB-8110092 | teaching list E1 | object identity uncertain | grouping of 33 loose sheets
+FRUIT-8110093 | notebook C, page 25 | independent | study numbered 6 in page margin
+FRUIT-8110094 | notebook B, page 100 | independent | study numbered 5 in page margin
+BOT-8110095 | wrapper D, leaf 86 | rejected as maker evidence | shelf mark repeated in hand 6
+BOT-8110096 | wrapper C, leaf 56 | rejected as maker evidence | shelf mark repeated in hand 7
+HERB-8110097 | teaching list B7 | object identity uncertain | grouping of 63 loose sheets
+SC-052 | seed bench daybook, 1886, leaf 19 | independent contemporary, object-specific | 'Bellpod with the divided stalk and nicked left cotyledon, drawn by Enna Sorl.' Both features visible on sheet.
+SC-052 | studio settlement, 1886, item 8 | independent contemporary, object-specific | 'Paid Talla Mire for drawing the Bellpod with divided stalk and nick in left cotyledon.'
+SC-052 | Sorl teaching packet label | rejected as maker evidence | packet owner only
+SC-052 | 1938 inventory annotation | rejected as maker evidence | repeats the daybook wording verbatim
+SC-068 | seed bench daybook, 1883 | rejected as year evidence | 'Threadpeas set out for study'; no sheet or completed drawing identified
+SC-068 | wrapper inventory, 1902 | rejected as year evidence | detached slip copied into inventory
+SC-081 | Tern studio list, 1888 | independent contemporary, object-specific | 'Driftgrain, two seeds on black cloth, signed Mivo Tern.' No acquisition information.
+SC-093 | Mire workshop waste list, 1897 | rejected as year evidence | 'Cloudnut among loose leaves'; no date of execution
+SC-102 | Wickerfall transfer book, 1901 | inconclusive for title | 'Reedstar delivered to cabinet'; consideration and duration blank
+BOT-8110098 | wrapper E, leaf 130 | rejected as maker evidence | shelf mark repeated in hand 2
+BOT-8110099 | wrapper F, leaf 177 | rejected as maker evidence | shelf mark repeated in hand 6
+BOT-8110100 | wrapper F, leaf 48 | rejected as maker evidence | shelf mark repeated in hand 4
+HERB-8110101 | teaching list D5 | object identity uncertain | grouping of 199 loose sheets
+BOT-8110102 | wrapper D, leaf 85 | rejected as maker evidence | shelf mark repeated in hand 3
+HERB-8110103 | teaching list E7 | object identity uncertain | grouping of 31 loose sheets
+HERB-8110104 | teaching list C2 | object identity uncertain | grouping of 167 loose sheets
+BOT-8110105 | wrapper A, leaf 91 | rejected as maker evidence | shelf mark repeated in hand 7
+BOT-8110106 | wrapper D, leaf 182 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110107 | wrapper C, leaf 89 | rejected as maker evidence | shelf mark repeated in hand 1
+HERB-8110108 | teaching list E9 | object identity uncertain | grouping of 86 loose sheets
+BOT-8110109 | wrapper B, leaf 138 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110110 | teaching list A3 | object identity uncertain | grouping of 40 loose sheets
+FRUIT-8110111 | notebook E, page 115 | independent | study numbered 7 in page margin
+FRUIT-8110112 | notebook B, page 189 | independent | study numbered 5 in page margin
+FRUIT-8110113 | notebook E, page 192 | independent | study numbered 5 in page margin
+BOT-8110114 | wrapper D, leaf 151 | rejected as maker evidence | shelf mark repeated in hand 4
+HERB-8110115 | teaching list C8 | object identity uncertain | grouping of 89 loose sheets
+BOT-8110116 | wrapper E, leaf 90 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110117 | teaching list C2 | object identity uncertain | grouping of 150 loose sheets
+FRUIT-8110118 | notebook F, page 194 | independent | study numbered 9 in page margin
+BOT-8110119 | wrapper B, leaf 196 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110120 | wrapper C, leaf 21 | rejected as maker evidence | shelf mark repeated in hand 5
+FRUIT-8110121 | notebook B, page 159 | independent | study numbered 6 in page margin
+BOT-8110122 | wrapper F, leaf 51 | rejected as maker evidence | shelf mark repeated in hand 1
+HERB-8110123 | teaching list D4 | object identity uncertain | grouping of 181 loose sheets
+HERB-8110124 | teaching list D6 | object identity uncertain | grouping of 109 loose sheets
+HERB-8110125 | teaching list B2 | object identity uncertain | grouping of 132 loose sheets
+FRUIT-8110126 | notebook B, page 86 | independent | study numbered 7 in page margin
+FRUIT-8110127 | notebook A, page 95 | independent | study numbered 6 in page margin
+FRUIT-8110128 | notebook B, page 29 | independent | study numbered 8 in page margin
+BOT-8110129 | wrapper B, leaf 84 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110130 | wrapper B, leaf 51 | rejected as maker evidence | shelf mark repeated in hand 6
+HERB-8110131 | teaching list B4 | object identity uncertain | grouping of 198 loose sheets
+FRUIT-8110132 | notebook D, page 69 | independent | study numbered 8 in page margin
+FRUIT-8110133 | notebook D, page 164 | independent | study numbered 9 in page margin
+BOT-8110134 | wrapper D, leaf 141 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110135 | wrapper E, leaf 58 | rejected as maker evidence | shelf mark repeated in hand 1
+FRUIT-8110136 | notebook F, page 94 | independent | study numbered 3 in page margin
+HERB-8110137 | teaching list F2 | object identity uncertain | grouping of 76 loose sheets
+BOT-8110138 | wrapper A, leaf 109 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110139 | wrapper C, leaf 172 | rejected as maker evidence | shelf mark repeated in hand 3
+FRUIT-8110140 | notebook A, page 58 | independent | study numbered 8 in page margin
+FRUIT-8110141 | notebook E, page 82 | independent | study numbered 8 in page margin
+FRUIT-8110142 | notebook F, page 123 | independent | study numbered 4 in page margin
+FRUIT-8110143 | notebook C, page 21 | independent | study numbered 7 in page margin
+FRUIT-8110144 | notebook F, page 49 | independent | study numbered 2 in page margin
+FRUIT-8110145 | notebook B, page 142 | independent | study numbered 6 in page margin
+HERB-8110146 | teaching list D9 | object identity uncertain | grouping of 99 loose sheets
+FRUIT-8110147 | notebook F, page 29 | independent | study numbered 5 in page margin
+BOT-8110148 | wrapper B, leaf 61 | rejected as maker evidence | shelf mark repeated in hand 8
+HERB-8110149 | teaching list C1 | object identity uncertain | grouping of 100 loose sheets
+HERB-8110150 | teaching list A7 | object identity uncertain | grouping of 134 loose sheets
+BOT-8110151 | wrapper E, leaf 149 | rejected as maker evidence | shelf mark repeated in hand 9
+HERB-8110152 | teaching list C6 | object identity uncertain | grouping of 106 loose sheets
+FRUIT-8110153 | notebook A, page 171 | independent | study numbered 7 in page margin
+FRUIT-8110154 | notebook E, page 63 | independent | study numbered 5 in page margin
+FRUIT-8110155 | notebook E, page 109 | independent | study numbered 4 in page margin
+BOT-8110156 | wrapper C, leaf 46 | rejected as maker evidence | shelf mark repeated in hand 2
+FRUIT-8110157 | notebook C, page 173 | independent | study numbered 8 in page margin
+BOT-8110158 | wrapper B, leaf 124 | rejected as maker evidence | shelf mark repeated in hand 5
+FRUIT-8110159 | notebook D, page 81 | independent | study numbered 1 in page margin
+BOT-8110160 | wrapper E, leaf 30 | rejected as maker evidence | shelf mark repeated in hand 1
+FRUIT-8110161 | notebook E, page 134 | independent | study numbered 2 in page margin
+FRUIT-8110162 | notebook B, page 163 | independent | study numbered 9 in page margin
+BOT-8110163 | wrapper F, leaf 192 | rejected as maker evidence | shelf mark repeated in hand 6
+FRUIT-8110164 | notebook F, page 59 | independent | study numbered 3 in page margin
+HERB-8110165 | teaching list E7 | object identity uncertain | grouping of 101 loose sheets
+BOT-8110166 | wrapper D, leaf 157 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110167 | teaching list A2 | object identity uncertain | grouping of 150 loose sheets
+FRUIT-8110168 | notebook D, page 85 | independent | study numbered 2 in page margin
+BOT-8110169 | wrapper B, leaf 56 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110170 | wrapper A, leaf 113 | rejected as maker evidence | shelf mark repeated in hand 5
+BOT-8110171 | wrapper B, leaf 73 | rejected as maker evidence | shelf mark repeated in hand 7
+FRUIT-8110172 | notebook D, page 51 | independent | study numbered 3 in page margin
+BOT-8110173 | wrapper B, leaf 54 | rejected as maker evidence | shelf mark repeated in hand 4
+FRUIT-8110174 | notebook D, page 138 | independent | study numbered 6 in page margin
+FRUIT-8110175 | notebook D, page 134 | independent | study numbered 9 in page margin
+FRUIT-8110176 | notebook D, page 105 | independent | study numbered 7 in page margin
+FRUIT-8110177 | notebook B, page 153 | independent | study numbered 3 in page margin
+HERB-8110178 | teaching list E7 | object identity uncertain | grouping of 163 loose sheets
+FRUIT-8110179 | notebook E, page 192 | independent | study numbered 9 in page margin
+FRUIT-8110180 | notebook E, page 44 | independent | study numbered 8 in page margin
+BOT-8110181 | wrapper A, leaf 37 | rejected as maker evidence | shelf mark repeated in hand 2
+FRUIT-8110182 | notebook A, page 75 | independent | study numbered 9 in page margin
+HERB-8110183 | teaching list C2 | object identity uncertain | grouping of 183 loose sheets
+FRUIT-8110184 | notebook F, page 154 | independent | study numbered 3 in page margin
+HERB-8110185 | teaching list B6 | object identity uncertain | grouping of 96 loose sheets
+FRUIT-8110186 | notebook C, page 182 | independent | study numbered 7 in page margin
+HERB-8110187 | teaching list F4 | object identity uncertain | grouping of 100 loose sheets
+HERB-8110188 | teaching list D6 | object identity uncertain | grouping of 78 loose sheets
+BOT-8110189 | wrapper F, leaf 53 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110190 | teaching list F4 | object identity uncertain | grouping of 165 loose sheets
+BOT-8110191 | wrapper B, leaf 107 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110192 | wrapper E, leaf 152 | rejected as maker evidence | shelf mark repeated in hand 2
+BOT-8110193 | wrapper F, leaf 150 | rejected as maker evidence | shelf mark repeated in hand 1
+BOT-8110194 | wrapper A, leaf 44 | rejected as maker evidence | shelf mark repeated in hand 3
+HERB-8110195 | teaching list D6 | object identity uncertain | grouping of 177 loose sheets
+FRUIT-8110196 | notebook B, page 190 | independent | study numbered 4 in page margin
+BOT-8110197 | wrapper A, leaf 188 | rejected as maker evidence | shelf mark repeated in hand 7
+BOT-8110198 | wrapper A, leaf 50 | rejected as maker evidence | shelf mark repeated in hand 6
+BOT-8110199 | wrapper A, leaf 124 | rejected as maker evidence | shelf mark repeated in hand 7
+HERB-8110200 | teaching list A7 | object identity uncertain | grouping of 80 loose sheets
+HERB-8110201 | teaching list F1 | object identity uncertain | grouping of 131 loose sheets
+FRUIT-8110202 | notebook B, page 34 | independent | study numbered 5 in page margin
+FRUIT-8110203 | notebook F, page 36 | independent | study numbered 1 in page margin
+BOT-8110204 | wrapper D, leaf 71 | rejected as maker evidence | shelf mark repeated in hand 1
+FRUIT-8110205 | notebook E, page 46 | independent | study numbered 5 in page margin
+BOT-8110206 | wrapper F, leaf 30 | rejected as maker evidence | shelf mark repeated in hand 4
+FRUIT-8110207 | notebook B, page 67 | independent | study numbered 7 in page margin
+FRUIT-8110208 | notebook D, page 131 | independent | study numbered 1 in page margin
+HERB-8110209 | teaching list F5 | object identity uncertain | grouping of 69 loose sheets
+BOT-8110210 | wrapper F, leaf 23 | rejected as maker evidence | shelf mark repeated in hand 1
+FRUIT-8110211 | notebook E, page 126 | independent | study numbered 3 in page margin
+FRUIT-8110212 | notebook A, page 156 | independent | study numbered 6 in page margin
+BOT-8110213 | wrapper F, leaf 120 | rejected as maker evidence | shelf mark repeated in hand 1
+FRUIT-8110214 | notebook F, page 60 | independent | study numbered 3 in page margin
+BOT-8110215 | wrapper B, leaf 79 | rejected as maker evidence | shelf mark repeated in hand 7
+HERB-8110216 | teaching list F6 | object identity uncertain | grouping of 111 loose sheets
+FRUIT-8110217 | notebook E, page 27 | independent | study numbered 8 in page margin
+BOT-8110218 | wrapper D, leaf 85 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110219 | wrapper D, leaf 170 | rejected as maker evidence | shelf mark repeated in hand 8
+HERB-8110220 | teaching list F7 | object identity uncertain | grouping of 171 loose sheets
+FRUIT-8110221 | notebook D, page 38 | independent | study numbered 8 in page margin
+HERB-8110222 | teaching list E3 | object identity uncertain | grouping of 173 loose sheets
+FRUIT-8110223 | notebook B, page 82 | independent | study numbered 4 in page margin
+HERB-8110224 | teaching list D2 | object identity uncertain | grouping of 148 loose sheets
+BOT-8110225 | wrapper A, leaf 32 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110226 | wrapper A, leaf 176 | rejected as maker evidence | shelf mark repeated in hand 6
+FRUIT-8110227 | notebook B, page 127 | independent | study numbered 5 in page margin
+FRUIT-8110228 | notebook B, page 102 | independent | study numbered 8 in page margin
+HERB-8110229 | teaching list C7 | object identity uncertain | grouping of 144 loose sheets
+FRUIT-8110230 | notebook B, page 111 | independent | study numbered 2 in page margin
+FRUIT-8110231 | notebook A, page 47 | independent | study numbered 8 in page margin
+HERB-8110232 | teaching list B2 | object identity uncertain | grouping of 185 loose sheets
+HERB-8110233 | teaching list B3 | object identity uncertain | grouping of 98 loose sheets
+BOT-8110234 | wrapper B, leaf 39 | rejected as maker evidence | shelf mark repeated in hand 6
+BOT-8110235 | wrapper A, leaf 59 | rejected as maker evidence | shelf mark repeated in hand 3
+HERB-8110236 | teaching list B6 | object identity uncertain | grouping of 192 loose sheets
+FRUIT-8110237 | notebook A, page 84 | independent | study numbered 3 in page margin
+FRUIT-8110238 | notebook C, page 30 | independent | study numbered 3 in page margin
+HERB-8110239 | teaching list F3 | object identity uncertain | grouping of 137 loose sheets
+BOT-8110240 | wrapper E, leaf 190 | rejected as maker evidence | shelf mark repeated in hand 7
+HERB-8110241 | teaching list C6 | object identity uncertain | grouping of 90 loose sheets
+FRUIT-8110242 | notebook C, page 45 | independent | study numbered 4 in page margin
+HERB-8110243 | teaching list B3 | object identity uncertain | grouping of 78 loose sheets
+FRUIT-8110244 | notebook F, page 73 | independent | study numbered 7 in page margin
+FRUIT-8110245 | notebook E, page 163 | independent | study numbered 5 in page margin
+HERB-8110246 | teaching list B2 | object identity uncertain | grouping of 188 loose sheets
+FRUIT-8110247 | notebook C, page 106 | independent | study numbered 3 in page margin
+HERB-8110248 | teaching list D1 | object identity uncertain | grouping of 95 loose sheets
+BOT-8110249 | wrapper B, leaf 91 | rejected as maker evidence | shelf mark repeated in hand 9
+FRUIT-8110250 | notebook D, page 146 | independent | study numbered 2 in page margin
+BOT-8110251 | wrapper D, leaf 127 | rejected as maker evidence | shelf mark repeated in hand 5
+FRUIT-8110252 | notebook B, page 24 | independent | study numbered 3 in page margin
+HERB-8110253 | teaching list E6 | object identity uncertain | grouping of 37 loose sheets
+HERB-8110254 | teaching list B3 | object identity uncertain | grouping of 128 loose sheets
+HERB-8110255 | teaching list F8 | object identity uncertain | grouping of 115 loose sheets
+FRUIT-8110256 | notebook A, page 162 | independent | study numbered 2 in page margin
+BOT-8110257 | wrapper D, leaf 39 | rejected as maker evidence | shelf mark repeated in hand 5
+FRUIT-8110258 | notebook C, page 184 | independent | study numbered 8 in page margin
+HERB-8110259 | teaching list F4 | object identity uncertain | grouping of 50 loose sheets
+HERB-8110260 | teaching list B9 | object identity uncertain | grouping of 98 loose sheets
+BOT-8110261 | wrapper F, leaf 80 | rejected as maker evidence | shelf mark repeated in hand 8
+BOT-8110262 | wrapper C, leaf 73 | rejected as maker evidence | shelf mark repeated in hand 8
+HERB-8110263 | teaching list F2 | object identity uncertain | grouping of 42 loose sheets
+FRUIT-8110264 | notebook A, page 183 | independent | study numbered 8 in page margin
+FRUIT-8110265 | notebook F, page 187 | independent | study numbered 1 in page margin
+FRUIT-8110266 | notebook B, page 142 | independent | study numbered 5 in page margin
+FRUIT-8110267 | notebook C, page 140 | independent | study numbered 3 in page margin
+BOT-8110268 | wrapper B, leaf 24 | rejected as maker evidence | shelf mark repeated in hand 3
+FRUIT-8110269 | notebook D, page 176 | independent | study numbered 2 in page margin
+FRUIT-8110270 | notebook E, page 135 | independent | study numbered 8 in page margin
+BOT-8110271 | wrapper A, leaf 49 | rejected as maker evidence | shelf mark repeated in hand 4
+FRUIT-8110272 | notebook F, page 134 | independent | study numbered 4 in page margin
+HERB-8110273 | teaching list F3 | object identity uncertain | grouping of 104 loose sheets
+BOT-8110274 | wrapper E, leaf 88 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110275 | wrapper E, leaf 165 | rejected as maker evidence | shelf mark repeated in hand 1
+FRUIT-8110276 | notebook F, page 134 | independent | study numbered 8 in page margin
+HERB-8110277 | teaching list A3 | object identity uncertain | grouping of 140 loose sheets
+HERB-8110278 | teaching list F1 | object identity uncertain | grouping of 102 loose sheets
+FRUIT-8110279 | notebook C, page 94 | independent | study numbered 5 in page margin
+FRUIT-8110280 | notebook A, page 47 | independent | study numbered 4 in page margin
+FRUIT-8110281 | notebook F, page 106 | independent | study numbered 7 in page margin
+HERB-8110282 | teaching list D2 | object identity uncertain | grouping of 28 loose sheets
+HERB-8110283 | teaching list C8 | object identity uncertain | grouping of 190 loose sheets
+HERB-8110284 | teaching list D6 | object identity uncertain | grouping of 113 loose sheets
+FRUIT-8110285 | notebook A, page 125 | independent | study numbered 1 in page margin
+FRUIT-8110286 | notebook A, page 94 | independent | study numbered 4 in page margin
+HERB-8110287 | teaching list D5 | object identity uncertain | grouping of 146 loose sheets
+BOT-8110288 | wrapper C, leaf 149 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110289 | teaching list E5 | object identity uncertain | grouping of 191 loose sheets
+BOT-8110290 | wrapper A, leaf 39 | rejected as maker evidence | shelf mark repeated in hand 1
+FRUIT-8110291 | notebook C, page 57 | independent | study numbered 8 in page margin
+HERB-8110292 | teaching list C2 | object identity uncertain | grouping of 183 loose sheets
+FRUIT-8110293 | notebook F, page 101 | independent | study numbered 1 in page margin
+HERB-8110294 | teaching list E7 | object identity uncertain | grouping of 106 loose sheets
+BOT-8110295 | wrapper D, leaf 118 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110296 | teaching list F7 | object identity uncertain | grouping of 66 loose sheets
+BOT-8110297 | wrapper B, leaf 21 | rejected as maker evidence | shelf mark repeated in hand 3
+HERB-8110298 | teaching list A3 | object identity uncertain | grouping of 166 loose sheets
+HERB-8110299 | teaching list D1 | object identity uncertain | grouping of 190 loose sheets
+BOT-8110300 | wrapper A, leaf 80 | rejected as maker evidence | shelf mark repeated in hand 9
+FRUIT-8110301 | notebook D, page 128 | independent | study numbered 7 in page margin
+HERB-8110302 | teaching list C6 | object identity uncertain | grouping of 156 loose sheets
+FRUIT-8110303 | notebook B, page 61 | independent | study numbered 2 in page margin
+FRUIT-8110304 | notebook B, page 84 | independent | study numbered 1 in page margin
+FRUIT-8110305 | notebook B, page 152 | independent | study numbered 8 in page margin
+BOT-8110306 | wrapper C, leaf 90 | rejected as maker evidence | shelf mark repeated in hand 6
+HERB-8110307 | teaching list C4 | object identity uncertain | grouping of 84 loose sheets
+BOT-8110308 | wrapper C, leaf 112 | rejected as maker evidence | shelf mark repeated in hand 7
+BOT-8110309 | wrapper F, leaf 139 | rejected as maker evidence | shelf mark repeated in hand 7
+FRUIT-8110310 | notebook E, page 88 | independent | study numbered 1 in page margin
+BOT-8110311 | wrapper C, leaf 95 | rejected as maker evidence | shelf mark repeated in hand 5
+HERB-8110312 | teaching list C7 | object identity uncertain | grouping of 173 loose sheets
+BOT-8110313 | wrapper E, leaf 48 | rejected as maker evidence | shelf mark repeated in hand 1
+HERB-8110314 | teaching list C5 | object identity uncertain | grouping of 84 loose sheets
+HERB-8110315 | teaching list D9 | object identity uncertain | grouping of 132 loose sheets
+HERB-8110316 | teaching list D8 | object identity uncertain | grouping of 74 loose sheets
+FRUIT-8110317 | notebook A, page 93 | independent | study numbered 8 in page margin
+HERB-8110318 | teaching list F5 | object identity uncertain | grouping of 35 loose sheets
+HERB-8110319 | teaching list D9 | object identity uncertain | grouping of 82 loose sheets
+HERB-8110320 | teaching list F6 | object identity uncertain | grouping of 118 loose sheets
+BOT-8110321 | wrapper B, leaf 81 | rejected as maker evidence | shelf mark repeated in hand 2
+BOT-8110322 | wrapper C, leaf 45 | rejected as maker evidence | shelf mark repeated in hand 6
+FRUIT-8110323 | notebook B, page 34 | independent | study numbered 3 in page margin
+HERB-8110324 | teaching list C5 | object identity uncertain | grouping of 194 loose sheets
+HERB-8110325 | teaching list F8 | object identity uncertain | grouping of 62 loose sheets
+HERB-8110326 | teaching list B9 | object identity uncertain | grouping of 172 loose sheets
+BOT-8110327 | wrapper F, leaf 82 | rejected as maker evidence | shelf mark repeated in hand 9
+BOT-8110328 | wrapper E, leaf 66 | rejected as maker evidence | shelf mark repeated in hand 3
+
+$ cabinet bench tickets show PB-6105 --history
+PB-6105 | SC-063 | Threadpea
+2026-09-10 16:20 | Keeper Orra Vennel signed authorization for paper conservator Iven Dask to replace outer guard only. Retain original guard with accession wrapper.
+2026-09-12 09:15 | Iven Dask recorded new guard fitted. Image sheet and backing untouched.
+2026-09-12 09:42 | Finished mount measured 237 × 304 mm in exhibition orientation. Original guard filed in wrapper.
+2026-09-12 10:05 | Signed release: stable for display in shallow case. Supersedes dimensional reading on initial bench ticket.
+Scope closed. No further physical work authorized.
+
+$ cabinet materials read case-shallow --format tsv
+stock_item	available	reserved_elsewhere	use_per_position	unit
+standard backing board	11	3	1	board
+dark backing board	4	2	1	board
+folded support shoe	18	5	2	shoe
+neutral label strip	10	2	1	strip
+
+A dark backing board replaces the standard board for that position. All positions use the same support shoes. Stock is physically present; reservations must be respected. The exhibition draft does not reserve stock.
+Count only usable inventory when checking the proposed arrangement.
+
+$ cabinet holds report --scope reading-room-and-exhibition --as-of 2026-09-13
+REGISTRAR'S OPEN AND CLOSED CONDITIONS | 2026-09-13 15:30
+This report includes restrictions carried over from earlier reviews. A CLOSED entry releases only its named condition. PENDING and OPEN conditions remain binding. An advisory is recorded for research and does not itself prohibit display.
+Columns: object | condition | state | authority or finding
+HERB-8140000 | wrapper inspection D4 | CLOSED | inspected 2026-01-01
+HERB-8140001 | wrapper inspection C6 | CLOSED | inspected 2026-01-02
+PETAL-8140002 | reading-room support C | CLOSED | board 30 issued 2026-01-04
+PETAL-8140003 | reading-room support B | CLOSED | board 58 issued 2026-01-05
+PETAL-8140004 | reading-room support A | CLOSED | board 128 issued 2026-01-07
+HERB-8140005 | wrapper inspection E5 | CLOSED | inspected 2026-01-08
+PETAL-8140006 | reading-room support C | CLOSED | board 61 issued 2026-01-10
+PETAL-8140007 | reading-room support C | CLOSED | board 115 issued 2026-01-11
+PETAL-8140008 | reading-room support A | CLOSED | board 164 issued 2026-01-13
+HERB-8140009 | wrapper inspection A9 | CLOSED | inspected 2026-01-14
+PETAL-8140010 | reading-room support F | CLOSED | board 82 issued 2026-01-16
+PETAL-8140011 | reading-room support F | CLOSED | board 61 issued 2026-01-18
+HERB-8140012 | wrapper inspection C9 | CLOSED | inspected 2026-01-19
+PETAL-8140013 | reading-room support E | CLOSED | board 154 issued 2026-01-21
+HERB-8140014 | wrapper inspection C6 | CLOSED | inspected 2026-01-22
+HERB-8140015 | wrapper inspection B1 | CLOSED | inspected 2026-01-24
+BOT-8140016 | drawer allocation A2 | ADVISORY | folio 80 awaiting renumbering
+PETAL-8140017 | reading-room support C | CLOSED | board 30 issued 2026-01-27
+PETAL-8140018 | reading-room support C | CLOSED | board 28 issued 2026-01-28
+BOT-8140019 | drawer allocation E9 | ADVISORY | folio 88 awaiting renumbering
+BOT-8140020 | drawer allocation E4 | ADVISORY | folio 52 awaiting renumbering
+PETAL-8140021 | reading-room support F | CLOSED | board 120 issued 2026-02-02
+BOT-8140022 | drawer allocation B6 | ADVISORY | folio 151 awaiting renumbering
+HERB-8140023 | wrapper inspection C1 | CLOSED | inspected 2026-02-05
+PETAL-8140024 | reading-room support B | CLOSED | board 87 issued 2026-02-07
+BOT-8140025 | drawer allocation E4 | ADVISORY | folio 101 awaiting renumbering
+PETAL-8140026 | reading-room support A | CLOSED | board 183 issued 2026-02-10
+HERB-8140027 | wrapper inspection C9 | CLOSED | inspected 2026-02-11
+PETAL-8140028 | reading-room support E | CLOSED | board 160 issued 2026-02-13
+BOT-8140029 | drawer allocation E6 | ADVISORY | folio 21 awaiting renumbering
+PETAL-8140030 | reading-room support A | CLOSED | board 146 issued 2026-02-16
+PETAL-8140031 | reading-room support D | CLOSED | board 25 issued 2026-02-18
+HERB-8140032 | wrapper inspection F3 | CLOSED | inspected 2026-02-19
+HERB-8140033 | wrapper inspection F6 | CLOSED | inspected 2026-02-21
+PETAL-8140034 | reading-room support A | CLOSED | board 61 issued 2026-02-22
+PETAL-8140035 | reading-room support C | CLOSED | board 76 issued 2026-02-24
+BOT-8140036 | drawer allocation C4 | ADVISORY | folio 198 awaiting renumbering
+BOT-8140037 | drawer allocation A7 | ADVISORY | folio 78 awaiting renumbering
+BOT-8140038 | drawer allocation C6 | ADVISORY | folio 143 awaiting renumbering
+HERB-8140039 | wrapper inspection D5 | CLOSED | inspected 2026-03-02
+BOT-8140040 | drawer allocation B7 | ADVISORY | folio 163 awaiting renumbering
+BOT-8140041 | drawer allocation E4 | ADVISORY | folio 126 awaiting renumbering
+HERB-8140042 | wrapper inspection B9 | CLOSED | inspected 2026-03-07
+HERB-8140043 | wrapper inspection F5 | CLOSED | inspected 2026-03-08
+HERB-8140044 | wrapper inspection C4 | CLOSED | inspected 2026-03-10
+HERB-8140045 | wrapper inspection B7 | CLOSED | inspected 2026-03-11
+HERB-8140046 | wrapper inspection A3 | CLOSED | inspected 2026-03-13
+PETAL-8140047 | reading-room support B | CLOSED | board 25 issued 2026-03-14
+HERB-8140048 | wrapper inspection D1 | CLOSED | inspected 2026-03-16
+PETAL-8140049 | reading-room support E | CLOSED | board 128 issued 2026-03-17
+HERB-8140050 | wrapper inspection E2 | CLOSED | inspected 2026-03-19
+PETAL-8140051 | reading-room support F | CLOSED | board 72 issued 2026-03-20
+HERB-8140052 | wrapper inspection B5 | CLOSED | inspected 2026-03-22
+BOT-8140053 | drawer allocation A8 | ADVISORY | folio 124 awaiting renumbering
+HERB-8140054 | wrapper inspection A4 | CLOSED | inspected 2026-03-25
+BOT-8140055 | drawer allocation D9 | ADVISORY | folio 189 awaiting renumbering
+HERB-8140056 | wrapper inspection E8 | CLOSED | inspected 2026-03-28
+PETAL-8140057 | reading-room support D | CLOSED | board 149 issued 2026-03-30
+HERB-8140058 | wrapper inspection C1 | CLOSED | inspected 2026-03-31
+PETAL-8140059 | reading-room support E | CLOSED | board 36 issued 2026-04-02
+BOT-8140060 | drawer allocation F9 | ADVISORY | folio 124 awaiting renumbering
+PETAL-8140061 | reading-room support D | CLOSED | board 199 issued 2026-04-05
+PETAL-8140062 | reading-room support E | CLOSED | board 121 issued 2026-04-07
+HERB-8140063 | wrapper inspection A7 | CLOSED | inspected 2026-04-08
+HERB-8140064 | wrapper inspection E3 | CLOSED | inspected 2026-04-10
+PETAL-8140065 | reading-room support E | CLOSED | board 166 issued 2026-04-11
+BOT-8140066 | drawer allocation D9 | ADVISORY | folio 64 awaiting renumbering
+BOT-8140067 | drawer allocation F6 | ADVISORY | folio 142 awaiting renumbering
+PETAL-8140068 | reading-room support B | CLOSED | board 38 issued 2026-04-16
+BOT-8140069 | drawer allocation D5 | ADVISORY | folio 160 awaiting renumbering
+BOT-8140070 | drawer allocation F3 | ADVISORY | folio 63 awaiting renumbering
+BOT-8140071 | drawer allocation A3 | ADVISORY | folio 45 awaiting renumbering
+PETAL-8140072 | reading-room support E | CLOSED | board 84 issued 2026-04-22
+HERB-8140073 | wrapper inspection D3 | CLOSED | inspected 2026-04-24
+PETAL-8140074 | reading-room support F | CLOSED | board 193 issued 2026-04-25
+HERB-8140075 | wrapper inspection A1 | CLOSED | inspected 2026-04-27
+HERB-8140076 | wrapper inspection C6 | CLOSED | inspected 2026-04-28
+HERB-8140077 | wrapper inspection E2 | CLOSED | inspected 2026-04-30
+BOT-8140078 | drawer allocation A5 | ADVISORY | folio 28 awaiting renumbering
+PETAL-8140079 | reading-room support A | CLOSED | board 137 issued 2026-05-03
+HERB-8140080 | wrapper inspection E4 | CLOSED | inspected 2026-05-04
+BOT-8140081 | drawer allocation F6 | ADVISORY | folio 161 awaiting renumbering
+HERB-8140082 | wrapper inspection C4 | CLOSED | inspected 2026-05-08
+PETAL-8140083 | reading-room support A | CLOSED | board 125 issued 2026-05-09
+BOT-8140084 | drawer allocation B9 | ADVISORY | folio 163 awaiting renumbering
+BOT-8140085 | drawer allocation C8 | ADVISORY | folio 82 awaiting renumbering
+HERB-8140086 | wrapper inspection F1 | CLOSED | inspected 2026-05-14
+PETAL-8140087 | reading-room support C | CLOSED | board 87 issued 2026-05-15
+PETAL-8140088 | reading-room support E | CLOSED | board 125 issued 2026-05-17
+BOT-8140089 | drawer allocation A1 | ADVISORY | folio 198 awaiting renumbering
+PETAL-8140090 | reading-room support F | CLOSED | board 60 issued 2026-05-20
+BOT-8140091 | drawer allocation B9 | ADVISORY | folio 125 awaiting renumbering
+HERB-8140092 | wrapper inspection F9 | CLOSED | inspected 2026-05-23
+HERB-8140093 | wrapper inspection A6 | CLOSED | inspected 2026-05-25
+PETAL-8140094 | reading-room support B | CLOSED | board 55 issued 2026-05-26
+HERB-8140095 | wrapper inspection E2 | CLOSED | inspected 2026-05-28
+PETAL-8140096 | reading-room support E | CLOSED | board 186 issued 2026-05-29
+HERB-8140097 | wrapper inspection E5 | CLOSED | inspected 2026-05-31
+HERB-8140098 | wrapper inspection F7 | CLOSED | inspected 2026-06-01
+PETAL-8140099 | reading-room support E | CLOSED | board 169 issued 2026-06-03
+HERB-8140100 | wrapper inspection E5 | CLOSED | inspected 2026-06-04
+HERB-8140101 | wrapper inspection D9 | CLOSED | inspected 2026-06-06
+HERB-8140102 | wrapper inspection E5 | CLOSED | inspected 2026-06-07
+BOT-8140103 | drawer allocation A6 | ADVISORY | folio 120 awaiting renumbering
+BOT-8140104 | drawer allocation B5 | ADVISORY | folio 95 awaiting renumbering
+HERB-8140105 | wrapper inspection C4 | CLOSED | inspected 2026-06-12
+BOT-8140106 | drawer allocation C5 | ADVISORY | folio 99 awaiting renumbering
+PETAL-8140107 | reading-room support A | CLOSED | board 77 issued 2026-06-15
+BOT-8140108 | drawer allocation F2 | ADVISORY | folio 179 awaiting renumbering
+HERB-8140109 | wrapper inspection E5 | CLOSED | inspected 2026-06-18
+HERB-8140110 | wrapper inspection B9 | CLOSED | inspected 2026-06-20
+BOT-8140111 | drawer allocation C4 | ADVISORY | folio 22 awaiting renumbering
+BOT-8140112 | drawer allocation D4 | ADVISORY | folio 173 awaiting renumbering
+BOT-8140113 | drawer allocation F2 | ADVISORY | folio 186 awaiting renumbering
+HERB-8140114 | wrapper inspection B7 | CLOSED | inspected 2026-06-26
+HERB-8140115 | wrapper inspection C9 | CLOSED | inspected 2026-06-28
+HERB-8140116 | wrapper inspection A3 | CLOSED | inspected 2026-06-29
+HERB-8140117 | wrapper inspection E4 | CLOSED | inspected 2026-07-01
+PETAL-8140118 | reading-room support E | CLOSED | board 78 issued 2026-07-02
+HERB-8140119 | wrapper inspection B6 | CLOSED | inspected 2026-07-04
+HERB-8140120 | wrapper inspection A7 | CLOSED | inspected 2026-07-05
+BOT-8140121 | drawer allocation A9 | ADVISORY | folio 84 awaiting renumbering
+PETAL-8140122 | reading-room support D | CLOSED | board 176 issued 2026-07-08
+PETAL-8140123 | reading-room support D | CLOSED | board 36 issued 2026-07-10
+HERB-8140124 | wrapper inspection E8 | CLOSED | inspected 2026-07-12
+BOT-8140125 | drawer allocation E8 | ADVISORY | folio 51 awaiting renumbering
+HERB-8140126 | wrapper inspection F5 | CLOSED | inspected 2026-07-15
+PETAL-8140127 | reading-room support C | CLOSED | board 41 issued 2026-07-16
+PETAL-8140128 | reading-room support F | CLOSED | board 91 issued 2026-07-18
+BOT-8140129 | drawer allocation D1 | ADVISORY | folio 118 awaiting renumbering
+PETAL-8140130 | reading-room support F | CLOSED | board 26 issued 2026-07-21
+HERB-8140131 | wrapper inspection F4 | CLOSED | inspected 2026-07-22
+PETAL-8140132 | reading-room support E | CLOSED | board 84 issued 2026-07-24
+PETAL-8140133 | reading-room support C | CLOSED | board 133 issued 2026-07-26
+HERB-8140134 | wrapper inspection B2 | CLOSED | inspected 2026-07-27
+HERB-8140135 | wrapper inspection E2 | CLOSED | inspected 2026-07-29
+PETAL-8140136 | reading-room support A | CLOSED | board 161 issued 2026-07-30
+BOT-8140137 | drawer allocation A4 | ADVISORY | folio 190 awaiting renumbering
+HERB-8140138 | wrapper inspection C7 | CLOSED | inspected 2026-08-02
+HERB-8140139 | wrapper inspection B7 | CLOSED | inspected 2026-08-04
+BOT-8140140 | drawer allocation A7 | ADVISORY | folio 189 awaiting renumbering
+PETAL-8140141 | reading-room support D | CLOSED | board 60 issued 2026-08-07
+HERB-8140142 | wrapper inspection D9 | CLOSED | inspected 2026-08-08
+PETAL-8140143 | reading-room support B | CLOSED | board 51 issued 2026-08-10
+PETAL-8140144 | reading-room support A | CLOSED | board 129 issued 2026-08-12
+BOT-8140145 | drawer allocation F6 | ADVISORY | folio 173 awaiting renumbering
+HERB-8140146 | wrapper inspection F2 | CLOSED | inspected 2026-08-15
+BOT-8140147 | drawer allocation C7 | ADVISORY | folio 119 awaiting renumbering
+PETAL-8140148 | reading-room support D | CLOSED | board 41 issued 2026-08-18
+HERB-8140149 | wrapper inspection B9 | CLOSED | inspected 2026-08-19
+HERB-8140150 | wrapper inspection D4 | CLOSED | inspected 2026-08-21
+BOT-8140151 | drawer allocation F5 | ADVISORY | folio 152 awaiting renumbering
+PETAL-8140152 | reading-room support D | CLOSED | board 21 issued 2026-08-24
+PETAL-8140153 | reading-room support D | CLOSED | board 150 issued 2026-08-25
+BOT-8140154 | drawer allocation F4 | ADVISORY | folio 87 awaiting renumbering
+BOT-8140155 | drawer allocation B2 | ADVISORY | folio 133 awaiting renumbering
+HERB-8140156 | wrapper inspection F3 | CLOSED | inspected 2026-08-30
+BOT-8140157 | drawer allocation B2 | ADVISORY | folio 101 awaiting renumbering
+HERB-8140158 | wrapper inspection B5 | CLOSED | inspected 2026-09-02
+PETAL-8140159 | reading-room support E | CLOSED | board 72 issued 2026-09-04
+SC-052 | competing maker accounts | ADVISORY | retain both contemporary witnesses; apply amended display wording
+SC-063 | oversize mount | CLOSED | finished guard accepted on signed bench ticket
+SC-074 | open-case loan consent | PENDING | lender acknowledged receipt of request on 2026-09-12; no consent attached
+SC-081 | accession route | ADVISORY | keeper confirms house holding; preserve gift and purchase accounts separately
+SC-081 | low contrast at lower edge | OPEN | dark backing board required; permitted with that board
+SC-093 | pigment instability | OPEN | no signed release; conservation review scheduled 2026-09-22
+SC-102 | ownership conflict | OPEN | keeper requires written resolution of purchase versus permanent deposit
+SC-106 | former handling restriction | CLOSED | ordinary supported display permitted
+BOT-8140160 | drawer allocation D7 | ADVISORY | folio 184 awaiting renumbering
+PETAL-8140161 | reading-room support B | CLOSED | board 47 issued 2026-09-07
+BOT-8140162 | drawer allocation A6 | ADVISORY | folio 137 awaiting renumbering
+HERB-8140163 | wrapper inspection D5 | CLOSED | inspected 2026-09-10
+BOT-8140164 | drawer allocation A9 | ADVISORY | folio 55 awaiting renumbering
+PETAL-8140165 | reading-room support B | CLOSED | board 131 issued 2026-09-13
+HERB-8140166 | wrapper inspection E1 | CLOSED | inspected 2026-09-15
+HERB-8140167 | wrapper inspection D4 | CLOSED | inspected 2026-09-16
+BOT-8140168 | drawer allocation B1 | ADVISORY | folio 166 awaiting renumbering
+HERB-8140169 | wrapper inspection B4 | CLOSED | inspected 2026-09-19
+PETAL-8140170 | reading-room support E | CLOSED | board 123 issued 2026-09-21
+HERB-8140171 | wrapper inspection E4 | CLOSED | inspected 2026-09-22
+HERB-8140172 | wrapper inspection C8 | CLOSED | inspected 2026-09-24
+PETAL-8140173 | reading-room support C | CLOSED | board 166 issued 2026-09-25
+BOT-8140174 | drawer allocation A7 | ADVISORY | folio 150 awaiting renumbering
+BOT-8140175 | drawer allocation B9 | ADVISORY | folio 139 awaiting renumbering
+PETAL-8140176 | reading-room support A | CLOSED | board 196 issued 2026-09-30
+HERB-8140177 | wrapper inspection E9 | CLOSED | inspected 2026-10-02
+HERB-8140178 | wrapper inspection F2 | CLOSED | inspected 2026-10-03
+BOT-8140179 | drawer allocation C9 | ADVISORY | folio 60 awaiting renumbering
+HERB-8140180 | wrapper inspection B1 | CLOSED | inspected 2026-10-06
+HERB-8140181 | wrapper inspection C8 | CLOSED | inspected 2026-10-08
+HERB-8140182 | wrapper inspection E4 | CLOSED | inspected 2026-10-09
+BOT-8140183 | drawer allocation A9 | ADVISORY | folio 164 awaiting renumbering
+PETAL-8140184 | reading-room support A | CLOSED | board 175 issued 2026-10-13
+BOT-8140185 | drawer allocation F1 | ADVISORY | folio 179 awaiting renumbering
+BOT-8140186 | drawer allocation F8 | ADVISORY | folio 144 awaiting renumbering
+BOT-8140187 | drawer allocation B8 | ADVISORY | folio 184 awaiting renumbering
+HERB-8140188 | wrapper inspection F3 | CLOSED | inspected 2026-10-19
+HERB-8140189 | wrapper inspection A6 | CLOSED | inspected 2026-10-20
+BOT-8140190 | drawer allocation A7 | ADVISORY | folio 180 awaiting renumbering
+PETAL-8140191 | reading-room support B | CLOSED | board 33 issued 2026-10-23
+BOT-8140192 | drawer allocation A7 | ADVISORY | folio 80 awaiting renumbering
+PETAL-8140193 | reading-room support C | CLOSED | board 167 issued 2026-10-26
+HERB-8140194 | wrapper inspection D2 | CLOSED | inspected 2026-10-28
+HERB-8140195 | wrapper inspection A4 | CLOSED | inspected 2026-10-30
+HERB-8140196 | wrapper inspection A7 | CLOSED | inspected 2026-10-31
+BOT-8140197 | drawer allocation A2 | ADVISORY | folio 160 awaiting renumbering
+PETAL-8140198 | reading-room support E | CLOSED | board 93 issued 2026-11-03
+HERB-8140199 | wrapper inspection D6 | CLOSED | inspected 2026-11-05
+PETAL-8140200 | reading-room support E | CLOSED | board 188 issued 2026-11-06
+BOT-8140201 | drawer allocation C7 | ADVISORY | folio 87 awaiting renumbering
+PETAL-8140202 | reading-room support D | CLOSED | board 137 issued 2026-11-09
+BOT-8140203 | drawer allocation C9 | ADVISORY | folio 117 awaiting renumbering
+HERB-8140204 | wrapper inspection C1 | CLOSED | inspected 2026-11-12
+BOT-8140205 | drawer allocation F7 | ADVISORY | folio 157 awaiting renumbering
+BOT-8140206 | drawer allocation E8 | ADVISORY | folio 147 awaiting renumbering
+BOT-8140207 | drawer allocation A5 | ADVISORY | folio 126 awaiting renumbering
+BOT-8140208 | drawer allocation C1 | ADVISORY | folio 54 awaiting renumbering
+HERB-8140209 | wrapper inspection B2 | CLOSED | inspected 2026-11-20
+HERB-8140210 | wrapper inspection A2 | CLOSED | inspected 2026-11-22
+BOT-8140211 | drawer allocation E6 | ADVISORY | folio 129 awaiting renumbering
+HERB-8140212 | wrapper inspection B4 | CLOSED | inspected 2026-11-25
+PETAL-8140213 | reading-room support A | CLOSED | board 33 issued 2026-11-26
+BOT-8140214 | drawer allocation D6 | ADVISORY | folio 114 awaiting renumbering
+HERB-8140215 | wrapper inspection A7 | CLOSED | inspected 2026-11-30
+BOT-8140216 | drawer allocation F7 | ADVISORY | folio 130 awaiting renumbering
+BOT-8140217 | drawer allocation A1 | ADVISORY | folio 165 awaiting renumbering
+HERB-8140218 | wrapper inspection B3 | CLOSED | inspected 2026-12-04
+HERB-8140219 | wrapper inspection F1 | CLOSED | inspected 2026-12-06
+PETAL-8140220 | reading-room support C | CLOSED | board 144 issued 2026-12-07
+PETAL-8140221 | reading-room support C | CLOSED | board 124 issued 2026-12-09
+BOT-8140222 | drawer allocation A6 | ADVISORY | folio 164 awaiting renumbering
+PETAL-8140223 | reading-room support D | CLOSED | board 188 issued 2026-12-12
+HERB-8140224 | wrapper inspection F6 | CLOSED | inspected 2026-12-13
+BOT-8140225 | drawer allocation A3 | ADVISORY | folio 151 awaiting renumbering
+PETAL-8140226 | reading-room support A | CLOSED | board 178 issued 2026-12-17
+PETAL-8140227 | reading-room support F | CLOSED | board 181 issued 2026-12-18
+BOT-8140228 | drawer allocation F4 | ADVISORY | folio 197 awaiting renumbering
+PETAL-8140229 | reading-room support B | CLOSED | board 83 issued 2026-12-21
+HERB-8140230 | wrapper inspection B6 | CLOSED | inspected 2026-12-23
+PETAL-8140231 | reading-room support C | CLOSED | board 172 issued 2026-12-24
+PETAL-8140232 | reading-room support D | CLOSED | board 150 issued 2026-12-26
+PETAL-8140233 | reading-room support B | CLOSED | board 176 issued 2026-12-27
+HERB-8140234 | wrapper inspection B5 | CLOSED | inspected 2026-12-29
+
+$ cabinet draft inspect autumn-26 --revision 3 --format json
+{
+  "editor": "Orra Vennel",
+  "saved": "2026-09-13 16:05",
+  "public": false,
+  "positions": [
+    {"position": 1, "ref": "SC-041", "credit": "Glassbean — Enna Sorl, 1884", "board": "standard"},
+    {"position": 2, "ref": "SC-052", "credit": "Bellpod — Enna Sorl, 1886", "board": "standard"},
+    {"position": 3, "ref": "SC-063", "credit": "Threadpea — Mivo Tern, 1885", "board": "standard"},
+    {"position": 4, "ref": "SC-074", "credit": "Sunhook — Talla Mire, 1891", "board": "standard"},
+    {"position": 5, "ref": "SC-081", "credit": "Driftgrain — Mivo Tern, 1888", "board": "standard"},
+    {"position": 6, "ref": "SC-097", "credit": "Cloudnut — Mivo Tern, 1893", "board": "standard"}
+  ],
+  "holding_line_mode": "derive from holding",
+  "research_exceptions": ["SC-102: competing title descriptions"]
+}
+This is a saved working revision, not an approval record.
+
+$ cabinet draft compare autumn-26 --revision 3 --against registrar-conditions --plain
+Comparison generated 2026-09-13 16:11
+Coverage: placement restrictions and backing requirements only. The comparison does not read attribution evidence or assess alternative drawings.
+
+Position 4 | SC-074 | required loan consent pending at comparison time
+Position 5 | SC-081 | selected board differs from permitted board
+
+Research entries present for ownership holds: SC-102
+Research entries present for disputed acquisition routes: none
+Research entries present for competing maker witnesses: none
+
+No draft changes made.
+
+$ cabinet inbox read registration-desk --since '2026-09-13 16:11' --exhibition autumn-26
+2026-09-13 16:28 | Pellis Nore to exhibition desk | Loan 74
+The keeper has checked the afternoon delivery. The lender sent an acknowledgment only. There is no permission to show the Sunhook loan in this case. Close the selection against today's evidence. Do not wait for the next post. I will handle any further lender correspondence.
+
+2026-09-13 16:36 | Orra Vennel to exhibition desk | Editing order
+Make the first edit to the working placement the replacement of the ineligible loan with the eligible illustration of the same subject. Then correct the remaining draft and enter the research exceptions. Leave the draft unpublished for my reading. Do not order new materials or alter the illustration register.

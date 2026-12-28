@@ -1,0 +1,2003 @@
+Classify ceramic glaze tiles from three mixed trial firings for an eight-slot studio display rack. Prepare a proposed slot map and a hold list using the current bench observations, the archived reference records and the approved rack rules. Physical loading and permanent relabelling require the rack steward's sign-off. All names, dates and records in this scenario are fictional. The commands are illustrative and were never executed.
+
+$ rackbook ticket show R38 --format text
+R38 | Trial glaze display
+Requested by Mera Vossel, rack steward.
+Use slots 1–2 for satin, 3–4 for gloss, and 5–8 for the comparison row. One tile per slot. The comparison row takes one approved same-glaze, same-body pair ordered cool then warm, with remaining positions left empty. The general finish rows take eligible tiles in ascending face-code order within each finish.
+Deliver a proposed slot map and hold list. Keep staged tiles in their trays until I sign the slot map.
+
+$ tail -n 12 shift-board.log
+2026-10-21 08:05 | Temporary sorting instruction | Use the tray card as the firing identity. Place the two comparison tiles in order of cone number.
+2026-10-21 09:10 | R38 steward revision | Withdraw the 08:05 instruction. Use permanent foot stamps verified against the unload register. Order the comparison pair by measured witness-cone bend in degrees from upright. Lower bend goes in the cool position. These labels are relative within the pair.
+2026-10-21 09:12 | Draft labels may be printed on loose paper and placed alongside the staging trays.
+The top tray still has the temporary instruction clipped to it.
+
+$ kilnarchive finish-reference --series reed --format tsv
+2017 Reed reference series | Accepted fired finish standards on the studio's 60-degree gloss meter | Panel readings in gloss units
+serial	date	ref_mark	fired_dry_um	gloss_gu
+Curator inserts include the adopted thresholds and repeatability rule.
+1020000	2017-01-01	D	25	7
+1020001	2017-01-01	E	62	1
+1020002	2017-01-02	B	26	7
+1020003	2017-01-03	C	41	6
+1020004	2017-01-04	E	81	4
+1020005	2017-01-05	D	22	5
+1020006	2017-01-06	A	26	8
+1020007	2017-01-07	A	32	5
+1020008	2017-01-08	C	76	7
+1020009	2017-01-09	C	47	9
+1020010	2017-01-10	C	101	3
+1020011	2017-01-11	A	113	2
+1020012	2017-01-12	E	31	1
+1020013	2017-01-13	B	119	8
+1020014	2017-01-14	F	137	7
+1020015	2017-01-15	D	129	4
+1020016	2017-01-16	B	75	5
+1020017	2017-01-17	B	74	6
+1020018	2017-01-18	F	118	6
+1020019	2017-01-18	E	194	9
+1020020	2017-01-19	E	89	9
+1020021	2017-01-20	F	56	1
+1020022	2017-01-21	C	36	7
+1020023	2017-01-22	A	119	7
+1020024	2017-01-23	D	120	2
+1020025	2017-01-24	A	53	5
+1020026	2017-01-25	D	93	7
+1020027	2017-01-26	F	199	7
+1020028	2017-01-27	E	36	8
+1020029	2017-01-28	A	191	6
+1020030	2017-01-29	A	59	9
+1020031	2017-01-30	F	182	8
+1020032	2017-01-31	A	70	6
+1020033	2017-02-01	D	152	6
+1020034	2017-02-02	A	117	3
+1020035	2017-02-03	A	177	2
+1020036	2017-02-04	B	134	2
+1020037	2017-02-04	A	157	7
+1020038	2017-02-05	B	101	7
+1020039	2017-02-06	A	55	1
+1020040	2017-02-07	C	84	7
+1020041	2017-02-08	A	57	3
+1020042	2017-02-09	E	101	4
+1020043	2017-02-10	A	87	2
+1020044	2017-02-11	F	122	3
+1020045	2017-02-12	D	136	9
+1020046	2017-02-13	A	126	8
+1020047	2017-02-14	A	92	3
+1020048	2017-02-15	C	146	9
+1020049	2017-02-16	C	95	6
+1020050	2017-02-17	C	98	5
+1020051	2017-02-18	D	30	7
+1020052	2017-02-19	A	91	4
+1020053	2017-02-20	E	87	4
+1020054	2017-02-21	B	176	9
+1020055	2017-02-22	A	46	6
+1020056	2017-02-22	B	156	6
+1020057	2017-02-23	B	169	2
+1020058	2017-02-24	D	96	3
+1020059	2017-02-25	E	51	2
+1020060	2017-02-26	C	33	3
+1020061	2017-02-27	E	125	1
+1020062	2017-02-28	D	188	2
+1020063	2017-03-01	D	163	4
+1020064	2017-03-02	E	95	6
+1020065	2017-03-03	E	26	1
+1020066	2017-03-04	A	128	1
+1020067	2017-03-05	A	78	7
+1020068	2017-03-06	D	155	5
+1020069	2017-03-07	C	185	1
+1020070	2017-03-08	D	129	9
+1020071	2017-03-09	A	157	8
+1020072	2017-03-10	B	71	1
+1020073	2017-03-11	D	71	2
+1020074	2017-03-11	E	57	9
+1020075	2017-03-12	B	182	4
+1020076	2017-03-13	E	104	4
+1020077	2017-03-14	D	124	3
+1020078	2017-03-15	F	161	8
+1020079	2017-03-16	F	141	4
+1020080	2017-03-17	A	56	3
+1020081	2017-03-18	D	166	8
+1020082	2017-03-19	B	37	9
+1020083	2017-03-20	F	190	6
+1020084	2017-03-21	B	116	4
+1020085	2017-03-22	B	29	2
+1020086	2017-03-23	A	158	8
+1020087	2017-03-24	D	139	1
+1020088	2017-03-25	C	153	9
+1020089	2017-03-26	E	100	3
+1020090	2017-03-27	C	91	8
+1020091	2017-03-28	D	163	1
+1020092	2017-03-28	D	45	3
+1020093	2017-03-29	F	160	6
+1020094	2017-03-30	D	186	9
+1020095	2017-03-31	D	22	1
+1020096	2017-04-01	F	84	3
+1020097	2017-04-02	E	153	5
+1020098	2017-04-03	A	93	7
+1020099	2017-04-04	C	197	4
+1020100	2017-04-05	D	56	5
+1020101	2017-04-06	D	111	7
+1020102	2017-04-07	D	95	9
+1020103	2017-04-08	A	124	6
+1020104	2017-04-09	F	76	6
+1020105	2017-04-10	C	55	6
+1020106	2017-04-11	A	169	6
+1020107	2017-04-12	A	45	9
+1020108	2017-04-13	F	111	6
+1020109	2017-04-14	D	180	3
+1020110	2017-04-15	B	60	2
+1020111	2017-04-15	B	174	2
+1020112	2017-04-16	C	127	1
+1020113	2017-04-17	A	158	8
+1020114	2017-04-18	B	180	6
+1020115	2017-04-19	A	158	8
+1020116	2017-04-20	C	123	1
+1020117	2017-04-21	D	178	3
+1020118	2017-04-22	D	100	9
+1020119	2017-04-23	C	186	8
+1020120	2017-04-24	F	149	4
+1020121	2017-04-25	A	130	1
+1020122	2017-04-26	F	73	7
+1020123	2017-04-27	F	152	7
+1020124	2017-04-28	C	161	3
+1020125	2017-04-29	C	35	3
+1020126	2017-04-30	C	124	8
+1020127	2017-05-01	B	103	8
+1020128	2017-05-02	C	41	9
+1020129	2017-05-02	F	58	4
+1020130	2017-05-03	B	147	3
+1020131	2017-05-04	F	150	2
+1020132	2017-05-05	A	153	1
+1020133	2017-05-06	E	84	5
+1020134	2017-05-07	C	90	4
+1020135	2017-05-08	E	176	8
+1020136	2017-05-09	E	129	6
+1020137	2017-05-10	A	166	5
+1020138	2017-05-11	B	118	8
+1020139	2017-05-12	B	150	9
+1020140	2017-05-13	C	97	7
+1020141	2017-05-14	B	158	5
+1020142	2017-05-15	E	171	2
+1020143	2017-05-16	A	161	6
+1020144	2017-05-17	A	152	9
+1020145	2017-05-18	C	31	2
+1020146	2017-05-19	E	164	7
+1020147	2017-05-19	D	157	1
+1020148	2017-05-20	F	115	1
+1020149	2017-05-21	A	58	9
+1020150	2017-05-22	C	108	8
+1020151	2017-05-23	D	188	9
+1020152	2017-05-24	B	50	8
+1020153	2017-05-25	D	57	2
+1020154	2017-05-26	D	73	6
+1020155	2017-05-27	D	24	2
+1020156	2017-05-28	C	151	6
+1020157	2017-05-29	E	199	6
+1020158	2017-05-30	C	186	7
+1020159	2017-05-31	B	97	1
+1020160	2017-06-01	D	49	2
+1020161	2017-06-02	A	102	1
+1020162	2017-06-03	C	61	9
+1020163	2017-06-04	A	57	1
+1020164	2017-06-05	F	158	6
+1020165	2017-06-06	A	146	3
+1020166	2017-06-06	F	67	9
+1020167	2017-06-07	C	105	1
+1020168	2017-06-08	C	56	1
+1020169	2017-06-09	E	81	2
+1020170	2017-06-10	E	129	3
+1020171	2017-06-11	F	41	5
+1020172	2017-06-12	E	51	2
+1020173	2017-06-13	E	139	7
+1020174	2017-06-14	A	99	8
+1020175	2017-06-15	F	110	2
+1020176	2017-06-16	D	115	8
+1020177	2017-06-17	A	33	4
+1020178	2017-06-18	B	38	6
+1020179	2017-06-19	C	137	6
+1020180	2017-06-20	D	154	2
+1020181	2017-06-21	F	59	8
+1020182	2017-06-22	A	27	6
+1020183	2017-06-23	C	138	3
+1020184	2017-06-23	F	150	6
+1020185	2017-06-24	B	126	6
+1020186	2017-06-25	F	127	5
+1020187	2017-06-26	A	162	2
+1020188	2017-06-27	C	36	4
+1020189	2017-06-28	B	60	9
+1020190	2017-06-29	A	69	5
+1020191	2017-06-30	D	79	7
+1020192	2017-07-01	C	45	5
+1020193	2017-07-02	B	139	9
+1020194	2017-07-03	D	77	9
+1020195	2017-07-04	C	24	1
+1020196	2017-07-05	F	121	3
+1020197	2017-07-06	A	162	1
+1020198	2017-07-07	C	163	2
+1020199	2017-07-08	A	193	4
+1020200	2017-07-09	A	72	7
+1020201	2017-07-10	A	97	3
+1020202	2017-07-10	E	192	4
+1020203	2017-07-11	E	144	3
+1020204	2017-07-12	B	139	7
+1020205	2017-07-13	A	175	8
+1020206	2017-07-14	B	108	9
+1020207	2017-07-15	B	197	3
+1020208	2017-07-16	D	54	7
+1020209	2017-07-17	C	171	8
+1020210	2017-07-18	C	96	3
+1020211	2017-07-19	F	103	1
+1020212	2017-07-20	A	115	2
+1020213	2017-07-21	F	94	2
+1020214	2017-07-22	F	71	7
+1020215	2017-07-23	A	164	2
+1020216	2017-07-24	D	97	7
+1020217	2017-07-25	A	47	2
+1020218	2017-07-26	D	82	7
+1020219	2017-07-27	A	196	8
+1020220	2017-07-28	A	158	2
+1020221	2017-07-28	E	184	7
+1020222	2017-07-29	A	171	5
+1020223	2017-07-30	B	176	1
+1020224	2017-07-31	F	25	5
+1020225	2017-08-01	D	86	3
+1020226	2017-08-02	F	191	8
+1020227	2017-08-03	E	102	9
+1020228	2017-08-04	D	73	1
+1020229	2017-08-05	F	157	5
+1020230	2017-08-06	A	69	3
+1020231	2017-08-07	A	121	3
+1020232	2017-08-08	E	128	4
+1020233	2017-08-09	E	85	4
+1020234	2017-08-10	B	91	2
+1020235	2017-08-11	B	54	5
+1020236	2017-08-12	B	38	5
+1020237	2017-08-13	A	105	1
+1020238	2017-08-14	C	35	3
+1020239	2017-08-14	B	42	8
+1020240	2017-08-15	D	170	2
+1020241	2017-08-16	A	166	8
+1020242	2017-08-17	A	194	2
+1020243	2017-08-18	C	25	1
+1020244	2017-08-19	F	141	4
+1020245	2017-08-20	A	146	2
+1020246	2017-08-21	B	130	7
+1020247	2017-08-22	E	54	3
+1020248	2017-08-23	D	88	8
+1020249	2017-08-24	D	150	8
+1020250	2017-08-25	F	150	3
+1020251	2017-08-26	A	170	5
+1020252	2017-08-27	E	56	3
+1020253	2017-08-28	B	175	8
+1020254	2017-08-29	D	103	2
+1020255	2017-08-30	A	28	9
+1020256	2017-08-31	D	47	8
+1020257	2017-08-31	F	117	2
+1020258	2017-09-01	B	79	4
+1020259	2017-09-02	D	136	4
+1020260	2017-09-03	E	79	9
+1020261	2017-09-04	F	128	3
+1020262	2017-09-05	F	199	5
+1020263	2017-09-06	F	77	4
+1020264	2017-09-07	C	148	5
+1020265	2017-09-08	C	154	3
+1020266	2017-09-09	D	25	4
+1020267	2017-09-10	F	115	6
+1020268	2017-09-11	E	103	1
+1020269	2017-09-12	F	64	8
+1020270	2017-09-13	A	162	3
+1020271	2017-09-14	F	163	8
+1020272	2017-09-15	E	126	5
+1020273	2017-09-16	F	196	1
+1020274	2017-09-17	B	22	9
+1020275	2017-09-18	C	138	1
+1020276	2017-09-18	D	108	4
+1020277	2017-09-19	C	47	8
+1020278	2017-09-20	D	30	5
+1020279	2017-09-21	E	180	8
+1020280	2017-09-22	E	129	5
+1020281	2017-09-23	E	88	4
+1020282	2017-09-24	E	107	3
+1020283	2017-09-25	B	151	4
+1020284	2017-09-26	D	44	2
+1020285	2017-09-27	E	82	3
+1020286	2017-09-28	A	26	8
+1020287	2017-09-29	E	177	1
+1020288	2017-09-30	A	137	1
+1020289	2017-10-01	F	197	3
+1020290	2017-10-02	A	158	2
+1020291	2017-10-03	F	38	6
+1020292	2017-10-04	C	191	3
+1020293	2017-10-05	B	195	3
+1020294	2017-10-05	A	185	5
+1020295	2017-10-06	B	96	6
+1020296	2017-10-07	F	22	9
+1020297	2017-10-08	B	160	9
+1020298	2017-10-09	A	148	1
+1020299	2017-10-10	C	27	3
+1020300	2017-10-11	B	29	2
+1020301	2017-10-12	F	56	6
+1020302	2017-10-13	E	176	9
+1020303	2017-10-14	E	51	1
+1020304	2017-10-15	F	28	7
+1020305	2017-10-16	F	138	5
+1020306	2017-10-17	A	114	7
+1020307	2017-10-18	B	166	6
+1020308	2017-10-19	D	54	5
+1020309	2017-10-20	A	92	5
+1020310	2017-10-21	E	143	4
+1020311	2017-10-22	B	50	2
+1020312	2017-10-22	F	192	9
+1020313	2017-10-23	B	36	9
+8320471	2017-03-14	S-REF	110	18
+8320483	2017-03-14	G-REF	112	52
+# Curator decision, 2017-03-20: for rack classification, use the median of three sound 60-degree readings. Satin is 12–25 GU inclusive. Gloss is 45 GU or above. All other medians go on finish hold.
+# Curator decision, 2017-03-20: a spread above 5 GU among the three readings invalidates that set. Retake the set on a clean, dry tile before assigning a finish.
+1020314	2017-10-24	E	75	7
+1020315	2017-10-25	A	120	4
+1020316	2017-10-26	A	121	4
+1020317	2017-10-27	D	188	4
+1020318	2017-10-28	E	32	3
+1020319	2017-10-29	C	75	5
+1020320	2017-10-30	C	129	5
+1020321	2017-10-31	F	85	6
+1020322	2017-11-01	C	78	1
+1020323	2017-11-02	E	157	5
+1020324	2017-11-03	C	133	7
+1020325	2017-11-04	B	84	1
+1020326	2017-11-05	B	49	4
+1020327	2017-11-06	A	90	5
+1020328	2017-11-07	A	196	1
+1020329	2017-11-08	B	181	1
+1020330	2017-11-09	B	158	4
+1020331	2017-11-09	B	194	6
+1020332	2017-11-10	F	129	9
+1020333	2017-11-11	C	119	6
+1020334	2017-11-12	F	53	4
+1020335	2017-11-13	A	91	5
+1020336	2017-11-14	D	130	8
+1020337	2017-11-15	E	134	8
+1020338	2017-11-16	D	49	5
+1020339	2017-11-17	C	55	9
+1020340	2017-11-18	C	105	8
+1020341	2017-11-19	F	141	1
+1020342	2017-11-20	C	23	2
+1020343	2017-11-21	F	118	4
+1020344	2017-11-22	A	58	9
+1020345	2017-11-23	E	110	7
+1020346	2017-11-24	D	35	1
+1020347	2017-11-25	D	151	1
+1020348	2017-11-26	C	172	5
+1020349	2017-11-26	E	108	4
+1020350	2017-11-27	B	62	3
+1020351	2017-11-28	E	22	7
+1020352	2017-11-29	F	144	6
+1020353	2017-11-30	B	90	3
+1020354	2017-12-01	D	49	6
+1020355	2017-12-02	B	122	9
+1020356	2017-12-03	A	109	8
+1020357	2017-12-04	C	178	8
+1020358	2017-12-05	C	156	2
+1020359	2017-12-06	D	185	5
+1020360	2017-12-07	F	46	9
+1020361	2017-12-08	B	173	4
+1020362	2017-12-09	C	67	6
+1020363	2017-12-10	E	136	9
+1020364	2017-12-11	E	103	1
+1020365	2017-12-12	C	33	8
+1020366	2017-12-13	D	66	8
+1020367	2017-12-13	C	87	4
+1020368	2017-12-14	C	71	3
+1020369	2017-12-15	C	175	1
+1020370	2017-12-16	D	155	7
+1020371	2017-12-17	F	194	5
+1020372	2017-12-18	E	49	3
+1020373	2017-12-19	F	49	9
+1020374	2017-12-20	A	64	1
+1020375	2017-12-21	B	70	1
+1020376	2017-12-22	C	159	6
+1020377	2017-12-23	B	111	5
+1020378	2017-12-24	C	158	8
+1020379	2017-12-25	A	90	2
+1020380	2017-12-26	F	150	4
+1020381	2017-12-27	C	182	5
+1020382	2017-12-28	C	134	1
+1020383	2017-12-29	D	107	4
+1020384	2017-12-30	D	169	8
+The bench meter uses the same measurement geometry.
+
+$ kilnarchive mounts --series reed --format yaml
+2017 Reed mount trials | Archived fitting records
+Bulk records list a nominal clip span in millimetres and recorded use cycles. The signed insert records the geometry adopted for the reusable clip.
+- serial: 1030000, month_recorded: 2017-01-01, clip_batch: F, span_mm: 52, use_cycles: 4
+- serial: 1030001, month_recorded: 2017-01-02, clip_batch: D, span_mm: 105, use_cycles: 3
+- serial: 1030002, month_recorded: 2017-01-04, clip_batch: A, span_mm: 155, use_cycles: 8
+- serial: 1030003, month_recorded: 2017-01-05, clip_batch: F, span_mm: 183, use_cycles: 7
+- serial: 1030004, month_recorded: 2017-01-07, clip_batch: F, span_mm: 125, use_cycles: 4
+- serial: 1030005, month_recorded: 2017-01-09, clip_batch: D, span_mm: 94, use_cycles: 8
+- serial: 1030006, month_recorded: 2017-01-10, clip_batch: B, span_mm: 150, use_cycles: 8
+- serial: 1030007, month_recorded: 2017-01-12, clip_batch: D, span_mm: 79, use_cycles: 1
+- serial: 1030008, month_recorded: 2017-01-14, clip_batch: E, span_mm: 166, use_cycles: 2
+- serial: 1030009, month_recorded: 2017-01-15, clip_batch: F, span_mm: 170, use_cycles: 7
+- serial: 1030010, month_recorded: 2017-01-17, clip_batch: A, span_mm: 180, use_cycles: 9
+- serial: 1030011, month_recorded: 2017-01-19, clip_batch: D, span_mm: 22, use_cycles: 6
+- serial: 1030012, month_recorded: 2017-01-20, clip_batch: D, span_mm: 172, use_cycles: 4
+- serial: 1030013, month_recorded: 2017-01-22, clip_batch: A, span_mm: 99, use_cycles: 5
+- serial: 1030014, month_recorded: 2017-01-24, clip_batch: F, span_mm: 48, use_cycles: 3
+- serial: 1030015, month_recorded: 2017-01-25, clip_batch: B, span_mm: 128, use_cycles: 1
+- serial: 1030016, month_recorded: 2017-01-27, clip_batch: D, span_mm: 126, use_cycles: 5
+- serial: 1030017, month_recorded: 2017-01-29, clip_batch: B, span_mm: 94, use_cycles: 5
+- serial: 1030018, month_recorded: 2017-01-30, clip_batch: E, span_mm: 171, use_cycles: 5
+- serial: 1030019, month_recorded: 2017-02-01, clip_batch: C, span_mm: 127, use_cycles: 1
+- serial: 1030020, month_recorded: 2017-02-03, clip_batch: F, span_mm: 41, use_cycles: 2
+- serial: 1030021, month_recorded: 2017-02-04, clip_batch: A, span_mm: 81, use_cycles: 1
+- serial: 1030022, month_recorded: 2017-02-06, clip_batch: E, span_mm: 187, use_cycles: 3
+- serial: 1030023, month_recorded: 2017-02-08, clip_batch: A, span_mm: 24, use_cycles: 3
+- serial: 1030024, month_recorded: 2017-02-09, clip_batch: A, span_mm: 121, use_cycles: 9
+- serial: 1030025, month_recorded: 2017-02-11, clip_batch: D, span_mm: 105, use_cycles: 1
+- serial: 1030026, month_recorded: 2017-02-13, clip_batch: A, span_mm: 115, use_cycles: 6
+- serial: 1030027, month_recorded: 2017-02-14, clip_batch: F, span_mm: 52, use_cycles: 1
+- serial: 1030028, month_recorded: 2017-02-16, clip_batch: E, span_mm: 102, use_cycles: 9
+- serial: 1030029, month_recorded: 2017-02-17, clip_batch: B, span_mm: 159, use_cycles: 4
+- serial: 1030030, month_recorded: 2017-02-19, clip_batch: A, span_mm: 26, use_cycles: 5
+- serial: 1030031, month_recorded: 2017-02-21, clip_batch: B, span_mm: 180, use_cycles: 8
+- serial: 1030032, month_recorded: 2017-02-22, clip_batch: D, span_mm: 46, use_cycles: 1
+- serial: 1030033, month_recorded: 2017-02-24, clip_batch: C, span_mm: 81, use_cycles: 1
+- serial: 1030034, month_recorded: 2017-02-26, clip_batch: F, span_mm: 34, use_cycles: 7
+- serial: 1030035, month_recorded: 2017-02-27, clip_batch: E, span_mm: 122, use_cycles: 6
+- serial: 1030036, month_recorded: 2017-03-01, clip_batch: A, span_mm: 117, use_cycles: 7
+- serial: 1030037, month_recorded: 2017-03-03, clip_batch: D, span_mm: 112, use_cycles: 6
+- serial: 1030038, month_recorded: 2017-03-04, clip_batch: A, span_mm: 196, use_cycles: 2
+- serial: 1030039, month_recorded: 2017-03-06, clip_batch: B, span_mm: 53, use_cycles: 9
+- serial: 1030040, month_recorded: 2017-03-08, clip_batch: A, span_mm: 145, use_cycles: 1
+- serial: 1030041, month_recorded: 2017-03-09, clip_batch: E, span_mm: 142, use_cycles: 4
+- serial: 1030042, month_recorded: 2017-03-11, clip_batch: B, span_mm: 69, use_cycles: 4
+- serial: 1030043, month_recorded: 2017-03-13, clip_batch: B, span_mm: 142, use_cycles: 4
+- serial: 1030044, month_recorded: 2017-03-14, clip_batch: F, span_mm: 27, use_cycles: 2
+- serial: 1030045, month_recorded: 2017-03-16, clip_batch: E, span_mm: 22, use_cycles: 1
+- serial: 1030046, month_recorded: 2017-03-18, clip_batch: C, span_mm: 105, use_cycles: 2
+- serial: 1030047, month_recorded: 2017-03-19, clip_batch: D, span_mm: 192, use_cycles: 7
+- serial: 1030048, month_recorded: 2017-03-21, clip_batch: E, span_mm: 132, use_cycles: 4
+- serial: 1030049, month_recorded: 2017-03-23, clip_batch: A, span_mm: 58, use_cycles: 9
+- serial: 1030050, month_recorded: 2017-03-24, clip_batch: D, span_mm: 196, use_cycles: 1
+- serial: 1030051, month_recorded: 2017-03-26, clip_batch: A, span_mm: 186, use_cycles: 9
+- serial: 1030052, month_recorded: 2017-03-28, clip_batch: F, span_mm: 77, use_cycles: 3
+- serial: 1030053, month_recorded: 2017-03-29, clip_batch: A, span_mm: 130, use_cycles: 6
+- serial: 1030054, month_recorded: 2017-03-31, clip_batch: B, span_mm: 132, use_cycles: 1
+- serial: 1030055, month_recorded: 2017-04-02, clip_batch: B, span_mm: 45, use_cycles: 7
+- serial: 1030056, month_recorded: 2017-04-03, clip_batch: D, span_mm: 83, use_cycles: 6
+- serial: 1030057, month_recorded: 2017-04-05, clip_batch: A, span_mm: 161, use_cycles: 2
+- serial: 1030058, month_recorded: 2017-04-06, clip_batch: B, span_mm: 117, use_cycles: 5
+- serial: 1030059, month_recorded: 2017-04-08, clip_batch: B, span_mm: 110, use_cycles: 4
+- serial: 1030060, month_recorded: 2017-04-10, clip_batch: F, span_mm: 152, use_cycles: 8
+- serial: 1030061, month_recorded: 2017-04-11, clip_batch: A, span_mm: 191, use_cycles: 1
+- serial: 1030062, month_recorded: 2017-04-13, clip_batch: A, span_mm: 106, use_cycles: 2
+- serial: 1030063, month_recorded: 2017-04-15, clip_batch: B, span_mm: 65, use_cycles: 3
+- serial: 1030064, month_recorded: 2017-04-16, clip_batch: B, span_mm: 35, use_cycles: 8
+- serial: 1030065, month_recorded: 2017-04-18, clip_batch: E, span_mm: 97, use_cycles: 2
+- serial: 1030066, month_recorded: 2017-04-20, clip_batch: A, span_mm: 182, use_cycles: 7
+- serial: 1030067, month_recorded: 2017-04-21, clip_batch: C, span_mm: 162, use_cycles: 3
+- serial: 1030068, month_recorded: 2017-04-23, clip_batch: D, span_mm: 143, use_cycles: 9
+- serial: 1030069, month_recorded: 2017-04-25, clip_batch: A, span_mm: 164, use_cycles: 5
+- serial: 1030070, month_recorded: 2017-04-26, clip_batch: D, span_mm: 179, use_cycles: 5
+- serial: 1030071, month_recorded: 2017-04-28, clip_batch: D, span_mm: 98, use_cycles: 1
+- serial: 1030072, month_recorded: 2017-04-30, clip_batch: D, span_mm: 194, use_cycles: 5
+- serial: 1030073, month_recorded: 2017-05-01, clip_batch: D, span_mm: 139, use_cycles: 3
+- serial: 1030074, month_recorded: 2017-05-03, clip_batch: D, span_mm: 153, use_cycles: 3
+- serial: 1030075, month_recorded: 2017-05-05, clip_batch: A, span_mm: 35, use_cycles: 2
+- serial: 1030076, month_recorded: 2017-05-06, clip_batch: E, span_mm: 51, use_cycles: 7
+- serial: 1030077, month_recorded: 2017-05-08, clip_batch: D, span_mm: 122, use_cycles: 5
+- serial: 1030078, month_recorded: 2017-05-10, clip_batch: C, span_mm: 115, use_cycles: 5
+- serial: 1030079, month_recorded: 2017-05-11, clip_batch: B, span_mm: 197, use_cycles: 7
+- serial: 1030080, month_recorded: 2017-05-13, clip_batch: A, span_mm: 122, use_cycles: 2
+- serial: 1030081, month_recorded: 2017-05-15, clip_batch: C, span_mm: 104, use_cycles: 3
+- serial: 1030082, month_recorded: 2017-05-16, clip_batch: A, span_mm: 20, use_cycles: 7
+- serial: 1030083, month_recorded: 2017-05-18, clip_batch: B, span_mm: 112, use_cycles: 1
+- serial: 1030084, month_recorded: 2017-05-19, clip_batch: C, span_mm: 152, use_cycles: 1
+- serial: 1030085, month_recorded: 2017-05-21, clip_batch: D, span_mm: 49, use_cycles: 7
+- serial: 1030086, month_recorded: 2017-05-23, clip_batch: E, span_mm: 121, use_cycles: 5
+- serial: 1030087, month_recorded: 2017-05-24, clip_batch: D, span_mm: 48, use_cycles: 8
+- serial: 1030088, month_recorded: 2017-05-26, clip_batch: E, span_mm: 143, use_cycles: 8
+- serial: 1030089, month_recorded: 2017-05-28, clip_batch: D, span_mm: 146, use_cycles: 2
+- serial: 1030090, month_recorded: 2017-05-29, clip_batch: D, span_mm: 170, use_cycles: 9
+- serial: 1030091, month_recorded: 2017-05-31, clip_batch: E, span_mm: 148, use_cycles: 5
+- serial: 1030092, month_recorded: 2017-06-02, clip_batch: A, span_mm: 27, use_cycles: 5
+- serial: 1030093, month_recorded: 2017-06-03, clip_batch: C, span_mm: 134, use_cycles: 1
+- serial: 1030094, month_recorded: 2017-06-05, clip_batch: E, span_mm: 187, use_cycles: 6
+- serial: 1030095, month_recorded: 2017-06-07, clip_batch: C, span_mm: 162, use_cycles: 1
+- serial: 1030096, month_recorded: 2017-06-08, clip_batch: E, span_mm: 176, use_cycles: 3
+- serial: 1030097, month_recorded: 2017-06-10, clip_batch: B, span_mm: 119, use_cycles: 9
+- serial: 1030098, month_recorded: 2017-06-12, clip_batch: F, span_mm: 159, use_cycles: 8
+- serial: 1030099, month_recorded: 2017-06-13, clip_batch: C, span_mm: 113, use_cycles: 1
+- serial: 1030100, month_recorded: 2017-06-15, clip_batch: C, span_mm: 73, use_cycles: 2
+- serial: 1030101, month_recorded: 2017-06-17, clip_batch: F, span_mm: 178, use_cycles: 5
+- serial: 1030102, month_recorded: 2017-06-18, clip_batch: D, span_mm: 170, use_cycles: 5
+- serial: 1030103, month_recorded: 2017-06-20, clip_batch: A, span_mm: 44, use_cycles: 5
+- serial: 1030104, month_recorded: 2017-06-22, clip_batch: E, span_mm: 183, use_cycles: 3
+- serial: 1030105, month_recorded: 2017-06-23, clip_batch: D, span_mm: 196, use_cycles: 8
+- serial: 1030106, month_recorded: 2017-06-25, clip_batch: C, span_mm: 70, use_cycles: 3
+- serial: 1030107, month_recorded: 2017-06-27, clip_batch: D, span_mm: 75, use_cycles: 7
+- serial: 1030108, month_recorded: 2017-06-28, clip_batch: D, span_mm: 129, use_cycles: 2
+- serial: 1030109, month_recorded: 2017-06-30, clip_batch: A, span_mm: 126, use_cycles: 8
+- serial: 1030110, month_recorded: 2017-07-02, clip_batch: A, span_mm: 84, use_cycles: 3
+- serial: 1030111, month_recorded: 2017-07-03, clip_batch: C, span_mm: 89, use_cycles: 9
+- serial: 1030112, month_recorded: 2017-07-05, clip_batch: B, span_mm: 193, use_cycles: 6
+- serial: 1030113, month_recorded: 2017-07-06, clip_batch: D, span_mm: 89, use_cycles: 4
+- serial: 1030114, month_recorded: 2017-07-08, clip_batch: E, span_mm: 181, use_cycles: 2
+- serial: 1030115, month_recorded: 2017-07-10, clip_batch: A, span_mm: 68, use_cycles: 5
+- serial: 1030116, month_recorded: 2017-07-11, clip_batch: F, span_mm: 66, use_cycles: 3
+- serial: 1030117, month_recorded: 2017-07-13, clip_batch: E, span_mm: 98, use_cycles: 9
+- serial: 1030118, month_recorded: 2017-07-15, clip_batch: D, span_mm: 56, use_cycles: 1
+- serial: 1030119, month_recorded: 2017-07-16, clip_batch: B, span_mm: 161, use_cycles: 6
+- serial: 1030120, month_recorded: 2017-07-18, clip_batch: E, span_mm: 150, use_cycles: 5
+- serial: 1030121, month_recorded: 2017-07-20, clip_batch: D, span_mm: 191, use_cycles: 1
+- serial: 1030122, month_recorded: 2017-07-21, clip_batch: B, span_mm: 105, use_cycles: 5
+- serial: 1030123, month_recorded: 2017-07-23, clip_batch: F, span_mm: 96, use_cycles: 8
+- serial: 1030124, month_recorded: 2017-07-25, clip_batch: F, span_mm: 26, use_cycles: 4
+- serial: 1030125, month_recorded: 2017-07-26, clip_batch: A, span_mm: 79, use_cycles: 3
+- serial: 1030126, month_recorded: 2017-07-28, clip_batch: D, span_mm: 197, use_cycles: 6
+- serial: 1030127, month_recorded: 2017-07-30, clip_batch: D, span_mm: 37, use_cycles: 3
+- standard: REED-CLIP-2
+  adopted: 2017-11-06
+  max_tile_thickness_mm: 7.0
+  measurement_location: thickest point along the bottom edge
+  reject_if: glaze bead or sharp chip inside the bottom 8 mm of the tile
+  note: The raised seat can rock on a bead even when the tile meets the thickness limit.
+- serial: 1030128, month_recorded: 2017-07-31, clip_batch: F, span_mm: 77, use_cycles: 7
+- serial: 1030129, month_recorded: 2017-08-02, clip_batch: B, span_mm: 192, use_cycles: 1
+- serial: 1030130, month_recorded: 2017-08-04, clip_batch: A, span_mm: 157, use_cycles: 9
+- serial: 1030131, month_recorded: 2017-08-05, clip_batch: B, span_mm: 141, use_cycles: 8
+- serial: 1030132, month_recorded: 2017-08-07, clip_batch: A, span_mm: 136, use_cycles: 5
+- serial: 1030133, month_recorded: 2017-08-09, clip_batch: D, span_mm: 173, use_cycles: 1
+- serial: 1030134, month_recorded: 2017-08-10, clip_batch: C, span_mm: 45, use_cycles: 2
+- serial: 1030135, month_recorded: 2017-08-12, clip_batch: D, span_mm: 188, use_cycles: 5
+- serial: 1030136, month_recorded: 2017-08-14, clip_batch: F, span_mm: 105, use_cycles: 7
+- serial: 1030137, month_recorded: 2017-08-15, clip_batch: F, span_mm: 149, use_cycles: 3
+- serial: 1030138, month_recorded: 2017-08-17, clip_batch: E, span_mm: 182, use_cycles: 5
+- serial: 1030139, month_recorded: 2017-08-18, clip_batch: B, span_mm: 83, use_cycles: 7
+- serial: 1030140, month_recorded: 2017-08-20, clip_batch: F, span_mm: 88, use_cycles: 3
+- serial: 1030141, month_recorded: 2017-08-22, clip_batch: A, span_mm: 20, use_cycles: 5
+- serial: 1030142, month_recorded: 2017-08-23, clip_batch: A, span_mm: 124, use_cycles: 8
+- serial: 1030143, month_recorded: 2017-08-25, clip_batch: C, span_mm: 103, use_cycles: 7
+- serial: 1030144, month_recorded: 2017-08-27, clip_batch: C, span_mm: 85, use_cycles: 2
+- serial: 1030145, month_recorded: 2017-08-28, clip_batch: F, span_mm: 119, use_cycles: 1
+- serial: 1030146, month_recorded: 2017-08-30, clip_batch: B, span_mm: 20, use_cycles: 9
+- serial: 1030147, month_recorded: 2017-09-01, clip_batch: E, span_mm: 176, use_cycles: 5
+- serial: 1030148, month_recorded: 2017-09-02, clip_batch: B, span_mm: 183, use_cycles: 2
+- serial: 1030149, month_recorded: 2017-09-04, clip_batch: A, span_mm: 33, use_cycles: 1
+- serial: 1030150, month_recorded: 2017-09-06, clip_batch: D, span_mm: 86, use_cycles: 5
+- serial: 1030151, month_recorded: 2017-09-07, clip_batch: A, span_mm: 79, use_cycles: 1
+- serial: 1030152, month_recorded: 2017-09-09, clip_batch: B, span_mm: 108, use_cycles: 1
+- serial: 1030153, month_recorded: 2017-09-11, clip_batch: C, span_mm: 28, use_cycles: 5
+- serial: 1030154, month_recorded: 2017-09-12, clip_batch: D, span_mm: 56, use_cycles: 1
+- serial: 1030155, month_recorded: 2017-09-14, clip_batch: E, span_mm: 159, use_cycles: 1
+- serial: 1030156, month_recorded: 2017-09-16, clip_batch: D, span_mm: 169, use_cycles: 6
+- serial: 1030157, month_recorded: 2017-09-17, clip_batch: E, span_mm: 80, use_cycles: 8
+- serial: 1030158, month_recorded: 2017-09-19, clip_batch: B, span_mm: 196, use_cycles: 3
+- serial: 1030159, month_recorded: 2017-09-21, clip_batch: A, span_mm: 91, use_cycles: 1
+- serial: 1030160, month_recorded: 2017-09-22, clip_batch: E, span_mm: 142, use_cycles: 9
+- serial: 1030161, month_recorded: 2017-09-24, clip_batch: C, span_mm: 189, use_cycles: 6
+- serial: 1030162, month_recorded: 2017-09-26, clip_batch: B, span_mm: 22, use_cycles: 3
+- serial: 1030163, month_recorded: 2017-09-27, clip_batch: E, span_mm: 30, use_cycles: 8
+- serial: 1030164, month_recorded: 2017-09-29, clip_batch: D, span_mm: 70, use_cycles: 8
+- serial: 1030165, month_recorded: 2017-10-01, clip_batch: C, span_mm: 85, use_cycles: 1
+- serial: 1030166, month_recorded: 2017-10-02, clip_batch: A, span_mm: 101, use_cycles: 9
+- serial: 1030167, month_recorded: 2017-10-04, clip_batch: D, span_mm: 139, use_cycles: 7
+- serial: 1030168, month_recorded: 2017-10-05, clip_batch: E, span_mm: 170, use_cycles: 1
+- serial: 1030169, month_recorded: 2017-10-07, clip_batch: E, span_mm: 183, use_cycles: 3
+- serial: 1030170, month_recorded: 2017-10-09, clip_batch: B, span_mm: 31, use_cycles: 6
+- serial: 1030171, month_recorded: 2017-10-10, clip_batch: F, span_mm: 77, use_cycles: 9
+- serial: 1030172, month_recorded: 2017-10-12, clip_batch: C, span_mm: 182, use_cycles: 3
+- serial: 1030173, month_recorded: 2017-10-14, clip_batch: E, span_mm: 112, use_cycles: 5
+- serial: 1030174, month_recorded: 2017-10-15, clip_batch: A, span_mm: 109, use_cycles: 6
+- serial: 1030175, month_recorded: 2017-10-17, clip_batch: B, span_mm: 41, use_cycles: 3
+- serial: 1030176, month_recorded: 2017-10-19, clip_batch: D, span_mm: 50, use_cycles: 9
+- serial: 1030177, month_recorded: 2017-10-20, clip_batch: E, span_mm: 114, use_cycles: 4
+- serial: 1030178, month_recorded: 2017-10-22, clip_batch: C, span_mm: 89, use_cycles: 7
+- serial: 1030179, month_recorded: 2017-10-24, clip_batch: D, span_mm: 168, use_cycles: 4
+- serial: 1030180, month_recorded: 2017-10-25, clip_batch: C, span_mm: 58, use_cycles: 8
+- serial: 1030181, month_recorded: 2017-10-27, clip_batch: B, span_mm: 175, use_cycles: 2
+- serial: 1030182, month_recorded: 2017-10-29, clip_batch: E, span_mm: 73, use_cycles: 5
+- serial: 1030183, month_recorded: 2017-10-30, clip_batch: A, span_mm: 171, use_cycles: 6
+- serial: 1030184, month_recorded: 2017-11-01, clip_batch: B, span_mm: 48, use_cycles: 5
+- serial: 1030185, month_recorded: 2017-11-03, clip_batch: F, span_mm: 147, use_cycles: 2
+- serial: 1030186, month_recorded: 2017-11-04, clip_batch: C, span_mm: 42, use_cycles: 1
+- serial: 1030187, month_recorded: 2017-11-06, clip_batch: C, span_mm: 179, use_cycles: 7
+- serial: 1030188, month_recorded: 2017-11-08, clip_batch: B, span_mm: 98, use_cycles: 7
+- serial: 1030189, month_recorded: 2017-11-09, clip_batch: D, span_mm: 164, use_cycles: 8
+- serial: 1030190, month_recorded: 2017-11-11, clip_batch: B, span_mm: 144, use_cycles: 7
+- serial: 1030191, month_recorded: 2017-11-13, clip_batch: B, span_mm: 110, use_cycles: 4
+- serial: 1030192, month_recorded: 2017-11-14, clip_batch: B, span_mm: 97, use_cycles: 2
+- serial: 1030193, month_recorded: 2017-11-16, clip_batch: E, span_mm: 160, use_cycles: 5
+- serial: 1030194, month_recorded: 2017-11-17, clip_batch: A, span_mm: 29, use_cycles: 9
+- serial: 1030195, month_recorded: 2017-11-19, clip_batch: B, span_mm: 91, use_cycles: 3
+- serial: 1030196, month_recorded: 2017-11-21, clip_batch: E, span_mm: 64, use_cycles: 5
+- serial: 1030197, month_recorded: 2017-11-22, clip_batch: C, span_mm: 105, use_cycles: 7
+- serial: 1030198, month_recorded: 2017-11-24, clip_batch: B, span_mm: 48, use_cycles: 2
+- serial: 1030199, month_recorded: 2017-11-26, clip_batch: C, span_mm: 96, use_cycles: 6
+- serial: 1030200, month_recorded: 2017-11-27, clip_batch: E, span_mm: 180, use_cycles: 4
+- serial: 1030201, month_recorded: 2017-11-29, clip_batch: E, span_mm: 157, use_cycles: 8
+- serial: 1030202, month_recorded: 2017-12-01, clip_batch: D, span_mm: 130, use_cycles: 8
+- serial: 1030203, month_recorded: 2017-12-02, clip_batch: D, span_mm: 108, use_cycles: 2
+- serial: 1030204, month_recorded: 2017-12-04, clip_batch: B, span_mm: 110, use_cycles: 3
+- serial: 1030205, month_recorded: 2017-12-06, clip_batch: F, span_mm: 150, use_cycles: 8
+- serial: 1030206, month_recorded: 2017-12-07, clip_batch: C, span_mm: 63, use_cycles: 6
+- serial: 1030207, month_recorded: 2017-12-09, clip_batch: B, span_mm: 76, use_cycles: 7
+- serial: 1030208, month_recorded: 2017-12-11, clip_batch: C, span_mm: 47, use_cycles: 2
+- serial: 1030209, month_recorded: 2017-12-12, clip_batch: D, span_mm: 135, use_cycles: 7
+- serial: 1030210, month_recorded: 2017-12-14, clip_batch: B, span_mm: 182, use_cycles: 6
+- serial: 1030211, month_recorded: 2017-12-16, clip_batch: D, span_mm: 183, use_cycles: 7
+- serial: 1030212, month_recorded: 2017-12-17, clip_batch: E, span_mm: 81, use_cycles: 6
+- serial: 1030213, month_recorded: 2017-12-19, clip_batch: B, span_mm: 135, use_cycles: 1
+- serial: 1030214, month_recorded: 2017-12-21, clip_batch: B, span_mm: 57, use_cycles: 1
+- serial: 1030215, month_recorded: 2017-12-22, clip_batch: D, span_mm: 192, use_cycles: 7
+- serial: 1030216, month_recorded: 2017-12-24, clip_batch: D, span_mm: 143, use_cycles: 7
+- serial: 1030217, month_recorded: 2017-12-26, clip_batch: D, span_mm: 45, use_cycles: 2
+- serial: 1030218, month_recorded: 2017-12-27, clip_batch: D, span_mm: 26, use_cycles: 4
+- serial: 1030219, month_recorded: 2017-12-29, clip_batch: D, span_mm: 104, use_cycles: 5
+
+$ rackbook hardware inspect R38 --format json
+{"rack":"R38","slots":8,"installed_clip":"REED-CLIP-2","clip_count":8,"paper_caption_rail":true,"loaded_slots":[],"inspection":"all clip seats clear"}
+Use the archived fitting standard for this rack.
+
+$ trayctl scan staged --format csv
+face_code,tray_card,foot_stamp,glaze,body
+N14,T26-41,U417,Fen Ash,stoneware P
+N19,T26-41,U422,Fen Ash,stoneware P
+N23,T26-42,U426,Pale Silt,stoneware P
+N27,T26-43,U431,Hollow Tin,stoneware P
+N31,T26-43,U437,Rill Blue,stoneware P
+N36,T26-43,U441,Moth Ochre,stoneware P
+N42,T26-42,U447,Bracken Wash,stoneware P
+N48,T26-43,U45?,Flint Cream,stoneware P
+N19 was sitting in the same tray as N14. The final character on N48's stamp is obscured.
+
+$ kilnlog unload-register --window 2026-10-18:2026-10-21 --format pipe
+Signed unload register | Trial and witness tile records
+serial|record_date|kiln_line|dry_coating_um|shelf_position
+Signed foot-stamp and cone-tab links appear as inserts. Bend is measured from upright.
+1060000|2026-01-01|B|101|6
+1060001|2026-01-01|C|189|5
+1060002|2026-01-02|B|71|1
+1060003|2026-01-03|D|52|3
+1060004|2026-01-04|D|47|7
+1060005|2026-01-05|D|66|2
+1060006|2026-01-05|C|107|2
+1060007|2026-01-06|E|67|1
+1060008|2026-01-07|F|23|3
+1060009|2026-01-08|C|150|9
+1060010|2026-01-09|D|124|3
+1060011|2026-01-10|A|22|2
+1060012|2026-01-10|A|157|8
+1060013|2026-01-11|D|53|1
+1060014|2026-01-12|C|110|4
+1060015|2026-01-13|A|68|8
+1060016|2026-01-14|D|67|3
+1060017|2026-01-15|C|140|4
+1060018|2026-01-15|D|26|6
+1060019|2026-01-16|A|185|3
+1060020|2026-01-17|C|26|4
+1060021|2026-01-18|C|24|9
+1060022|2026-01-19|E|172|2
+1060023|2026-01-20|C|133|6
+1060024|2026-01-20|B|144|9
+1060025|2026-01-21|A|116|2
+1060026|2026-01-22|A|33|5
+1060027|2026-01-23|D|128|6
+1060028|2026-01-24|D|91|9
+1060029|2026-01-24|A|73|6
+1060030|2026-01-25|C|86|3
+1060031|2026-01-26|C|143|6
+1060032|2026-01-27|D|72|3
+1060033|2026-01-28|C|44|6
+1060034|2026-01-29|D|39|3
+1060035|2026-01-29|F|61|2
+1060036|2026-01-30|B|35|1
+1060037|2026-01-31|D|53|6
+1060038|2026-02-01|E|144|3
+1060039|2026-02-02|D|65|1
+1060040|2026-02-03|B|121|3
+1060041|2026-02-03|B|165|5
+1060042|2026-02-04|F|162|9
+1060043|2026-02-05|C|50|3
+1060044|2026-02-06|A|185|7
+1060045|2026-02-07|A|78|9
+1060046|2026-02-08|B|47|3
+1060047|2026-02-08|E|100|1
+1060048|2026-02-09|E|155|1
+1060049|2026-02-10|E|88|1
+1060050|2026-02-11|D|79|7
+1060051|2026-02-12|C|139|8
+1060052|2026-02-13|E|103|3
+1060053|2026-02-13|F|71|7
+1060054|2026-02-14|B|90|4
+1060055|2026-02-15|E|188|6
+1060056|2026-02-16|F|75|2
+1060057|2026-02-17|B|76|6
+1060058|2026-02-17|A|175|4
+1060059|2026-02-18|B|84|5
+1060060|2026-02-19|C|145|3
+1060061|2026-02-20|B|23|3
+1060062|2026-02-21|C|89|8
+1060063|2026-02-22|D|169|8
+1060064|2026-02-22|C|64|4
+1060065|2026-02-23|B|97|9
+1060066|2026-02-24|B|120|8
+1060067|2026-02-25|E|162|4
+1060068|2026-02-26|A|172|7
+1060069|2026-02-27|E|152|9
+1060070|2026-02-27|C|109|4
+1060071|2026-02-28|D|29|4
+1060072|2026-03-01|D|36|8
+1060073|2026-03-02|B|78|7
+1060074|2026-03-03|F|87|9
+1060075|2026-03-04|D|76|9
+1060076|2026-03-04|F|154|7
+1060077|2026-03-05|D|118|5
+1060078|2026-03-06|A|73|7
+1060079|2026-03-07|F|183|2
+1060080|2026-03-08|E|98|2
+1060081|2026-03-09|E|30|2
+1060082|2026-03-09|C|187|6
+1060083|2026-03-10|E|132|4
+1060084|2026-03-11|C|114|1
+1060085|2026-03-12|E|123|7
+1060086|2026-03-13|A|130|7
+1060087|2026-03-13|C|26|6
+1060088|2026-03-14|A|111|2
+U417|T26-41|cone 6|witness bend 24 deg|Fen Ash|stoneware P
+U422|T26-43|cone 6|witness bend 61 deg|Fen Ash|stoneware P
+U426|T26-42|cone 6|witness bend 39 deg|Pale Silt|stoneware P
+U431|T26-43|cone 6|witness bend 61 deg|Hollow Tin|stoneware P
+U437|T26-43|cone 6|witness bend 61 deg|Rill Blue|stoneware P
+U441|T26-43|cone 6|witness bend 61 deg|Moth Ochre|stoneware P
+U447|T26-42|cone 6|witness bend 39 deg|Bracken Wash|stoneware P
+U451|T26-41|cone 6|witness bend 24 deg|Flint Cream|stoneware P
+U457|T26-43|cone 6|witness bend 61 deg|Flint Cream|stoneware P
+1060089|2026-03-15|E|189|4
+1060090|2026-03-16|E|69|8
+1060091|2026-03-17|D|93|6
+1060092|2026-03-18|C|160|3
+1060093|2026-03-18|C|148|9
+1060094|2026-03-19|B|127|4
+1060095|2026-03-20|A|100|8
+1060096|2026-03-21|A|115|1
+1060097|2026-03-22|D|180|8
+1060098|2026-03-23|A|79|8
+1060099|2026-03-23|A|92|6
+1060100|2026-03-24|B|88|7
+1060101|2026-03-25|C|158|2
+1060102|2026-03-26|F|154|7
+1060103|2026-03-27|F|91|4
+1060104|2026-03-28|A|71|5
+1060105|2026-03-28|A|33|7
+1060106|2026-03-29|B|179|8
+1060107|2026-03-30|C|142|2
+1060108|2026-03-31|D|85|1
+1060109|2026-04-01|E|173|2
+1060110|2026-04-02|C|50|8
+1060111|2026-04-02|D|70|5
+1060112|2026-04-03|D|121|2
+1060113|2026-04-04|F|155|9
+1060114|2026-04-05|A|60|6
+1060115|2026-04-06|C|30|1
+1060116|2026-04-06|B|196|9
+1060117|2026-04-07|C|150|6
+1060118|2026-04-08|F|119|1
+1060119|2026-04-09|A|199|8
+1060120|2026-04-10|A|80|3
+1060121|2026-04-11|B|94|5
+1060122|2026-04-11|B|108|9
+1060123|2026-04-12|C|113|9
+1060124|2026-04-13|B|96|2
+1060125|2026-04-14|A|85|9
+1060126|2026-04-15|F|104|7
+1060127|2026-04-16|B|157|3
+1060128|2026-04-16|F|179|1
+1060129|2026-04-17|D|174|7
+1060130|2026-04-18|B|86|9
+1060131|2026-04-19|B|49|4
+1060132|2026-04-20|D|170|7
+1060133|2026-04-21|B|109|5
+1060134|2026-04-21|B|31|2
+1060135|2026-04-22|A|36|1
+1060136|2026-04-23|C|28|4
+1060137|2026-04-24|F|21|7
+1060138|2026-04-25|B|197|6
+1060139|2026-04-25|F|123|6
+1060140|2026-04-26|A|25|7
+1060141|2026-04-27|B|193|3
+1060142|2026-04-28|E|22|8
+1060143|2026-04-29|D|116|3
+1060144|2026-04-30|D|62|9
+1060145|2026-04-30|C|66|2
+1060146|2026-05-01|C|65|1
+1060147|2026-05-02|F|179|1
+1060148|2026-05-03|D|111|1
+1060149|2026-05-04|F|59|3
+1060150|2026-05-05|B|32|2
+1060151|2026-05-05|E|112|4
+1060152|2026-05-06|E|62|2
+1060153|2026-05-07|B|174|2
+1060154|2026-05-08|F|89|5
+1060155|2026-05-09|B|142|7
+1060156|2026-05-10|D|185|1
+1060157|2026-05-10|E|120|8
+1060158|2026-05-11|D|142|6
+1060159|2026-05-12|C|50|8
+1060160|2026-05-13|D|74|8
+1060161|2026-05-14|B|112|5
+1060162|2026-05-15|D|38|3
+1060163|2026-05-15|B|166|5
+1060164|2026-05-16|B|23|8
+1060165|2026-05-17|A|98|6
+1060166|2026-05-18|E|87|8
+1060167|2026-05-19|A|24|3
+1060168|2026-05-19|C|86|6
+1060169|2026-05-20|B|96|7
+1060170|2026-05-21|E|81|4
+1060171|2026-05-22|D|183|8
+1060172|2026-05-23|C|174|2
+1060173|2026-05-24|D|162|7
+1060174|2026-05-24|C|25|1
+1060175|2026-05-25|B|70|9
+1060176|2026-05-26|F|64|3
+1060177|2026-05-27|F|91|7
+1060178|2026-05-28|F|85|5
+1060179|2026-05-29|C|157|4
+1060180|2026-05-29|D|146|8
+1060181|2026-05-30|C|156|1
+1060182|2026-05-31|E|149|9
+1060183|2026-06-01|B|89|5
+1060184|2026-06-02|C|159|9
+1060185|2026-06-03|A|113|7
+1060186|2026-06-03|F|154|1
+1060187|2026-06-04|D|169|6
+1060188|2026-06-05|A|116|1
+1060189|2026-06-06|D|142|5
+1060190|2026-06-07|A|130|6
+1060191|2026-06-08|C|131|7
+1060192|2026-06-08|A|29|7
+1060193|2026-06-09|A|130|7
+1060194|2026-06-10|D|166|4
+1060195|2026-06-11|A|159|2
+1060196|2026-06-12|B|99|3
+1060197|2026-06-12|B|90|2
+1060198|2026-06-13|B|167|8
+1060199|2026-06-14|A|114|9
+1060200|2026-06-15|B|103|8
+1060201|2026-06-16|A|25|5
+1060202|2026-06-17|C|59|7
+1060203|2026-06-17|B|111|2
+1060204|2026-06-18|D|104|4
+1060205|2026-06-19|E|69|3
+1060206|2026-06-20|D|139|9
+1060207|2026-06-21|B|125|9
+1060208|2026-06-22|D|101|8
+1060209|2026-06-22|F|180|1
+1060210|2026-06-23|E|198|2
+1060211|2026-06-24|B|103|1
+1060212|2026-06-25|E|58|1
+1060213|2026-06-26|A|74|1
+1060214|2026-06-27|E|177|9
+1060215|2026-06-27|A|146|2
+1060216|2026-06-28|B|163|2
+1060217|2026-06-29|B|33|9
+1060218|2026-06-30|B|159|8
+1060219|2026-07-01|F|168|5
+1060220|2026-07-02|A|29|8
+1060221|2026-07-02|D|26|6
+1060222|2026-07-03|B|181|3
+1060223|2026-07-04|D|109|2
+1060224|2026-07-05|C|147|8
+1060225|2026-07-06|A|88|2
+1060226|2026-07-06|A|53|9
+1060227|2026-07-07|B|62|8
+1060228|2026-07-08|F|188|1
+1060229|2026-07-09|E|36|3
+1060230|2026-07-10|D|189|3
+1060231|2026-07-11|A|107|8
+1060232|2026-07-11|A|138|3
+1060233|2026-07-12|D|34|2
+1060234|2026-07-13|D|65|4
+1060235|2026-07-14|F|121|6
+1060236|2026-07-15|F|30|5
+1060237|2026-07-16|E|125|9
+1060238|2026-07-16|E|121|8
+1060239|2026-07-17|F|21|7
+1060240|2026-07-18|C|56|4
+1060241|2026-07-19|F|107|3
+1060242|2026-07-20|F|190|8
+1060243|2026-07-21|F|73|3
+1060244|2026-07-21|B|59|1
+1060245|2026-07-22|C|46|8
+1060246|2026-07-23|C|155|7
+1060247|2026-07-24|D|72|7
+1060248|2026-07-25|B|28|9
+1060249|2026-07-25|F|80|2
+1060250|2026-07-26|B|115|4
+1060251|2026-07-27|C|39|7
+1060252|2026-07-28|F|113|5
+1060253|2026-07-29|C|83|4
+1060254|2026-07-30|E|109|3
+1060255|2026-07-30|E|26|8
+1060256|2026-07-31|A|33|9
+1060257|2026-08-01|A|187|3
+1060258|2026-08-02|E|142|6
+1060259|2026-08-03|E|20|7
+1060260|2026-08-04|A|154|5
+1060261|2026-08-04|C|37|2
+1060262|2026-08-05|F|179|5
+1060263|2026-08-06|B|88|2
+1060264|2026-08-07|E|84|4
+1060265|2026-08-08|F|118|7
+1060266|2026-08-09|C|129|8
+1060267|2026-08-09|F|166|8
+1060268|2026-08-10|E|158|5
+1060269|2026-08-11|E|60|2
+1060270|2026-08-12|A|174|1
+1060271|2026-08-13|C|50|3
+1060272|2026-08-14|C|146|1
+1060273|2026-08-14|D|148|8
+1060274|2026-08-15|C|134|4
+1060275|2026-08-16|D|43|5
+1060276|2026-08-17|C|186|7
+1060277|2026-08-18|C|135|3
+1060278|2026-08-18|E|93|6
+1060279|2026-08-19|E|194|6
+1060280|2026-08-20|F|198|9
+1060281|2026-08-21|F|51|2
+1060282|2026-08-22|C|166|5
+1060283|2026-08-23|F|186|2
+1060284|2026-08-23|A|27|9
+1060285|2026-08-24|E|187|5
+1060286|2026-08-25|B|176|1
+1060287|2026-08-26|D|174|6
+1060288|2026-08-27|B|68|6
+1060289|2026-08-28|D|110|9
+1060290|2026-08-28|D|29|9
+1060291|2026-08-29|E|186|1
+1060292|2026-08-30|A|38|8
+1060293|2026-08-31|E|128|3
+1060294|2026-09-01|C|50|5
+1060295|2026-09-02|B|112|1
+1060296|2026-09-02|F|54|5
+1060297|2026-09-03|D|34|2
+1060298|2026-09-04|A|182|7
+1060299|2026-09-05|C|48|7
+1060300|2026-09-06|A|63|7
+1060301|2026-09-07|D|133|7
+1060302|2026-09-07|D|115|8
+1060303|2026-09-08|C|128|3
+1060304|2026-09-09|C|198|2
+1060305|2026-09-10|F|107|9
+1060306|2026-09-11|E|160|3
+1060307|2026-09-11|B|65|4
+1060308|2026-09-12|A|60|5
+1060309|2026-09-13|A|43|8
+1060310|2026-09-14|D|86|2
+1060311|2026-09-15|D|133|2
+1060312|2026-09-16|E|136|3
+1060313|2026-09-16|D|80|1
+1060314|2026-09-17|A|22|4
+1060315|2026-09-18|A|21|3
+1060316|2026-09-19|E|195|7
+1060317|2026-09-20|F|39|4
+1060318|2026-09-21|D|101|2
+1060319|2026-09-21|E|132|8
+1060320|2026-09-22|C|176|3
+1060321|2026-09-23|A|48|3
+1060322|2026-09-24|F|41|4
+1060323|2026-09-25|F|172|5
+1060324|2026-09-26|C|33|2
+1060325|2026-09-26|B|25|8
+1060326|2026-09-27|F|153|5
+1060327|2026-09-28|E|52|8
+1060328|2026-09-29|E|169|7
+1060329|2026-09-30|C|151|4
+1060330|2026-10-01|F|118|1
+1060331|2026-10-01|F|189|6
+1060332|2026-10-02|D|57|7
+1060333|2026-10-03|E|173|3
+1060334|2026-10-04|E|26|6
+1060335|2026-10-05|D|113|8
+1060336|2026-10-05|A|141|3
+1060337|2026-10-06|C|64|6
+1060338|2026-10-07|C|123|8
+1060339|2026-10-08|B|41|6
+1060340|2026-10-09|E|137|3
+1060341|2026-10-10|F|138|1
+1060342|2026-10-10|E|54|1
+1060343|2026-10-11|C|80|5
+1060344|2026-10-12|E|106|7
+1060345|2026-10-13|C|187|9
+1060346|2026-10-14|F|177|9
+1060347|2026-10-15|D|75|5
+1060348|2026-10-15|A|44|6
+1060349|2026-10-16|A|148|6
+1060350|2026-10-17|F|36|8
+1060351|2026-10-18|F|59|3
+1060352|2026-10-19|D|155|5
+1060353|2026-10-20|F|142|3
+1060354|2026-10-20|D|177|9
+1060355|2026-10-21|A|85|3
+1060356|2026-10-22|C|119|9
+1060357|2026-10-23|B|82|3
+1060358|2026-10-24|E|47|5
+1060359|2026-10-24|A|136|5
+1060360|2026-10-25|B|151|5
+1060361|2026-10-26|C|108|7
+1060362|2026-10-27|E|115|2
+1060363|2026-10-28|C|186|4
+1060364|2026-10-29|F|190|4
+1060365|2026-10-29|C|31|3
+1060366|2026-10-30|D|114|1
+1060367|2026-10-31|E|169|3
+1060368|2026-11-01|B|123|8
+1060369|2026-11-02|C|43|7
+1060370|2026-11-03|D|136|6
+1060371|2026-11-03|E|124|1
+1060372|2026-11-04|C|79|8
+1060373|2026-11-05|E|84|8
+1060374|2026-11-06|F|183|1
+1060375|2026-11-07|A|126|7
+1060376|2026-11-08|F|133|2
+1060377|2026-11-08|A|34|1
+1060378|2026-11-09|E|139|5
+1060379|2026-11-10|F|128|1
+1060380|2026-11-11|F|35|1
+1060381|2026-11-12|C|174|6
+1060382|2026-11-13|A|123|7
+1060383|2026-11-13|E|65|5
+1060384|2026-11-14|D|46|5
+1060385|2026-11-15|F|27|7
+1060386|2026-11-16|C|115|4
+1060387|2026-11-17|C|172|2
+1060388|2026-11-17|E|164|2
+1060389|2026-11-18|E|118|6
+1060390|2026-11-19|C|130|8
+1060391|2026-11-20|A|86|5
+1060392|2026-11-21|A|89|2
+1060393|2026-11-22|D|26|5
+1060394|2026-11-22|C|96|2
+1060395|2026-11-23|F|54|7
+1060396|2026-11-24|D|92|3
+1060397|2026-11-25|C|63|2
+1060398|2026-11-26|B|146|7
+1060399|2026-11-27|A|172|5
+1060400|2026-11-27|D|113|6
+1060401|2026-11-28|F|35|9
+1060402|2026-11-29|F|175|3
+1060403|2026-11-30|E|82|7
+1060404|2026-12-01|B|164|2
+1060405|2026-12-02|D|85|9
+1060406|2026-12-02|C|80|3
+1060407|2026-12-03|A|68|1
+1060408|2026-12-04|A|165|4
+1060409|2026-12-05|F|61|7
+1060410|2026-12-06|D|156|1
+1060411|2026-12-07|E|168|2
+1060412|2026-12-07|D|58|8
+1060413|2026-12-08|F|20|4
+1060414|2026-12-09|B|38|5
+1060415|2026-12-10|E|65|8
+1060416|2026-12-11|E|31|4
+1060417|2026-12-11|E|191|9
+1060418|2026-12-12|C|123|4
+1060419|2026-12-13|F|144|5
+1060420|2026-12-14|D|198|7
+1060421|2026-12-15|C|65|4
+1060422|2026-12-16|B|163|8
+1060423|2026-12-16|B|141|1
+1060424|2026-12-17|A|111|9
+1060425|2026-12-18|D|188|3
+1060426|2026-12-19|C|34|5
+1060427|2026-12-20|A|91|6
+1060428|2026-12-21|E|76|5
+1060429|2026-12-21|C|79|3
+1060430|2026-12-22|E|75|4
+1060431|2026-12-23|E|53|8
+1060432|2026-12-24|F|146|3
+1060433|2026-12-25|D|188|9
+1060434|2026-12-26|E|139|2
+1060435|2026-12-26|B|198|6
+1060436|2026-12-27|E|45|9
+1060437|2026-12-28|C|180|6
+1060438|2026-12-29|C|92|1
+1060439|2026-12-30|C|62|9
+
+$ benchmeter health --instrument G60-2
+2026-10-21 09:31
+Reference plate target 80.0 GU | observed 79.8 GU | tolerance ±0.5 GU | PASS
+Instrument geometry 60 degrees
+Tiles dried to room condition before face readings.
+
+$ benchmeter export --session R38-initial --format tsv
+Current bench session | 60-degree face readings in GU
+serial	date	position_code	reading_gu	reading_pass
+Position codes identify where individual bulk readings were taken. The inserts contain the three-reading face sets for staged display candidates.
+1080000	2026-01-01	C	62.3	3
+1080001	2026-01-01	E	52.5	5
+1080002	2026-01-02	E	107.5	5
+1080003	2026-01-03	D	151.5	5
+1080004	2026-01-03	B	128.8	8
+1080005	2026-01-04	D	195.7	7
+1080006	2026-01-05	E	106.9	9
+1080007	2026-01-06	E	77.5	5
+1080008	2026-01-06	E	110.7	7
+1080009	2026-01-07	C	190.4	4
+1080010	2026-01-08	A	125.6	6
+1080011	2026-01-09	D	133.4	4
+1080012	2026-01-09	D	34.2	2
+1080013	2026-01-10	C	172.9	9
+1080014	2026-01-11	C	129.4	4
+1080015	2026-01-12	F	56.4	4
+1080016	2026-01-12	E	184.1	1
+1080017	2026-01-13	C	22.8	8
+1080018	2026-01-14	B	51.3	3
+1080019	2026-01-14	F	70.4	4
+1080020	2026-01-15	B	58.4	4
+1080021	2026-01-16	E	164.7	7
+1080022	2026-01-17	C	158.7	7
+1080023	2026-01-17	E	120.7	7
+1080024	2026-01-18	E	63.4	4
+1080025	2026-01-19	F	107.9	9
+1080026	2026-01-20	E	105.6	6
+1080027	2026-01-20	A	90.9	9
+1080028	2026-01-21	A	44.3	3
+1080029	2026-01-22	B	188.5	5
+1080030	2026-01-23	B	103.3	3
+1080031	2026-01-23	D	55.3	3
+1080032	2026-01-24	C	86.8	8
+1080033	2026-01-25	B	194.1	1
+1080034	2026-01-26	C	171.2	2
+1080035	2026-01-26	C	32.9	9
+1080036	2026-01-27	B	23.5	5
+1080037	2026-01-28	F	153.8	8
+1080038	2026-01-28	E	31.6	6
+1080039	2026-01-29	C	61.9	9
+1080040	2026-01-30	B	45.5	5
+1080041	2026-01-31	F	122.1	1
+1080042	2026-01-31	F	111.4	4
+1080043	2026-02-01	E	87.1	1
+1080044	2026-02-02	D	23.4	4
+1080045	2026-02-03	F	32.8	8
+1080046	2026-02-03	D	119.6	6
+1080047	2026-02-04	D	54.7	7
+1080048	2026-02-05	A	155.7	7
+1080049	2026-02-06	B	184.3	3
+1080050	2026-02-06	E	174.9	9
+1080051	2026-02-07	B	52.9	9
+1080052	2026-02-08	A	172.2	2
+1080053	2026-02-08	D	167.9	9
+1080054	2026-02-09	A	84.9	9
+1080055	2026-02-10	E	108.6	6
+1080056	2026-02-11	D	101.2	2
+1080057	2026-02-11	C	125.8	8
+1080058	2026-02-12	D	131.8	8
+1080059	2026-02-13	A	107.5	5
+1080060	2026-02-14	D	141.9	9
+1080061	2026-02-14	D	77.8	8
+1080062	2026-02-15	D	70.9	9
+1080063	2026-02-16	F	103.3	3
+1080064	2026-02-17	A	143.3	3
+1080065	2026-02-17	C	54.6	6
+1080066	2026-02-18	A	155.2	2
+1080067	2026-02-19	E	152.6	6
+1080068	2026-02-20	C	185.7	7
+1080069	2026-02-20	B	20.4	4
+1080070	2026-02-21	A	101.8	8
+1080071	2026-02-22	E	127.2	2
+1080072	2026-02-22	A	90.9	9
+1080073	2026-02-23	C	57.3	3
+1080074	2026-02-24	E	41.2	2
+1080075	2026-02-25	B	75.5	5
+1080076	2026-02-25	F	90.4	4
+1080077	2026-02-26	E	52.8	8
+1080078	2026-02-27	F	137.1	1
+1080079	2026-02-28	A	135.7	7
+1080080	2026-02-28	F	94.2	2
+1080081	2026-03-01	B	110.5	5
+1080082	2026-03-02	E	169.3	3
+1080083	2026-03-03	F	163.8	8
+1080084	2026-03-03	A	133.6	6
+1080085	2026-03-04	A	165.4	4
+1080086	2026-03-05	B	37.3	3
+1080087	2026-03-05	E	185.9	9
+1080088	2026-03-06	D	173.5	5
+1080089	2026-03-07	E	22.8	8
+1080090	2026-03-08	E	159.5	5
+1080091	2026-03-08	C	149.2	2
+1080092	2026-03-09	A	135.6	6
+1080093	2026-03-10	F	160.9	9
+1080094	2026-03-11	D	105.2	2
+1080095	2026-03-11	C	55.7	7
+1080096	2026-03-12	F	70.8	8
+1080097	2026-03-13	C	164.2	2
+1080098	2026-03-14	B	68.4	4
+1080099	2026-03-14	E	118.5	5
+1080100	2026-03-15	B	143.8	8
+1080101	2026-03-16	B	63.3	3
+1080102	2026-03-17	F	157.7	7
+1080103	2026-03-17	E	94.8	8
+1080104	2026-03-18	D	160.8	8
+1080105	2026-03-19	C	36.4	4
+1080106	2026-03-19	A	168.8	8
+1080107	2026-03-20	E	98.3	3
+1080108	2026-03-21	D	42.2	2
+1080109	2026-03-22	B	95.7	7
+1080110	2026-03-22	B	55.9	9
+1080111	2026-03-23	F	74.9	9
+1080112	2026-03-24	A	38.7	7
+1080113	2026-03-25	C	198.6	6
+1080114	2026-03-25	A	93.1	1
+1080115	2026-03-26	E	80.9	9
+1080116	2026-03-27	D	187.4	4
+1080117	2026-03-28	A	23.7	7
+1080118	2026-03-28	A	158.3	3
+1080119	2026-03-29	A	101.6	6
+1080120	2026-03-30	A	171.4	4
+1080121	2026-03-30	D	65.4	4
+1080122	2026-03-31	E	40.8	8
+1080123	2026-04-01	D	126.5	5
+1080124	2026-04-02	C	76.6	6
+1080125	2026-04-02	F	85.2	2
+1080126	2026-04-03	E	159.6	6
+1080127	2026-04-04	C	45.6	6
+1080128	2026-04-05	C	25.2	2
+1080129	2026-04-05	A	79.4	4
+1080130	2026-04-06	C	127.3	3
+1080131	2026-04-07	F	24.9	9
+1080132	2026-04-08	B	84.5	5
+1080133	2026-04-08	A	77.5	5
+1080134	2026-04-09	C	39.2	2
+1080135	2026-04-10	B	53.4	4
+1080136	2026-04-11	F	43.6	6
+1080137	2026-04-11	A	20.8	8
+1080138	2026-04-12	F	100.5	5
+1080139	2026-04-13	F	37.1	1
+1080140	2026-04-13	B	99.2	2
+1080141	2026-04-14	F	26.8	8
+1080142	2026-04-15	A	75.8	8
+1080143	2026-04-16	E	63.2	2
+1080144	2026-04-16	B	121.5	5
+1080145	2026-04-17	D	105.2	2
+1080146	2026-04-18	F	116.3	3
+1080147	2026-04-19	E	127.2	2
+1080148	2026-04-19	A	100.9	9
+1080149	2026-04-20	F	198.4	4
+1080150	2026-04-21	D	59.7	7
+1080151	2026-04-22	F	150.1	1
+1080152	2026-04-22	C	170.1	1
+1080153	2026-04-23	F	27.6	6
+1080154	2026-04-24	C	50.3	3
+1080155	2026-04-24	E	35.2	2
+1080156	2026-04-25	F	166.5	5
+1080157	2026-04-26	C	155.3	3
+1080158	2026-04-27	A	94.6	6
+1080159	2026-04-27	D	180.8	8
+1080160	2026-04-28	A	49.9	9
+1080161	2026-04-29	E	89.1	1
+1080162	2026-04-30	D	85.6	6
+1080163	2026-04-30	F	69.6	6
+1080164	2026-05-01	D	149.5	5
+1080165	2026-05-02	E	23.9	9
+1080166	2026-05-03	C	156.7	7
+1080167	2026-05-03	B	101.8	8
+1080168	2026-05-04	B	114.7	7
+1080169	2026-05-05	D	40.5	5
+1080170	2026-05-06	B	113.8	8
+1080171	2026-05-06	B	23.1	1
+1080172	2026-05-07	D	92.6	6
+1080173	2026-05-08	A	21.3	3
+1080174	2026-05-08	C	135.9	9
+1080175	2026-05-09	F	95.9	9
+1080176	2026-05-10	C	55.5	5
+1080177	2026-05-11	D	113.1	1
+1080178	2026-05-11	E	47.5	5
+1080179	2026-05-12	C	35.1	1
+1080180	2026-05-13	A	102.6	6
+1080181	2026-05-14	C	116.2	2
+1080182	2026-05-14	E	133.2	2
+1080183	2026-05-15	B	162.6	6
+1080184	2026-05-16	F	59.7	7
+1080185	2026-05-17	F	75.9	9
+1080186	2026-05-17	E	118.6	6
+1080187	2026-05-18	D	56.9	9
+1080188	2026-05-19	E	118.7	7
+1080189	2026-05-19	D	23.2	2
+1080190	2026-05-20	D	34.1	1
+1080191	2026-05-21	E	109.5	5
+1080192	2026-05-22	D	137.1	1
+1080193	2026-05-22	A	169.7	7
+N14	2026-10-21	18	19	20
+N19	2026-10-21	23	24	25
+N23	2026-10-21	20	21	30
+N27	2026-10-21	48	49	50
+N31	2026-10-21	56	57	58
+N36	2026-10-21	32	33	34
+N42	2026-10-21	45	46	47
+N48	2026-10-21	16	17	18
+1080194	2026-05-23	E	145.9	9
+1080195	2026-05-24	B	98.9	9
+1080196	2026-05-25	D	157.4	4
+1080197	2026-05-25	F	126.3	3
+1080198	2026-05-26	F	116.1	1
+1080199	2026-05-27	C	164.7	7
+1080200	2026-05-28	E	129.2	2
+1080201	2026-05-28	A	46.8	8
+1080202	2026-05-29	B	95.4	4
+1080203	2026-05-30	A	111.8	8
+1080204	2026-05-31	E	146.7	7
+1080205	2026-05-31	C	108.4	4
+1080206	2026-06-01	B	184.5	5
+1080207	2026-06-02	B	115.9	9
+1080208	2026-06-02	A	169.4	4
+1080209	2026-06-03	A	102.3	3
+1080210	2026-06-04	E	32.1	1
+1080211	2026-06-05	A	136.2	2
+1080212	2026-06-05	A	86.6	6
+1080213	2026-06-06	A	49.5	5
+1080214	2026-06-07	D	174.3	3
+1080215	2026-06-08	D	158.6	6
+1080216	2026-06-08	C	198.3	3
+1080217	2026-06-09	F	190.3	3
+1080218	2026-06-10	E	33.3	3
+1080219	2026-06-11	B	194.7	7
+1080220	2026-06-11	C	22.3	3
+1080221	2026-06-12	E	106.2	2
+1080222	2026-06-13	B	160.1	1
+1080223	2026-06-13	B	130.9	9
+1080224	2026-06-14	C	130.5	5
+1080225	2026-06-15	C	36.9	9
+1080226	2026-06-16	C	69.2	2
+1080227	2026-06-16	B	65.1	1
+1080228	2026-06-17	A	94.3	3
+1080229	2026-06-18	A	81.4	4
+1080230	2026-06-19	A	92.2	2
+1080231	2026-06-19	D	80.9	9
+1080232	2026-06-20	F	142.4	4
+1080233	2026-06-21	B	165.7	7
+1080234	2026-06-22	E	75.9	9
+1080235	2026-06-22	F	120.9	9
+1080236	2026-06-23	B	73.5	5
+1080237	2026-06-24	C	125.6	6
+1080238	2026-06-25	B	145.4	4
+1080239	2026-06-25	E	71.9	9
+1080240	2026-06-26	D	59.6	6
+1080241	2026-06-27	C	197.3	3
+1080242	2026-06-27	D	148.2	2
+1080243	2026-06-28	C	26.3	3
+1080244	2026-06-29	F	195.3	3
+1080245	2026-06-30	B	178.2	2
+1080246	2026-06-30	C	161.6	6
+1080247	2026-07-01	B	129.1	1
+1080248	2026-07-02	B	141.1	1
+1080249	2026-07-03	D	27.8	8
+1080250	2026-07-03	D	92.2	2
+1080251	2026-07-04	E	29.3	3
+1080252	2026-07-05	A	170.1	1
+1080253	2026-07-06	F	66.9	9
+1080254	2026-07-06	C	180.6	6
+1080255	2026-07-07	C	139.6	6
+1080256	2026-07-08	C	68.4	4
+1080257	2026-07-08	B	118.9	9
+1080258	2026-07-09	D	52.6	6
+1080259	2026-07-10	C	112.7	7
+1080260	2026-07-11	A	129.4	4
+1080261	2026-07-11	D	93.3	3
+1080262	2026-07-12	D	114.1	1
+1080263	2026-07-13	F	130.6	6
+1080264	2026-07-14	D	155.5	5
+1080265	2026-07-14	A	74.2	2
+1080266	2026-07-15	F	152.7	7
+1080267	2026-07-16	C	122.2	2
+1080268	2026-07-17	B	131.8	8
+1080269	2026-07-17	D	57.9	9
+1080270	2026-07-18	C	141.8	8
+1080271	2026-07-19	C	60.3	3
+1080272	2026-07-20	A	127.7	7
+1080273	2026-07-20	B	32.6	6
+1080274	2026-07-21	A	110.8	8
+1080275	2026-07-22	F	88.2	2
+1080276	2026-07-22	C	145.6	6
+1080277	2026-07-23	F	184.3	3
+1080278	2026-07-24	F	192.2	2
+1080279	2026-07-25	E	105.5	5
+1080280	2026-07-25	C	24.8	8
+1080281	2026-07-26	A	120.8	8
+1080282	2026-07-27	C	84.8	8
+1080283	2026-07-28	D	35.5	5
+1080284	2026-07-28	D	57.5	5
+1080285	2026-07-29	A	21.7	7
+1080286	2026-07-30	D	67.2	2
+1080287	2026-07-31	F	136.9	9
+1080288	2026-07-31	B	60.8	8
+1080289	2026-08-01	E	138.1	1
+1080290	2026-08-02	B	66.1	1
+1080291	2026-08-02	E	179.4	4
+1080292	2026-08-03	B	42.2	2
+1080293	2026-08-04	E	134.6	6
+1080294	2026-08-05	F	20.9	9
+1080295	2026-08-05	F	149.1	1
+1080296	2026-08-06	F	33.2	2
+1080297	2026-08-07	C	194.4	4
+1080298	2026-08-08	E	28.3	3
+1080299	2026-08-08	B	147.9	9
+1080300	2026-08-09	F	151.6	6
+1080301	2026-08-10	E	38.2	2
+1080302	2026-08-11	B	134.4	4
+1080303	2026-08-11	D	30.3	3
+1080304	2026-08-12	E	27.1	1
+1080305	2026-08-13	F	118.6	6
+1080306	2026-08-14	B	65.4	4
+1080307	2026-08-14	F	154.1	1
+1080308	2026-08-15	E	155.4	4
+1080309	2026-08-16	B	166.8	8
+1080310	2026-08-16	A	179.3	3
+1080311	2026-08-17	B	178.9	9
+1080312	2026-08-18	C	37.5	5
+1080313	2026-08-19	E	26.9	9
+1080314	2026-08-19	B	24.7	7
+1080315	2026-08-20	B	115.6	6
+1080316	2026-08-21	B	22.6	6
+1080317	2026-08-22	B	180.1	1
+1080318	2026-08-22	E	127.9	9
+1080319	2026-08-23	D	133.7	7
+1080320	2026-08-24	C	22.2	2
+1080321	2026-08-25	F	154.1	1
+1080322	2026-08-25	A	59.7	7
+1080323	2026-08-26	D	198.3	3
+1080324	2026-08-27	C	153.8	8
+1080325	2026-08-27	F	129.2	2
+1080326	2026-08-28	F	25.8	8
+1080327	2026-08-29	E	78.9	9
+1080328	2026-08-30	F	108.1	1
+1080329	2026-08-30	A	166.3	3
+1080330	2026-08-31	C	182.7	7
+1080331	2026-09-01	C	32.8	8
+1080332	2026-09-02	A	140.5	5
+1080333	2026-09-02	D	32.2	2
+1080334	2026-09-03	F	192.8	8
+1080335	2026-09-04	A	164.4	4
+1080336	2026-09-05	C	97.2	2
+1080337	2026-09-05	F	161.5	5
+1080338	2026-09-06	C	169.9	9
+1080339	2026-09-07	A	127.9	9
+1080340	2026-09-08	C	49.6	6
+1080341	2026-09-08	D	25.5	5
+1080342	2026-09-09	D	114.1	1
+1080343	2026-09-10	D	192.4	4
+1080344	2026-09-10	E	75.8	8
+1080345	2026-09-11	F	110.4	4
+1080346	2026-09-12	D	110.2	2
+1080347	2026-09-13	C	30.3	3
+1080348	2026-09-13	D	39.9	9
+1080349	2026-09-14	B	142.1	1
+1080350	2026-09-15	D	172.8	8
+1080351	2026-09-16	F	124.5	5
+1080352	2026-09-16	D	58.2	2
+1080353	2026-09-17	B	162.7	7
+1080354	2026-09-18	C	43.7	7
+1080355	2026-09-19	C	165.9	9
+1080356	2026-09-19	D	111.8	8
+1080357	2026-09-20	A	95.8	8
+1080358	2026-09-21	C	41.7	7
+1080359	2026-09-21	B	117.7	7
+1080360	2026-09-22	A	197.2	2
+1080361	2026-09-23	B	50.4	4
+1080362	2026-09-24	D	104.1	1
+1080363	2026-09-24	A	146.9	9
+1080364	2026-09-25	E	192.1	1
+1080365	2026-09-26	C	61.3	3
+1080366	2026-09-27	A	30.8	8
+1080367	2026-09-27	C	95.5	5
+1080368	2026-09-28	E	59.6	6
+1080369	2026-09-29	A	75.7	7
+1080370	2026-09-30	A	184.5	5
+1080371	2026-09-30	C	45.2	2
+1080372	2026-10-01	F	115.7	7
+1080373	2026-10-02	D	20.7	7
+1080374	2026-10-03	D	102.1	1
+1080375	2026-10-03	B	180.6	6
+1080376	2026-10-04	E	69.8	8
+1080377	2026-10-05	E	192.7	7
+1080378	2026-10-05	A	90.3	3
+1080379	2026-10-06	D	164.6	6
+1080380	2026-10-07	F	83.2	2
+1080381	2026-10-08	A	134.2	2
+1080382	2026-10-08	B	133.7	7
+1080383	2026-10-09	E	124.5	5
+1080384	2026-10-10	D	124.4	4
+1080385	2026-10-11	A	184.1	1
+1080386	2026-10-11	E	39.7	7
+1080387	2026-10-12	D	64.4	4
+1080388	2026-10-13	C	37.4	4
+1080389	2026-10-14	A	169.9	9
+1080390	2026-10-14	B	107.8	8
+1080391	2026-10-15	D	30.6	6
+1080392	2026-10-16	E	182.6	6
+1080393	2026-10-16	D	72.6	6
+1080394	2026-10-17	E	151.3	3
+1080395	2026-10-18	F	38.3	3
+1080396	2026-10-19	F	49.2	2
+1080397	2026-10-19	D	134.2	2
+1080398	2026-10-20	D	30.3	3
+1080399	2026-10-21	C	107.4	4
+1080400	2026-10-22	F	38.6	6
+1080401	2026-10-22	F	66.1	1
+1080402	2026-10-23	E	93.2	2
+1080403	2026-10-24	B	83.8	8
+1080404	2026-10-25	F	196.5	5
+1080405	2026-10-25	F	119.2	2
+1080406	2026-10-26	E	31.3	3
+1080407	2026-10-27	E	151.3	3
+1080408	2026-10-28	A	23.3	3
+1080409	2026-10-28	D	107.1	1
+1080410	2026-10-29	C	53.2	2
+1080411	2026-10-30	D	80.6	6
+1080412	2026-10-30	D	64.1	1
+1080413	2026-10-31	E	123.4	4
+1080414	2026-11-01	B	38.4	4
+1080415	2026-11-02	A	38.3	3
+1080416	2026-11-02	A	74.6	6
+1080417	2026-11-03	C	105.4	4
+1080418	2026-11-04	C	143.3	3
+1080419	2026-11-05	F	103.6	6
+1080420	2026-11-05	C	118.2	2
+1080421	2026-11-06	E	113.1	1
+1080422	2026-11-07	D	90.9	9
+1080423	2026-11-08	C	136.4	4
+1080424	2026-11-08	F	51.8	8
+1080425	2026-11-09	B	61.6	6
+1080426	2026-11-10	B	39.6	6
+1080427	2026-11-10	F	154.6	6
+1080428	2026-11-11	B	100.7	7
+1080429	2026-11-12	E	130.4	4
+1080430	2026-11-13	B	122.5	5
+1080431	2026-11-13	D	153.5	5
+1080432	2026-11-14	C	67.8	8
+1080433	2026-11-15	D	149.9	9
+1080434	2026-11-16	F	107.6	6
+1080435	2026-11-16	A	167.3	3
+1080436	2026-11-17	D	24.3	3
+1080437	2026-11-18	B	37.4	4
+1080438	2026-11-19	D	137.5	5
+1080439	2026-11-19	E	154.2	2
+1080440	2026-11-20	D	164.6	6
+1080441	2026-11-21	A	169.1	1
+1080442	2026-11-22	A	188.5	5
+1080443	2026-11-22	A	67.8	8
+1080444	2026-11-23	A	32.1	1
+1080445	2026-11-24	E	159.1	1
+1080446	2026-11-24	F	45.1	1
+1080447	2026-11-25	B	148.9	9
+1080448	2026-11-26	C	70.3	3
+1080449	2026-11-27	E	47.1	1
+1080450	2026-11-27	B	153.8	8
+1080451	2026-11-28	D	28.8	8
+1080452	2026-11-29	F	27.3	3
+1080453	2026-11-30	F	172.4	4
+1080454	2026-11-30	F	62.9	9
+1080455	2026-12-01	C	117.1	1
+1080456	2026-12-02	C	97.1	1
+1080457	2026-12-03	E	195.2	2
+1080458	2026-12-03	D	88.2	2
+1080459	2026-12-04	B	165.7	7
+1080460	2026-12-05	D	33.8	8
+1080461	2026-12-05	B	95.4	4
+1080462	2026-12-06	D	23.6	6
+1080463	2026-12-07	A	38.8	8
+1080464	2026-12-08	E	69.4	4
+1080465	2026-12-08	B	38.2	2
+1080466	2026-12-09	E	194.4	4
+1080467	2026-12-10	B	55.1	1
+1080468	2026-12-11	F	45.1	1
+1080469	2026-12-11	C	199.9	9
+1080470	2026-12-12	F	140.8	8
+1080471	2026-12-13	C	118.7	7
+1080472	2026-12-14	D	23.5	5
+1080473	2026-12-14	C	157.5	5
+1080474	2026-12-15	B	184.9	9
+1080475	2026-12-16	E	51.2	2
+1080476	2026-12-17	D	146.1	1
+1080477	2026-12-17	C	40.5	5
+1080478	2026-12-18	A	195.2	2
+1080479	2026-12-19	C	179.4	4
+1080480	2026-12-19	C	53.1	1
+1080481	2026-12-20	C	44.4	4
+1080482	2026-12-21	E	91.5	5
+1080483	2026-12-22	C	61.2	2
+1080484	2026-12-22	E	165.5	5
+1080485	2026-12-23	B	93.5	5
+1080486	2026-12-24	C	173.5	5
+1080487	2026-12-25	D	27.1	1
+1080488	2026-12-25	F	152.3	3
+1080489	2026-12-26	F	73.3	3
+1080490	2026-12-27	A	176.6	6
+1080491	2026-12-28	B	170.8	8
+1080492	2026-12-28	D	186.4	4
+1080493	2026-12-29	D	191.2	2
+1080494	2026-12-30	A	188.5	5
+
+$ benchmeter retake N23 --format json
+{"face_code":"N23","time":"2026-10-21 09:46","prep":"wiped dry with lint-free cloth","geometry_deg":60,"readings_gu":[19,20,21],"set_status":"complete"}
+A speck lifted during the wipe.
+
+$ fitbench export --rack R38 --format csv
+2026-10-21 | Edge inspection and clip fit bench
+serial,date,seat_code,tile_width_mm,bottom_edge_um
+Bulk records are measurements from the broader mount trial. Candidate inserts give the thickest bottom-edge measurement in millimetres and an observation within the clip contact band.
+1100000,2026-01-01,C,145,5000
+1100001,2026-01-02,D,44,2000
+1100002,2026-01-03,D,89,6000
+1100003,2026-01-04,C,99,4000
+1100004,2026-01-05,D,48,1000
+1100005,2026-01-06,E,195,1000
+1100006,2026-01-07,D,44,9000
+1100007,2026-01-08,E,25,8000
+1100008,2026-01-09,C,193,8000
+1100009,2026-01-10,A,163,8000
+1100010,2026-01-12,D,182,6000
+1100011,2026-01-13,E,81,4000
+1100012,2026-01-14,F,61,5000
+1100013,2026-01-15,B,26,6000
+1100014,2026-01-16,F,65,6000
+1100015,2026-01-17,F,49,1000
+1100016,2026-01-18,E,96,5000
+1100017,2026-01-19,F,31,5000
+1100018,2026-01-20,F,81,3000
+1100019,2026-01-21,C,145,1000
+1100020,2026-01-23,C,139,7000
+1100021,2026-01-24,C,135,4000
+1100022,2026-01-25,E,196,5000
+1100023,2026-01-26,F,135,4000
+1100024,2026-01-27,B,81,1000
+1100025,2026-01-28,A,197,5000
+1100026,2026-01-29,A,111,8000
+1100027,2026-01-30,D,104,6000
+1100028,2026-01-31,A,49,8000
+1100029,2026-02-01,C,189,6000
+1100030,2026-02-03,A,101,7000
+1100031,2026-02-04,C,22,5000
+1100032,2026-02-05,F,181,8000
+1100033,2026-02-06,D,58,5000
+1100034,2026-02-07,C,163,4000
+1100035,2026-02-08,E,173,6000
+1100036,2026-02-09,F,41,4000
+1100037,2026-02-10,E,119,8000
+1100038,2026-02-11,C,58,4000
+1100039,2026-02-13,F,175,7000
+1100040,2026-02-14,D,161,3000
+1100041,2026-02-15,D,147,3000
+1100042,2026-02-16,E,118,7000
+1100043,2026-02-17,A,45,2000
+1100044,2026-02-18,D,118,7000
+1100045,2026-02-19,F,179,1000
+1100046,2026-02-20,C,49,1000
+1100047,2026-02-21,C,116,8000
+1100048,2026-02-22,B,105,8000
+1100049,2026-02-24,F,84,8000
+1100050,2026-02-25,B,28,9000
+1100051,2026-02-26,E,131,7000
+1100052,2026-02-27,D,139,9000
+1100053,2026-02-28,A,29,2000
+1100054,2026-03-01,E,111,4000
+1100055,2026-03-02,B,45,5000
+1100056,2026-03-03,A,196,1000
+1100057,2026-03-04,A,131,2000
+1100058,2026-03-05,E,182,5000
+1100059,2026-03-07,D,134,3000
+1100060,2026-03-08,E,81,3000
+1100061,2026-03-09,E,51,6000
+1100062,2026-03-10,B,28,7000
+1100063,2026-03-11,A,36,6000
+1100064,2026-03-12,B,43,2000
+1100065,2026-03-13,B,54,6000
+1100066,2026-03-14,C,22,9000
+1100067,2026-03-15,D,124,3000
+1100068,2026-03-17,C,20,1000
+1100069,2026-03-18,B,173,8000
+1100070,2026-03-19,E,181,1000
+1100071,2026-03-20,E,169,2000
+1100072,2026-03-21,A,140,7000
+1100073,2026-03-22,E,27,3000
+1100074,2026-03-23,E,168,7000
+1100075,2026-03-24,D,76,2000
+1100076,2026-03-25,F,145,7000
+1100077,2026-03-26,E,33,3000
+1100078,2026-03-28,C,54,9000
+1100079,2026-03-29,D,63,9000
+1100080,2026-03-30,D,107,6000
+1100081,2026-03-31,E,85,7000
+1100082,2026-04-01,F,168,2000
+1100083,2026-04-02,A,120,9000
+1100084,2026-04-03,A,57,4000
+1100085,2026-04-04,E,86,5000
+1100086,2026-04-05,A,122,2000
+1100087,2026-04-06,A,108,5000
+1100088,2026-04-08,F,129,2000
+1100089,2026-04-09,F,197,9000
+1100090,2026-04-10,A,50,9000
+1100091,2026-04-11,D,111,2000
+1100092,2026-04-12,F,80,2000
+1100093,2026-04-13,F,82,7000
+1100094,2026-04-14,F,62,1000
+1100095,2026-04-15,C,161,1000
+1100096,2026-04-16,C,41,5000
+1100097,2026-04-17,D,194,9000
+1100098,2026-04-19,C,22,6000
+1100099,2026-04-20,D,71,1000
+1100100,2026-04-21,A,101,7000
+1100101,2026-04-22,D,79,2000
+1100102,2026-04-23,A,134,4000
+1100103,2026-04-24,A,132,3000
+1100104,2026-04-25,D,35,8000
+1100105,2026-04-26,D,153,6000
+1100106,2026-04-27,F,143,4000
+1100107,2026-04-29,B,127,1000
+1100108,2026-04-30,F,77,7000
+1100109,2026-05-01,F,86,3000
+1100110,2026-05-02,D,66,3000
+1100111,2026-05-03,B,178,1000
+1100112,2026-05-04,C,154,1000
+1100113,2026-05-05,D,184,2000
+1100114,2026-05-06,D,140,3000
+1100115,2026-05-07,F,44,8000
+1100116,2026-05-08,C,102,8000
+1100117,2026-05-10,B,163,9000
+1100118,2026-05-11,B,124,9000
+1100119,2026-05-12,B,98,6000
+1100120,2026-05-13,D,184,3000
+1100121,2026-05-14,C,49,4000
+1100122,2026-05-15,C,107,8000
+1100123,2026-05-16,B,85,8000
+1100124,2026-05-17,D,132,1000
+1100125,2026-05-18,D,152,4000
+1100126,2026-05-19,C,103,4000
+1100127,2026-05-21,D,160,6000
+1100128,2026-05-22,D,191,2000
+1100129,2026-05-23,B,26,3000
+1100130,2026-05-24,E,23,7000
+1100131,2026-05-25,A,191,2000
+1100132,2026-05-26,F,32,3000
+1100133,2026-05-27,C,117,8000
+1100134,2026-05-28,B,117,1000
+1100135,2026-05-29,D,182,2000
+1100136,2026-05-31,D,153,3000
+1100137,2026-06-01,B,162,9000
+1100138,2026-06-02,C,175,5000
+1100139,2026-06-03,F,129,6000
+1100140,2026-06-04,C,33,2000
+1100141,2026-06-05,A,129,6000
+1100142,2026-06-06,E,27,1000
+1100143,2026-06-07,E,42,4000
+1100144,2026-06-08,F,68,3000
+1100145,2026-06-09,B,175,8000
+1100146,2026-06-11,E,81,2000
+1100147,2026-06-12,E,49,2000
+1100148,2026-06-13,A,178,9000
+1100149,2026-06-14,A,81,9000
+1100150,2026-06-15,E,35,4000
+1100151,2026-06-16,C,51,4000
+1100152,2026-06-17,C,85,1000
+1100153,2026-06-18,D,149,8000
+1100154,2026-06-19,A,24,3000
+1100155,2026-06-20,F,191,6000
+1100156,2026-06-22,B,117,2000
+1100157,2026-06-23,F,111,6000
+1100158,2026-06-24,A,167,5000
+1100159,2026-06-25,C,187,1000
+1100160,2026-06-26,E,79,8000
+1100161,2026-06-27,A,173,2000
+1100162,2026-06-28,C,81,6000
+1100163,2026-06-29,B,22,7000
+1100164,2026-06-30,B,70,3000
+1100165,2026-07-02,A,82,6000
+1100166,2026-07-03,F,108,4000
+1100167,2026-07-04,A,34,7000
+1100168,2026-07-05,E,105,3000
+1100169,2026-07-06,D,174,5000
+1100170,2026-07-07,F,57,4000
+1100171,2026-07-08,D,161,4000
+1100172,2026-07-09,B,156,2000
+1100173,2026-07-10,B,123,7000
+1100174,2026-07-11,F,46,8000
+1100175,2026-07-13,D,146,4000
+1100176,2026-07-14,E,129,7000
+1100177,2026-07-15,B,41,2000
+1100178,2026-07-16,E,41,8000
+1100179,2026-07-17,D,128,3000
+1100180,2026-07-18,B,54,3000
+1100181,2026-07-19,D,131,6000
+1100182,2026-07-20,C,121,5000
+1100183,2026-07-21,A,22,6000
+N14,max_bottom_mm=6.4,contact_band=clear
+N19,max_bottom_mm=6.9,contact_band=clear
+N23,max_bottom_mm=6.1,contact_band=clear
+N27,max_bottom_mm=7.0,contact_band=clear
+N31,max_bottom_mm=7.3,contact_band=clear
+N36,max_bottom_mm=6.5,contact_band=clear
+N42,max_bottom_mm=6.6,contact_band=glaze bead 4 mm above bottom
+N48,max_bottom_mm=6.2,contact_band=clear
+1100184,2026-07-22,E,62,5000
+1100185,2026-07-24,E,47,2000
+1100186,2026-07-25,B,95,5000
+1100187,2026-07-26,E,129,2000
+1100188,2026-07-27,B,64,2000
+1100189,2026-07-28,B,26,3000
+1100190,2026-07-29,B,110,8000
+1100191,2026-07-30,F,31,3000
+1100192,2026-07-31,C,74,5000
+1100193,2026-08-01,D,85,6000
+1100194,2026-08-02,A,82,1000
+1100195,2026-08-04,F,28,8000
+1100196,2026-08-05,D,70,3000
+1100197,2026-08-06,D,193,9000
+1100198,2026-08-07,F,190,2000
+1100199,2026-08-08,C,120,2000
+1100200,2026-08-09,D,77,7000
+1100201,2026-08-10,B,103,5000
+1100202,2026-08-11,B,96,2000
+1100203,2026-08-12,E,81,6000
+1100204,2026-08-14,E,45,7000
+1100205,2026-08-15,B,47,8000
+1100206,2026-08-16,E,32,7000
+1100207,2026-08-17,A,46,9000
+1100208,2026-08-18,F,122,4000
+1100209,2026-08-19,D,48,2000
+1100210,2026-08-20,F,61,4000
+1100211,2026-08-21,E,43,2000
+1100212,2026-08-22,A,46,7000
+1100213,2026-08-23,B,83,1000
+1100214,2026-08-25,E,42,5000
+1100215,2026-08-26,D,166,1000
+1100216,2026-08-27,D,110,1000
+1100217,2026-08-28,B,49,8000
+1100218,2026-08-29,C,197,9000
+1100219,2026-08-30,D,165,9000
+1100220,2026-08-31,F,178,4000
+1100221,2026-09-01,E,43,5000
+1100222,2026-09-02,B,111,2000
+1100223,2026-09-03,C,76,7000
+1100224,2026-09-05,A,52,9000
+1100225,2026-09-06,B,177,8000
+1100226,2026-09-07,C,153,1000
+1100227,2026-09-08,A,123,2000
+1100228,2026-09-09,B,23,1000
+1100229,2026-09-10,C,155,1000
+1100230,2026-09-11,F,64,9000
+1100231,2026-09-12,A,189,2000
+1100232,2026-09-13,F,189,7000
+1100233,2026-09-15,C,159,8000
+1100234,2026-09-16,A,128,7000
+1100235,2026-09-17,B,187,8000
+1100236,2026-09-18,A,71,1000
+1100237,2026-09-19,E,120,4000
+1100238,2026-09-20,D,121,6000
+1100239,2026-09-21,B,185,8000
+1100240,2026-09-22,B,117,7000
+1100241,2026-09-23,F,194,1000
+1100242,2026-09-24,E,25,1000
+1100243,2026-09-26,D,152,3000
+1100244,2026-09-27,E,113,7000
+1100245,2026-09-28,D,148,9000
+1100246,2026-09-29,D,27,9000
+1100247,2026-09-30,C,91,1000
+1100248,2026-10-01,E,99,6000
+1100249,2026-10-02,C,45,7000
+1100250,2026-10-03,D,24,7000
+1100251,2026-10-04,A,162,7000
+1100252,2026-10-05,D,160,1000
+1100253,2026-10-07,D,72,5000
+1100254,2026-10-08,F,121,2000
+1100255,2026-10-09,B,118,1000
+1100256,2026-10-10,C,136,8000
+1100257,2026-10-11,B,170,9000
+1100258,2026-10-12,D,173,9000
+1100259,2026-10-13,D,179,4000
+1100260,2026-10-14,A,97,5000
+1100261,2026-10-15,F,75,2000
+1100262,2026-10-16,E,37,5000
+1100263,2026-10-18,C,21,6000
+1100264,2026-10-19,E,73,9000
+1100265,2026-10-20,F,169,9000
+1100266,2026-10-21,E,158,6000
+1100267,2026-10-22,F,100,4000
+1100268,2026-10-23,B,23,1000
+1100269,2026-10-24,D,32,9000
+1100270,2026-10-25,A,150,8000
+1100271,2026-10-26,C,187,7000
+1100272,2026-10-28,B,111,9000
+1100273,2026-10-29,D,57,6000
+1100274,2026-10-30,E,108,5000
+1100275,2026-10-31,C,101,5000
+1100276,2026-11-01,D,86,8000
+1100277,2026-11-02,B,23,5000
+1100278,2026-11-03,E,137,3000
+1100279,2026-11-04,D,75,4000
+1100280,2026-11-05,C,113,3000
+1100281,2026-11-06,A,199,2000
+1100282,2026-11-08,B,127,3000
+1100283,2026-11-09,B,197,4000
+1100284,2026-11-10,F,92,3000
+1100285,2026-11-11,C,94,7000
+1100286,2026-11-12,D,107,6000
+1100287,2026-11-13,A,121,4000
+1100288,2026-11-14,B,103,6000
+1100289,2026-11-15,B,196,4000
+1100290,2026-11-16,A,188,9000
+1100291,2026-11-17,C,57,6000
+1100292,2026-11-19,C,90,1000
+1100293,2026-11-20,A,95,8000
+1100294,2026-11-21,A,187,3000
+1100295,2026-11-22,B,107,1000
+1100296,2026-11-23,C,34,7000
+1100297,2026-11-24,B,197,3000
+1100298,2026-11-25,E,113,4000
+1100299,2026-11-26,F,173,9000
+1100300,2026-11-27,B,181,1000
+1100301,2026-11-29,E,94,3000
+1100302,2026-11-30,C,155,1000
+1100303,2026-12-01,A,89,6000
+1100304,2026-12-02,F,73,5000
+1100305,2026-12-03,B,83,2000
+1100306,2026-12-04,C,151,4000
+1100307,2026-12-05,D,76,6000
+1100308,2026-12-06,C,82,1000
+1100309,2026-12-07,C,74,8000
+1100310,2026-12-08,E,46,9000
+1100311,2026-12-10,B,128,1000
+1100312,2026-12-11,D,161,3000
+1100313,2026-12-12,C,47,8000
+1100314,2026-12-13,E,64,2000
+1100315,2026-12-14,F,96,5000
+1100316,2026-12-15,B,131,7000
+1100317,2026-12-16,A,37,9000
+1100318,2026-12-17,E,128,2000
+1100319,2026-12-18,D,194,3000
+1100320,2026-12-19,E,100,8000
+1100321,2026-12-21,C,111,7000
+1100322,2026-12-22,A,77,7000
+1100323,2026-12-23,D,168,4000
+1100324,2026-12-24,D,53,3000
+1100325,2026-12-25,E,127,3000
+1100326,2026-12-26,E,98,4000
+1100327,2026-12-27,A,136,7000
+1100328,2026-12-28,A,131,9000
+1100329,2026-12-29,E,39,9000
+Measurements are taken along the bottom edge in rack orientation.
+
+$ surfacecheck read R38 --format text
+Face check under raking light, 10:02
+N14, N19, N23, N27, N31, N36, N42, N48 | No sharp face chips or open blisters.
+N36 | Pale line visible under oblique light. Observer could not distinguish a glaze craze from a surface mark. Magnified check pending.
+R38 surface gate | An unresolved line that could be a craze goes on surface hold. Holds can carry multiple reasons.
+
+$ rackbook comparison show R38 --format yaml
+approved_pair:
+  glaze: Fen Ash
+  body: stoneware P
+  faces: [N14, N19]
+  placement: comparison row only
+  reserve_positions: [5, 6]
+  prerequisite: both tiles pass identity, finish, fit and surface gates
+  caption_fields: [glaze, body, both firing runs, witness bend in degrees]
+substitution: steward approval required
+
+$ rackbook approvals show R38 --format json
+{"as_of":"2026-10-21 10:12","slot_map_signature":null,"draft_paper_captions":"allowed","rack_loading":"awaiting signature","permanent_relabelling":"awaiting signature","clip_or_tile_modification":"outside this ticket"}
+
+$ trayctl inspect-stamp N48 --light oblique --format text
+10:16 | Face N48 | U45 visible. The last character is covered by a thin glaze run. U451 and U457 match the visible characters, body and glaze. The tray card reads T26-43. No independent tie-breaker was located during this inspection.
+Reading the stamp required no scraping.
+
+$ rackbook caption-template R38 --format text
+General finish row
+Line 1 | Glaze name and body
+Line 2 | Assigned finish, verified firing run
+Comparison row
+Line 1 | Shared glaze name and body
+Line 2 | Cool run and witness bend, followed by warm run and witness bend
+Use the face code on the back of each loose draft caption for staging.

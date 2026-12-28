@@ -1,0 +1,108 @@
+[20]{role,claim}:
+  goal,take miniature railway exhibition junction control
+  goal,clear both waiting trains & keep stalled carriage stationary
+  source,"Junction sheet J4:carriage on eastern branch beyond turnout"
+  fact,nearest carriage wheel=18 cm beyond clearance mark
+  cause,yesterday's derailment=>reverse across this turnout banned
+  source,"Signal book M2:both manual signals red required before points change"
+  source,"direct inspection:both signals currently red"
+  fact,western bypass between stop boards=14 m
+  fact,northern siding=9 m
+  fact,Blue length incl couplers=11 m & Amber length=7 m
+  must,each occupied route extra clearance=2 m
+  if,compliant Blue route exists=>Dispatch ledger priority=Blue
+  if,no compliant Blue route=>dispatch Amber first
+  fact,western points currently east & northern points already aligned with siding
+  order,lock & inspect selected points>display green
+  must,other signal red throughout passage
+  tentative,Workshop suspects seized carriage bearing
+  tentative,Track crew suspects debris
+  negative,inspection evidence for either diagnosis
+  limit,bypass speed remains <=2 m per minute
+---
+[20]{role,claim}:
+  goal,revise tonight's film club programme around delayed guest
+  fact,"closing bell fixed=22:00"
+  must,"22:00 both screens & lobby empty"
+  source,"Arrival bulletin F6:revised flight landing=19:10"
+  must,landing to venue allowance=35 minutes
+  order,guest in-person feature introduction 10 minutes>immediate feature projection
+  fact,feature duration=105 minutes
+  source,"playback report P3:only Screen Cedar supports mandatory feature subtitle package"
+  fact,Screen Flint silent short=40 minutes
+  fact,yesterday both audiences reached lobby together
+  source,"revised house rules:mandatory lobby reset between admissions=20 minutes"
+  fact,"first admission opens=18:30 & duration=10 minutes"
+  if,"guest cannot reach venue before 19:00=>short audience first"
+  if,"guest can reach venue before 19:00=>feature audience first"
+  order,each admission closes>immediate corresponding screening/introduction
+  fact,feature admission=10 minutes
+  tentative,Flight desk predicts possible further delay
+  tentative,Guest liaison expects punctual arrival per revised bulletin
+  negative,fresh departure confirmation for either forecaster
+  must,reserve Cedar until feature ends
+---
+[20]{role,claim}:
+  goal,review disposition for offline coastal map release
+  source,"Acceptance charter A7:require readable labels through 200% zoom & correct legend associations"
+  source,"Acceptance charter A7:require keyboard access to every route control"
+  if,any confirmed failure=>block acceptance
+  order,record confirmed failures>investigate disputed observations
+  order,"multiple standing failures:log navigation defects>log presentation defects"
+  source,"Test capture Z8:reference tablet labels readable at 200%"
+  fact,"250% zoom:2 pier names overlap"
+  negative,contract coverage at 250%
+  source,"Offline replay L3:footpaths assigned ferry symbol & ferries assigned walking symbol"
+  fact,previous build both symbols correctly assigned
+  source,"A7:legend association defects=navigation defects"
+  source,"Keyboard reviewer:focus skips route selector on map reopening"
+  source,"Playback reviewer:focus jump attributed to disconnected keyboard"
+  negative,Recording K5 device status
+  must,keyboard finding confirmation requires reproduction with verified connection
+  limit,reference battery remaining testing=48 minutes
+  fact,each complete keyboard replay=6 minutes
+  must,reserve 12 minutes for final evidence export
+  forbidden,external network connection during any testing
+---
+[17]{role,claim}:
+  goal,reconcile repair cafe brass hinge stock before parts counter reopening
+  source,"Morning ledger H2:North=86 hinges & South=24 hinges"
+  source,"count sheets signed at shutdown:North=68 hinges & South=34 hinges"
+  source,"yesterday's return docket R9:8 hinges physically returned to North once"
+  source,"Import history:2 identical credits against R9"
+  fact,H2 already includes both R9 credits
+  source,"Transfer notebook T4:10 hinges subsequently moved North to South"
+  blocked,receiving slip missing
+  source,"South steward:recalls delivery & contents unidentified"
+  negative,other movement in transaction journal
+  source,"last month's audit:balancing entries solely from physical differences prohibited"
+  order,reverse proven duplicate credits>address undocumented transfers
+  must,linked correction against later credit & preserve both original entries
+  must,transfer posting requires receiving slip/independently witnessed recount of both bins
+  if,correction complete & neither slip nor independently witnessed 2-bin recount exists=>request such recount
+  fact,current count sheets from 1 counter alone
+  must,suspend stock issues until each bin ledger balance=verified quantity
+---
+[22]{role,claim}:
+  goal,artificial reef survey usable underwater frames=180 before daylight expires
+  source,"Camera manifest C6:this morning's frames=156"
+  source,"Timestamp audit:12 equal-timestamp pairs & 0 triples"
+  order,compare image fingerprints>discard any paired frame
+  if,matching fingerprints=>retain 1 frame per pair
+  if,distinct fingerprints=>retain both frames
+  negative,fingerprint comparisons completed yet
+  cause,yesterday's camera restart=>repeated timestamps on genuinely distinct exposures
+  source,"Sensor log W3:current turbidity=7 NTU"
+  source,"Survey protocol:new exposures require turbidity<=5 NTU"
+  tentative,Deck observer expects clearing within 15 minutes
+  tentative,Current model predicts persistent sediment
+  negative,verification of either forecast
+  if,turbidity>5 NTU=>recheck every 10 minutes
+  fact,last reading=just now
+  order,process outstanding timestamp checks>wait for another reading
+  source,"Solar controller:available after mandatory recovery reserve=96 Wh"
+  fact,each new exposure consumes 2 Wh
+  limit,camera cadence<=1 exposure per minute
+  limit,daylight clearance ends in 38 minutes
+  fact,fingerprint processing uses separate deck battery
+  if,target reached/energy limit binds/daylight limit binds=>stop acquisition

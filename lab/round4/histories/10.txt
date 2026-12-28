@@ -1,0 +1,1058 @@
+Prepare a revised acoustic treatment plan for the fictional Alder listening room, a full-size demonstration model used for equipment trials. Reconcile the room survey, existing finishes, absorber performance and installation constraints. Estimate the midband reverberation time, determine whether additional treatment is needed, and identify the next workshop action. Use the latest authorized dimensions and ratings while preserving the room's protected features.
+
+$ roomctl survey show ALD-7 --interior
+Survey ALD-7 | 2026-03-02 09:10 | ACCEPTED
+Interior geometry: rectangular
+Length       6.00 m
+Width        4.00 m
+Height       2.50 m
+Measurement basis: finished face to finished face
+Occupancy during assessment: empty
+Use the clear internal volume throughout the estimate.
+
+$ impulsearchive list --closed --type recital-room --through 2026-03-02
+Historical report. Closed jobs only.
+2018-01-01 | Closed recital-room survey 122000 | seating class B | measured early decay 219 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-01-02 | Closed recital-room survey 122001 | seating class C | measured early decay 219 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-01-03 | Closed recital-room survey 122002 | seating class B | measured early decay 314 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-01-04 | Closed recital-room survey 122003 | seating class D | measured early decay 204 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-01-05 | Closed recital-room survey 122004 | seating class B | measured early decay 542 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-01-06 | Closed recital-room survey 122005 | seating class A | measured early decay 53 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-01-07 | Closed recital-room survey 122006 | seating class A | measured early decay 436 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-01-08 | Closed recital-room survey 122007 | seating class E | measured early decay 39 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-01-09 | Closed recital-room survey 122008 | seating class B | measured early decay 557 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-01-10 | Closed recital-room survey 122009 | seating class D | measured early decay 591 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-01-11 | Closed recital-room survey 122010 | seating class B | measured early decay 571 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-01-12 | Closed recital-room survey 122011 | seating class B | measured early decay 270 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-01-13 | Closed recital-room survey 122012 | seating class D | measured early decay 465 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-01-14 | Closed recital-room survey 122013 | seating class D | measured early decay 562 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-01-15 | Closed recital-room survey 122014 | seating class B | measured early decay 166 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-01-16 | Closed recital-room survey 122015 | seating class B | measured early decay 232 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-01-17 | Closed recital-room survey 122016 | seating class C | measured early decay 547 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-01-18 | Closed recital-room survey 122017 | seating class A | measured early decay 441 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-01-19 | Closed recital-room survey 122018 | seating class E | measured early decay 385 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-01-20 | Closed recital-room survey 122019 | seating class A | measured early decay 363 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-01-21 | Closed recital-room survey 122020 | seating class B | measured early decay 400 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-01-22 | Closed recital-room survey 122021 | seating class D | measured early decay 243 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-01-23 | Closed recital-room survey 122022 | seating class E | measured early decay 162 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-01-24 | Closed recital-room survey 122023 | seating class E | measured early decay 491 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-01-25 | Closed recital-room survey 122024 | seating class D | measured early decay 200 ms | late decay 6 ms | impulse response accepted after seating inspection.
+2018-01-26 | Closed recital-room survey 122025 | seating class E | measured early decay 42 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-01-27 | Closed recital-room survey 122026 | seating class E | measured early decay 79 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-01-28 | Closed recital-room survey 122027 | seating class E | measured early decay 630 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-01-29 | Closed recital-room survey 122028 | seating class E | measured early decay 440 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-01-30 | Closed recital-room survey 122029 | seating class A | measured early decay 307 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-01-31 | Closed recital-room survey 122030 | seating class D | measured early decay 332 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-02-01 | Closed recital-room survey 122031 | seating class D | measured early decay 56 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-02-02 | Closed recital-room survey 122032 | seating class D | measured early decay 262 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-02-03 | Closed recital-room survey 122033 | seating class B | measured early decay 287 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-02-04 | Closed recital-room survey 122034 | seating class E | measured early decay 86 ms | late decay 6 ms | impulse response accepted after seating inspection.
+2018-02-05 | Closed recital-room survey 122035 | seating class D | measured early decay 436 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-02-06 | Closed recital-room survey 122036 | seating class C | measured early decay 197 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-02-07 | Closed recital-room survey 122037 | seating class B | measured early decay 307 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-02-08 | Closed recital-room survey 122038 | seating class B | measured early decay 364 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-02-09 | Closed recital-room survey 122039 | seating class B | measured early decay 616 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-02-10 | Closed recital-room survey 122040 | seating class B | measured early decay 39 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-02-11 | Closed recital-room survey 122041 | seating class A | measured early decay 445 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-02-12 | Closed recital-room survey 122042 | seating class C | measured early decay 57 ms | late decay 6 ms | impulse response accepted after seating inspection.
+2018-02-13 | Closed recital-room survey 122043 | seating class C | measured early decay 479 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-02-14 | Closed recital-room survey 122044 | seating class E | measured early decay 289 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-02-15 | Closed recital-room survey 122045 | seating class B | measured early decay 402 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-02-16 | Closed recital-room survey 122046 | seating class B | measured early decay 635 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-02-17 | Closed recital-room survey 122047 | seating class A | measured early decay 74 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-02-18 | Closed recital-room survey 122048 | seating class B | measured early decay 38 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-02-19 | Closed recital-room survey 122049 | seating class D | measured early decay 313 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-02-20 | Closed recital-room survey 122050 | seating class D | measured early decay 450 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-02-21 | Closed recital-room survey 122051 | seating class C | measured early decay 410 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-02-22 | Closed recital-room survey 122052 | seating class A | measured early decay 368 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-02-23 | Closed recital-room survey 122053 | seating class D | measured early decay 184 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-02-24 | Closed recital-room survey 122054 | seating class C | measured early decay 211 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-02-25 | Closed recital-room survey 122055 | seating class C | measured early decay 52 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-02-26 | Closed recital-room survey 122056 | seating class C | measured early decay 155 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-02-27 | Closed recital-room survey 122057 | seating class D | measured early decay 463 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-02-28 | Closed recital-room survey 122058 | seating class D | measured early decay 39 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-03-01 | Closed recital-room survey 122059 | seating class D | measured early decay 105 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-03-02 | Closed recital-room survey 122060 | seating class C | measured early decay 66 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-03-03 | Closed recital-room survey 122061 | seating class E | measured early decay 120 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-03-04 | Closed recital-room survey 122062 | seating class B | measured early decay 107 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-03-05 | Closed recital-room survey 122063 | seating class B | measured early decay 409 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-03-06 | Closed recital-room survey 122064 | seating class A | measured early decay 395 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-03-07 | Closed recital-room survey 122065 | seating class D | measured early decay 211 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-03-08 | Closed recital-room survey 122066 | seating class E | measured early decay 299 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-03-09 | Closed recital-room survey 122067 | seating class B | measured early decay 151 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-03-10 | Closed recital-room survey 122068 | seating class E | measured early decay 519 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-03-11 | Closed recital-room survey 122069 | seating class C | measured early decay 163 ms | late decay 4 ms | impulse response accepted after seating inspection.
+2018-03-12 | Closed recital-room survey 122070 | seating class C | measured early decay 323 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-03-13 | Closed recital-room survey 122071 | seating class A | measured early decay 66 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-03-14 | Closed recital-room survey 122072 | seating class D | measured early decay 236 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-03-15 | Closed recital-room survey 122073 | seating class E | measured early decay 395 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-03-16 | Closed recital-room survey 122074 | seating class A | measured early decay 354 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-03-17 | Closed recital-room survey 122075 | seating class D | measured early decay 385 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-03-18 | Closed recital-room survey 122076 | seating class E | measured early decay 500 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-03-19 | Closed recital-room survey 122077 | seating class B | measured early decay 540 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-03-20 | Closed recital-room survey 122078 | seating class E | measured early decay 209 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-03-21 | Closed recital-room survey 122079 | seating class E | measured early decay 217 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-03-22 | Closed recital-room survey 122080 | seating class D | measured early decay 463 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-03-23 | Closed recital-room survey 122081 | seating class B | measured early decay 366 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-03-24 | Closed recital-room survey 122082 | seating class C | measured early decay 119 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-03-25 | Closed recital-room survey 122083 | seating class A | measured early decay 99 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-03-26 | Closed recital-room survey 122084 | seating class E | measured early decay 323 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-03-27 | Closed recital-room survey 122085 | seating class E | measured early decay 557 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-03-28 | Closed recital-room survey 122086 | seating class A | measured early decay 389 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-03-29 | Closed recital-room survey 122087 | seating class A | measured early decay 159 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-03-30 | Closed recital-room survey 122088 | seating class A | measured early decay 649 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-03-31 | Closed recital-room survey 122089 | seating class A | measured early decay 311 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-04-01 | Closed recital-room survey 122090 | seating class D | measured early decay 543 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-04-02 | Closed recital-room survey 122091 | seating class E | measured early decay 317 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-04-03 | Closed recital-room survey 122092 | seating class C | measured early decay 641 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-04-04 | Closed recital-room survey 122093 | seating class A | measured early decay 615 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-04-05 | Closed recital-room survey 122094 | seating class D | measured early decay 70 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-04-06 | Closed recital-room survey 122095 | seating class E | measured early decay 647 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-04-07 | Closed recital-room survey 122096 | seating class C | measured early decay 172 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-04-08 | Closed recital-room survey 122097 | seating class B | measured early decay 244 ms | late decay 4 ms | impulse response accepted after seating inspection.
+2018-04-09 | Closed recital-room survey 122098 | seating class C | measured early decay 607 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-04-10 | Closed recital-room survey 122099 | seating class A | measured early decay 200 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-04-11 | Closed recital-room survey 122100 | seating class D | measured early decay 494 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-04-12 | Closed recital-room survey 122101 | seating class B | measured early decay 425 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-04-13 | Closed recital-room survey 122102 | seating class C | measured early decay 503 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-04-14 | Closed recital-room survey 122103 | seating class A | measured early decay 263 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-04-15 | Closed recital-room survey 122104 | seating class B | measured early decay 351 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-04-16 | Closed recital-room survey 122105 | seating class C | measured early decay 263 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-04-17 | Closed recital-room survey 122106 | seating class B | measured early decay 166 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-04-18 | Closed recital-room survey 122107 | seating class E | measured early decay 321 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-04-19 | Closed recital-room survey 122108 | seating class B | measured early decay 200 ms | late decay 4 ms | impulse response accepted after seating inspection.
+2018-04-20 | Closed recital-room survey 122109 | seating class D | measured early decay 111 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-04-21 | Closed recital-room survey 122110 | seating class B | measured early decay 615 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-04-22 | Closed recital-room survey 122111 | seating class A | measured early decay 277 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-04-23 | Closed recital-room survey 122112 | seating class E | measured early decay 261 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-04-24 | Closed recital-room survey 122113 | seating class D | measured early decay 557 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-04-25 | Closed recital-room survey 122114 | seating class E | measured early decay 495 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-04-26 | Closed recital-room survey 122115 | seating class A | measured early decay 153 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-04-27 | Closed recital-room survey 122116 | seating class C | measured early decay 492 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-04-28 | Closed recital-room survey 122117 | seating class C | measured early decay 627 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-04-29 | Closed recital-room survey 122118 | seating class E | measured early decay 549 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-04-30 | Closed recital-room survey 122119 | seating class E | measured early decay 639 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-05-01 | Closed recital-room survey 122120 | seating class C | measured early decay 193 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-05-02 | Closed recital-room survey 122121 | seating class E | measured early decay 93 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-05-03 | Closed recital-room survey 122122 | seating class E | measured early decay 125 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-05-04 | Closed recital-room survey 122123 | seating class A | measured early decay 597 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-05-05 | Closed recital-room survey 122124 | seating class A | measured early decay 135 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-05-06 | Closed recital-room survey 122125 | seating class E | measured early decay 121 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-05-07 | Closed recital-room survey 122126 | seating class E | measured early decay 485 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-05-08 | Closed recital-room survey 122127 | seating class C | measured early decay 648 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-05-09 | Closed recital-room survey 122128 | seating class E | measured early decay 518 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-05-10 | Closed recital-room survey 122129 | seating class B | measured early decay 175 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-05-11 | Closed recital-room survey 122130 | seating class B | measured early decay 520 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-05-12 | Closed recital-room survey 122131 | seating class C | measured early decay 636 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-05-13 | Closed recital-room survey 122132 | seating class C | measured early decay 374 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-05-14 | Closed recital-room survey 122133 | seating class B | measured early decay 64 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-05-15 | Closed recital-room survey 122134 | seating class C | measured early decay 555 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-05-16 | Closed recital-room survey 122135 | seating class C | measured early decay 167 ms | late decay 6 ms | impulse response accepted after seating inspection.
+2018-05-17 | Closed recital-room survey 122136 | seating class A | measured early decay 64 ms | late decay 4 ms | impulse response accepted after seating inspection.
+2018-05-18 | Closed recital-room survey 122137 | seating class B | measured early decay 408 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-05-19 | Closed recital-room survey 122138 | seating class E | measured early decay 385 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-05-20 | Closed recital-room survey 122139 | seating class A | measured early decay 449 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-05-21 | Closed recital-room survey 122140 | seating class E | measured early decay 448 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-05-22 | Closed recital-room survey 122141 | seating class B | measured early decay 195 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-05-23 | Closed recital-room survey 122142 | seating class D | measured early decay 329 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-05-24 | Closed recital-room survey 122143 | seating class E | measured early decay 550 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-05-25 | Closed recital-room survey 122144 | seating class A | measured early decay 583 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-05-26 | Closed recital-room survey 122145 | seating class E | measured early decay 114 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-05-27 | Closed recital-room survey 122146 | seating class A | measured early decay 336 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-05-28 | Closed recital-room survey 122147 | seating class B | measured early decay 502 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-05-29 | Closed recital-room survey 122148 | seating class C | measured early decay 72 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-05-30 | Closed recital-room survey 122149 | seating class E | measured early decay 610 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-05-31 | Closed recital-room survey 122150 | seating class B | measured early decay 143 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-06-01 | Closed recital-room survey 122151 | seating class A | measured early decay 324 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-06-02 | Closed recital-room survey 122152 | seating class D | measured early decay 608 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-06-03 | Closed recital-room survey 122153 | seating class A | measured early decay 137 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-06-04 | Closed recital-room survey 122154 | seating class D | measured early decay 100 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-06-05 | Closed recital-room survey 122155 | seating class A | measured early decay 367 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-06-06 | Closed recital-room survey 122156 | seating class B | measured early decay 510 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-06-07 | Closed recital-room survey 122157 | seating class B | measured early decay 506 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-06-08 | Closed recital-room survey 122158 | seating class C | measured early decay 97 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-06-09 | Closed recital-room survey 122159 | seating class E | measured early decay 135 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-06-10 | Closed recital-room survey 122160 | seating class E | measured early decay 515 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-06-11 | Closed recital-room survey 122161 | seating class E | measured early decay 602 ms | late decay 6 ms | impulse response accepted after seating inspection.
+2018-06-12 | Closed recital-room survey 122162 | seating class A | measured early decay 631 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-06-13 | Closed recital-room survey 122163 | seating class E | measured early decay 356 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-06-14 | Closed recital-room survey 122164 | seating class A | measured early decay 356 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-06-15 | Closed recital-room survey 122165 | seating class A | measured early decay 33 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-06-16 | Closed recital-room survey 122166 | seating class B | measured early decay 80 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-06-17 | Closed recital-room survey 122167 | seating class D | measured early decay 54 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-06-18 | Closed recital-room survey 122168 | seating class C | measured early decay 121 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-06-19 | Closed recital-room survey 122169 | seating class D | measured early decay 495 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-06-20 | Closed recital-room survey 122170 | seating class D | measured early decay 95 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-06-21 | Closed recital-room survey 122171 | seating class E | measured early decay 512 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-06-22 | Closed recital-room survey 122172 | seating class A | measured early decay 354 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-06-23 | Closed recital-room survey 122173 | seating class C | measured early decay 556 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-06-24 | Closed recital-room survey 122174 | seating class D | measured early decay 49 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-06-25 | Closed recital-room survey 122175 | seating class C | measured early decay 624 ms | late decay 6 ms | impulse response accepted after seating inspection.
+2018-06-26 | Closed recital-room survey 122176 | seating class B | measured early decay 589 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-06-27 | Closed recital-room survey 122177 | seating class C | measured early decay 468 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-06-28 | Closed recital-room survey 122178 | seating class A | measured early decay 464 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-06-29 | Closed recital-room survey 122179 | seating class C | measured early decay 157 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-06-30 | Closed recital-room survey 122180 | seating class C | measured early decay 405 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-07-01 | Closed recital-room survey 122181 | seating class A | measured early decay 187 ms | late decay 4 ms | impulse response accepted after seating inspection.
+2018-07-02 | Closed recital-room survey 122182 | seating class B | measured early decay 81 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-07-03 | Closed recital-room survey 122183 | seating class B | measured early decay 483 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-07-04 | Closed recital-room survey 122184 | seating class A | measured early decay 109 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-07-05 | Closed recital-room survey 122185 | seating class B | measured early decay 379 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-07-06 | Closed recital-room survey 122186 | seating class A | measured early decay 193 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-07-07 | Closed recital-room survey 122187 | seating class A | measured early decay 145 ms | late decay 6 ms | impulse response accepted after seating inspection.
+2018-07-08 | Closed recital-room survey 122188 | seating class C | measured early decay 618 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-07-09 | Closed recital-room survey 122189 | seating class C | measured early decay 119 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-07-10 | Closed recital-room survey 122190 | seating class E | measured early decay 162 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-07-11 | Closed recital-room survey 122191 | seating class E | measured early decay 569 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-07-12 | Closed recital-room survey 122192 | seating class E | measured early decay 200 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-07-13 | Closed recital-room survey 122193 | seating class B | measured early decay 350 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-07-14 | Closed recital-room survey 122194 | seating class D | measured early decay 472 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-07-15 | Closed recital-room survey 122195 | seating class C | measured early decay 538 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-07-16 | Closed recital-room survey 122196 | seating class C | measured early decay 478 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-07-17 | Closed recital-room survey 122197 | seating class E | measured early decay 95 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-07-18 | Closed recital-room survey 122198 | seating class B | measured early decay 418 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-07-19 | Closed recital-room survey 122199 | seating class D | measured early decay 207 ms | late decay 14 ms | impulse response accepted after seating inspection.
+2018-07-20 | Closed recital-room survey 122200 | seating class C | measured early decay 524 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-07-21 | Closed recital-room survey 122201 | seating class B | measured early decay 322 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-07-22 | Closed recital-room survey 122202 | seating class A | measured early decay 263 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-07-23 | Closed recital-room survey 122203 | seating class E | measured early decay 384 ms | late decay 18 ms | impulse response accepted after seating inspection.
+2018-07-24 | Closed recital-room survey 122204 | seating class D | measured early decay 376 ms | late decay 8 ms | impulse response accepted after seating inspection.
+2018-07-25 | Closed recital-room survey 122205 | seating class D | measured early decay 265 ms | late decay 4 ms | impulse response accepted after seating inspection.
+2018-07-26 | Closed recital-room survey 122206 | seating class B | measured early decay 282 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-07-27 | Closed recital-room survey 122207 | seating class A | measured early decay 389 ms | late decay 3 ms | impulse response accepted after seating inspection.
+2018-07-28 | Closed recital-room survey 122208 | seating class A | measured early decay 112 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-07-29 | Closed recital-room survey 122209 | seating class D | measured early decay 418 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-07-30 | Closed recital-room survey 122210 | seating class E | measured early decay 162 ms | late decay 16 ms | impulse response accepted after seating inspection.
+2018-07-31 | Closed recital-room survey 122211 | seating class E | measured early decay 279 ms | late decay 7 ms | impulse response accepted after seating inspection.
+2018-08-01 | Closed recital-room survey 122212 | seating class B | measured early decay 180 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-08-02 | Closed recital-room survey 122213 | seating class A | measured early decay 634 ms | late decay 11 ms | impulse response accepted after seating inspection.
+2018-08-03 | Closed recital-room survey 122214 | seating class B | measured early decay 626 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-08-04 | Closed recital-room survey 122215 | seating class E | measured early decay 579 ms | late decay 10 ms | impulse response accepted after seating inspection.
+2018-08-05 | Closed recital-room survey 122216 | seating class A | measured early decay 79 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-08-06 | Closed recital-room survey 122217 | seating class E | measured early decay 45 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-08-07 | Closed recital-room survey 122218 | seating class D | measured early decay 612 ms | late decay 9 ms | impulse response accepted after seating inspection.
+2018-08-08 | Closed recital-room survey 122219 | seating class C | measured early decay 253 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-08-09 | Closed recital-room survey 122220 | seating class E | measured early decay 344 ms | late decay 1 ms | impulse response accepted after seating inspection.
+2018-08-10 | Closed recital-room survey 122221 | seating class A | measured early decay 199 ms | late decay 17 ms | impulse response accepted after seating inspection.
+2018-08-11 | Closed recital-room survey 122222 | seating class C | measured early decay 234 ms | late decay 12 ms | impulse response accepted after seating inspection.
+2018-08-12 | Closed recital-room survey 122223 | seating class D | measured early decay 53 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-08-13 | Closed recital-room survey 122224 | seating class A | measured early decay 614 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-08-14 | Closed recital-room survey 122225 | seating class E | measured early decay 394 ms | late decay 5 ms | impulse response accepted after seating inspection.
+2018-08-15 | Closed recital-room survey 122226 | seating class C | measured early decay 174 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-08-16 | Closed recital-room survey 122227 | seating class E | measured early decay 228 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-08-17 | Closed recital-room survey 122228 | seating class D | measured early decay 146 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-08-18 | Closed recital-room survey 122229 | seating class B | measured early decay 214 ms | late decay 15 ms | impulse response accepted after seating inspection.
+2018-08-19 | Closed recital-room survey 122230 | seating class A | measured early decay 272 ms | late decay 2 ms | impulse response accepted after seating inspection.
+2018-08-20 | Closed recital-room survey 122231 | seating class C | measured early decay 42 ms | late decay 19 ms | impulse response accepted after seating inspection.
+2018-08-21 | Closed recital-room survey 122232 | seating class D | measured early decay 615 ms | late decay 13 ms | impulse response accepted after seating inspection.
+2018-08-22 | Closed recital-room survey 122233 | seating class D | measured early decay 427 ms | late decay 10 ms | impulse response accepted after seating inspection.
+
+$ cat design/acoustic-criteria.txt
+ALDER / LISTENING TRIALS
+Assessment band: 500 Hz
+Permitted decay interval: 0.35–0.40 s, inclusive.
+Planning method: Sabine, T = 0.161 V / A.
+V in cubic metres; A in square metres of equivalent absorption.
+If T exceeds the upper limit, specify the smallest whole number of approved supplementary units that brings T inside the interval. If T falls below the lower limit, return the layout for acoustic redesign. Otherwise retain the layout.
+Use unrounded values for decisions.
+Display results to three decimal places.
+
+$ finishcalc ledger ALD-7 --band 500 --baseline
+BASELINE ABSORPTION LEDGER | 2026-03-02 11:35
+Component                           Equivalent absorption (m²)
+Floor finish                                     4.80
+Ceiling finish                                   3.60
+Fixed furnishings                                3.20
+All untreated wall finishes                      4.40
+                                                -----
+Total                                           16.00
+Wall field beneath proposed treatment: coefficient 0.10.
+Ledger includes that field in full. Replacement treatment displaces its contribution.
+Add only the improvement over the finish being covered.
+
+$ boardctl layout inspect ALD-7 --revision A
+Drawing A / issued 2026-03-03 08:20
+Main absorber field: 12.00 m² exposed face
+Assembly: felt cassette F8, nominal 500 Hz coefficient 0.80
+Mounting: flush to existing wall finish
+Location: paired side-wall runs
+State: estimating issue
+Initial estimate uses the nominal assembly data pending the mounting review.
+
+$ isolationctl history --status closed --assembly door --through 2026-03-03
+Historical report. Closed jobs only.
+2018-01-01 | Door isolation case 122000 | seal series E | source-side level 606 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-01-02 | Door isolation case 122001 | seal series D | source-side level 292 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-01-03 | Door isolation case 122002 | seal series D | source-side level 280 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-01-04 | Door isolation case 122003 | seal series B | source-side level 424 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-01-05 | Door isolation case 122004 | seal series B | source-side level 179 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-01-06 | Door isolation case 122005 | seal series C | source-side level 100 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-01-07 | Door isolation case 122006 | seal series B | source-side level 96 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-01-08 | Door isolation case 122007 | seal series E | source-side level 538 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-01-09 | Door isolation case 122008 | seal series A | source-side level 308 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-01-10 | Door isolation case 122009 | seal series A | source-side level 429 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-01-11 | Door isolation case 122010 | seal series D | source-side level 167 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-01-12 | Door isolation case 122011 | seal series E | source-side level 320 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-01-13 | Door isolation case 122012 | seal series A | source-side level 340 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-01-14 | Door isolation case 122013 | seal series B | source-side level 363 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-01-15 | Door isolation case 122014 | seal series B | source-side level 120 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-01-16 | Door isolation case 122015 | seal series C | source-side level 174 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-01-17 | Door isolation case 122016 | seal series E | source-side level 85 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-01-18 | Door isolation case 122017 | seal series B | source-side level 467 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-01-19 | Door isolation case 122018 | seal series D | source-side level 167 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-01-20 | Door isolation case 122019 | seal series B | source-side level 134 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-01-21 | Door isolation case 122020 | seal series E | source-side level 414 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-01-22 | Door isolation case 122021 | seal series D | source-side level 345 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-01-23 | Door isolation case 122022 | seal series B | source-side level 604 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-01-24 | Door isolation case 122023 | seal series C | source-side level 263 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-01-25 | Door isolation case 122024 | seal series C | source-side level 638 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-01-26 | Door isolation case 122025 | seal series B | source-side level 225 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-01-27 | Door isolation case 122026 | seal series E | source-side level 240 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-01-28 | Door isolation case 122027 | seal series E | source-side level 448 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-01-29 | Door isolation case 122028 | seal series D | source-side level 479 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-01-30 | Door isolation case 122029 | seal series B | source-side level 627 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-01-31 | Door isolation case 122030 | seal series A | source-side level 39 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-02-01 | Door isolation case 122031 | seal series A | source-side level 133 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-02-02 | Door isolation case 122032 | seal series B | source-side level 113 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-02-03 | Door isolation case 122033 | seal series B | source-side level 447 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-02-04 | Door isolation case 122034 | seal series B | source-side level 548 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-02-05 | Door isolation case 122035 | seal series A | source-side level 274 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-02-06 | Door isolation case 122036 | seal series B | source-side level 116 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-02-07 | Door isolation case 122037 | seal series C | source-side level 634 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-02-08 | Door isolation case 122038 | seal series B | source-side level 181 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-02-09 | Door isolation case 122039 | seal series B | source-side level 285 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-02-10 | Door isolation case 122040 | seal series B | source-side level 472 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-02-11 | Door isolation case 122041 | seal series A | source-side level 572 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-02-12 | Door isolation case 122042 | seal series D | source-side level 189 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-02-13 | Door isolation case 122043 | seal series B | source-side level 402 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-02-14 | Door isolation case 122044 | seal series E | source-side level 615 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-02-15 | Door isolation case 122045 | seal series D | source-side level 622 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-02-16 | Door isolation case 122046 | seal series A | source-side level 484 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-02-17 | Door isolation case 122047 | seal series E | source-side level 175 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-02-18 | Door isolation case 122048 | seal series A | source-side level 394 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-02-19 | Door isolation case 122049 | seal series D | source-side level 546 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-02-20 | Door isolation case 122050 | seal series B | source-side level 37 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-02-21 | Door isolation case 122051 | seal series C | source-side level 236 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-02-22 | Door isolation case 122052 | seal series E | source-side level 148 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-02-23 | Door isolation case 122053 | seal series B | source-side level 639 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-02-24 | Door isolation case 122054 | seal series A | source-side level 588 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-02-25 | Door isolation case 122055 | seal series E | source-side level 107 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-02-26 | Door isolation case 122056 | seal series A | source-side level 65 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-02-27 | Door isolation case 122057 | seal series C | source-side level 76 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-02-28 | Door isolation case 122058 | seal series B | source-side level 374 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-03-01 | Door isolation case 122059 | seal series D | source-side level 516 dB | receiving-side level 1 dB | perimeter inspection complete and case closed.
+2018-03-02 | Door isolation case 122060 | seal series B | source-side level 515 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-03-03 | Door isolation case 122061 | seal series C | source-side level 131 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-03-04 | Door isolation case 122062 | seal series D | source-side level 28 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-03-05 | Door isolation case 122063 | seal series C | source-side level 420 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-03-06 | Door isolation case 122064 | seal series D | source-side level 352 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-03-07 | Door isolation case 122065 | seal series D | source-side level 279 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-03-08 | Door isolation case 122066 | seal series B | source-side level 359 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-03-09 | Door isolation case 122067 | seal series E | source-side level 579 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-03-10 | Door isolation case 122068 | seal series B | source-side level 114 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-03-11 | Door isolation case 122069 | seal series A | source-side level 593 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-03-12 | Door isolation case 122070 | seal series D | source-side level 633 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-03-13 | Door isolation case 122071 | seal series A | source-side level 414 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-03-14 | Door isolation case 122072 | seal series E | source-side level 421 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-03-15 | Door isolation case 122073 | seal series B | source-side level 177 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-03-16 | Door isolation case 122074 | seal series A | source-side level 358 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-03-17 | Door isolation case 122075 | seal series A | source-side level 73 dB | receiving-side level 1 dB | perimeter inspection complete and case closed.
+2018-03-18 | Door isolation case 122076 | seal series C | source-side level 534 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-03-19 | Door isolation case 122077 | seal series C | source-side level 65 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-03-20 | Door isolation case 122078 | seal series A | source-side level 198 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-03-21 | Door isolation case 122079 | seal series A | source-side level 326 dB | receiving-side level 1 dB | perimeter inspection complete and case closed.
+2018-03-22 | Door isolation case 122080 | seal series D | source-side level 501 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-03-23 | Door isolation case 122081 | seal series C | source-side level 547 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-03-24 | Door isolation case 122082 | seal series C | source-side level 479 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-03-25 | Door isolation case 122083 | seal series B | source-side level 513 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-03-26 | Door isolation case 122084 | seal series D | source-side level 189 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-03-27 | Door isolation case 122085 | seal series C | source-side level 380 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-03-28 | Door isolation case 122086 | seal series E | source-side level 196 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-03-29 | Door isolation case 122087 | seal series A | source-side level 425 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-03-30 | Door isolation case 122088 | seal series B | source-side level 606 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-03-31 | Door isolation case 122089 | seal series E | source-side level 65 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-04-01 | Door isolation case 122090 | seal series C | source-side level 569 dB | receiving-side level 1 dB | perimeter inspection complete and case closed.
+2018-04-02 | Door isolation case 122091 | seal series A | source-side level 596 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-04-03 | Door isolation case 122092 | seal series D | source-side level 621 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-04-04 | Door isolation case 122093 | seal series D | source-side level 274 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-04-05 | Door isolation case 122094 | seal series A | source-side level 177 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-04-06 | Door isolation case 122095 | seal series A | source-side level 647 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-04-07 | Door isolation case 122096 | seal series B | source-side level 396 dB | receiving-side level 1 dB | perimeter inspection complete and case closed.
+2018-04-08 | Door isolation case 122097 | seal series C | source-side level 618 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-04-09 | Door isolation case 122098 | seal series D | source-side level 456 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-04-10 | Door isolation case 122099 | seal series D | source-side level 89 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-04-11 | Door isolation case 122100 | seal series B | source-side level 376 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-04-12 | Door isolation case 122101 | seal series C | source-side level 595 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-04-13 | Door isolation case 122102 | seal series E | source-side level 242 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-04-14 | Door isolation case 122103 | seal series C | source-side level 86 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-04-15 | Door isolation case 122104 | seal series C | source-side level 37 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-04-16 | Door isolation case 122105 | seal series B | source-side level 306 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-04-17 | Door isolation case 122106 | seal series E | source-side level 448 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-04-18 | Door isolation case 122107 | seal series C | source-side level 631 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-04-19 | Door isolation case 122108 | seal series B | source-side level 493 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-04-20 | Door isolation case 122109 | seal series D | source-side level 301 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-04-21 | Door isolation case 122110 | seal series E | source-side level 29 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-04-22 | Door isolation case 122111 | seal series D | source-side level 291 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-04-23 | Door isolation case 122112 | seal series A | source-side level 482 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-04-24 | Door isolation case 122113 | seal series C | source-side level 74 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-04-25 | Door isolation case 122114 | seal series B | source-side level 209 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-04-26 | Door isolation case 122115 | seal series D | source-side level 621 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-04-27 | Door isolation case 122116 | seal series B | source-side level 589 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-04-28 | Door isolation case 122117 | seal series E | source-side level 568 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-04-29 | Door isolation case 122118 | seal series D | source-side level 208 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-04-30 | Door isolation case 122119 | seal series A | source-side level 590 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-05-01 | Door isolation case 122120 | seal series C | source-side level 289 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-05-02 | Door isolation case 122121 | seal series C | source-side level 528 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-05-03 | Door isolation case 122122 | seal series D | source-side level 511 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-05-04 | Door isolation case 122123 | seal series D | source-side level 617 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-05-05 | Door isolation case 122124 | seal series E | source-side level 564 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-05-06 | Door isolation case 122125 | seal series A | source-side level 133 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-05-07 | Door isolation case 122126 | seal series E | source-side level 20 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-05-08 | Door isolation case 122127 | seal series E | source-side level 535 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-05-09 | Door isolation case 122128 | seal series D | source-side level 230 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-05-10 | Door isolation case 122129 | seal series D | source-side level 512 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-05-11 | Door isolation case 122130 | seal series B | source-side level 573 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-05-12 | Door isolation case 122131 | seal series A | source-side level 537 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-05-13 | Door isolation case 122132 | seal series C | source-side level 45 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-05-14 | Door isolation case 122133 | seal series B | source-side level 66 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-05-15 | Door isolation case 122134 | seal series C | source-side level 602 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-05-16 | Door isolation case 122135 | seal series D | source-side level 20 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-05-17 | Door isolation case 122136 | seal series A | source-side level 362 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-05-18 | Door isolation case 122137 | seal series A | source-side level 413 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-05-19 | Door isolation case 122138 | seal series C | source-side level 405 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-05-20 | Door isolation case 122139 | seal series C | source-side level 525 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-05-21 | Door isolation case 122140 | seal series B | source-side level 495 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-05-22 | Door isolation case 122141 | seal series B | source-side level 141 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-05-23 | Door isolation case 122142 | seal series B | source-side level 372 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-05-24 | Door isolation case 122143 | seal series C | source-side level 68 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-05-25 | Door isolation case 122144 | seal series A | source-side level 536 dB | receiving-side level 1 dB | perimeter inspection complete and case closed.
+2018-05-26 | Door isolation case 122145 | seal series B | source-side level 513 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-05-27 | Door isolation case 122146 | seal series A | source-side level 285 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-05-28 | Door isolation case 122147 | seal series B | source-side level 140 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-05-29 | Door isolation case 122148 | seal series D | source-side level 208 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-05-30 | Door isolation case 122149 | seal series D | source-side level 499 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-05-31 | Door isolation case 122150 | seal series A | source-side level 495 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-06-01 | Door isolation case 122151 | seal series B | source-side level 264 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-06-02 | Door isolation case 122152 | seal series C | source-side level 554 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-06-03 | Door isolation case 122153 | seal series E | source-side level 265 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-06-04 | Door isolation case 122154 | seal series C | source-side level 204 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-06-05 | Door isolation case 122155 | seal series C | source-side level 368 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-06-06 | Door isolation case 122156 | seal series B | source-side level 259 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-06-07 | Door isolation case 122157 | seal series D | source-side level 449 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-06-08 | Door isolation case 122158 | seal series B | source-side level 381 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-06-09 | Door isolation case 122159 | seal series A | source-side level 133 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-06-10 | Door isolation case 122160 | seal series D | source-side level 108 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-06-11 | Door isolation case 122161 | seal series B | source-side level 463 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-06-12 | Door isolation case 122162 | seal series B | source-side level 144 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-06-13 | Door isolation case 122163 | seal series C | source-side level 276 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-06-14 | Door isolation case 122164 | seal series A | source-side level 587 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-06-15 | Door isolation case 122165 | seal series E | source-side level 129 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-06-16 | Door isolation case 122166 | seal series C | source-side level 246 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-06-17 | Door isolation case 122167 | seal series C | source-side level 468 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-06-18 | Door isolation case 122168 | seal series B | source-side level 124 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-06-19 | Door isolation case 122169 | seal series D | source-side level 86 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-06-20 | Door isolation case 122170 | seal series E | source-side level 642 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-06-21 | Door isolation case 122171 | seal series B | source-side level 410 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-06-22 | Door isolation case 122172 | seal series C | source-side level 62 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-06-23 | Door isolation case 122173 | seal series C | source-side level 265 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-06-24 | Door isolation case 122174 | seal series A | source-side level 605 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-06-25 | Door isolation case 122175 | seal series C | source-side level 168 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-06-26 | Door isolation case 122176 | seal series C | source-side level 563 dB | receiving-side level 5 dB | perimeter inspection complete and case closed.
+2018-06-27 | Door isolation case 122177 | seal series C | source-side level 462 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-06-28 | Door isolation case 122178 | seal series A | source-side level 414 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-06-29 | Door isolation case 122179 | seal series B | source-side level 282 dB | receiving-side level 10 dB | perimeter inspection complete and case closed.
+2018-06-30 | Door isolation case 122180 | seal series E | source-side level 457 dB | receiving-side level 1 dB | perimeter inspection complete and case closed.
+2018-07-01 | Door isolation case 122181 | seal series E | source-side level 50 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-07-02 | Door isolation case 122182 | seal series A | source-side level 139 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-07-03 | Door isolation case 122183 | seal series E | source-side level 556 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-07-04 | Door isolation case 122184 | seal series E | source-side level 99 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-07-05 | Door isolation case 122185 | seal series B | source-side level 116 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-07-06 | Door isolation case 122186 | seal series B | source-side level 247 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-07-07 | Door isolation case 122187 | seal series D | source-side level 186 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-07-08 | Door isolation case 122188 | seal series E | source-side level 71 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-07-09 | Door isolation case 122189 | seal series D | source-side level 271 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-07-10 | Door isolation case 122190 | seal series D | source-side level 314 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-07-11 | Door isolation case 122191 | seal series A | source-side level 473 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-07-12 | Door isolation case 122192 | seal series E | source-side level 519 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-07-13 | Door isolation case 122193 | seal series E | source-side level 130 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-07-14 | Door isolation case 122194 | seal series C | source-side level 469 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-07-15 | Door isolation case 122195 | seal series C | source-side level 515 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-07-16 | Door isolation case 122196 | seal series C | source-side level 151 dB | receiving-side level 8 dB | perimeter inspection complete and case closed.
+2018-07-17 | Door isolation case 122197 | seal series C | source-side level 177 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-07-18 | Door isolation case 122198 | seal series E | source-side level 122 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-07-19 | Door isolation case 122199 | seal series D | source-side level 649 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-07-20 | Door isolation case 122200 | seal series C | source-side level 467 dB | receiving-side level 9 dB | perimeter inspection complete and case closed.
+2018-07-21 | Door isolation case 122201 | seal series A | source-side level 206 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-07-22 | Door isolation case 122202 | seal series B | source-side level 401 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-07-23 | Door isolation case 122203 | seal series C | source-side level 641 dB | receiving-side level 2 dB | perimeter inspection complete and case closed.
+2018-07-24 | Door isolation case 122204 | seal series C | source-side level 237 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-07-25 | Door isolation case 122205 | seal series D | source-side level 457 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+2018-07-26 | Door isolation case 122206 | seal series A | source-side level 164 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-07-27 | Door isolation case 122207 | seal series C | source-side level 606 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-07-28 | Door isolation case 122208 | seal series B | source-side level 50 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-07-29 | Door isolation case 122209 | seal series C | source-side level 371 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-07-30 | Door isolation case 122210 | seal series C | source-side level 122 dB | receiving-side level 19 dB | perimeter inspection complete and case closed.
+2018-07-31 | Door isolation case 122211 | seal series A | source-side level 36 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-08-01 | Door isolation case 122212 | seal series D | source-side level 136 dB | receiving-side level 6 dB | perimeter inspection complete and case closed.
+2018-08-02 | Door isolation case 122213 | seal series D | source-side level 120 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-08-03 | Door isolation case 122214 | seal series D | source-side level 550 dB | receiving-side level 15 dB | perimeter inspection complete and case closed.
+2018-08-04 | Door isolation case 122215 | seal series D | source-side level 152 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-08-05 | Door isolation case 122216 | seal series B | source-side level 292 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-08-06 | Door isolation case 122217 | seal series D | source-side level 473 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-08-07 | Door isolation case 122218 | seal series E | source-side level 229 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-08-08 | Door isolation case 122219 | seal series A | source-side level 159 dB | receiving-side level 4 dB | perimeter inspection complete and case closed.
+2018-08-09 | Door isolation case 122220 | seal series A | source-side level 331 dB | receiving-side level 13 dB | perimeter inspection complete and case closed.
+2018-08-10 | Door isolation case 122221 | seal series E | source-side level 173 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-08-11 | Door isolation case 122222 | seal series A | source-side level 40 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-08-12 | Door isolation case 122223 | seal series C | source-side level 125 dB | receiving-side level 14 dB | perimeter inspection complete and case closed.
+2018-08-13 | Door isolation case 122224 | seal series E | source-side level 256 dB | receiving-side level 12 dB | perimeter inspection complete and case closed.
+2018-08-14 | Door isolation case 122225 | seal series D | source-side level 332 dB | receiving-side level 17 dB | perimeter inspection complete and case closed.
+2018-08-15 | Door isolation case 122226 | seal series C | source-side level 444 dB | receiving-side level 11 dB | perimeter inspection complete and case closed.
+2018-08-16 | Door isolation case 122227 | seal series C | source-side level 590 dB | receiving-side level 3 dB | perimeter inspection complete and case closed.
+2018-08-17 | Door isolation case 122228 | seal series A | source-side level 380 dB | receiving-side level 16 dB | perimeter inspection complete and case closed.
+2018-08-18 | Door isolation case 122229 | seal series E | source-side level 423 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-08-19 | Door isolation case 122230 | seal series E | source-side level 404 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-08-20 | Door isolation case 122231 | seal series D | source-side level 259 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-08-21 | Door isolation case 122232 | seal series B | source-side level 512 dB | receiving-side level 18 dB | perimeter inspection complete and case closed.
+2018-08-22 | Door isolation case 122233 | seal series B | source-side level 74 dB | receiving-side level 7 dB | perimeter inspection complete and case closed.
+
+$ cat workshop/protected-elements.md
+# Installation restrictions — Alder
+The rear observation glazing must never be covered, drilled or used to support any acoustic treatment, even temporarily.
+Keep the removable side-wall access hatch operable without taking down an absorber.
+Additional modules may be fitted only to the numbered timber bays on the front wall.
+Keep the glass clear during mock-ups as well as final installation.
+
+$ stockctl spec show S4 --application ALD-7
+Supplementary unit S4 | approved 2026-03-03 13:40
+Face size: 1.00 m × 0.50 m
+500 Hz installed absorption coefficient: 0.90
+Substrate replaced: front-wall finish, coefficient 0.10
+Mounting allowance: one complete unit per numbered bay
+Cutting: not approved
+Stock status: 10 serviceable units
+These are independent of the main cassette assembly.
+
+$ fieldlog read ALD-7 --category materials --latest
+2026-03-04 09:05 | Bench notebook | UNCONFIRMED
+The sample-room attendant thinks the next felt batch may have a denser backing and could reach 0.85 at 500 Hz. No specimen number, test curve or installation comparison has arrived. The sample was seen loose on a bench.
+Do not substitute this estimate for a released installed rating.
+
+$ baymap inspect ALD-7 --wall front --format table
+FRONT WALL CLEARANCE CHECK / 2026-03-04 15:25
+Bay    Clear width    Clear height    Disposition
+F01      1.08 m          0.58 m       available
+F02      1.08 m          0.58 m       available
+F03      1.08 m          0.58 m       available
+F04      1.08 m          0.58 m       available
+F05      1.08 m          0.58 m       available
+F06      1.08 m          0.58 m       available
+F07      1.08 m          0.58 m       reserved for cable access
+F08      1.08 m          0.58 m       reserved for cable access
+Fit available bays in ascending order without gaps.
+The two service positions stay empty.
+
+$ vibrometer reports --closed --asset fan-base --through 2026-03-04
+Historical report. Closed jobs only.
+2018-01-01 | Fan-base report 122000 | isolator family C | horizontal velocity 194 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-01-02 | Fan-base report 122001 | isolator family C | horizontal velocity 372 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-01-03 | Fan-base report 122002 | isolator family C | horizontal velocity 120 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-01-04 | Fan-base report 122003 | isolator family D | horizontal velocity 542 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-01-05 | Fan-base report 122004 | isolator family B | horizontal velocity 72 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-01-06 | Fan-base report 122005 | isolator family E | horizontal velocity 81 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-01-07 | Fan-base report 122006 | isolator family A | horizontal velocity 171 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-01-08 | Fan-base report 122007 | isolator family E | horizontal velocity 525 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-01-09 | Fan-base report 122008 | isolator family A | horizontal velocity 378 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-01-10 | Fan-base report 122009 | isolator family D | horizontal velocity 204 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-01-11 | Fan-base report 122010 | isolator family D | horizontal velocity 623 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-01-12 | Fan-base report 122011 | isolator family E | horizontal velocity 94 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-01-13 | Fan-base report 122012 | isolator family E | horizontal velocity 429 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-01-14 | Fan-base report 122013 | isolator family E | horizontal velocity 411 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-01-15 | Fan-base report 122014 | isolator family E | horizontal velocity 37 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-01-16 | Fan-base report 122015 | isolator family B | horizontal velocity 209 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-01-17 | Fan-base report 122016 | isolator family E | horizontal velocity 636 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-01-18 | Fan-base report 122017 | isolator family B | horizontal velocity 586 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-01-19 | Fan-base report 122018 | isolator family A | horizontal velocity 557 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-01-20 | Fan-base report 122019 | isolator family A | horizontal velocity 315 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-01-21 | Fan-base report 122020 | isolator family C | horizontal velocity 131 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-01-22 | Fan-base report 122021 | isolator family A | horizontal velocity 351 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-01-23 | Fan-base report 122022 | isolator family B | horizontal velocity 240 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-01-24 | Fan-base report 122023 | isolator family D | horizontal velocity 418 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-01-25 | Fan-base report 122024 | isolator family D | horizontal velocity 30 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-01-26 | Fan-base report 122025 | isolator family C | horizontal velocity 224 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-01-27 | Fan-base report 122026 | isolator family B | horizontal velocity 141 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-01-28 | Fan-base report 122027 | isolator family A | horizontal velocity 499 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-01-29 | Fan-base report 122028 | isolator family C | horizontal velocity 326 µm/s RMS | vertical velocity 12 µm/s RMS | commissioning record archived.
+2018-01-30 | Fan-base report 122029 | isolator family D | horizontal velocity 494 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-01-31 | Fan-base report 122030 | isolator family B | horizontal velocity 593 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-02-01 | Fan-base report 122031 | isolator family A | horizontal velocity 45 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-02-02 | Fan-base report 122032 | isolator family B | horizontal velocity 410 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-02-03 | Fan-base report 122033 | isolator family D | horizontal velocity 111 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-02-04 | Fan-base report 122034 | isolator family B | horizontal velocity 418 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-02-05 | Fan-base report 122035 | isolator family D | horizontal velocity 211 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-02-06 | Fan-base report 122036 | isolator family B | horizontal velocity 468 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-02-07 | Fan-base report 122037 | isolator family A | horizontal velocity 645 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-02-08 | Fan-base report 122038 | isolator family A | horizontal velocity 62 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-02-09 | Fan-base report 122039 | isolator family C | horizontal velocity 40 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-02-10 | Fan-base report 122040 | isolator family A | horizontal velocity 183 µm/s RMS | vertical velocity 12 µm/s RMS | commissioning record archived.
+2018-02-11 | Fan-base report 122041 | isolator family A | horizontal velocity 94 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-02-12 | Fan-base report 122042 | isolator family E | horizontal velocity 205 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-02-13 | Fan-base report 122043 | isolator family D | horizontal velocity 431 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-02-14 | Fan-base report 122044 | isolator family D | horizontal velocity 353 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-02-15 | Fan-base report 122045 | isolator family B | horizontal velocity 60 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-02-16 | Fan-base report 122046 | isolator family E | horizontal velocity 268 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-02-17 | Fan-base report 122047 | isolator family B | horizontal velocity 317 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-02-18 | Fan-base report 122048 | isolator family B | horizontal velocity 539 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-02-19 | Fan-base report 122049 | isolator family E | horizontal velocity 289 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-02-20 | Fan-base report 122050 | isolator family A | horizontal velocity 470 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-02-21 | Fan-base report 122051 | isolator family C | horizontal velocity 239 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-02-22 | Fan-base report 122052 | isolator family B | horizontal velocity 251 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-02-23 | Fan-base report 122053 | isolator family D | horizontal velocity 560 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-02-24 | Fan-base report 122054 | isolator family E | horizontal velocity 411 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-02-25 | Fan-base report 122055 | isolator family A | horizontal velocity 484 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-02-26 | Fan-base report 122056 | isolator family B | horizontal velocity 187 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-02-27 | Fan-base report 122057 | isolator family D | horizontal velocity 615 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-02-28 | Fan-base report 122058 | isolator family E | horizontal velocity 438 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-03-01 | Fan-base report 122059 | isolator family B | horizontal velocity 408 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-03-02 | Fan-base report 122060 | isolator family D | horizontal velocity 221 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-03-03 | Fan-base report 122061 | isolator family D | horizontal velocity 418 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-03-04 | Fan-base report 122062 | isolator family A | horizontal velocity 297 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-03-05 | Fan-base report 122063 | isolator family A | horizontal velocity 514 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-03-06 | Fan-base report 122064 | isolator family D | horizontal velocity 545 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-03-07 | Fan-base report 122065 | isolator family D | horizontal velocity 118 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-03-08 | Fan-base report 122066 | isolator family A | horizontal velocity 66 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-03-09 | Fan-base report 122067 | isolator family D | horizontal velocity 468 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-03-10 | Fan-base report 122068 | isolator family A | horizontal velocity 156 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-03-11 | Fan-base report 122069 | isolator family C | horizontal velocity 644 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-03-12 | Fan-base report 122070 | isolator family C | horizontal velocity 113 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-03-13 | Fan-base report 122071 | isolator family B | horizontal velocity 97 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-03-14 | Fan-base report 122072 | isolator family E | horizontal velocity 346 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-03-15 | Fan-base report 122073 | isolator family D | horizontal velocity 621 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-03-16 | Fan-base report 122074 | isolator family A | horizontal velocity 92 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-03-17 | Fan-base report 122075 | isolator family B | horizontal velocity 529 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-03-18 | Fan-base report 122076 | isolator family E | horizontal velocity 241 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-03-19 | Fan-base report 122077 | isolator family A | horizontal velocity 208 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-03-20 | Fan-base report 122078 | isolator family D | horizontal velocity 111 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-03-21 | Fan-base report 122079 | isolator family A | horizontal velocity 44 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-03-22 | Fan-base report 122080 | isolator family B | horizontal velocity 572 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-03-23 | Fan-base report 122081 | isolator family E | horizontal velocity 361 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-03-24 | Fan-base report 122082 | isolator family A | horizontal velocity 640 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-03-25 | Fan-base report 122083 | isolator family C | horizontal velocity 58 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-03-26 | Fan-base report 122084 | isolator family A | horizontal velocity 261 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-03-27 | Fan-base report 122085 | isolator family E | horizontal velocity 458 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-03-28 | Fan-base report 122086 | isolator family B | horizontal velocity 61 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-03-29 | Fan-base report 122087 | isolator family E | horizontal velocity 407 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-03-30 | Fan-base report 122088 | isolator family C | horizontal velocity 181 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-03-31 | Fan-base report 122089 | isolator family C | horizontal velocity 385 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-04-01 | Fan-base report 122090 | isolator family C | horizontal velocity 558 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-04-02 | Fan-base report 122091 | isolator family E | horizontal velocity 288 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-04-03 | Fan-base report 122092 | isolator family E | horizontal velocity 38 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-04-04 | Fan-base report 122093 | isolator family A | horizontal velocity 379 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-04-05 | Fan-base report 122094 | isolator family B | horizontal velocity 205 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-04-06 | Fan-base report 122095 | isolator family B | horizontal velocity 375 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-04-07 | Fan-base report 122096 | isolator family C | horizontal velocity 586 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-04-08 | Fan-base report 122097 | isolator family D | horizontal velocity 180 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-04-09 | Fan-base report 122098 | isolator family E | horizontal velocity 61 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-04-10 | Fan-base report 122099 | isolator family C | horizontal velocity 496 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-04-11 | Fan-base report 122100 | isolator family D | horizontal velocity 36 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-04-12 | Fan-base report 122101 | isolator family A | horizontal velocity 634 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-04-13 | Fan-base report 122102 | isolator family B | horizontal velocity 131 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-04-14 | Fan-base report 122103 | isolator family D | horizontal velocity 383 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-04-15 | Fan-base report 122104 | isolator family A | horizontal velocity 534 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-04-16 | Fan-base report 122105 | isolator family C | horizontal velocity 453 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-04-17 | Fan-base report 122106 | isolator family E | horizontal velocity 316 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-04-18 | Fan-base report 122107 | isolator family C | horizontal velocity 254 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-04-19 | Fan-base report 122108 | isolator family D | horizontal velocity 465 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-04-20 | Fan-base report 122109 | isolator family E | horizontal velocity 447 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-04-21 | Fan-base report 122110 | isolator family C | horizontal velocity 31 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-04-22 | Fan-base report 122111 | isolator family A | horizontal velocity 423 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-04-23 | Fan-base report 122112 | isolator family C | horizontal velocity 533 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-04-24 | Fan-base report 122113 | isolator family B | horizontal velocity 195 µm/s RMS | vertical velocity 12 µm/s RMS | commissioning record archived.
+2018-04-25 | Fan-base report 122114 | isolator family E | horizontal velocity 482 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-04-26 | Fan-base report 122115 | isolator family A | horizontal velocity 299 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-04-27 | Fan-base report 122116 | isolator family C | horizontal velocity 28 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-04-28 | Fan-base report 122117 | isolator family A | horizontal velocity 235 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-04-29 | Fan-base report 122118 | isolator family C | horizontal velocity 171 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-04-30 | Fan-base report 122119 | isolator family E | horizontal velocity 216 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-05-01 | Fan-base report 122120 | isolator family C | horizontal velocity 164 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-05-02 | Fan-base report 122121 | isolator family A | horizontal velocity 261 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-05-03 | Fan-base report 122122 | isolator family B | horizontal velocity 564 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-05-04 | Fan-base report 122123 | isolator family B | horizontal velocity 584 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-05-05 | Fan-base report 122124 | isolator family C | horizontal velocity 414 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-05-06 | Fan-base report 122125 | isolator family B | horizontal velocity 27 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-05-07 | Fan-base report 122126 | isolator family C | horizontal velocity 38 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-05-08 | Fan-base report 122127 | isolator family B | horizontal velocity 248 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-05-09 | Fan-base report 122128 | isolator family B | horizontal velocity 221 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-05-10 | Fan-base report 122129 | isolator family B | horizontal velocity 420 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-05-11 | Fan-base report 122130 | isolator family A | horizontal velocity 284 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-05-12 | Fan-base report 122131 | isolator family B | horizontal velocity 377 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-05-13 | Fan-base report 122132 | isolator family B | horizontal velocity 264 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-05-14 | Fan-base report 122133 | isolator family D | horizontal velocity 175 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-05-15 | Fan-base report 122134 | isolator family C | horizontal velocity 443 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-05-16 | Fan-base report 122135 | isolator family B | horizontal velocity 394 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-05-17 | Fan-base report 122136 | isolator family E | horizontal velocity 419 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-05-18 | Fan-base report 122137 | isolator family E | horizontal velocity 489 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-05-19 | Fan-base report 122138 | isolator family B | horizontal velocity 572 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-05-20 | Fan-base report 122139 | isolator family B | horizontal velocity 191 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-05-21 | Fan-base report 122140 | isolator family D | horizontal velocity 145 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-05-22 | Fan-base report 122141 | isolator family B | horizontal velocity 182 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-05-23 | Fan-base report 122142 | isolator family C | horizontal velocity 628 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-05-24 | Fan-base report 122143 | isolator family D | horizontal velocity 399 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-05-25 | Fan-base report 122144 | isolator family D | horizontal velocity 588 µm/s RMS | vertical velocity 12 µm/s RMS | commissioning record archived.
+2018-05-26 | Fan-base report 122145 | isolator family C | horizontal velocity 521 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-05-27 | Fan-base report 122146 | isolator family A | horizontal velocity 646 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-05-28 | Fan-base report 122147 | isolator family B | horizontal velocity 212 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-05-29 | Fan-base report 122148 | isolator family D | horizontal velocity 154 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-05-30 | Fan-base report 122149 | isolator family D | horizontal velocity 277 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-05-31 | Fan-base report 122150 | isolator family C | horizontal velocity 507 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-06-01 | Fan-base report 122151 | isolator family A | horizontal velocity 492 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-06-02 | Fan-base report 122152 | isolator family D | horizontal velocity 346 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-06-03 | Fan-base report 122153 | isolator family B | horizontal velocity 156 µm/s RMS | vertical velocity 12 µm/s RMS | commissioning record archived.
+2018-06-04 | Fan-base report 122154 | isolator family C | horizontal velocity 232 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-06-05 | Fan-base report 122155 | isolator family C | horizontal velocity 410 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-06-06 | Fan-base report 122156 | isolator family D | horizontal velocity 335 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-06-07 | Fan-base report 122157 | isolator family A | horizontal velocity 625 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-06-08 | Fan-base report 122158 | isolator family B | horizontal velocity 521 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-06-09 | Fan-base report 122159 | isolator family C | horizontal velocity 490 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-06-10 | Fan-base report 122160 | isolator family A | horizontal velocity 91 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-06-11 | Fan-base report 122161 | isolator family A | horizontal velocity 566 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-06-12 | Fan-base report 122162 | isolator family C | horizontal velocity 613 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-06-13 | Fan-base report 122163 | isolator family D | horizontal velocity 356 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-06-14 | Fan-base report 122164 | isolator family B | horizontal velocity 583 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-06-15 | Fan-base report 122165 | isolator family A | horizontal velocity 50 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-06-16 | Fan-base report 122166 | isolator family E | horizontal velocity 292 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-06-17 | Fan-base report 122167 | isolator family A | horizontal velocity 390 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-06-18 | Fan-base report 122168 | isolator family E | horizontal velocity 232 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-06-19 | Fan-base report 122169 | isolator family A | horizontal velocity 277 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-06-20 | Fan-base report 122170 | isolator family A | horizontal velocity 100 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-06-21 | Fan-base report 122171 | isolator family C | horizontal velocity 622 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-06-22 | Fan-base report 122172 | isolator family D | horizontal velocity 423 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-06-23 | Fan-base report 122173 | isolator family A | horizontal velocity 305 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-06-24 | Fan-base report 122174 | isolator family D | horizontal velocity 326 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+2018-06-25 | Fan-base report 122175 | isolator family B | horizontal velocity 91 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-06-26 | Fan-base report 122176 | isolator family D | horizontal velocity 472 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-06-27 | Fan-base report 122177 | isolator family D | horizontal velocity 176 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-06-28 | Fan-base report 122178 | isolator family A | horizontal velocity 479 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-06-29 | Fan-base report 122179 | isolator family D | horizontal velocity 312 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-06-30 | Fan-base report 122180 | isolator family A | horizontal velocity 585 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-07-01 | Fan-base report 122181 | isolator family C | horizontal velocity 595 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-07-02 | Fan-base report 122182 | isolator family E | horizontal velocity 157 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-07-03 | Fan-base report 122183 | isolator family E | horizontal velocity 536 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-07-04 | Fan-base report 122184 | isolator family E | horizontal velocity 127 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-07-05 | Fan-base report 122185 | isolator family C | horizontal velocity 260 µm/s RMS | vertical velocity 3 µm/s RMS | commissioning record archived.
+2018-07-06 | Fan-base report 122186 | isolator family A | horizontal velocity 47 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-07-07 | Fan-base report 122187 | isolator family A | horizontal velocity 625 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-07-08 | Fan-base report 122188 | isolator family B | horizontal velocity 434 µm/s RMS | vertical velocity 17 µm/s RMS | commissioning record archived.
+2018-07-09 | Fan-base report 122189 | isolator family B | horizontal velocity 302 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-07-10 | Fan-base report 122190 | isolator family A | horizontal velocity 303 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-07-11 | Fan-base report 122191 | isolator family A | horizontal velocity 512 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-07-12 | Fan-base report 122192 | isolator family B | horizontal velocity 596 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-07-13 | Fan-base report 122193 | isolator family A | horizontal velocity 75 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-07-14 | Fan-base report 122194 | isolator family E | horizontal velocity 251 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-07-15 | Fan-base report 122195 | isolator family C | horizontal velocity 211 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-07-16 | Fan-base report 122196 | isolator family C | horizontal velocity 34 µm/s RMS | vertical velocity 6 µm/s RMS | commissioning record archived.
+2018-07-17 | Fan-base report 122197 | isolator family A | horizontal velocity 202 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-07-18 | Fan-base report 122198 | isolator family D | horizontal velocity 189 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-07-19 | Fan-base report 122199 | isolator family D | horizontal velocity 349 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-07-20 | Fan-base report 122200 | isolator family B | horizontal velocity 181 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-07-21 | Fan-base report 122201 | isolator family D | horizontal velocity 24 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-07-22 | Fan-base report 122202 | isolator family E | horizontal velocity 89 µm/s RMS | vertical velocity 15 µm/s RMS | commissioning record archived.
+2018-07-23 | Fan-base report 122203 | isolator family D | horizontal velocity 32 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-07-24 | Fan-base report 122204 | isolator family B | horizontal velocity 524 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-07-25 | Fan-base report 122205 | isolator family C | horizontal velocity 275 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-07-26 | Fan-base report 122206 | isolator family C | horizontal velocity 619 µm/s RMS | vertical velocity 19 µm/s RMS | commissioning record archived.
+2018-07-27 | Fan-base report 122207 | isolator family C | horizontal velocity 479 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-07-28 | Fan-base report 122208 | isolator family A | horizontal velocity 124 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-07-29 | Fan-base report 122209 | isolator family B | horizontal velocity 35 µm/s RMS | vertical velocity 12 µm/s RMS | commissioning record archived.
+2018-07-30 | Fan-base report 122210 | isolator family A | horizontal velocity 610 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-07-31 | Fan-base report 122211 | isolator family B | horizontal velocity 629 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-08-01 | Fan-base report 122212 | isolator family B | horizontal velocity 244 µm/s RMS | vertical velocity 11 µm/s RMS | commissioning record archived.
+2018-08-02 | Fan-base report 122213 | isolator family A | horizontal velocity 642 µm/s RMS | vertical velocity 10 µm/s RMS | commissioning record archived.
+2018-08-03 | Fan-base report 122214 | isolator family B | horizontal velocity 341 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-08-04 | Fan-base report 122215 | isolator family A | horizontal velocity 508 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-08-05 | Fan-base report 122216 | isolator family E | horizontal velocity 122 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-08-06 | Fan-base report 122217 | isolator family D | horizontal velocity 363 µm/s RMS | vertical velocity 2 µm/s RMS | commissioning record archived.
+2018-08-07 | Fan-base report 122218 | isolator family C | horizontal velocity 525 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-08-08 | Fan-base report 122219 | isolator family B | horizontal velocity 24 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-08-09 | Fan-base report 122220 | isolator family C | horizontal velocity 250 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-08-10 | Fan-base report 122221 | isolator family D | horizontal velocity 157 µm/s RMS | vertical velocity 1 µm/s RMS | commissioning record archived.
+2018-08-11 | Fan-base report 122222 | isolator family A | horizontal velocity 185 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-08-12 | Fan-base report 122223 | isolator family B | horizontal velocity 211 µm/s RMS | vertical velocity 5 µm/s RMS | commissioning record archived.
+2018-08-13 | Fan-base report 122224 | isolator family D | horizontal velocity 374 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-08-14 | Fan-base report 122225 | isolator family C | horizontal velocity 359 µm/s RMS | vertical velocity 4 µm/s RMS | commissioning record archived.
+2018-08-15 | Fan-base report 122226 | isolator family C | horizontal velocity 243 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-08-16 | Fan-base report 122227 | isolator family A | horizontal velocity 573 µm/s RMS | vertical velocity 18 µm/s RMS | commissioning record archived.
+2018-08-17 | Fan-base report 122228 | isolator family B | horizontal velocity 371 µm/s RMS | vertical velocity 7 µm/s RMS | commissioning record archived.
+2018-08-18 | Fan-base report 122229 | isolator family D | horizontal velocity 261 µm/s RMS | vertical velocity 8 µm/s RMS | commissioning record archived.
+2018-08-19 | Fan-base report 122230 | isolator family B | horizontal velocity 602 µm/s RMS | vertical velocity 14 µm/s RMS | commissioning record archived.
+2018-08-20 | Fan-base report 122231 | isolator family A | horizontal velocity 343 µm/s RMS | vertical velocity 13 µm/s RMS | commissioning record archived.
+2018-08-21 | Fan-base report 122232 | isolator family C | horizontal velocity 354 µm/s RMS | vertical velocity 9 µm/s RMS | commissioning record archived.
+2018-08-22 | Fan-base report 122233 | isolator family D | horizontal velocity 466 µm/s RMS | vertical velocity 16 µm/s RMS | commissioning record archived.
+
+$ decaycalc inspect ALD-7 --run preliminary
+RUN preliminary | 2026-03-05 10:12
+Geometry source: accepted interior survey
+Layout source: A
+Volume: 60.000 m³
+Net main-field gain: 8.400 m² equivalent
+Total absorption: 24.400 m² equivalent
+Predicted T500: 0.396 s
+Supplementary units proposed: 0
+Status: provisional, awaiting final assembly and coverage
+The draft drawing has no front-wall treatment marked.
+
+$ workshopctl route show ALD-7 --stage acoustic-release
+ROUTE CARD 17 / 2026-03-05 14:00
+If the revised estimate requires supplementary units, the first workshop operation is a dry-fit of one S4 in the lowest-numbered available bay. Record hatch travel and edge clearance before issuing the remaining units.
+If the required count exceeds the number of available bays, suspend fitting and return the drawing for space coordination.
+A layout needing no supplementary units proceeds directly to a decay measurement booking.
+No dry-fit has been logged.
+
+$ labctl certificate read F8-FLUSH-26 --json
+{"issued":"2026-03-06T08:45:00","assembly":"F8","mount":"flush","band_hz":500,"effective_coefficient":0.70,"status":"released","scope":"main side-wall field only","instruction":"Replace the nominal coefficient on all current Alder calculations. Supplementary assembly S4 is unaffected."}
+The tested configuration matches the wall mounting detail.
+
+$ diffusionlab history --closed --sample timber --through 2026-03-05
+Historical report. Closed jobs only.
+2018-01-01 | Timber scatterer trial 122000 | profile class A | specimen depth 492 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-01-02 | Timber scatterer trial 122001 | profile class C | specimen depth 539 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-01-03 | Timber scatterer trial 122002 | profile class C | specimen depth 553 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-01-04 | Timber scatterer trial 122003 | profile class D | specimen depth 625 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-01-05 | Timber scatterer trial 122004 | profile class A | specimen depth 398 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-01-06 | Timber scatterer trial 122005 | profile class C | specimen depth 649 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-01-07 | Timber scatterer trial 122006 | profile class E | specimen depth 148 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-01-08 | Timber scatterer trial 122007 | profile class E | specimen depth 483 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-01-09 | Timber scatterer trial 122008 | profile class D | specimen depth 276 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-01-10 | Timber scatterer trial 122009 | profile class C | specimen depth 257 mm | repeat spacing 3 mm | angular scan reviewed and trial closed.
+2018-01-11 | Timber scatterer trial 122010 | profile class E | specimen depth 82 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-01-12 | Timber scatterer trial 122011 | profile class C | specimen depth 401 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-01-13 | Timber scatterer trial 122012 | profile class C | specimen depth 401 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-01-14 | Timber scatterer trial 122013 | profile class D | specimen depth 594 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-01-15 | Timber scatterer trial 122014 | profile class E | specimen depth 109 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-01-16 | Timber scatterer trial 122015 | profile class D | specimen depth 69 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-01-17 | Timber scatterer trial 122016 | profile class A | specimen depth 486 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-01-18 | Timber scatterer trial 122017 | profile class B | specimen depth 510 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-01-19 | Timber scatterer trial 122018 | profile class D | specimen depth 643 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-01-20 | Timber scatterer trial 122019 | profile class A | specimen depth 479 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-01-21 | Timber scatterer trial 122020 | profile class A | specimen depth 191 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-01-22 | Timber scatterer trial 122021 | profile class B | specimen depth 390 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-01-23 | Timber scatterer trial 122022 | profile class C | specimen depth 60 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-01-24 | Timber scatterer trial 122023 | profile class B | specimen depth 305 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-01-25 | Timber scatterer trial 122024 | profile class B | specimen depth 101 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-01-26 | Timber scatterer trial 122025 | profile class C | specimen depth 338 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-01-27 | Timber scatterer trial 122026 | profile class E | specimen depth 274 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-01-28 | Timber scatterer trial 122027 | profile class B | specimen depth 649 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-01-29 | Timber scatterer trial 122028 | profile class B | specimen depth 117 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-01-30 | Timber scatterer trial 122029 | profile class D | specimen depth 500 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-01-31 | Timber scatterer trial 122030 | profile class E | specimen depth 449 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-02-01 | Timber scatterer trial 122031 | profile class E | specimen depth 135 mm | repeat spacing 3 mm | angular scan reviewed and trial closed.
+2018-02-02 | Timber scatterer trial 122032 | profile class D | specimen depth 628 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-02-03 | Timber scatterer trial 122033 | profile class E | specimen depth 226 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-02-04 | Timber scatterer trial 122034 | profile class A | specimen depth 645 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-02-05 | Timber scatterer trial 122035 | profile class D | specimen depth 550 mm | repeat spacing 10 mm | angular scan reviewed and trial closed.
+2018-02-06 | Timber scatterer trial 122036 | profile class C | specimen depth 609 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-02-07 | Timber scatterer trial 122037 | profile class C | specimen depth 316 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-02-08 | Timber scatterer trial 122038 | profile class A | specimen depth 381 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-02-09 | Timber scatterer trial 122039 | profile class E | specimen depth 424 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-02-10 | Timber scatterer trial 122040 | profile class A | specimen depth 590 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-02-11 | Timber scatterer trial 122041 | profile class C | specimen depth 206 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-02-12 | Timber scatterer trial 122042 | profile class B | specimen depth 36 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-02-13 | Timber scatterer trial 122043 | profile class C | specimen depth 418 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-02-14 | Timber scatterer trial 122044 | profile class E | specimen depth 560 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-02-15 | Timber scatterer trial 122045 | profile class A | specimen depth 92 mm | repeat spacing 3 mm | angular scan reviewed and trial closed.
+2018-02-16 | Timber scatterer trial 122046 | profile class B | specimen depth 287 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-02-17 | Timber scatterer trial 122047 | profile class A | specimen depth 296 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-02-18 | Timber scatterer trial 122048 | profile class A | specimen depth 415 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-02-19 | Timber scatterer trial 122049 | profile class A | specimen depth 444 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-02-20 | Timber scatterer trial 122050 | profile class A | specimen depth 568 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-02-21 | Timber scatterer trial 122051 | profile class D | specimen depth 100 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-02-22 | Timber scatterer trial 122052 | profile class A | specimen depth 456 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-02-23 | Timber scatterer trial 122053 | profile class D | specimen depth 264 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-02-24 | Timber scatterer trial 122054 | profile class A | specimen depth 86 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-02-25 | Timber scatterer trial 122055 | profile class A | specimen depth 199 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-02-26 | Timber scatterer trial 122056 | profile class D | specimen depth 109 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-02-27 | Timber scatterer trial 122057 | profile class A | specimen depth 264 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-02-28 | Timber scatterer trial 122058 | profile class D | specimen depth 164 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-03-01 | Timber scatterer trial 122059 | profile class C | specimen depth 75 mm | repeat spacing 17 mm | angular scan reviewed and trial closed.
+2018-03-02 | Timber scatterer trial 122060 | profile class A | specimen depth 543 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-03-03 | Timber scatterer trial 122061 | profile class B | specimen depth 378 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-03-04 | Timber scatterer trial 122062 | profile class A | specimen depth 648 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-03-05 | Timber scatterer trial 122063 | profile class C | specimen depth 290 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-03-06 | Timber scatterer trial 122064 | profile class A | specimen depth 70 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-03-07 | Timber scatterer trial 122065 | profile class B | specimen depth 120 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-03-08 | Timber scatterer trial 122066 | profile class C | specimen depth 183 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-03-09 | Timber scatterer trial 122067 | profile class C | specimen depth 321 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-03-10 | Timber scatterer trial 122068 | profile class A | specimen depth 316 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-03-11 | Timber scatterer trial 122069 | profile class A | specimen depth 213 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-03-12 | Timber scatterer trial 122070 | profile class E | specimen depth 141 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-03-13 | Timber scatterer trial 122071 | profile class A | specimen depth 563 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-03-14 | Timber scatterer trial 122072 | profile class E | specimen depth 354 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-03-15 | Timber scatterer trial 122073 | profile class A | specimen depth 550 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-03-16 | Timber scatterer trial 122074 | profile class E | specimen depth 639 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-03-17 | Timber scatterer trial 122075 | profile class B | specimen depth 154 mm | repeat spacing 13 mm | angular scan reviewed and trial closed.
+2018-03-18 | Timber scatterer trial 122076 | profile class E | specimen depth 222 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-03-19 | Timber scatterer trial 122077 | profile class C | specimen depth 220 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-03-20 | Timber scatterer trial 122078 | profile class D | specimen depth 328 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-03-21 | Timber scatterer trial 122079 | profile class B | specimen depth 462 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-03-22 | Timber scatterer trial 122080 | profile class E | specimen depth 429 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-03-23 | Timber scatterer trial 122081 | profile class D | specimen depth 292 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-03-24 | Timber scatterer trial 122082 | profile class E | specimen depth 46 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-03-25 | Timber scatterer trial 122083 | profile class B | specimen depth 28 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-03-26 | Timber scatterer trial 122084 | profile class B | specimen depth 55 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-03-27 | Timber scatterer trial 122085 | profile class C | specimen depth 575 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-03-28 | Timber scatterer trial 122086 | profile class C | specimen depth 591 mm | repeat spacing 10 mm | angular scan reviewed and trial closed.
+2018-03-29 | Timber scatterer trial 122087 | profile class D | specimen depth 518 mm | repeat spacing 17 mm | angular scan reviewed and trial closed.
+2018-03-30 | Timber scatterer trial 122088 | profile class B | specimen depth 72 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-03-31 | Timber scatterer trial 122089 | profile class C | specimen depth 337 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-04-01 | Timber scatterer trial 122090 | profile class C | specimen depth 586 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-04-02 | Timber scatterer trial 122091 | profile class A | specimen depth 334 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-04-03 | Timber scatterer trial 122092 | profile class D | specimen depth 360 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-04-04 | Timber scatterer trial 122093 | profile class E | specimen depth 418 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-04-05 | Timber scatterer trial 122094 | profile class D | specimen depth 504 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-04-06 | Timber scatterer trial 122095 | profile class E | specimen depth 365 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-04-07 | Timber scatterer trial 122096 | profile class D | specimen depth 552 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-04-08 | Timber scatterer trial 122097 | profile class A | specimen depth 516 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-04-09 | Timber scatterer trial 122098 | profile class B | specimen depth 565 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-04-10 | Timber scatterer trial 122099 | profile class E | specimen depth 442 mm | repeat spacing 13 mm | angular scan reviewed and trial closed.
+2018-04-11 | Timber scatterer trial 122100 | profile class E | specimen depth 57 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-04-12 | Timber scatterer trial 122101 | profile class E | specimen depth 439 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-04-13 | Timber scatterer trial 122102 | profile class D | specimen depth 116 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-04-14 | Timber scatterer trial 122103 | profile class C | specimen depth 20 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-04-15 | Timber scatterer trial 122104 | profile class B | specimen depth 189 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-04-16 | Timber scatterer trial 122105 | profile class E | specimen depth 156 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-04-17 | Timber scatterer trial 122106 | profile class B | specimen depth 456 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-04-18 | Timber scatterer trial 122107 | profile class B | specimen depth 516 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-04-19 | Timber scatterer trial 122108 | profile class A | specimen depth 174 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-04-20 | Timber scatterer trial 122109 | profile class A | specimen depth 494 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-04-21 | Timber scatterer trial 122110 | profile class A | specimen depth 556 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-04-22 | Timber scatterer trial 122111 | profile class C | specimen depth 329 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-04-23 | Timber scatterer trial 122112 | profile class B | specimen depth 323 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-04-24 | Timber scatterer trial 122113 | profile class C | specimen depth 610 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-04-25 | Timber scatterer trial 122114 | profile class B | specimen depth 506 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-04-26 | Timber scatterer trial 122115 | profile class B | specimen depth 189 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-04-27 | Timber scatterer trial 122116 | profile class A | specimen depth 55 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-04-28 | Timber scatterer trial 122117 | profile class E | specimen depth 418 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-04-29 | Timber scatterer trial 122118 | profile class E | specimen depth 595 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-04-30 | Timber scatterer trial 122119 | profile class A | specimen depth 412 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-05-01 | Timber scatterer trial 122120 | profile class B | specimen depth 365 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-05-02 | Timber scatterer trial 122121 | profile class A | specimen depth 37 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-05-03 | Timber scatterer trial 122122 | profile class C | specimen depth 487 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-05-04 | Timber scatterer trial 122123 | profile class D | specimen depth 546 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-05-05 | Timber scatterer trial 122124 | profile class C | specimen depth 378 mm | repeat spacing 17 mm | angular scan reviewed and trial closed.
+2018-05-06 | Timber scatterer trial 122125 | profile class C | specimen depth 311 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-05-07 | Timber scatterer trial 122126 | profile class D | specimen depth 456 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-05-08 | Timber scatterer trial 122127 | profile class D | specimen depth 55 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-05-09 | Timber scatterer trial 122128 | profile class C | specimen depth 216 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-05-10 | Timber scatterer trial 122129 | profile class D | specimen depth 298 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-05-11 | Timber scatterer trial 122130 | profile class A | specimen depth 214 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-05-12 | Timber scatterer trial 122131 | profile class A | specimen depth 339 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-05-13 | Timber scatterer trial 122132 | profile class C | specimen depth 335 mm | repeat spacing 17 mm | angular scan reviewed and trial closed.
+2018-05-14 | Timber scatterer trial 122133 | profile class A | specimen depth 241 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-05-15 | Timber scatterer trial 122134 | profile class E | specimen depth 454 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-05-16 | Timber scatterer trial 122135 | profile class E | specimen depth 244 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-05-17 | Timber scatterer trial 122136 | profile class D | specimen depth 492 mm | repeat spacing 10 mm | angular scan reviewed and trial closed.
+2018-05-18 | Timber scatterer trial 122137 | profile class C | specimen depth 162 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-05-19 | Timber scatterer trial 122138 | profile class D | specimen depth 645 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-05-20 | Timber scatterer trial 122139 | profile class B | specimen depth 362 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-05-21 | Timber scatterer trial 122140 | profile class A | specimen depth 497 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-05-22 | Timber scatterer trial 122141 | profile class B | specimen depth 387 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-05-23 | Timber scatterer trial 122142 | profile class E | specimen depth 130 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-05-24 | Timber scatterer trial 122143 | profile class B | specimen depth 182 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-05-25 | Timber scatterer trial 122144 | profile class C | specimen depth 428 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-05-26 | Timber scatterer trial 122145 | profile class A | specimen depth 577 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-05-27 | Timber scatterer trial 122146 | profile class B | specimen depth 151 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-05-28 | Timber scatterer trial 122147 | profile class D | specimen depth 277 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-05-29 | Timber scatterer trial 122148 | profile class C | specimen depth 234 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-05-30 | Timber scatterer trial 122149 | profile class A | specimen depth 188 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-05-31 | Timber scatterer trial 122150 | profile class D | specimen depth 218 mm | repeat spacing 3 mm | angular scan reviewed and trial closed.
+2018-06-01 | Timber scatterer trial 122151 | profile class B | specimen depth 483 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-06-02 | Timber scatterer trial 122152 | profile class B | specimen depth 293 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-06-03 | Timber scatterer trial 122153 | profile class B | specimen depth 293 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-06-04 | Timber scatterer trial 122154 | profile class A | specimen depth 612 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-06-05 | Timber scatterer trial 122155 | profile class D | specimen depth 408 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-06-06 | Timber scatterer trial 122156 | profile class C | specimen depth 459 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-06-07 | Timber scatterer trial 122157 | profile class C | specimen depth 191 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-06-08 | Timber scatterer trial 122158 | profile class C | specimen depth 146 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-06-09 | Timber scatterer trial 122159 | profile class B | specimen depth 576 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-06-10 | Timber scatterer trial 122160 | profile class A | specimen depth 481 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-06-11 | Timber scatterer trial 122161 | profile class A | specimen depth 476 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-06-12 | Timber scatterer trial 122162 | profile class D | specimen depth 321 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-06-13 | Timber scatterer trial 122163 | profile class B | specimen depth 122 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-06-14 | Timber scatterer trial 122164 | profile class B | specimen depth 493 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-06-15 | Timber scatterer trial 122165 | profile class C | specimen depth 419 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-06-16 | Timber scatterer trial 122166 | profile class E | specimen depth 341 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-06-17 | Timber scatterer trial 122167 | profile class D | specimen depth 551 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-06-18 | Timber scatterer trial 122168 | profile class D | specimen depth 244 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-06-19 | Timber scatterer trial 122169 | profile class D | specimen depth 513 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-06-20 | Timber scatterer trial 122170 | profile class E | specimen depth 408 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-06-21 | Timber scatterer trial 122171 | profile class C | specimen depth 355 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-06-22 | Timber scatterer trial 122172 | profile class E | specimen depth 642 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-06-23 | Timber scatterer trial 122173 | profile class A | specimen depth 186 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-06-24 | Timber scatterer trial 122174 | profile class E | specimen depth 68 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-06-25 | Timber scatterer trial 122175 | profile class B | specimen depth 60 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-06-26 | Timber scatterer trial 122176 | profile class C | specimen depth 473 mm | repeat spacing 10 mm | angular scan reviewed and trial closed.
+2018-06-27 | Timber scatterer trial 122177 | profile class A | specimen depth 627 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-06-28 | Timber scatterer trial 122178 | profile class C | specimen depth 348 mm | repeat spacing 13 mm | angular scan reviewed and trial closed.
+2018-06-29 | Timber scatterer trial 122179 | profile class C | specimen depth 604 mm | repeat spacing 13 mm | angular scan reviewed and trial closed.
+2018-06-30 | Timber scatterer trial 122180 | profile class E | specimen depth 294 mm | repeat spacing 10 mm | angular scan reviewed and trial closed.
+2018-07-01 | Timber scatterer trial 122181 | profile class C | specimen depth 391 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-07-02 | Timber scatterer trial 122182 | profile class A | specimen depth 267 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-07-03 | Timber scatterer trial 122183 | profile class C | specimen depth 521 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-07-04 | Timber scatterer trial 122184 | profile class C | specimen depth 393 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-07-05 | Timber scatterer trial 122185 | profile class C | specimen depth 514 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-07-06 | Timber scatterer trial 122186 | profile class E | specimen depth 124 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-07-07 | Timber scatterer trial 122187 | profile class D | specimen depth 560 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-07-08 | Timber scatterer trial 122188 | profile class A | specimen depth 382 mm | repeat spacing 3 mm | angular scan reviewed and trial closed.
+2018-07-09 | Timber scatterer trial 122189 | profile class A | specimen depth 39 mm | repeat spacing 13 mm | angular scan reviewed and trial closed.
+2018-07-10 | Timber scatterer trial 122190 | profile class E | specimen depth 51 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-07-11 | Timber scatterer trial 122191 | profile class C | specimen depth 351 mm | repeat spacing 19 mm | angular scan reviewed and trial closed.
+2018-07-12 | Timber scatterer trial 122192 | profile class A | specimen depth 21 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-07-13 | Timber scatterer trial 122193 | profile class E | specimen depth 542 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-07-14 | Timber scatterer trial 122194 | profile class B | specimen depth 481 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-07-15 | Timber scatterer trial 122195 | profile class C | specimen depth 577 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-07-16 | Timber scatterer trial 122196 | profile class B | specimen depth 526 mm | repeat spacing 9 mm | angular scan reviewed and trial closed.
+2018-07-17 | Timber scatterer trial 122197 | profile class B | specimen depth 165 mm | repeat spacing 13 mm | angular scan reviewed and trial closed.
+2018-07-18 | Timber scatterer trial 122198 | profile class E | specimen depth 551 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+2018-07-19 | Timber scatterer trial 122199 | profile class E | specimen depth 532 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-07-20 | Timber scatterer trial 122200 | profile class D | specimen depth 63 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-07-21 | Timber scatterer trial 122201 | profile class C | specimen depth 89 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-07-22 | Timber scatterer trial 122202 | profile class D | specimen depth 612 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-07-23 | Timber scatterer trial 122203 | profile class C | specimen depth 617 mm | repeat spacing 10 mm | angular scan reviewed and trial closed.
+2018-07-24 | Timber scatterer trial 122204 | profile class C | specimen depth 244 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-07-25 | Timber scatterer trial 122205 | profile class A | specimen depth 418 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-07-26 | Timber scatterer trial 122206 | profile class A | specimen depth 149 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-07-27 | Timber scatterer trial 122207 | profile class E | specimen depth 420 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-07-28 | Timber scatterer trial 122208 | profile class A | specimen depth 173 mm | repeat spacing 8 mm | angular scan reviewed and trial closed.
+2018-07-29 | Timber scatterer trial 122209 | profile class B | specimen depth 78 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-07-30 | Timber scatterer trial 122210 | profile class B | specimen depth 140 mm | repeat spacing 15 mm | angular scan reviewed and trial closed.
+2018-07-31 | Timber scatterer trial 122211 | profile class D | specimen depth 210 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-08-01 | Timber scatterer trial 122212 | profile class C | specimen depth 154 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-08-02 | Timber scatterer trial 122213 | profile class E | specimen depth 459 mm | repeat spacing 11 mm | angular scan reviewed and trial closed.
+2018-08-03 | Timber scatterer trial 122214 | profile class B | specimen depth 459 mm | repeat spacing 3 mm | angular scan reviewed and trial closed.
+2018-08-04 | Timber scatterer trial 122215 | profile class A | specimen depth 384 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-08-05 | Timber scatterer trial 122216 | profile class B | specimen depth 424 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-08-06 | Timber scatterer trial 122217 | profile class C | specimen depth 71 mm | repeat spacing 13 mm | angular scan reviewed and trial closed.
+2018-08-07 | Timber scatterer trial 122218 | profile class D | specimen depth 185 mm | repeat spacing 1 mm | angular scan reviewed and trial closed.
+2018-08-08 | Timber scatterer trial 122219 | profile class A | specimen depth 412 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-08-09 | Timber scatterer trial 122220 | profile class E | specimen depth 159 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-08-10 | Timber scatterer trial 122221 | profile class A | specimen depth 272 mm | repeat spacing 18 mm | angular scan reviewed and trial closed.
+2018-08-11 | Timber scatterer trial 122222 | profile class C | specimen depth 457 mm | repeat spacing 5 mm | angular scan reviewed and trial closed.
+2018-08-12 | Timber scatterer trial 122223 | profile class C | specimen depth 207 mm | repeat spacing 16 mm | angular scan reviewed and trial closed.
+2018-08-13 | Timber scatterer trial 122224 | profile class D | specimen depth 627 mm | repeat spacing 4 mm | angular scan reviewed and trial closed.
+2018-08-14 | Timber scatterer trial 122225 | profile class D | specimen depth 521 mm | repeat spacing 14 mm | angular scan reviewed and trial closed.
+2018-08-15 | Timber scatterer trial 122226 | profile class D | specimen depth 617 mm | repeat spacing 10 mm | angular scan reviewed and trial closed.
+2018-08-16 | Timber scatterer trial 122227 | profile class A | specimen depth 579 mm | repeat spacing 17 mm | angular scan reviewed and trial closed.
+2018-08-17 | Timber scatterer trial 122228 | profile class D | specimen depth 95 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-08-18 | Timber scatterer trial 122229 | profile class C | specimen depth 635 mm | repeat spacing 2 mm | angular scan reviewed and trial closed.
+2018-08-19 | Timber scatterer trial 122230 | profile class B | specimen depth 387 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-08-20 | Timber scatterer trial 122231 | profile class B | specimen depth 154 mm | repeat spacing 12 mm | angular scan reviewed and trial closed.
+2018-08-21 | Timber scatterer trial 122232 | profile class E | specimen depth 318 mm | repeat spacing 7 mm | angular scan reviewed and trial closed.
+2018-08-22 | Timber scatterer trial 122233 | profile class D | specimen depth 358 mm | repeat spacing 6 mm | angular scan reviewed and trial closed.
+
+$ boardctl changes show ALD-7 --latest
+CHANGE NOTICE B | 2026-03-06 16:30 | AUTHORIZED
+Supersedes A for main-field coverage.
+Reduce exposed cassette area from 12.00 m² to 10.00 m² to clear the access hatch and its full swing.
+The released flush-mount performance remains applicable. Retain the existing baseline ledger and front-wall clearance schedule.
+Drawing status: revised estimate pending; workshop release held.
+The estimator still displays the preliminary run.

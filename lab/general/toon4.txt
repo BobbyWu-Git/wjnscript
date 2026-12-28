@@ -1,0 +1,110 @@
+[22]{role,claim}:
+  goal,isolate duplicate pause beep & preserve ordinary chess clock behavior
+  source,"Bench Ledger:post-undo failures=6/6 trials confirmed"
+  fact,fresh games clean pauses=12/12 trials
+  fact,reversible moves debut=yesterday's build
+  fact,speaker substitution preserves both pulses
+  fact,fixed volume & disconnected volume controls=no difference
+  must,treat hardware & gain as excluded
+  source,"Event Ribbon:physical pause presses=1 at 840 ms post-undo"
+  source,"State Diary:restoration entered Running at 620 ms confirmed"
+  order,pause press>sound request 1>sound request 2
+  fact,sound request separation=35 ms
+  fact,both requests carry restored turn number
+  fact,requests missing transition identifier=1
+  tentative,interface agent suspects duplicate listeners
+  tentative,clock agent suspects delayed restoration callback
+  unknown,duplicate listeners & delayed restoration callback both unproven
+  must,preserve original event queue intact
+  if,1 press yields >1 requests & any transition identifier missing=>instrument transition entry & exit next replay
+  if,1 press yields <=1 request / no transition identifier missing=>inspect listener registration first
+  must,compare callback ownership only once every request has transition identifier
+  forbidden,suppress closely spaced sounds during diagnosis
+  must,preserve 6 failing recordings for comparison
+---
+[21]{role,claim}:
+  source,"Rain Sheet:wet forecast through 18:00 confirmed"
+  if,"rain extends past 17:30=>move paper lantern parade under covered arch"
+  if,"rain does not extend past 17:30=>outdoor staging priority"
+  fact,"opening procession due=18:20"
+  source,"Arch Survey:clearance=3.4 m certified"
+  fact,tallest assembled lantern=3.1 m
+  fact,last rehearsal revealed blue dye transfer onto yellow panels
+  source,"Workshop Card:now mandatory yellow fully dry before blue application"
+  order,dry yellow under cover 45 minutes>dry blue another 30 minutes
+  source,"Rack Log:final yellow coat finished 16:10 confirmed"
+  fact,"now=16:40"
+  fact,both covered staging bays contain yesterday's empty frames
+  limit,each bay capacity=8 assembled lanterns
+  fact,lanterns awaiting assembly=16
+  if,both bays occupied=>rotate east bay frames out first
+  must,clear west bay only after east bay receives first assembled batch
+  must,assembly requires dry blue panels
+  unknown,floor crew disputes west entrance frame cart fit
+  negative,west entrance clearance measurement exists=false
+  must,all frame removal via verified east exit
+  must,keep drying racks stationary
+---
+[18]{role,claim}:
+  goal,date incised pottery group & retain only defensible workshop attribution
+  source,"Lower Hearth Notebook:crescent stamp=Reed kiln 412 through 436"
+  source,"Upper Hearth Notebook:crescent stamp=Ash kiln 428 through 451"
+  fact,both notebooks use same valley calendar
+  source,"Excavation Register:all 9 fragments from sealed layer C confirmed"
+  fact,underlying pavement laid=421
+  fact,overlying floor sealed=434
+  source,"field protocol:deposition interval excludes both construction years"
+  cause,crescent stamp alone=>earlier catalog favored Reed
+  tentative,Plate Seven apparently shows Ash firing scar
+  source,"Plate Seven envelope:layer C"
+  source,"Plate Seven contact sheet:layer E"
+  unknown,Plate Seven provenance disputed
+  negative,physical scar inspection performed=false
+  if,disputed photo supplies sole distinguishing feature=>inspect original fragments under raking light before further illustrations
+  if,matching scar confirmed=>record Ash tentative only within Ash notebook & deposition interval overlap
+  must,firm attribution requires independently provenanced kiln reference
+  negative,independently provenanced kiln reference currently available=false
+---
+[20]{role,claim}:
+  goal,prepare classroom listening extract from fictional Hollow Bell folklore collection
+  source,"Rights Ledger:storyteller authorized recorded speech for supervised classroom playback through 2032 confirmed"
+  limit,chorus authorized audio only during performances inside Lantern Hall
+  fact,separate venue exception once allowed classroom chorus audio
+  fact,venue exception expiry=end 2025
+  fact,current teaching term=2027
+  source,"Caption Rider:verbatim storyteller captions permitted on classroom screens"
+  must,chorus lyrics require separate written clearance even muted
+  source,"Cue Sheet:uninterrupted narration 0 seconds to 96 seconds"
+  source,"Cue Sheet:chorus overlaps narration 96 seconds to 144 seconds"
+  source,"Cue Sheet:narration alone resumes for 72 seconds"
+  fact,last term export included overlap under expired exception
+  tentative,archive staff suspect newer chorus rider exists
+  negative,signed register contains newer chorus rider=false
+  must,treat unverified releases as unavailable
+  if,existing export contains restricted overlap=>first mark entire overlap for exclusion on working copy
+  order,mark entire restricted overlap for exclusion on working copy>generate captions solely from retained speech
+  must,playback requires supervisor booked for session
+  blocked,supervisor booking pending
+  must,preserve archive master unchanged
+---
+[20]{role,claim}:
+  fact,fictional Bracken Ridge weather array clock reconciliation remains partial
+  goal,preserve raw readings & produce 1 corrected rainfall timeline
+  source,"Reference Log:summit clock certified against station standard"
+  order,battery change>valley clock reset yesterday
+  fact,ridge clock already agrees with summit within 1 second
+  fact,offset=local time - summit time
+  if,offset>0=>subtract offset
+  source,"Pulse Register:valley offset=+12 seconds at 06:00 summit time confirmed"
+  source,"Pulse Register:valley offset=+30 seconds at 09:00 summit time confirmed"
+  limit,assume linear drift only between verified pulses
+  fact,"valley & summit rainfall records overlap=06:30 through 08:30 summit time"
+  source,"Integrity Sheet:valley samples corrupted 07:10 through 07:40 summit time"
+  must,exclude both corruption boundary samples
+  tentative,1 technician attributes gap to moisture
+  tentative,another technician suspects recorder wear
+  unknown,moisture & recorder wear both unverified causes
+  done,earlier processing corrected ridge series only
+  if,2 pulses bracket overlap containing corruption=>first mask damaged interval using summit coordinates
+  order,mask damaged interval using summit coordinates>interpolate offsets for surviving valley samples
+  must,merge only after corrected timestamps agree within 2 seconds at shared validation events

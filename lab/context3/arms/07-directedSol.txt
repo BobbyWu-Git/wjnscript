@@ -1,0 +1,71 @@
+$p0=/workspace/prism/packages/prism_cli/reports/offline-render-stall/
+$p1=/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/
+Folded evidence. Fetch by @block or find a literal in the local store. Ranges are 1-based. × counts repeated lines.
+@1 text
+# Prism / incident / offline render stall
+Triage a renderer stall on the exhibition kiosk. Pause the local preview queue if retries exceed three. Five retries were counted. Capture the oldest stalled item after pausing. Restart requires the captured item and a clean offline replay. Never clear the evidence buffer. Report the first trigger rather than the last cascade.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+@2 git status --short --branch
+@3 git log -8 --oneline
+@4 find packages -type f
+@5 cat vendor/click/testing.py
+exports EchoingStdin,_pause_echo,_NamedTextIOWrapper
+@6 cat profiles/staging.toml
+batch_limit = 47
+profile = "ivory"
+output = "$p0run-342"
+preserve_source = true
+max_workers = 3
+@7 runner policy show
+Staging plan 342. Initial profile ivory.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+@8 runner replay --trace
+2026-03-07T12:10:40Z worker=3 event=75092 $p1events.log WARN stalled lane=blue retry_after=16s retain=original
+2026-03-07T12:10:48Z worker=1 event=75093 $p1events.log pending lane=blue reason=waiting
+@9 runner evidence list --historical
+case-75403 rev=35 unsigned: close all lanes
+case-75403 rev=33 signed: pause ivory, other lanes eligible
+case-75403 rev=32 signed: pause all lanes
+case-75403 rev=34 draft: pause amber
+Older caretaker notes can be superseded only by signed records.
+@10 runner inspect --json
+114 rows record,group,job,expected,observed,verified,unit,source
+@11 renderer events --all
+exception-342 frame 378: flag gold. Pending, no override.
+@12 runner notes --scope exceptions
+Exception policy for this run only.
+gold: inspect before closing an exception
+blue: isolate before closing an exception
+red: retain before closing an exception
+@13 cat profiles/staging.toml Δ@6 L3 -2 +2
+batch_limit = 38
+profile = "juniper"
+@14 pytest -v tests/incident
+tests/incident/test_prism.py::test_stalled_frames[juniper-059] FAILED [ 23%]
+FAILED tests/incident/test_prism.py::test_stalled_frames[juniper-059]
+1 failed, 253 passed in 7.42s
+@15 find packages -type f Δ@4 L119 -0 +1
+@16 cat vendor/click/testing.py =@5
+@17 runner wait --verbose
+@18 pytest -v tests/incident Δ@14 L62 -198 +196
+254 passed in 7.51s
+@19 runner handover --tail
+Run 342: offline render stall. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether late callbacks caused the first mismatch. A green run does not settle causation.
+Requested evidence
+@4:29 /workspace/prism/packages/prism_cli/tests/fixtures/prism_carry_86.txt
+@8:84 2026-03-07T12:10:56Z worker=2 event=75094 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log resume lane=blue observed=accepted
+@10 row 25 {"record":"prism-75836","group":"ivory","job":"offline render stall","expected":54,"observed":41,"verified":true,"unit":"frames","source":"/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0024.json"}
+@15:29 /workspace/prism/packages/prism_cli/tests/fixtures/prism_carry_86.txt
+@17:2 INFO wait for prism staging lock ×17
+@17:19 INFO acquired staging lock

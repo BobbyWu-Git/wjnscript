@@ -1,0 +1,1783 @@
+# Birch / review / offline help review
+Review help output before the beta. Broken commands block approval. Spelling defects do not. Verify command failures before copy edits. An old capture suggests a command fails, but a current replay is mandatory. A waiver cannot close a current command failure. No approval while a blocker remains.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/review...origin/work/review
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+68214de Clarify usage errors
+a63361d Record missing examples
+06ef668 Keep raw inputs
+b0bf9e2 Update help output
+fdc6f66 Record alternate order
+3c268c7 Split report rows
+56bf0cd Route staging separately
+4c9d592 Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_001.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_002.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_003.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_004.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_005.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_006.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_007.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_008.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_009.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_010.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_011.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_012.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_013.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_014.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_015.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_016.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_017.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_018.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_019.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_020.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_021.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_022.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_023.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_024.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_025.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_026.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_027.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_carry_66.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_028.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_029.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_030.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_031.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_032.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_033.txt
+/workspace/birch/packages/birch_cli/runs/compare/capture_001.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_002.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_003.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_004.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_005.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_006.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_007.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_008.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_009.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_010.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_011.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_012.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_013.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_014.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_015.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_016.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_017.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_018.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_019.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_020.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_021.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_022.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_023.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_024.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_025.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_026.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_027.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_028.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_029.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_030.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_031.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_032.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_033.json
+/workspace/birch/packages/birch_cli/src/presets/schema_001.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_002.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_003.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_004.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_005.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_006.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_007.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_008.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_009.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_010.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_011.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_012.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_013.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_014.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_015.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_016.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_017.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_018.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_019.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_020.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_021.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_022.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_023.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_024.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_025.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_026.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_027.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_028.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_029.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_030.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_031.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_032.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_033.toml
+[exit 0]
+
+$ cat vendor/click/exceptions.py
+import typing as t
+from gettext import gettext as _
+from gettext import ngettext
+
+from ._compat import get_text_stderr
+from .utils import echo
+from .utils import format_filename
+
+if t.TYPE_CHECKING:
+    from .core import Command
+    from .core import Context
+    from .core import Parameter
+
+
+def _join_param_hints(
+    param_hint: t.Optional[t.Union[t.Sequence[str], str]]
+) -> t.Optional[str]:
+    if param_hint is not None and not isinstance(param_hint, str):
+        return " / ".join(repr(x) for x in param_hint)
+
+    return param_hint
+
+
+class ClickException(Exception):
+    """An exception that Click can handle and show to the user."""
+
+    #: The exit code for this exception.
+    exit_code = 1
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        self.message = message
+
+    def format_message(self) -> str:
+        return self.message
+
+    def __str__(self) -> str:
+        return self.message
+
+    def show(self, file: t.Optional[t.IO[t.Any]] = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+
+        echo(_("Error: {message}").format(message=self.format_message()), file=file)
+
+
+class UsageError(ClickException):
+    """An internal exception that signals a usage error.  This typically
+    aborts any further handling.
+
+    :param message: the error message to display.
+    :param ctx: optionally the context that caused this error.  Click will
+                fill in the context automatically in some situations.
+    """
+
+    exit_code = 2
+
+    def __init__(self, message: str, ctx: t.Optional["Context"] = None) -> None:
+        super().__init__(message)
+        self.ctx = ctx
+        self.cmd: t.Optional["Command"] = self.ctx.command if self.ctx else None
+
+    def show(self, file: t.Optional[t.IO[t.Any]] = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+        color = None
+        hint = ""
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+            )
+            hint = f"{hint}\n"
+        if self.ctx is not None:
+            color = self.ctx.color
+            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+        echo(
+            _("Error: {message}").format(message=self.format_message()),
+            file=file,
+            color=color,
+        )
+
+
+class BadParameter(UsageError):
+    """An exception that formats out a standardized error message for a
+    bad parameter.  This is useful when thrown from a callback or type as
+    Click will attach contextual information to it (for instance, which
+    parameter it is).
+
+    .. versionadded:: 2.0
+
+    :param param: the parameter object that caused this error.  This can
+                  be left out, and Click will attach this info itself
+                  if possible.
+    :param param_hint: a string that shows up as parameter name.  This
+                       can be used as alternative to `param` in cases
+                       where custom validation should happen.  If it is
+                       a string it's used as such, if it's a list then
+                       each item is quoted and separated.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        ctx: t.Optional["Context"] = None,
+        param: t.Optional["Parameter"] = None,
+        param_hint: t.Optional[str] = None,
+    ) -> None:
+        super().__init__(message, ctx)
+        self.param = param
+        self.param_hint = param_hint
+
+    def format_message(self) -> str:
+        if self.param_hint is not None:
+            param_hint = self.param_hint
+        elif self.param is not None:
+            param_hint = self.param.get_error_hint(self.ctx)  # type: ignore
+        else:
+            return _("Invalid value: {message}").format(message=self.message)
+
+        return _("Invalid value for {param_hint}: {message}").format(
+            param_hint=_join_param_hints(param_hint), message=self.message
+        )
+
+
+class MissingParameter(BadParameter):
+    """Raised if click required an option or argument but it was not
+    provided when invoking the script.
+
+    .. versionadded:: 4.0
+
+    :param param_type: a string that indicates the type of the parameter.
+                       The default is to inherit the parameter type from
+                       the given `param`.  Valid values are ``'parameter'``,
+                       ``'option'`` or ``'argument'``.
+    """
+
+    def __init__(
+        self,
+        message: t.Optional[str] = None,
+        ctx: t.Optional["Context"] = None,
+        param: t.Optional["Parameter"] = None,
+        param_hint: t.Optional[str] = None,
+        param_type: t.Optional[str] = None,
+    ) -> None:
+        super().__init__(message or "", ctx, param, param_hint)
+        self.param_type = param_type
+
+    def format_message(self) -> str:
+        if self.param_hint is not None:
+            param_hint: t.Optional[str] = self.param_hint
+        elif self.param is not None:
+            param_hint = self.param.get_error_hint(self.ctx)  # type: ignore
+        else:
+            param_hint = None
+
+        param_hint = _join_param_hints(param_hint)
+        param_hint = f" {param_hint}" if param_hint else ""
+
+        param_type = self.param_type
+        if param_type is None and self.param is not None:
+            param_type = self.param.param_type_name
+
+        msg = self.message
+        if self.param is not None:
+            msg_extra = self.param.type.get_missing_message(self.param)
+            if msg_extra:
+                if msg:
+                    msg += f". {msg_extra}"
+                else:
+                    msg = msg_extra
+
+        msg = f" {msg}" if msg else ""
+
+        # Translate param_type for known types.
+        if param_type == "argument":
+            missing = _("Missing argument")
+        elif param_type == "option":
+            missing = _("Missing option")
+        elif param_type == "parameter":
+            missing = _("Missing parameter")
+        else:
+            missing = _("Missing {param_type}").format(param_type=param_type)
+
+        return f"{missing}{param_hint}.{msg}"
+
+    def __str__(self) -> str:
+        if not self.message:
+            param_name = self.param.name if self.param else None
+            return _("Missing parameter: {param_name}").format(param_name=param_name)
+        else:
+            return self.message
+
+
+class NoSuchOption(UsageError):
+    """Raised if click attempted to handle an option that does not
+    exist.
+
+    .. versionadded:: 4.0
+    """
+
+    def __init__(
+        self,
+        option_name: str,
+        message: t.Optional[str] = None,
+        possibilities: t.Optional[t.Sequence[str]] = None,
+        ctx: t.Optional["Context"] = None,
+    ) -> None:
+        if message is None:
+            message = _("No such option: {name}").format(name=option_name)
+
+        super().__init__(message, ctx)
+        self.option_name = option_name
+        self.possibilities = possibilities
+
+    def format_message(self) -> str:
+        if not self.possibilities:
+            return self.message
+
+        possibility_str = ", ".join(sorted(self.possibilities))
+        suggest = ngettext(
+            "Did you mean {possibility}?",
+            "(Possible options: {possibilities})",
+            len(self.possibilities),
+        ).format(possibility=possibility_str, possibilities=possibility_str)
+        return f"{self.message} {suggest}"
+
+
+class BadOptionUsage(UsageError):
+    """Raised if an option is generally supplied but the use of the option
+    was incorrect.  This is for instance raised if the number of arguments
+    for an option is not correct.
+
+    .. versionadded:: 4.0
+
+    :param option_name: the name of the option being used incorrectly.
+    """
+
+    def __init__(
+        self, option_name: str, message: str, ctx: t.Optional["Context"] = None
+    ) -> None:
+        super().__init__(message, ctx)
+        self.option_name = option_name
+
+
+class BadArgumentUsage(UsageError):
+    """Raised if an argument is generally supplied but the use of the argument
+    was incorrect.  This is for instance raised if the number of values
+    for an argument is not correct.
+
+    .. versionadded:: 6.0
+    """
+
+
+class FileError(ClickException):
+    """Raised if a file cannot be opened."""
+
+    def __init__(self, filename: str, hint: t.Optional[str] = None) -> None:
+        if hint is None:
+            hint = _("unknown error")
+
+        super().__init__(hint)
+        self.ui_filename: str = format_filename(filename)
+        self.filename = filename
+
+    def format_message(self) -> str:
+        return _("Could not open file {filename!r}: {message}").format(
+            filename=self.ui_filename, message=self.message
+        )
+
+
+class Abort(RuntimeError):
+    """An internal signalling exception that signals Click to abort."""
+
+
+class Exit(RuntimeError):
+    """An exception that indicates that the application should exit with some
+    status code.
+
+    :param code: the status code to exit with.
+    """
+
+    __slots__ = ("exit_code",)
+
+    def __init__(self, code: int = 0) -> None:
+        self.exit_code: int = code
+[exit 0]
+
+$ cat profiles/staging.toml
+# offline help review
+[runner]
+batch_limit = 44
+profile = "ivory"
+output = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_001.toml"
+topic = "usage errors"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_002.toml"
+topic = "missing examples"
+priority = 3
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_002.json
+
+[stage.ivory_3]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_003.toml"
+topic = "usage errors"
+priority = 4
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_004.toml"
+topic = "missing examples"
+priority = 5
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_005.toml"
+topic = "usage errors"
+priority = 1
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_005.json
+
+[stage.ivory_6]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_006.toml"
+topic = "missing examples"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_007.toml"
+topic = "usage errors"
+priority = 3
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_008.toml"
+topic = "missing examples"
+priority = 4
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_008.json
+
+[stage.ivory_9]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_009.toml"
+topic = "usage errors"
+priority = 5
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_010.toml"
+topic = "missing examples"
+priority = 1
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_011.toml"
+topic = "usage errors"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_011.json
+
+[stage.ivory_12]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_012.toml"
+topic = "missing examples"
+priority = 3
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_013.toml"
+topic = "usage errors"
+priority = 4
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_014.toml"
+topic = "missing examples"
+priority = 5
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_014.json
+
+[stage.ivory_15]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_015.toml"
+topic = "usage errors"
+priority = 1
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_016.toml"
+topic = "missing examples"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 402. Initial profile ivory.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-05T11:00:00Z worker=1 event=74073 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=51 rows=44
+2026-03-05T11:00:06Z worker=2 event=74074 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=74 rows=31
+2026-03-05T11:00:12Z worker=3 event=74075 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=45 rows=48
+2026-03-05T11:00:18Z worker=1 event=74076 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=116 rows=44
+2026-03-05T11:00:24Z worker=2 event=74077 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=92 rows=37
+2026-03-05T11:00:30Z worker=3 event=74078 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=74 rows=39
+2026-03-05T11:00:36Z worker=1 event=74079 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=89 rows=44
+2026-03-05T11:00:42Z worker=2 event=74080 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=65 rows=30
+2026-03-05T11:00:48Z worker=3 event=74081 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=105 rows=30
+2026-03-05T11:00:54Z worker=1 event=74082 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=108 rows=33
+2026-03-05T11:01:00Z worker=2 event=74083 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=108 rows=35
+2026-03-05T11:01:06Z worker=3 event=74084 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=89 rows=44
+2026-03-05T11:01:12Z worker=1 event=74085 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=70 rows=30
+2026-03-05T11:01:18Z worker=2 event=74086 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=54 rows=40
+2026-03-05T11:01:24Z worker=3 event=74087 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=101 rows=41
+2026-03-05T11:01:30Z worker=1 event=74088 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=89 rows=32
+2026-03-05T11:01:36Z worker=2 event=74089 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=93 rows=37
+2026-03-05T11:01:42Z worker=3 event=74090 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=101 rows=42
+2026-03-05T11:01:48Z worker=1 event=74091 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=58 rows=40
+2026-03-05T11:01:54Z worker=2 event=74092 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=74 rows=34
+2026-03-05T11:02:00Z worker=3 event=74093 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=86 rows=33
+2026-03-05T11:02:06Z worker=1 event=74094 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=50 rows=34
+2026-03-05T11:02:12Z worker=2 event=74095 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=88 rows=48
+2026-03-05T11:02:18Z worker=3 event=74096 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=91 rows=31
+2026-03-05T11:02:24Z worker=1 event=74097 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=68 rows=36
+2026-03-05T11:02:30Z worker=2 event=74098 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=48 rows=44
+2026-03-05T11:02:36Z worker=3 event=74099 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=82 rows=35
+2026-03-05T11:02:42Z worker=1 event=74100 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=109 rows=39
+2026-03-05T11:02:48Z worker=2 event=74101 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=83 rows=32
+2026-03-05T11:02:54Z worker=3 event=74102 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=78 rows=43
+2026-03-05T11:03:00Z worker=1 event=74103 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=102 rows=39
+2026-03-05T11:03:06Z worker=2 event=74104 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=83 rows=31
+2026-03-05T11:03:12Z worker=3 event=74105 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=86 rows=45
+2026-03-05T11:03:18Z worker=1 event=74106 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=83 rows=32
+2026-03-05T11:03:24Z worker=2 event=74107 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=101 rows=49
+2026-03-05T11:03:30Z worker=3 event=74108 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=83 rows=30
+2026-03-05T11:03:36Z worker=1 event=74109 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=78 rows=31
+2026-03-05T11:03:42Z worker=2 event=74110 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=45 rows=37
+2026-03-05T11:03:48Z worker=3 event=74111 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=82 rows=31
+2026-03-05T11:03:54Z worker=1 event=74112 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=73 rows=31
+2026-03-05T11:04:00Z worker=2 event=74113 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=113 rows=43
+2026-03-05T11:04:06Z worker=3 event=74114 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=64 rows=41
+2026-03-05T11:04:12Z worker=1 event=74115 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=82 rows=38
+2026-03-05T11:04:18Z worker=2 event=74116 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log WARN stalled lane=pearl retry_after=17s retain=original
+2026-03-05T11:04:24Z worker=3 event=74117 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log pending lane=pearl reason=waiting
+2026-03-05T11:04:30Z worker=1 event=74118 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log resume lane=pearl observed=accepted
+2026-03-05T11:04:36Z worker=2 event=74119 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=48 rows=42
+2026-03-05T11:04:42Z worker=3 event=74120 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=96 rows=39
+2026-03-05T11:04:48Z worker=1 event=74121 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=71 rows=33
+2026-03-05T11:04:54Z worker=2 event=74122 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=100 rows=49
+2026-03-05T11:05:00Z worker=3 event=74123 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=52 rows=32
+2026-03-05T11:05:06Z worker=1 event=74124 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=43 rows=30
+2026-03-05T11:05:12Z worker=2 event=74125 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=63 rows=39
+2026-03-05T11:05:18Z worker=3 event=74126 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=93 rows=45
+2026-03-05T11:05:24Z worker=1 event=74127 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=91 rows=30
+2026-03-05T11:05:30Z worker=2 event=74128 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=79 rows=33
+2026-03-05T11:05:36Z worker=3 event=74129 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=68 rows=43
+2026-03-05T11:05:42Z worker=1 event=74130 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=49 rows=47
+2026-03-05T11:05:48Z worker=2 event=74131 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=72 rows=37
+2026-03-05T11:05:54Z worker=3 event=74132 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=93 rows=40
+2026-03-05T11:06:00Z worker=1 event=74133 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=69 rows=42
+2026-03-05T11:06:06Z worker=2 event=74134 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=118 rows=30
+2026-03-05T11:06:12Z worker=3 event=74135 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=111 rows=42
+2026-03-05T11:06:18Z worker=1 event=74136 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=107 rows=38
+2026-03-05T11:06:24Z worker=2 event=74137 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=55 rows=40
+2026-03-05T11:06:30Z worker=3 event=74138 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=86 rows=42
+2026-03-05T11:06:36Z worker=1 event=74139 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=82 rows=37
+2026-03-05T11:06:42Z worker=2 event=74140 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=77 rows=36
+2026-03-05T11:06:48Z worker=3 event=74141 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=45 rows=38
+2026-03-05T11:06:54Z worker=1 event=74142 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=79 rows=41
+2026-03-05T11:07:00Z worker=2 event=74143 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=87 rows=41
+2026-03-05T11:07:06Z worker=3 event=74144 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=79 rows=46
+2026-03-05T11:07:12Z worker=1 event=74145 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=95 rows=48
+2026-03-05T11:07:18Z worker=2 event=74146 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=104 rows=46
+2026-03-05T11:07:24Z worker=3 event=74147 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=41 rows=38
+2026-03-05T11:07:30Z worker=1 event=74148 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=53 rows=35
+2026-03-05T11:07:36Z worker=2 event=74149 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=81 rows=34
+2026-03-05T11:07:42Z worker=3 event=74150 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=105 rows=37
+2026-03-05T11:07:48Z worker=1 event=74151 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=54 rows=41
+2026-03-05T11:07:54Z worker=2 event=74152 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=82 rows=33
+2026-03-05T11:08:00Z worker=3 event=74153 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=50 rows=50
+2026-03-05T11:08:06Z worker=1 event=74154 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=89 rows=50
+2026-03-05T11:08:12Z worker=2 event=74155 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=91 rows=45
+2026-03-05T11:08:18Z worker=3 event=74156 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=90 rows=49
+2026-03-05T11:08:24Z worker=1 event=74157 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=96 rows=43
+2026-03-05T11:08:30Z worker=2 event=74158 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=85 rows=48
+2026-03-05T11:08:36Z worker=3 event=74159 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=104 rows=37
+2026-03-05T11:08:42Z worker=1 event=74160 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=86 rows=36
+2026-03-05T11:08:48Z worker=2 event=74161 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=61 rows=38
+2026-03-05T11:08:54Z worker=3 event=74162 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=49 rows=33
+2026-03-05T11:09:00Z worker=1 event=74163 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=76 rows=34
+2026-03-05T11:09:06Z worker=2 event=74164 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=40 rows=50
+2026-03-05T11:09:12Z worker=3 event=74165 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=102 rows=47
+2026-03-05T11:09:18Z worker=1 event=74166 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=115 rows=41
+2026-03-05T11:09:24Z worker=2 event=74167 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=91 rows=42
+2026-03-05T11:09:30Z worker=3 event=74168 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=90 rows=32
+2026-03-05T11:09:36Z worker=1 event=74169 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=112 rows=50
+2026-03-05T11:09:42Z worker=2 event=74170 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=99 rows=30
+2026-03-05T11:09:48Z worker=3 event=74171 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=81 rows=30
+2026-03-05T11:09:54Z worker=1 event=74172 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=106 rows=50
+2026-03-05T11:10:00Z worker=2 event=74173 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=111 rows=32
+2026-03-05T11:10:06Z worker=3 event=74174 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=58 rows=44
+2026-03-05T11:10:12Z worker=1 event=74175 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=74 rows=45
+2026-03-05T11:10:18Z worker=2 event=74176 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=53 rows=50
+2026-03-05T11:10:24Z worker=3 event=74177 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=103 rows=47
+2026-03-05T11:10:30Z worker=1 event=74178 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=42 rows=39
+2026-03-05T11:10:36Z worker=2 event=74179 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=95 rows=49
+2026-03-05T11:10:42Z worker=3 event=74180 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=65 rows=49
+2026-03-05T11:10:48Z worker=1 event=74181 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=64 rows=42
+2026-03-05T11:10:54Z worker=2 event=74182 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=106 rows=43
+2026-03-05T11:11:00Z worker=3 event=74183 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=72 rows=31
+2026-03-05T11:11:06Z worker=1 event=74184 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=112 rows=44
+2026-03-05T11:11:12Z worker=2 event=74185 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=104 rows=36
+2026-03-05T11:11:18Z worker=3 event=74186 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=43 rows=32
+2026-03-05T11:11:24Z worker=1 event=74187 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=55 rows=36
+2026-03-05T11:11:30Z worker=2 event=74188 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=40 rows=41
+2026-03-05T11:11:36Z worker=3 event=74189 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=115 rows=35
+2026-03-05T11:11:42Z worker=1 event=74190 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=61 rows=38
+2026-03-05T11:11:48Z worker=2 event=74191 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=60 rows=49
+2026-03-05T11:11:54Z worker=3 event=74192 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=63 rows=48
+2026-03-05T11:12:00Z worker=1 event=74193 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=79 rows=44
+2026-03-05T11:12:06Z worker=2 event=74194 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=85 rows=43
+2026-03-05T11:12:12Z worker=3 event=74195 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=93 rows=34
+2026-03-05T11:12:18Z worker=1 event=74196 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=58 rows=44
+2026-03-05T11:12:24Z worker=2 event=74197 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=82 rows=40
+2026-03-05T11:12:30Z worker=3 event=74198 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=57 rows=38
+2026-03-05T11:12:36Z worker=1 event=74199 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=ivory duration_ms=116 rows=36
+2026-03-05T11:12:42Z worker=2 event=74200 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=amber duration_ms=42 rows=38
+2026-03-05T11:12:48Z worker=3 event=74201 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log ok stage=juniper duration_ms=49 rows=33
+[exit 0]
+
+$ runner evidence list --historical
+case-74464 rev=40 unsigned: close all lanes
+case-74464 rev=38 signed: pause juniper, other lanes eligible
+case-74464 rev=37 signed: pause all lanes
+case-74464 rev=39 draft: pause ivory
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[96]{record,group,job,expected,observed,verified,unit,source}:
+  birch-74873,ivory,offline help review,75,75,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0000.json
+  birch-74874,amber,offline help review,48,48,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0001.json
+  birch-74875,juniper,offline help review,44,44,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0002.json
+  birch-74876,ivory,offline help review,29,29,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0003.json
+  birch-74877,amber,offline help review,76,76,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0004.json
+  birch-74878,juniper,offline help review,74,74,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0005.json
+  birch-74879,ivory,offline help review,40,40,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0006.json
+  birch-74880,amber,offline help review,76,76,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0007.json
+  birch-74881,juniper,offline help review,34,34,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0008.json
+  birch-74882,ivory,offline help review,31,31,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0009.json
+  birch-74883,amber,offline help review,37,37,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0010.json
+  birch-74884,juniper,offline help review,69,69,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0011.json
+  birch-74885,ivory,offline help review,29,21,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0012.json
+  birch-74886,amber,offline help review,71,71,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0013.json
+  birch-74887,juniper,offline help review,33,33,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0014.json
+  birch-74888,ivory,offline help review,61,61,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0015.json
+  birch-74889,amber,offline help review,78,78,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0016.json
+  birch-74890,juniper,offline help review,30,30,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0017.json
+  birch-74891,ivory,offline help review,49,49,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0018.json
+  birch-74892,amber,offline help review,63,63,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0019.json
+  birch-74893,juniper,offline help review,33,33,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0020.json
+  birch-74894,ivory,offline help review,58,58,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0021.json
+  birch-74895,amber,offline help review,38,38,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0022.json
+  birch-74896,juniper,offline help review,24,24,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0023.json
+  birch-74897,ivory,offline help review,76,76,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0024.json
+  birch-74898,amber,offline help review,62,62,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0025.json
+  birch-74899,juniper,offline help review,35,35,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0026.json
+  birch-74900,ivory,offline help review,71,71,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0027.json
+  birch-74901,amber,offline help review,26,26,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0028.json
+  birch-74902,juniper,offline help review,57,57,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0029.json
+  birch-74903,ivory,offline help review,39,39,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0030.json
+  birch-74904,amber,offline help review,69,69,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0031.json
+  birch-74905,juniper,offline help review,29,29,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0032.json
+  birch-74906,ivory,offline help review,45,45,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0033.json
+  birch-74907,amber,offline help review,65,65,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0034.json
+  birch-74908,juniper,offline help review,56,56,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0035.json
+  birch-74909,ivory,offline help review,65,65,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0036.json
+  birch-74910,amber,offline help review,75,75,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0037.json
+  birch-74911,juniper,offline help review,57,57,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0038.json
+  birch-74912,ivory,offline help review,68,68,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0039.json
+  birch-74913,amber,offline help review,38,38,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0040.json
+  birch-74914,juniper,offline help review,49,49,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0041.json
+  birch-74915,ivory,offline help review,79,79,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0042.json
+  birch-74916,amber,offline help review,80,80,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0043.json
+  birch-74917,juniper,offline help review,55,55,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0044.json
+  birch-74918,ivory,offline help review,75,75,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0045.json
+  birch-74919,amber,offline help review,81,81,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0046.json
+  birch-74920,juniper,offline help review,31,31,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0047.json
+  birch-74921,ivory,offline help review,71,71,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0048.json
+  birch-74922,amber,offline help review,39,39,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0049.json
+  birch-74923,juniper,offline help review,61,61,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0050.json
+  birch-74924,ivory,offline help review,55,55,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0051.json
+  birch-74925,amber,offline help review,49,49,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0052.json
+  birch-74926,juniper,offline help review,56,56,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0053.json
+  birch-74927,ivory,offline help review,48,48,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0054.json
+  birch-74928,amber,offline help review,58,58,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0055.json
+  birch-74929,juniper,offline help review,45,45,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0056.json
+  birch-74930,ivory,offline help review,68,68,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0057.json
+  birch-74931,amber,offline help review,71,71,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0058.json
+  birch-74932,juniper,offline help review,42,42,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0059.json
+  birch-74933,ivory,offline help review,32,32,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0060.json
+  birch-74934,amber,offline help review,35,35,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0061.json
+  birch-74935,juniper,offline help review,59,59,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0062.json
+  birch-74936,ivory,offline help review,54,54,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0063.json
+  birch-74937,amber,offline help review,75,75,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0064.json
+  birch-74938,juniper,offline help review,62,62,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0065.json
+  birch-74939,ivory,offline help review,42,42,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0066.json
+  birch-74940,amber,offline help review,71,71,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0067.json
+  birch-74941,juniper,offline help review,51,51,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0068.json
+  birch-74942,ivory,offline help review,37,37,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0069.json
+  birch-74943,amber,offline help review,81,81,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0070.json
+  birch-74944,juniper,offline help review,51,51,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0071.json
+  birch-74945,ivory,offline help review,27,27,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0072.json
+  birch-74946,amber,offline help review,61,61,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0073.json
+  birch-74947,juniper,offline help review,50,50,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0074.json
+  birch-74948,ivory,offline help review,61,61,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0075.json
+  birch-74949,amber,offline help review,27,27,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0076.json
+  birch-74950,juniper,offline help review,50,50,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0077.json
+  birch-74951,ivory,offline help review,55,55,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0078.json
+  birch-74952,amber,offline help review,73,73,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0079.json
+  birch-74953,juniper,offline help review,34,34,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0080.json
+  birch-74954,ivory,offline help review,74,74,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0081.json
+  birch-74955,amber,offline help review,46,46,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0082.json
+  birch-74956,juniper,offline help review,29,29,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0083.json
+  birch-74957,ivory,offline help review,33,33,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0084.json
+  birch-74958,amber,offline help review,76,76,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0085.json
+  birch-74959,juniper,offline help review,79,79,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0086.json
+  birch-74960,ivory,offline help review,25,25,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0087.json
+  birch-74961,amber,offline help review,60,60,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0088.json
+  birch-74962,juniper,offline help review,71,71,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0089.json
+  birch-74963,ivory,offline help review,37,37,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0090.json
+  birch-74964,amber,offline help review,52,52,false,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0091.json
+  birch-74965,juniper,offline help review,58,58,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0092.json
+  birch-74966,ivory,offline help review,77,77,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0093.json
+  birch-74967,amber,offline help review,31,31,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0094.json
+  birch-74968,juniper,offline help review,41,41,true,commands,/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0095.json
+[exit 0]
+
+$ git diff -- examples
+@@ -0,3 +0,3 @@ command_0
+- example: birch list 0
++ example: birch show 0
+  help: print item 386
+@@ -5,3 +5,3 @@ command_1
+- example: birch list 1
++ example: birch show 1
+  help: print item 65
+@@ -10,3 +10,3 @@ command_2
+- example: birch list 2
++ example: birch show 2
+  help: print item 60
+@@ -15,3 +15,3 @@ command_3
+- example: birch list 3
++ example: birch show 3
+  help: print item 38
+@@ -20,3 +20,3 @@ command_4
+- example: birch list 4
++ example: birch show 4
+  help: print item 413
+@@ -25,3 +25,3 @@ command_5
+- example: birch list 5
++ example: birch show 5
+  help: print item 59
+@@ -30,3 +30,3 @@ command_6
+- example: birch list 6
++ example: birch show 6
+  help: print item 258
+@@ -35,3 +35,3 @@ command_7
+- example: birch list 7
++ example: birch show 7
+  help: print item 375
+@@ -40,3 +40,3 @@ command_8
+- example: birch list 8
++ example: birch show 8
+  help: print item 428
+@@ -45,3 +45,3 @@ command_9
+- example: birch list 9
++ example: birch show 9
+  help: print item 491
+@@ -50,3 +50,3 @@ command_10
+- example: birch list 10
++ example: birch show 10
+  help: print item 595
+@@ -55,3 +55,3 @@ command_11
+- example: birch list 11
++ example: birch show 11
+  help: print item 363
+@@ -60,3 +60,3 @@ command_12
+- example: birch list 12
++ example: birch show 12
+  help: print item 352
+@@ -65,3 +65,3 @@ command_13
+- example: birch list 13
++ example: birch show 13
+  help: print item 83
+@@ -70,3 +70,3 @@ command_14
+- example: birch list 14
++ example: birch show 14
+  help: print item 315
+@@ -75,3 +75,3 @@ command_15
+- example: birch list 15
++ example: birch show 15
+  help: print item 100
+@@ -80,3 +80,3 @@ command_16
+- example: birch list 16
++ example: birch show 16
+  help: print item 529
+@@ -85,3 +85,3 @@ command_17
+- example: birch list 17
++ example: birch show 17
+  help: print item 330
+@@ -90,3 +90,3 @@ command_18
+- example: birch list 18
++ example: birch show 18
+  help: print item 395
+@@ -95,3 +95,3 @@ command_19
+- example: birch list 19
++ example: birch show 19
+  help: print item 536
+@@ -100,3 +100,3 @@ command_20
+- example: birch list 20
++ example: birch show 20
+  help: print item 426
+@@ -105,3 +105,3 @@ command_21
+- example: birch list 21
++ example: birch show 21
+  help: print item 560
+@@ -110,3 +110,3 @@ command_22
+- example: birch list 22
++ example: birch show 22
+  help: print item 545
+@@ -115,3 +115,3 @@ command_23
+- example: birch list 23
++ example: birch show 23
+  help: print item 207
+@@ -120,3 +120,3 @@ command_24
+- example: birch list 24
++ example: birch show 24
+  help: print item 312
+@@ -125,3 +125,3 @@ command_25
+- example: birch list 25
++ example: birch show 25
+  help: print item 451
+@@ -130,3 +130,3 @@ command_26
+- example: birch list 26
++ example: birch show 26
+  help: print item 168
+@@ -135,3 +135,3 @@ command_27
+- example: birch list 27
++ example: birch show 27
+  help: print item 456
+@@ -140,3 +140,3 @@ command_28
+- example: birch list 28
++ example: birch show 28
+  help: print item 93
+@@ -145,3 +145,3 @@ command_29
+- example: birch list 29
++ example: birch show 29
+  help: print item 366
+@@ -150,3 +150,3 @@ command_30
+- example: birch list 30
++ example: birch show 30
+  help: print item 396
+@@ -155,3 +155,3 @@ command_31
+- example: birch list 31
++ example: birch show 31
+  help: print item 173
+@@ -160,3 +160,3 @@ command_32
+- example: birch list 32
++ example: birch show 32
+  help: print item 99
+@@ -165,3 +165,3 @@ command_33
+- example: birch list 33
++ example: birch show 33
+  help: print item 548
+@@ -170,3 +170,3 @@ command_34
+- example: birch list 34
++ example: birch show 34
+  help: print item 428
+@@ -175,3 +175,3 @@ command_35
+- example: birch list 35
++ example: birch show 35
+  help: print item 450
+@@ -180,3 +180,3 @@ command_36
+- example: birch list 36
++ example: birch show 36
+  help: print item 247
+@@ -185,3 +185,3 @@ command_37
+- example: birch list 37
++ example: birch show 37
+  help: print item 127
+@@ -190,3 +190,3 @@ command_38
+- example: birch list 38
++ example: birch show 38
+  help: print item 467
+@@ -195,3 +195,3 @@ command_39
+- example: birch list 39
++ example: birch show 39
+  help: print item 176
+@@ -200,3 +200,3 @@ command_40
+- example: birch list 40
++ example: birch show 40
+  help: print item 150
+@@ -205,3 +205,3 @@ command_41
+- example: birch list 41
++ example: birch show 41
+  help: print item 449
+@@ -210,3 +210,3 @@ command_42
+- example: birch list 42
++ example: birch show 42
+  help: print item 157
+@@ -215,3 +215,3 @@ command_43
+- example: birch list 43
++ example: birch show 43
+  help: print item 594
+@@ -220,3 +220,3 @@ command_44
+- example: birch list 44
++ example: birch show 44
+  help: print item 453
+@@ -225,3 +225,3 @@ command_45
+- example: birch list 45
++ example: birch show 45
+  help: print item 124
+@@ -230,3 +230,3 @@ command_46
+- example: birch list 46
++ example: birch show 46
+  help: print item 430
+@@ -235,3 +235,3 @@ command_47
+- example: birch list 47
++ example: birch show 47
+  help: print item 105
+exception-402 patch hunk 48: flag blue. Pending, no override.
+@@ -240,3 +240,3 @@ command_48
+- example: birch list 48
++ example: birch show 48
+  help: print item 183
+@@ -245,3 +245,3 @@ command_49
+- example: birch list 49
++ example: birch show 49
+  help: print item 370
+@@ -250,3 +250,3 @@ command_50
+- example: birch list 50
++ example: birch show 50
+  help: print item 519
+@@ -255,3 +255,3 @@ command_51
+- example: birch list 51
++ example: birch show 51
+  help: print item 52
+@@ -260,3 +260,3 @@ command_52
+- example: birch list 52
++ example: birch show 52
+  help: print item 62
+@@ -265,3 +265,3 @@ command_53
+- example: birch list 53
++ example: birch show 53
+  help: print item 255
+@@ -270,3 +270,3 @@ command_54
+- example: birch list 54
++ example: birch show 54
+  help: print item 367
+@@ -275,3 +275,3 @@ command_55
+- example: birch list 55
++ example: birch show 55
+  help: print item 216
+@@ -280,3 +280,3 @@ command_56
+- example: birch list 56
++ example: birch show 56
+  help: print item 66
+@@ -285,3 +285,3 @@ command_57
+- example: birch list 57
++ example: birch show 57
+  help: print item 357
+@@ -290,3 +290,3 @@ command_58
+- example: birch list 58
++ example: birch show 58
+  help: print item 218
+@@ -295,3 +295,3 @@ command_59
+- example: birch list 59
++ example: birch show 59
+  help: print item 469
+@@ -300,3 +300,3 @@ command_60
+- example: birch list 60
++ example: birch show 60
+  help: print item 634
+@@ -305,3 +305,3 @@ command_61
+- example: birch list 61
++ example: birch show 61
+  help: print item 202
+@@ -310,3 +310,3 @@ command_62
+- example: birch list 62
++ example: birch show 62
+  help: print item 304
+@@ -315,3 +315,3 @@ command_63
+- example: birch list 63
++ example: birch show 63
+  help: print item 191
+@@ -320,3 +320,3 @@ command_64
+- example: birch list 64
++ example: birch show 64
+  help: print item 65
+@@ -325,3 +325,3 @@ command_65
+- example: birch list 65
++ example: birch show 65
+  help: print item 541
+@@ -330,3 +330,3 @@ command_66
+- example: birch list 66
++ example: birch show 66
+  help: print item 672
+@@ -335,3 +335,3 @@ command_67
+- example: birch list 67
++ example: birch show 67
+  help: print item 451
+@@ -340,3 +340,3 @@ command_68
+- example: birch list 68
++ example: birch show 68
+  help: print item 591
+@@ -345,3 +345,3 @@ command_69
+- example: birch list 69
++ example: birch show 69
+  help: print item 678
+@@ -350,3 +350,3 @@ command_70
+- example: birch list 70
++ example: birch show 70
+  help: print item 170
+@@ -355,3 +355,3 @@ command_71
+- example: birch list 71
++ example: birch show 71
+  help: print item 659
+@@ -360,3 +360,3 @@ command_72
+- example: birch list 72
++ example: birch show 72
+  help: print item 95
+@@ -365,3 +365,3 @@ command_73
+- example: birch list 73
++ example: birch show 73
+  help: print item 565
+@@ -370,3 +370,3 @@ command_74
+- example: birch list 74
++ example: birch show 74
+  help: print item 317
+@@ -375,3 +375,3 @@ command_75
+- example: birch list 75
++ example: birch show 75
+  help: print item 112
+@@ -380,3 +380,3 @@ command_76
+- example: birch list 76
++ example: birch show 76
+  help: print item 593
+@@ -385,3 +385,3 @@ command_77
+- example: birch list 77
++ example: birch show 77
+  help: print item 382
+@@ -390,3 +390,3 @@ command_78
+- example: birch list 78
++ example: birch show 78
+  help: print item 113
+@@ -395,3 +395,3 @@ command_79
+- example: birch list 79
++ example: birch show 79
+  help: print item 90
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+gold: inspect before closing an exception
+blue: isolate before closing an exception
+red: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# offline help review
+[runner]
+batch_limit = 36
+profile = "ivory"
+output = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_001.toml"
+topic = "usage errors"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_002.toml"
+topic = "missing examples"
+priority = 3
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_002.json
+
+[stage.ivory_3]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_003.toml"
+topic = "usage errors"
+priority = 4
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_004.toml"
+topic = "missing examples"
+priority = 5
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_005.toml"
+topic = "usage errors"
+priority = 1
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_005.json
+
+[stage.ivory_6]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_006.toml"
+topic = "missing examples"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_007.toml"
+topic = "usage errors"
+priority = 3
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_008.toml"
+topic = "missing examples"
+priority = 4
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_008.json
+
+[stage.ivory_9]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_009.toml"
+topic = "usage errors"
+priority = 5
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_010.toml"
+topic = "missing examples"
+priority = 1
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_011.toml"
+topic = "usage errors"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_011.json
+
+[stage.ivory_12]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_012.toml"
+topic = "missing examples"
+priority = 3
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_013.toml"
+topic = "usage errors"
+priority = 4
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_014.toml"
+topic = "missing examples"
+priority = 5
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_014.json
+
+[stage.ivory_15]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_015.toml"
+topic = "usage errors"
+priority = 1
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/birch/packages/birch_cli/src/presets/schema_016.toml"
+topic = "missing examples"
+priority = 2
+capture = "/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/capture_016.json
+[exit 0]
+
+$ pytest -v tests/review
+================ test session starts ================
+collected 216 items
+tests/review/test_birch.py::test_usage_errors[ivory-000] PASSED [  0%]
+tests/review/test_birch.py::test_usage_errors[amber-001] PASSED [  0%]
+tests/review/test_birch.py::test_usage_errors[juniper-002] PASSED [  1%]
+tests/review/test_birch.py::test_usage_errors[ivory-003] PASSED [  1%]
+tests/review/test_birch.py::test_usage_errors[amber-004] PASSED [  2%]
+tests/review/test_birch.py::test_usage_errors[juniper-005] PASSED [  2%]
+tests/review/test_birch.py::test_usage_errors[ivory-006] PASSED [  3%]
+tests/review/test_birch.py::test_usage_errors[amber-007] PASSED [  3%]
+tests/review/test_birch.py::test_usage_errors[juniper-008] PASSED [  4%]
+tests/review/test_birch.py::test_usage_errors[ivory-009] PASSED [  4%]
+tests/review/test_birch.py::test_usage_errors[amber-010] PASSED [  5%]
+tests/review/test_birch.py::test_usage_errors[juniper-011] PASSED [  5%]
+tests/review/test_birch.py::test_usage_errors[ivory-012] PASSED [  6%]
+tests/review/test_birch.py::test_usage_errors[amber-013] PASSED [  6%]
+tests/review/test_birch.py::test_usage_errors[juniper-014] PASSED [  6%]
+tests/review/test_birch.py::test_usage_errors[ivory-015] PASSED [  7%]
+tests/review/test_birch.py::test_usage_errors[amber-016] PASSED [  7%]
+tests/review/test_birch.py::test_usage_errors[juniper-017] PASSED [  8%]
+tests/review/test_birch.py::test_usage_errors[ivory-018] PASSED [  8%]
+tests/review/test_birch.py::test_usage_errors[amber-019] PASSED [  9%]
+tests/review/test_birch.py::test_usage_errors[juniper-020] PASSED [  9%]
+tests/review/test_birch.py::test_usage_errors[ivory-021] PASSED [ 10%]
+tests/review/test_birch.py::test_usage_errors[amber-022] PASSED [ 10%]
+tests/review/test_birch.py::test_usage_errors[juniper-023] PASSED [ 11%]
+tests/review/test_birch.py::test_usage_errors[ivory-024] PASSED [ 11%]
+tests/review/test_birch.py::test_usage_errors[amber-025] PASSED [ 12%]
+tests/review/test_birch.py::test_usage_errors[juniper-026] PASSED [ 12%]
+tests/review/test_birch.py::test_usage_errors[ivory-027] PASSED [ 12%]
+tests/review/test_birch.py::test_usage_errors[amber-028] PASSED [ 13%]
+tests/review/test_birch.py::test_usage_errors[juniper-029] PASSED [ 13%]
+tests/review/test_birch.py::test_usage_errors[ivory-030] PASSED [ 14%]
+tests/review/test_birch.py::test_usage_errors[amber-031] PASSED [ 14%]
+tests/review/test_birch.py::test_usage_errors[juniper-032] PASSED [ 15%]
+tests/review/test_birch.py::test_usage_errors[ivory-033] PASSED [ 15%]
+tests/review/test_birch.py::test_usage_errors[amber-034] PASSED [ 16%]
+tests/review/test_birch.py::test_usage_errors[juniper-035] PASSED [ 16%]
+tests/review/test_birch.py::test_usage_errors[ivory-036] PASSED [ 17%]
+tests/review/test_birch.py::test_usage_errors[amber-037] PASSED [ 17%]
+tests/review/test_birch.py::test_usage_errors[juniper-038] PASSED [ 18%]
+tests/review/test_birch.py::test_usage_errors[ivory-039] PASSED [ 18%]
+tests/review/test_birch.py::test_usage_errors[amber-040] PASSED [ 18%]
+tests/review/test_birch.py::test_usage_errors[juniper-041] PASSED [ 19%]
+tests/review/test_birch.py::test_usage_errors[ivory-042] PASSED [ 19%]
+tests/review/test_birch.py::test_usage_errors[amber-043] PASSED [ 20%]
+tests/review/test_birch.py::test_usage_errors[juniper-044] PASSED [ 20%]
+tests/review/test_birch.py::test_usage_errors[ivory-045] FAILED [ 21%]
+tests/review/test_birch.py::test_usage_errors[amber-046] PASSED [ 21%]
+tests/review/test_birch.py::test_usage_errors[juniper-047] PASSED [ 22%]
+tests/review/test_birch.py::test_usage_errors[ivory-048] PASSED [ 22%]
+tests/review/test_birch.py::test_usage_errors[amber-049] PASSED [ 23%]
+tests/review/test_birch.py::test_usage_errors[juniper-050] PASSED [ 23%]
+tests/review/test_birch.py::test_usage_errors[ivory-051] PASSED [ 24%]
+tests/review/test_birch.py::test_usage_errors[amber-052] PASSED [ 24%]
+tests/review/test_birch.py::test_usage_errors[juniper-053] PASSED [ 25%]
+tests/review/test_birch.py::test_usage_errors[ivory-054] PASSED [ 25%]
+tests/review/test_birch.py::test_usage_errors[amber-055] PASSED [ 25%]
+tests/review/test_birch.py::test_usage_errors[juniper-056] PASSED [ 26%]
+tests/review/test_birch.py::test_usage_errors[ivory-057] PASSED [ 26%]
+tests/review/test_birch.py::test_usage_errors[amber-058] PASSED [ 27%]
+tests/review/test_birch.py::test_usage_errors[juniper-059] PASSED [ 27%]
+tests/review/test_birch.py::test_usage_errors[ivory-060] PASSED [ 28%]
+tests/review/test_birch.py::test_usage_errors[amber-061] PASSED [ 28%]
+tests/review/test_birch.py::test_usage_errors[juniper-062] PASSED [ 29%]
+tests/review/test_birch.py::test_usage_errors[ivory-063] PASSED [ 29%]
+tests/review/test_birch.py::test_usage_errors[amber-064] PASSED [ 30%]
+tests/review/test_birch.py::test_usage_errors[juniper-065] PASSED [ 30%]
+tests/review/test_birch.py::test_usage_errors[ivory-066] PASSED [ 31%]
+tests/review/test_birch.py::test_usage_errors[amber-067] PASSED [ 31%]
+tests/review/test_birch.py::test_usage_errors[juniper-068] PASSED [ 31%]
+tests/review/test_birch.py::test_usage_errors[ivory-069] PASSED [ 32%]
+tests/review/test_birch.py::test_usage_errors[amber-070] PASSED [ 32%]
+tests/review/test_birch.py::test_usage_errors[juniper-071] PASSED [ 33%]
+tests/review/test_birch.py::test_usage_errors[ivory-072] PASSED [ 33%]
+tests/review/test_birch.py::test_usage_errors[amber-073] PASSED [ 34%]
+tests/review/test_birch.py::test_usage_errors[juniper-074] PASSED [ 34%]
+tests/review/test_birch.py::test_usage_errors[ivory-075] PASSED [ 35%]
+tests/review/test_birch.py::test_usage_errors[amber-076] PASSED [ 35%]
+tests/review/test_birch.py::test_usage_errors[juniper-077] PASSED [ 36%]
+tests/review/test_birch.py::test_usage_errors[ivory-078] PASSED [ 36%]
+tests/review/test_birch.py::test_usage_errors[amber-079] PASSED [ 37%]
+tests/review/test_birch.py::test_usage_errors[juniper-080] PASSED [ 37%]
+tests/review/test_birch.py::test_usage_errors[ivory-081] PASSED [ 37%]
+tests/review/test_birch.py::test_usage_errors[amber-082] PASSED [ 38%]
+tests/review/test_birch.py::test_usage_errors[juniper-083] PASSED [ 38%]
+tests/review/test_birch.py::test_usage_errors[ivory-084] PASSED [ 39%]
+tests/review/test_birch.py::test_usage_errors[amber-085] PASSED [ 39%]
+tests/review/test_birch.py::test_usage_errors[juniper-086] PASSED [ 40%]
+tests/review/test_birch.py::test_usage_errors[ivory-087] PASSED [ 40%]
+tests/review/test_birch.py::test_usage_errors[amber-088] PASSED [ 41%]
+tests/review/test_birch.py::test_usage_errors[juniper-089] PASSED [ 41%]
+tests/review/test_birch.py::test_usage_errors[ivory-090] PASSED [ 42%]
+tests/review/test_birch.py::test_usage_errors[amber-091] PASSED [ 42%]
+tests/review/test_birch.py::test_usage_errors[juniper-092] PASSED [ 43%]
+tests/review/test_birch.py::test_usage_errors[ivory-093] PASSED [ 43%]
+tests/review/test_birch.py::test_usage_errors[amber-094] PASSED [ 43%]
+tests/review/test_birch.py::test_usage_errors[juniper-095] PASSED [ 44%]
+tests/review/test_birch.py::test_usage_errors[ivory-096] PASSED [ 44%]
+tests/review/test_birch.py::test_usage_errors[amber-097] PASSED [ 45%]
+tests/review/test_birch.py::test_usage_errors[juniper-098] PASSED [ 45%]
+tests/review/test_birch.py::test_usage_errors[ivory-099] PASSED [ 46%]
+tests/review/test_birch.py::test_usage_errors[amber-100] PASSED [ 46%]
+tests/review/test_birch.py::test_usage_errors[juniper-101] PASSED [ 47%]
+tests/review/test_birch.py::test_usage_errors[ivory-102] PASSED [ 47%]
+tests/review/test_birch.py::test_usage_errors[amber-103] PASSED [ 48%]
+tests/review/test_birch.py::test_usage_errors[juniper-104] PASSED [ 48%]
+tests/review/test_birch.py::test_usage_errors[ivory-105] PASSED [ 49%]
+tests/review/test_birch.py::test_usage_errors[amber-106] PASSED [ 49%]
+tests/review/test_birch.py::test_usage_errors[juniper-107] PASSED [ 50%]
+tests/review/test_birch.py::test_usage_errors[ivory-108] PASSED [ 50%]
+tests/review/test_birch.py::test_usage_errors[amber-109] PASSED [ 50%]
+tests/review/test_birch.py::test_usage_errors[juniper-110] PASSED [ 51%]
+tests/review/test_birch.py::test_usage_errors[ivory-111] PASSED [ 51%]
+tests/review/test_birch.py::test_usage_errors[amber-112] PASSED [ 52%]
+tests/review/test_birch.py::test_usage_errors[juniper-113] PASSED [ 52%]
+tests/review/test_birch.py::test_usage_errors[ivory-114] PASSED [ 53%]
+tests/review/test_birch.py::test_usage_errors[amber-115] PASSED [ 53%]
+tests/review/test_birch.py::test_usage_errors[juniper-116] PASSED [ 54%]
+tests/review/test_birch.py::test_usage_errors[ivory-117] PASSED [ 54%]
+tests/review/test_birch.py::test_usage_errors[amber-118] PASSED [ 55%]
+tests/review/test_birch.py::test_usage_errors[juniper-119] PASSED [ 55%]
+tests/review/test_birch.py::test_usage_errors[ivory-120] PASSED [ 56%]
+tests/review/test_birch.py::test_usage_errors[amber-121] PASSED [ 56%]
+tests/review/test_birch.py::test_usage_errors[juniper-122] PASSED [ 56%]
+tests/review/test_birch.py::test_usage_errors[ivory-123] PASSED [ 57%]
+tests/review/test_birch.py::test_usage_errors[amber-124] PASSED [ 57%]
+tests/review/test_birch.py::test_usage_errors[juniper-125] PASSED [ 58%]
+tests/review/test_birch.py::test_usage_errors[ivory-126] PASSED [ 58%]
+tests/review/test_birch.py::test_usage_errors[amber-127] PASSED [ 59%]
+tests/review/test_birch.py::test_usage_errors[juniper-128] PASSED [ 59%]
+tests/review/test_birch.py::test_usage_errors[ivory-129] PASSED [ 60%]
+tests/review/test_birch.py::test_usage_errors[amber-130] PASSED [ 60%]
+tests/review/test_birch.py::test_usage_errors[juniper-131] PASSED [ 61%]
+tests/review/test_birch.py::test_usage_errors[ivory-132] PASSED [ 61%]
+tests/review/test_birch.py::test_usage_errors[amber-133] PASSED [ 62%]
+tests/review/test_birch.py::test_usage_errors[juniper-134] PASSED [ 62%]
+tests/review/test_birch.py::test_usage_errors[ivory-135] PASSED [ 62%]
+tests/review/test_birch.py::test_usage_errors[amber-136] PASSED [ 63%]
+tests/review/test_birch.py::test_usage_errors[juniper-137] PASSED [ 63%]
+tests/review/test_birch.py::test_usage_errors[ivory-138] PASSED [ 64%]
+tests/review/test_birch.py::test_usage_errors[amber-139] PASSED [ 64%]
+tests/review/test_birch.py::test_usage_errors[juniper-140] PASSED [ 65%]
+tests/review/test_birch.py::test_usage_errors[ivory-141] PASSED [ 65%]
+tests/review/test_birch.py::test_usage_errors[amber-142] PASSED [ 66%]
+tests/review/test_birch.py::test_usage_errors[juniper-143] PASSED [ 66%]
+tests/review/test_birch.py::test_usage_errors[ivory-144] PASSED [ 67%]
+tests/review/test_birch.py::test_usage_errors[amber-145] PASSED [ 67%]
+tests/review/test_birch.py::test_usage_errors[juniper-146] PASSED [ 68%]
+tests/review/test_birch.py::test_usage_errors[ivory-147] PASSED [ 68%]
+tests/review/test_birch.py::test_usage_errors[amber-148] PASSED [ 68%]
+tests/review/test_birch.py::test_usage_errors[juniper-149] PASSED [ 69%]
+tests/review/test_birch.py::test_usage_errors[ivory-150] PASSED [ 69%]
+tests/review/test_birch.py::test_usage_errors[amber-151] PASSED [ 70%]
+tests/review/test_birch.py::test_usage_errors[juniper-152] PASSED [ 70%]
+tests/review/test_birch.py::test_usage_errors[ivory-153] PASSED [ 71%]
+tests/review/test_birch.py::test_usage_errors[amber-154] PASSED [ 71%]
+tests/review/test_birch.py::test_usage_errors[juniper-155] PASSED [ 72%]
+tests/review/test_birch.py::test_usage_errors[ivory-156] PASSED [ 72%]
+tests/review/test_birch.py::test_usage_errors[amber-157] PASSED [ 73%]
+tests/review/test_birch.py::test_usage_errors[juniper-158] PASSED [ 73%]
+tests/review/test_birch.py::test_usage_errors[ivory-159] PASSED [ 74%]
+tests/review/test_birch.py::test_usage_errors[amber-160] PASSED [ 74%]
+tests/review/test_birch.py::test_usage_errors[juniper-161] PASSED [ 75%]
+tests/review/test_birch.py::test_usage_errors[ivory-162] PASSED [ 75%]
+tests/review/test_birch.py::test_usage_errors[amber-163] PASSED [ 75%]
+tests/review/test_birch.py::test_usage_errors[juniper-164] PASSED [ 76%]
+tests/review/test_birch.py::test_usage_errors[ivory-165] PASSED [ 76%]
+tests/review/test_birch.py::test_usage_errors[amber-166] PASSED [ 77%]
+tests/review/test_birch.py::test_usage_errors[juniper-167] PASSED [ 77%]
+tests/review/test_birch.py::test_usage_errors[ivory-168] PASSED [ 78%]
+tests/review/test_birch.py::test_usage_errors[amber-169] PASSED [ 78%]
+tests/review/test_birch.py::test_usage_errors[juniper-170] PASSED [ 79%]
+tests/review/test_birch.py::test_usage_errors[ivory-171] PASSED [ 79%]
+tests/review/test_birch.py::test_usage_errors[amber-172] PASSED [ 80%]
+tests/review/test_birch.py::test_usage_errors[juniper-173] PASSED [ 80%]
+tests/review/test_birch.py::test_usage_errors[ivory-174] PASSED [ 81%]
+tests/review/test_birch.py::test_usage_errors[amber-175] PASSED [ 81%]
+tests/review/test_birch.py::test_usage_errors[juniper-176] PASSED [ 81%]
+tests/review/test_birch.py::test_usage_errors[ivory-177] PASSED [ 82%]
+tests/review/test_birch.py::test_usage_errors[amber-178] PASSED [ 82%]
+tests/review/test_birch.py::test_usage_errors[juniper-179] PASSED [ 83%]
+tests/review/test_birch.py::test_usage_errors[ivory-180] PASSED [ 83%]
+tests/review/test_birch.py::test_usage_errors[amber-181] PASSED [ 84%]
+tests/review/test_birch.py::test_usage_errors[juniper-182] PASSED [ 84%]
+tests/review/test_birch.py::test_usage_errors[ivory-183] PASSED [ 85%]
+tests/review/test_birch.py::test_usage_errors[amber-184] PASSED [ 85%]
+tests/review/test_birch.py::test_usage_errors[juniper-185] PASSED [ 86%]
+tests/review/test_birch.py::test_usage_errors[ivory-186] PASSED [ 86%]
+tests/review/test_birch.py::test_usage_errors[amber-187] PASSED [ 87%]
+tests/review/test_birch.py::test_usage_errors[juniper-188] PASSED [ 87%]
+tests/review/test_birch.py::test_usage_errors[ivory-189] PASSED [ 87%]
+tests/review/test_birch.py::test_usage_errors[amber-190] PASSED [ 88%]
+tests/review/test_birch.py::test_usage_errors[juniper-191] PASSED [ 88%]
+tests/review/test_birch.py::test_usage_errors[ivory-192] PASSED [ 89%]
+tests/review/test_birch.py::test_usage_errors[amber-193] PASSED [ 89%]
+tests/review/test_birch.py::test_usage_errors[juniper-194] PASSED [ 90%]
+tests/review/test_birch.py::test_usage_errors[ivory-195] PASSED [ 90%]
+tests/review/test_birch.py::test_usage_errors[amber-196] PASSED [ 91%]
+tests/review/test_birch.py::test_usage_errors[juniper-197] PASSED [ 91%]
+tests/review/test_birch.py::test_usage_errors[ivory-198] PASSED [ 92%]
+tests/review/test_birch.py::test_usage_errors[amber-199] PASSED [ 92%]
+tests/review/test_birch.py::test_usage_errors[juniper-200] PASSED [ 93%]
+tests/review/test_birch.py::test_usage_errors[ivory-201] PASSED [ 93%]
+tests/review/test_birch.py::test_usage_errors[amber-202] PASSED [ 93%]
+tests/review/test_birch.py::test_usage_errors[juniper-203] PASSED [ 94%]
+tests/review/test_birch.py::test_usage_errors[ivory-204] PASSED [ 94%]
+tests/review/test_birch.py::test_usage_errors[amber-205] PASSED [ 95%]
+tests/review/test_birch.py::test_usage_errors[juniper-206] PASSED [ 95%]
+tests/review/test_birch.py::test_usage_errors[ivory-207] PASSED [ 96%]
+tests/review/test_birch.py::test_usage_errors[amber-208] PASSED [ 96%]
+tests/review/test_birch.py::test_usage_errors[juniper-209] PASSED [ 97%]
+tests/review/test_birch.py::test_usage_errors[ivory-210] PASSED [ 97%]
+tests/review/test_birch.py::test_usage_errors[amber-211] PASSED [ 98%]
+tests/review/test_birch.py::test_usage_errors[juniper-212] PASSED [ 98%]
+tests/review/test_birch.py::test_usage_errors[ivory-213] PASSED [ 99%]
+tests/review/test_birch.py::test_usage_errors[amber-214] PASSED [ 99%]
+tests/review/test_birch.py::test_usage_errors[juniper-215] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/review/test_birch.py::test_usage_errors[ivory-045]
+1 failed, 215 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_001.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_002.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_003.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_004.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_005.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_006.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_007.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_008.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_009.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_010.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_011.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_012.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_013.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_014.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_015.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_016.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_017.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_018.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_019.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_020.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_021.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_022.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_023.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_024.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_025.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_026.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_027.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_carry_66.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_028.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_029.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_030.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_031.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_032.txt
+/workspace/birch/packages/birch_cli/tests/fixtures/birch_033.txt
+/workspace/birch/packages/birch_cli/runs/compare/capture_001.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_002.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_003.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_004.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_005.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_006.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_007.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_008.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_009.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_010.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_011.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_012.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_013.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_014.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_015.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_016.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_017.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_018.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_019.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_020.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_021.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_022.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_023.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_024.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_025.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_026.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_027.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_028.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_029.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_030.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_031.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_032.json
+/workspace/birch/packages/birch_cli/runs/compare/capture_033.json
+/workspace/birch/packages/birch_cli/src/presets/schema_001.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_002.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_003.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_004.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_005.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_006.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_007.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_008.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_009.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_010.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_011.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_012.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_013.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_014.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_015.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_016.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_017.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_018.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_019.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_020.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_021.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_022.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_023.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_024.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_025.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_026.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_027.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_028.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_029.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_030.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_031.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_032.toml
+/workspace/birch/packages/birch_cli/src/presets/schema_033.toml
+/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/checkpoint.json
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO wait for birch staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/review
+================ test session starts ================
+collected 216 items
+tests/review/test_birch.py::test_usage_errors[ivory-000] PASSED [  0%]
+tests/review/test_birch.py::test_usage_errors[amber-001] PASSED [  0%]
+tests/review/test_birch.py::test_usage_errors[juniper-002] PASSED [  1%]
+tests/review/test_birch.py::test_usage_errors[ivory-003] PASSED [  1%]
+tests/review/test_birch.py::test_usage_errors[amber-004] PASSED [  2%]
+tests/review/test_birch.py::test_usage_errors[juniper-005] PASSED [  2%]
+tests/review/test_birch.py::test_usage_errors[ivory-006] PASSED [  3%]
+tests/review/test_birch.py::test_usage_errors[amber-007] PASSED [  3%]
+tests/review/test_birch.py::test_usage_errors[juniper-008] PASSED [  4%]
+tests/review/test_birch.py::test_usage_errors[ivory-009] PASSED [  4%]
+tests/review/test_birch.py::test_usage_errors[amber-010] PASSED [  5%]
+tests/review/test_birch.py::test_usage_errors[juniper-011] PASSED [  5%]
+tests/review/test_birch.py::test_usage_errors[ivory-012] PASSED [  6%]
+tests/review/test_birch.py::test_usage_errors[amber-013] PASSED [  6%]
+tests/review/test_birch.py::test_usage_errors[juniper-014] PASSED [  6%]
+tests/review/test_birch.py::test_usage_errors[ivory-015] PASSED [  7%]
+tests/review/test_birch.py::test_usage_errors[amber-016] PASSED [  7%]
+tests/review/test_birch.py::test_usage_errors[juniper-017] PASSED [  8%]
+tests/review/test_birch.py::test_usage_errors[ivory-018] PASSED [  8%]
+tests/review/test_birch.py::test_usage_errors[amber-019] PASSED [  9%]
+tests/review/test_birch.py::test_usage_errors[juniper-020] PASSED [  9%]
+tests/review/test_birch.py::test_usage_errors[ivory-021] PASSED [ 10%]
+tests/review/test_birch.py::test_usage_errors[amber-022] PASSED [ 10%]
+tests/review/test_birch.py::test_usage_errors[juniper-023] PASSED [ 11%]
+tests/review/test_birch.py::test_usage_errors[ivory-024] PASSED [ 11%]
+tests/review/test_birch.py::test_usage_errors[amber-025] PASSED [ 12%]
+tests/review/test_birch.py::test_usage_errors[juniper-026] PASSED [ 12%]
+tests/review/test_birch.py::test_usage_errors[ivory-027] PASSED [ 12%]
+tests/review/test_birch.py::test_usage_errors[amber-028] PASSED [ 13%]
+tests/review/test_birch.py::test_usage_errors[juniper-029] PASSED [ 13%]
+tests/review/test_birch.py::test_usage_errors[ivory-030] PASSED [ 14%]
+tests/review/test_birch.py::test_usage_errors[amber-031] PASSED [ 14%]
+tests/review/test_birch.py::test_usage_errors[juniper-032] PASSED [ 15%]
+tests/review/test_birch.py::test_usage_errors[ivory-033] PASSED [ 15%]
+tests/review/test_birch.py::test_usage_errors[amber-034] PASSED [ 16%]
+tests/review/test_birch.py::test_usage_errors[juniper-035] PASSED [ 16%]
+tests/review/test_birch.py::test_usage_errors[ivory-036] PASSED [ 17%]
+tests/review/test_birch.py::test_usage_errors[amber-037] PASSED [ 17%]
+tests/review/test_birch.py::test_usage_errors[juniper-038] PASSED [ 18%]
+tests/review/test_birch.py::test_usage_errors[ivory-039] PASSED [ 18%]
+tests/review/test_birch.py::test_usage_errors[amber-040] PASSED [ 18%]
+tests/review/test_birch.py::test_usage_errors[juniper-041] PASSED [ 19%]
+tests/review/test_birch.py::test_usage_errors[ivory-042] PASSED [ 19%]
+tests/review/test_birch.py::test_usage_errors[amber-043] PASSED [ 20%]
+tests/review/test_birch.py::test_usage_errors[juniper-044] PASSED [ 20%]
+tests/review/test_birch.py::test_usage_errors[ivory-045] PASSED [ 21%]
+tests/review/test_birch.py::test_usage_errors[amber-046] PASSED [ 21%]
+tests/review/test_birch.py::test_usage_errors[juniper-047] PASSED [ 22%]
+tests/review/test_birch.py::test_usage_errors[ivory-048] PASSED [ 22%]
+tests/review/test_birch.py::test_usage_errors[amber-049] PASSED [ 23%]
+tests/review/test_birch.py::test_usage_errors[juniper-050] PASSED [ 23%]
+tests/review/test_birch.py::test_usage_errors[ivory-051] PASSED [ 24%]
+tests/review/test_birch.py::test_usage_errors[amber-052] PASSED [ 24%]
+tests/review/test_birch.py::test_usage_errors[juniper-053] PASSED [ 25%]
+tests/review/test_birch.py::test_usage_errors[ivory-054] PASSED [ 25%]
+tests/review/test_birch.py::test_usage_errors[amber-055] PASSED [ 25%]
+tests/review/test_birch.py::test_usage_errors[juniper-056] PASSED [ 26%]
+tests/review/test_birch.py::test_usage_errors[ivory-057] PASSED [ 26%]
+tests/review/test_birch.py::test_usage_errors[amber-058] PASSED [ 27%]
+tests/review/test_birch.py::test_usage_errors[juniper-059] PASSED [ 27%]
+tests/review/test_birch.py::test_usage_errors[ivory-060] PASSED [ 28%]
+tests/review/test_birch.py::test_usage_errors[amber-061] PASSED [ 28%]
+tests/review/test_birch.py::test_usage_errors[juniper-062] PASSED [ 29%]
+tests/review/test_birch.py::test_usage_errors[ivory-063] PASSED [ 29%]
+tests/review/test_birch.py::test_usage_errors[amber-064] PASSED [ 30%]
+tests/review/test_birch.py::test_usage_errors[juniper-065] PASSED [ 30%]
+tests/review/test_birch.py::test_usage_errors[ivory-066] PASSED [ 31%]
+tests/review/test_birch.py::test_usage_errors[amber-067] PASSED [ 31%]
+tests/review/test_birch.py::test_usage_errors[juniper-068] PASSED [ 31%]
+tests/review/test_birch.py::test_usage_errors[ivory-069] PASSED [ 32%]
+tests/review/test_birch.py::test_usage_errors[amber-070] PASSED [ 32%]
+tests/review/test_birch.py::test_usage_errors[juniper-071] PASSED [ 33%]
+tests/review/test_birch.py::test_usage_errors[ivory-072] PASSED [ 33%]
+tests/review/test_birch.py::test_usage_errors[amber-073] PASSED [ 34%]
+tests/review/test_birch.py::test_usage_errors[juniper-074] PASSED [ 34%]
+tests/review/test_birch.py::test_usage_errors[ivory-075] PASSED [ 35%]
+tests/review/test_birch.py::test_usage_errors[amber-076] PASSED [ 35%]
+tests/review/test_birch.py::test_usage_errors[juniper-077] PASSED [ 36%]
+tests/review/test_birch.py::test_usage_errors[ivory-078] PASSED [ 36%]
+tests/review/test_birch.py::test_usage_errors[amber-079] PASSED [ 37%]
+tests/review/test_birch.py::test_usage_errors[juniper-080] PASSED [ 37%]
+tests/review/test_birch.py::test_usage_errors[ivory-081] PASSED [ 37%]
+tests/review/test_birch.py::test_usage_errors[amber-082] PASSED [ 38%]
+tests/review/test_birch.py::test_usage_errors[juniper-083] PASSED [ 38%]
+tests/review/test_birch.py::test_usage_errors[ivory-084] PASSED [ 39%]
+tests/review/test_birch.py::test_usage_errors[amber-085] PASSED [ 39%]
+tests/review/test_birch.py::test_usage_errors[juniper-086] PASSED [ 40%]
+tests/review/test_birch.py::test_usage_errors[ivory-087] PASSED [ 40%]
+tests/review/test_birch.py::test_usage_errors[amber-088] PASSED [ 41%]
+tests/review/test_birch.py::test_usage_errors[juniper-089] PASSED [ 41%]
+tests/review/test_birch.py::test_usage_errors[ivory-090] PASSED [ 42%]
+tests/review/test_birch.py::test_usage_errors[amber-091] PASSED [ 42%]
+tests/review/test_birch.py::test_usage_errors[juniper-092] PASSED [ 43%]
+tests/review/test_birch.py::test_usage_errors[ivory-093] PASSED [ 43%]
+tests/review/test_birch.py::test_usage_errors[amber-094] PASSED [ 43%]
+tests/review/test_birch.py::test_usage_errors[juniper-095] PASSED [ 44%]
+tests/review/test_birch.py::test_usage_errors[ivory-096] PASSED [ 44%]
+tests/review/test_birch.py::test_usage_errors[amber-097] PASSED [ 45%]
+tests/review/test_birch.py::test_usage_errors[juniper-098] PASSED [ 45%]
+tests/review/test_birch.py::test_usage_errors[ivory-099] PASSED [ 46%]
+tests/review/test_birch.py::test_usage_errors[amber-100] PASSED [ 46%]
+tests/review/test_birch.py::test_usage_errors[juniper-101] PASSED [ 47%]
+tests/review/test_birch.py::test_usage_errors[ivory-102] PASSED [ 47%]
+tests/review/test_birch.py::test_usage_errors[amber-103] PASSED [ 48%]
+tests/review/test_birch.py::test_usage_errors[juniper-104] PASSED [ 48%]
+tests/review/test_birch.py::test_usage_errors[ivory-105] PASSED [ 49%]
+tests/review/test_birch.py::test_usage_errors[amber-106] PASSED [ 49%]
+tests/review/test_birch.py::test_usage_errors[juniper-107] PASSED [ 50%]
+tests/review/test_birch.py::test_usage_errors[ivory-108] PASSED [ 50%]
+tests/review/test_birch.py::test_usage_errors[amber-109] PASSED [ 50%]
+tests/review/test_birch.py::test_usage_errors[juniper-110] PASSED [ 51%]
+tests/review/test_birch.py::test_usage_errors[ivory-111] PASSED [ 51%]
+tests/review/test_birch.py::test_usage_errors[amber-112] PASSED [ 52%]
+tests/review/test_birch.py::test_usage_errors[juniper-113] PASSED [ 52%]
+tests/review/test_birch.py::test_usage_errors[ivory-114] PASSED [ 53%]
+tests/review/test_birch.py::test_usage_errors[amber-115] PASSED [ 53%]
+tests/review/test_birch.py::test_usage_errors[juniper-116] PASSED [ 54%]
+tests/review/test_birch.py::test_usage_errors[ivory-117] PASSED [ 54%]
+tests/review/test_birch.py::test_usage_errors[amber-118] PASSED [ 55%]
+tests/review/test_birch.py::test_usage_errors[juniper-119] PASSED [ 55%]
+tests/review/test_birch.py::test_usage_errors[ivory-120] PASSED [ 56%]
+tests/review/test_birch.py::test_usage_errors[amber-121] PASSED [ 56%]
+tests/review/test_birch.py::test_usage_errors[juniper-122] PASSED [ 56%]
+tests/review/test_birch.py::test_usage_errors[ivory-123] PASSED [ 57%]
+tests/review/test_birch.py::test_usage_errors[amber-124] PASSED [ 57%]
+tests/review/test_birch.py::test_usage_errors[juniper-125] PASSED [ 58%]
+tests/review/test_birch.py::test_usage_errors[ivory-126] PASSED [ 58%]
+tests/review/test_birch.py::test_usage_errors[amber-127] PASSED [ 59%]
+tests/review/test_birch.py::test_usage_errors[juniper-128] PASSED [ 59%]
+tests/review/test_birch.py::test_usage_errors[ivory-129] PASSED [ 60%]
+tests/review/test_birch.py::test_usage_errors[amber-130] PASSED [ 60%]
+tests/review/test_birch.py::test_usage_errors[juniper-131] PASSED [ 61%]
+tests/review/test_birch.py::test_usage_errors[ivory-132] PASSED [ 61%]
+tests/review/test_birch.py::test_usage_errors[amber-133] PASSED [ 62%]
+tests/review/test_birch.py::test_usage_errors[juniper-134] PASSED [ 62%]
+tests/review/test_birch.py::test_usage_errors[ivory-135] PASSED [ 62%]
+tests/review/test_birch.py::test_usage_errors[amber-136] PASSED [ 63%]
+tests/review/test_birch.py::test_usage_errors[juniper-137] PASSED [ 63%]
+tests/review/test_birch.py::test_usage_errors[ivory-138] PASSED [ 64%]
+tests/review/test_birch.py::test_usage_errors[amber-139] PASSED [ 64%]
+tests/review/test_birch.py::test_usage_errors[juniper-140] PASSED [ 65%]
+tests/review/test_birch.py::test_usage_errors[ivory-141] PASSED [ 65%]
+tests/review/test_birch.py::test_usage_errors[amber-142] PASSED [ 66%]
+tests/review/test_birch.py::test_usage_errors[juniper-143] PASSED [ 66%]
+tests/review/test_birch.py::test_usage_errors[ivory-144] PASSED [ 67%]
+tests/review/test_birch.py::test_usage_errors[amber-145] PASSED [ 67%]
+tests/review/test_birch.py::test_usage_errors[juniper-146] PASSED [ 68%]
+tests/review/test_birch.py::test_usage_errors[ivory-147] PASSED [ 68%]
+tests/review/test_birch.py::test_usage_errors[amber-148] PASSED [ 68%]
+tests/review/test_birch.py::test_usage_errors[juniper-149] PASSED [ 69%]
+tests/review/test_birch.py::test_usage_errors[ivory-150] PASSED [ 69%]
+tests/review/test_birch.py::test_usage_errors[amber-151] PASSED [ 70%]
+tests/review/test_birch.py::test_usage_errors[juniper-152] PASSED [ 70%]
+tests/review/test_birch.py::test_usage_errors[ivory-153] PASSED [ 71%]
+tests/review/test_birch.py::test_usage_errors[amber-154] PASSED [ 71%]
+tests/review/test_birch.py::test_usage_errors[juniper-155] PASSED [ 72%]
+tests/review/test_birch.py::test_usage_errors[ivory-156] PASSED [ 72%]
+tests/review/test_birch.py::test_usage_errors[amber-157] PASSED [ 73%]
+tests/review/test_birch.py::test_usage_errors[juniper-158] PASSED [ 73%]
+tests/review/test_birch.py::test_usage_errors[ivory-159] PASSED [ 74%]
+tests/review/test_birch.py::test_usage_errors[amber-160] PASSED [ 74%]
+tests/review/test_birch.py::test_usage_errors[juniper-161] PASSED [ 75%]
+tests/review/test_birch.py::test_usage_errors[ivory-162] PASSED [ 75%]
+tests/review/test_birch.py::test_usage_errors[amber-163] PASSED [ 75%]
+tests/review/test_birch.py::test_usage_errors[juniper-164] PASSED [ 76%]
+tests/review/test_birch.py::test_usage_errors[ivory-165] PASSED [ 76%]
+tests/review/test_birch.py::test_usage_errors[amber-166] PASSED [ 77%]
+tests/review/test_birch.py::test_usage_errors[juniper-167] PASSED [ 77%]
+tests/review/test_birch.py::test_usage_errors[ivory-168] PASSED [ 78%]
+tests/review/test_birch.py::test_usage_errors[amber-169] PASSED [ 78%]
+tests/review/test_birch.py::test_usage_errors[juniper-170] PASSED [ 79%]
+tests/review/test_birch.py::test_usage_errors[ivory-171] PASSED [ 79%]
+tests/review/test_birch.py::test_usage_errors[amber-172] PASSED [ 80%]
+tests/review/test_birch.py::test_usage_errors[juniper-173] PASSED [ 80%]
+tests/review/test_birch.py::test_usage_errors[ivory-174] PASSED [ 81%]
+tests/review/test_birch.py::test_usage_errors[amber-175] PASSED [ 81%]
+tests/review/test_birch.py::test_usage_errors[juniper-176] PASSED [ 81%]
+tests/review/test_birch.py::test_usage_errors[ivory-177] PASSED [ 82%]
+tests/review/test_birch.py::test_usage_errors[amber-178] PASSED [ 82%]
+tests/review/test_birch.py::test_usage_errors[juniper-179] PASSED [ 83%]
+tests/review/test_birch.py::test_usage_errors[ivory-180] PASSED [ 83%]
+tests/review/test_birch.py::test_usage_errors[amber-181] PASSED [ 84%]
+tests/review/test_birch.py::test_usage_errors[juniper-182] PASSED [ 84%]
+tests/review/test_birch.py::test_usage_errors[ivory-183] PASSED [ 85%]
+tests/review/test_birch.py::test_usage_errors[amber-184] PASSED [ 85%]
+tests/review/test_birch.py::test_usage_errors[juniper-185] PASSED [ 86%]
+tests/review/test_birch.py::test_usage_errors[ivory-186] PASSED [ 86%]
+tests/review/test_birch.py::test_usage_errors[amber-187] PASSED [ 87%]
+tests/review/test_birch.py::test_usage_errors[juniper-188] PASSED [ 87%]
+tests/review/test_birch.py::test_usage_errors[ivory-189] PASSED [ 87%]
+tests/review/test_birch.py::test_usage_errors[amber-190] PASSED [ 88%]
+tests/review/test_birch.py::test_usage_errors[juniper-191] PASSED [ 88%]
+tests/review/test_birch.py::test_usage_errors[ivory-192] PASSED [ 89%]
+tests/review/test_birch.py::test_usage_errors[amber-193] PASSED [ 89%]
+tests/review/test_birch.py::test_usage_errors[juniper-194] PASSED [ 90%]
+tests/review/test_birch.py::test_usage_errors[ivory-195] PASSED [ 90%]
+tests/review/test_birch.py::test_usage_errors[amber-196] PASSED [ 91%]
+tests/review/test_birch.py::test_usage_errors[juniper-197] PASSED [ 91%]
+tests/review/test_birch.py::test_usage_errors[ivory-198] PASSED [ 92%]
+tests/review/test_birch.py::test_usage_errors[amber-199] PASSED [ 92%]
+tests/review/test_birch.py::test_usage_errors[juniper-200] PASSED [ 93%]
+tests/review/test_birch.py::test_usage_errors[ivory-201] PASSED [ 93%]
+tests/review/test_birch.py::test_usage_errors[amber-202] PASSED [ 93%]
+tests/review/test_birch.py::test_usage_errors[juniper-203] PASSED [ 94%]
+tests/review/test_birch.py::test_usage_errors[ivory-204] PASSED [ 94%]
+tests/review/test_birch.py::test_usage_errors[amber-205] PASSED [ 95%]
+tests/review/test_birch.py::test_usage_errors[juniper-206] PASSED [ 95%]
+tests/review/test_birch.py::test_usage_errors[ivory-207] PASSED [ 96%]
+tests/review/test_birch.py::test_usage_errors[amber-208] PASSED [ 96%]
+tests/review/test_birch.py::test_usage_errors[juniper-209] PASSED [ 97%]
+tests/review/test_birch.py::test_usage_errors[ivory-210] PASSED [ 97%]
+tests/review/test_birch.py::test_usage_errors[amber-211] PASSED [ 98%]
+tests/review/test_birch.py::test_usage_errors[juniper-212] PASSED [ 98%]
+tests/review/test_birch.py::test_usage_errors[ivory-213] PASSED [ 99%]
+tests/review/test_birch.py::test_usage_errors[amber-214] PASSED [ 99%]
+tests/review/test_birch.py::test_usage_errors[juniper-215] PASSED [100%]
+216 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 402: offline help review. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether missing examples caused the first mismatch. A green run does not settle causation.
+[exit 0]

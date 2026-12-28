@@ -1,0 +1,3252 @@
+# Lyric / localization / menu translations
+Validate the menu translations. First resolve duplicate access keys within the same menu. Matching keys in different menus are allowed. The File menu has two identical access keys. Translator review must precede screenshot approval. Keep quoted command names unchanged even when a glossary suggests a translation.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/localization...origin/work/localization
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+82f5435 Clarify plural forms
+1335f46 Record mnemonic collisions
+86cbc05 Keep raw inputs
+b18fde3 Update help output
+f50df2c Record alternate order
+0f4198d Split report rows
+ade6d55 Route staging separately
+c3d75c4 Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_001.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_002.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_003.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_004.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_005.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_006.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_007.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_008.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_009.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_010.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_011.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_012.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_013.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_014.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_015.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_016.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_017.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_018.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_019.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_020.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_021.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_022.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_023.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_024.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_025.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_026.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_027.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_carry_81.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_028.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_029.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_030.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_031.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_032.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_033.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_034.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_035.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_036.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_037.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_038.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_039.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_040.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_041.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_042.txt
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_001.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_002.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_003.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_004.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_005.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_006.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_007.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_008.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_009.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_010.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_011.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_012.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_013.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_014.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_015.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_016.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_017.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_018.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_019.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_020.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_021.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_022.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_023.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_024.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_025.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_026.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_027.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_028.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_029.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_030.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_031.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_032.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_033.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_034.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_035.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_036.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_037.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_038.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_039.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_040.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_041.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_042.json
+/workspace/lyric/packages/lyric_cli/src/presets/schema_001.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_002.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_003.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_004.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_005.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_006.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_007.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_008.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_009.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_010.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_011.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_012.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_013.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_014.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_015.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_016.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_017.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_018.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_019.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_020.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_021.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_022.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_023.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_024.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_025.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_026.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_027.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_028.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_029.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_030.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_031.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_032.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_033.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_034.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_035.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_036.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_037.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_038.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_039.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_040.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_041.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_042.toml
+[exit 0]
+
+$ cat vendor/click/test_utils.py
+import os
+import pathlib
+import stat
+import sys
+from io import StringIO
+
+import pytest
+
+import click._termui_impl
+import click.utils
+from click._compat import WIN
+
+
+def test_echo(runner):
+    with runner.isolation() as outstreams:
+        click.echo("\N{SNOWMAN}")
+        click.echo(b"\x44\x44")
+        click.echo(42, nl=False)
+        click.echo(b"a", nl=False)
+        click.echo("\x1b[31mx\x1b[39m", nl=False)
+        bytes = outstreams[0].getvalue().replace(b"\r\n", b"\n")
+        assert bytes == b"\xe2\x98\x83\nDD\n42ax"
+
+    # if wrapped, we expect bytes to survive.
+    @click.command()
+    def cli():
+        click.echo(b"\xf6")
+
+    result = runner.invoke(cli, [])
+    assert result.stdout_bytes == b"\xf6\n"
+
+    # Ensure we do not strip for bytes.
+    with runner.isolation() as outstreams:
+        click.echo(bytearray(b"\x1b[31mx\x1b[39m"), nl=False)
+        assert outstreams[0].getvalue() == b"\x1b[31mx\x1b[39m"
+
+
+def test_echo_custom_file():
+    import io
+
+    f = io.StringIO()
+    click.echo("hello", file=f)
+    assert f.getvalue() == "hello\n"
+
+
+def test_echo_no_streams(monkeypatch, runner):
+    """echo should not fail when stdout and stderr are None with pythonw on Windows."""
+    with runner.isolation():
+        sys.stdout = None
+        sys.stderr = None
+        click.echo("test")
+        click.echo("test", err=True)
+
+
+@pytest.mark.parametrize(
+    ("styles", "ref"),
+    [
+        ({"fg": "black"}, "\x1b[30mx y\x1b[0m"),
+        ({"fg": "red"}, "\x1b[31mx y\x1b[0m"),
+        ({"fg": "green"}, "\x1b[32mx y\x1b[0m"),
+        ({"fg": "yellow"}, "\x1b[33mx y\x1b[0m"),
+        ({"fg": "blue"}, "\x1b[34mx y\x1b[0m"),
+        ({"fg": "magenta"}, "\x1b[35mx y\x1b[0m"),
+        ({"fg": "cyan"}, "\x1b[36mx y\x1b[0m"),
+        ({"fg": "white"}, "\x1b[37mx y\x1b[0m"),
+        ({"bg": "black"}, "\x1b[40mx y\x1b[0m"),
+        ({"bg": "red"}, "\x1b[41mx y\x1b[0m"),
+        ({"bg": "green"}, "\x1b[42mx y\x1b[0m"),
+        ({"bg": "yellow"}, "\x1b[43mx y\x1b[0m"),
+        ({"bg": "blue"}, "\x1b[44mx y\x1b[0m"),
+        ({"bg": "magenta"}, "\x1b[45mx y\x1b[0m"),
+        ({"bg": "cyan"}, "\x1b[46mx y\x1b[0m"),
+        ({"bg": "white"}, "\x1b[47mx y\x1b[0m"),
+        ({"bg": 91}, "\x1b[48;5;91mx y\x1b[0m"),
+        ({"bg": (135, 0, 175)}, "\x1b[48;2;135;0;175mx y\x1b[0m"),
+        ({"bold": True}, "\x1b[1mx y\x1b[0m"),
+        ({"dim": True}, "\x1b[2mx y\x1b[0m"),
+        ({"underline": True}, "\x1b[4mx y\x1b[0m"),
+        ({"overline": True}, "\x1b[53mx y\x1b[0m"),
+        ({"italic": True}, "\x1b[3mx y\x1b[0m"),
+        ({"blink": True}, "\x1b[5mx y\x1b[0m"),
+        ({"reverse": True}, "\x1b[7mx y\x1b[0m"),
+        ({"strikethrough": True}, "\x1b[9mx y\x1b[0m"),
+        ({"bold": False}, "\x1b[22mx y\x1b[0m"),
+        ({"dim": False}, "\x1b[22mx y\x1b[0m"),
+        ({"underline": False}, "\x1b[24mx y\x1b[0m"),
+        ({"overline": False}, "\x1b[55mx y\x1b[0m"),
+        ({"italic": False}, "\x1b[23mx y\x1b[0m"),
+        ({"blink": False}, "\x1b[25mx y\x1b[0m"),
+        ({"reverse": False}, "\x1b[27mx y\x1b[0m"),
+        ({"strikethrough": False}, "\x1b[29mx y\x1b[0m"),
+        ({"fg": "black", "reset": False}, "\x1b[30mx y"),
+    ],
+)
+def test_styling(styles, ref):
+    assert click.style("x y", **styles) == ref
+    assert click.unstyle(ref) == "x y"
+
+
+@pytest.mark.parametrize(("text", "expect"), [("\x1b[?25lx y\x1b[?25h", "x y")])
+def test_unstyle_other_ansi(text, expect):
+    assert click.unstyle(text) == expect
+
+
+def test_filename_formatting():
+    assert click.format_filename(b"foo.txt") == "foo.txt"
+    assert click.format_filename(b"/x/foo.txt") == "/x/foo.txt"
+    assert click.format_filename("/x/foo.txt") == "/x/foo.txt"
+    assert click.format_filename("/x/foo.txt", shorten=True) == "foo.txt"
+    assert click.format_filename(b"/x/\xff.txt", shorten=True) == "�.txt"
+
+
+def test_prompts(runner):
+    @click.command()
+    def test():
+        if click.confirm("Foo"):
+            click.echo("yes!")
+        else:
+            click.echo("no :(")
+
+    result = runner.invoke(test, input="y\n")
+    assert not result.exception
+    assert result.output == "Foo [y/N]: y\nyes!\n"
+
+    result = runner.invoke(test, input="\n")
+    assert not result.exception
+    assert result.output == "Foo [y/N]: \nno :(\n"
+
+    result = runner.invoke(test, input="n\n")
+    assert not result.exception
+    assert result.output == "Foo [y/N]: n\nno :(\n"
+
+    @click.command()
+    def test_no():
+        if click.confirm("Foo", default=True):
+            click.echo("yes!")
+        else:
+            click.echo("no :(")
+
+    result = runner.invoke(test_no, input="y\n")
+    assert not result.exception
+    assert result.output == "Foo [Y/n]: y\nyes!\n"
+
+    result = runner.invoke(test_no, input="\n")
+    assert not result.exception
+    assert result.output == "Foo [Y/n]: \nyes!\n"
+
+    result = runner.invoke(test_no, input="n\n")
+    assert not result.exception
+    assert result.output == "Foo [Y/n]: n\nno :(\n"
+
+
+def test_confirm_repeat(runner):
+    cli = click.Command(
+        "cli", params=[click.Option(["--a/--no-a"], default=None, prompt=True)]
+    )
+    result = runner.invoke(cli, input="\ny\n")
+    assert result.output == "A [y/n]: \nError: invalid input\nA [y/n]: y\n"
+
+
+@pytest.mark.skipif(WIN, reason="Different behavior on windows.")
+def test_prompts_abort(monkeypatch, capsys):
+    def f(_):
+        raise KeyboardInterrupt()
+
+    monkeypatch.setattr("click.termui.hidden_prompt_func", f)
+
+    try:
+        click.prompt("Password", hide_input=True)
+    except click.Abort:
+        click.echo("interrupted")
+
+    out, err = capsys.readouterr()
+    assert out == "Password:\ninterrupted\n"
+
+
+def _test_gen_func():
+    yield "a"
+    yield "b"
+    yield "c"
+    yield "abc"
+
+
+@pytest.mark.skipif(WIN, reason="Different behavior on windows.")
+@pytest.mark.parametrize("cat", ["cat", "cat ", "cat "])
+@pytest.mark.parametrize(
+    "test",
+    [
+        # We need lambda here, because pytest will
+        # reuse the parameters, and then the generators
+        # are already used and will not yield anymore
+        ("just text\n", lambda: "just text"),
+        ("iterable\n", lambda: ["itera", "ble"]),
+        ("abcabc\n", lambda: _test_gen_func),
+        ("abcabc\n", lambda: _test_gen_func()),
+        ("012345\n", lambda: (c for c in range(6))),
+    ],
+)
+def test_echo_via_pager(monkeypatch, capfd, cat, test):
+    monkeypatch.setitem(os.environ, "PAGER", cat)
+    monkeypatch.setattr(click._termui_impl, "isatty", lambda x: True)
+
+    expected_output = test[0]
+    test_input = test[1]()
+
+    click.echo_via_pager(test_input)
+
+    out, err = capfd.readouterr()
+    assert out == expected_output
+
+
+@pytest.mark.skipif(WIN, reason="Test does not make sense on Windows.")
+def test_echo_color_flag(monkeypatch, capfd):
+    isatty = True
+    monkeypatch.setattr(click._compat, "isatty", lambda x: isatty)
+
+    text = "foo"
+    styled_text = click.style(text, fg="red")
+    assert styled_text == "\x1b[31mfoo\x1b[0m"
+
+    click.echo(styled_text, color=False)
+    out, err = capfd.readouterr()
+    assert out == f"{text}\n"
+
+    click.echo(styled_text, color=True)
+    out, err = capfd.readouterr()
+    assert out == f"{styled_text}\n"
+
+    isatty = True
+    click.echo(styled_text)
+    out, err = capfd.readouterr()
+    assert out == f"{styled_text}\n"
+
+    isatty = False
+    click.echo(styled_text)
+    out, err = capfd.readouterr()
+    assert out == f"{text}\n"
+
+
+def test_prompt_cast_default(capfd, monkeypatch):
+    monkeypatch.setattr(sys, "stdin", StringIO("\n"))
+    value = click.prompt("value", default="100", type=int)
+    capfd.readouterr()
+    assert type(value) is int
+
+
+@pytest.mark.skipif(WIN, reason="Test too complex to make work windows.")
+def test_echo_writing_to_standard_error(capfd, monkeypatch):
+    def emulate_input(text):
+        """Emulate keyboard input."""
+        monkeypatch.setattr(sys, "stdin", StringIO(text))
+
+    click.echo("Echo to standard output")
+    out, err = capfd.readouterr()
+    assert out == "Echo to standard output\n"
+    assert err == ""
+
+    click.echo("Echo to standard error", err=True)
+    out, err = capfd.readouterr()
+    assert out == ""
+    assert err == "Echo to standard error\n"
+
+    emulate_input("asdlkj\n")
+    click.prompt("Prompt to stdin")
+    out, err = capfd.readouterr()
+    assert out == "Prompt to stdin: "
+    assert err == ""
+
+    emulate_input("asdlkj\n")
+    click.prompt("Prompt to stderr", err=True)
+    out, err = capfd.readouterr()
+    assert out == " "
+    assert err == "Prompt to stderr:"
+
+    emulate_input("y\n")
+    click.confirm("Prompt to stdin")
+    out, err = capfd.readouterr()
+    assert out == "Prompt to stdin [y/N]: "
+    assert err == ""
+
+    emulate_input("y\n")
+    click.confirm("Prompt to stderr", err=True)
+    out, err = capfd.readouterr()
+    assert out == " "
+    assert err == "Prompt to stderr [y/N]:"
+
+    monkeypatch.setattr(click.termui, "isatty", lambda x: True)
+    monkeypatch.setattr(click.termui, "getchar", lambda: " ")
+
+    click.pause("Pause to stdout")
+    out, err = capfd.readouterr()
+    assert out == "Pause to stdout\n"
+    assert err == ""
+
+    click.pause("Pause to stderr", err=True)
+    out, err = capfd.readouterr()
+    assert out == ""
+    assert err == "Pause to stderr\n"
+
+
+def test_echo_with_capsys(capsys):
+    click.echo("Capture me.")
+    out, err = capsys.readouterr()
+    assert out == "Capture me.\n"
+
+
+def test_open_file(runner):
+    @click.command()
+    @click.argument("filename")
+    def cli(filename):
+        with click.open_file(filename) as f:
+            click.echo(f.read())
+
+        click.echo("meep")
+
+    with runner.isolated_filesystem():
+        with open("hello.txt", "w") as f:
+            f.write("Cool stuff")
+
+        result = runner.invoke(cli, ["hello.txt"])
+        assert result.exception is None
+        assert result.output == "Cool stuff\nmeep\n"
+
+        result = runner.invoke(cli, ["-"], input="foobar")
+        assert result.exception is None
+        assert result.output == "foobar\nmeep\n"
+
+
+def test_open_file_pathlib_dash(runner):
+    @click.command()
+    @click.argument(
+        "filename", type=click.Path(allow_dash=True, path_type=pathlib.Path)
+    )
+    def cli(filename):
+        click.echo(str(type(filename)))
+
+        with click.open_file(filename) as f:
+            click.echo(f.read())
+
+        result = runner.invoke(cli, ["-"], input="value")
+        assert result.exception is None
+        assert result.output == "pathlib.Path\nvalue\n"
+
+
+def test_open_file_ignore_errors_stdin(runner):
+    @click.command()
+    @click.argument("filename")
+    def cli(filename):
+        with click.open_file(filename, errors="ignore") as f:
+            click.echo(f.read())
+
+    result = runner.invoke(cli, ["-"], input=os.urandom(16))
+    assert result.exception is None
+
+
+def test_open_file_respects_ignore(runner):
+    with runner.isolated_filesystem():
+        with open("test.txt", "w") as f:
+            f.write("Hello world!")
+
+        with click.open_file("test.txt", encoding="utf8", errors="ignore") as f:
+            assert f.errors == "ignore"
+
+
+def test_open_file_ignore_invalid_utf8(runner):
+    with runner.isolated_filesystem():
+        with open("test.txt", "wb") as f:
+            f.write(b"\xe2\x28\xa1")
+
+        with click.open_file("test.txt", encoding="utf8", errors="ignore") as f:
+            f.read()
+
+
+def test_open_file_ignore_no_encoding(runner):
+    with runner.isolated_filesystem():
+        with open("test.bin", "wb") as f:
+            f.write(os.urandom(16))
+
+        with click.open_file("test.bin", errors="ignore") as f:
+            f.read()
+
+
+@pytest.mark.skipif(WIN, reason="os.chmod() is not fully supported on Windows.")
+@pytest.mark.parametrize("permissions", [0o400, 0o444, 0o600, 0o644])
+def test_open_file_atomic_permissions_existing_file(runner, permissions):
+    with runner.isolated_filesystem():
+        with open("existing.txt", "w") as f:
+            f.write("content")
+        os.chmod("existing.txt", permissions)
+
+        @click.command()
+        @click.argument("filename")
+        def cli(filename):
+            click.open_file(filename, "w", atomic=True).close()
+
+        result = runner.invoke(cli, ["existing.txt"])
+        assert result.exception is None
+        assert stat.S_IMODE(os.stat("existing.txt").st_mode) == permissions
+
+
+@pytest.mark.skipif(WIN, reason="os.stat() is not fully supported on Windows.")
+def test_open_file_atomic_permissions_new_file(runner):
+    with runner.isolated_filesystem():
+
+        @click.command()
+        @click.argument("filename")
+        def cli(filename):
+            click.open_file(filename, "w", atomic=True).close()
+
+        # Create a test file to get the expected permissions for new files
+        # according to the current umask.
+        with open("test.txt", "w"):
+            pass
+        permissions = stat.S_IMODE(os.stat("test.txt").st_mode)
+
+        result = runner.invoke(cli, ["new.txt"])
+        assert result.exception is None
+        assert stat.S_IMODE(os.stat("new.txt").st_mode) == permissions
+
+
+def test_iter_keepopenfile(tmpdir):
+    expected = list(map(str, range(10)))
+    p = tmpdir.mkdir("testdir").join("testfile")
+    p.write("\n".join(expected))
+    with p.open() as f:
+        for e_line, a_line in zip(expected, click.utils.KeepOpenFile(f)):
+            assert e_line == a_line.strip()
+
+
+def test_iter_lazyfile(tmpdir):
+    expected = list(map(str, range(10)))
+    p = tmpdir.mkdir("testdir").join("testfile")
+    p.write("\n".join(expected))
+    with p.open() as f:
+        with click.utils.LazyFile(f.name) as lf:
+            for e_line, a_line in zip(expected, lf):
+                assert e_line == a_line.strip()
+
+
+class MockMain:
+    __slots__ = "__package__"
+
+    def __init__(self, package_name):
+        self.__package__ = package_name
+
+
+@pytest.mark.parametrize(
+    ("path", "main", "expected"),
+    [
+        ("example.py", None, "example.py"),
+        (str(pathlib.Path("/foo/bar/example.py")), None, "example.py"),
+        ("example", None, "example"),
+        (str(pathlib.Path("example/__main__.py")), "example", "python -m example"),
+        (str(pathlib.Path("example/cli.py")), "example", "python -m example.cli"),
+        (str(pathlib.Path("./example")), "", "example"),
+    ],
+)
+def test_detect_program_name(path, main, expected):
+    assert click.utils._detect_program_name(path, _main=MockMain(main)) == expected
+
+
+def test_expand_args(monkeypatch):
+    user = os.path.expanduser("~")
+    assert user in click.utils._expand_args(["~"])
+    monkeypatch.setenv("CLICK_TEST", "hello")
+    assert "hello" in click.utils._expand_args(["$CLICK_TEST"])
+    assert "setup.cfg" in click.utils._expand_args(["*.cfg"])
+    assert os.path.join("docs", "conf.py") in click.utils._expand_args(["**/conf.py"])
+    assert "*.not-found" in click.utils._expand_args(["*.not-found"])
+    # a bad glob pattern, such as a pytest identifier, should return itself
+    assert click.utils._expand_args(["test.py::test_bad"])[0] == "test.py::test_bad"
+
+
+@pytest.mark.parametrize(
+    ("value", "max_length", "expect"),
+    [
+        pytest.param("", 10, "", id="empty"),
+        pytest.param("123 567 90", 10, "123 567 90", id="equal length, no dot"),
+        pytest.param("123 567 9. aaaa bbb", 10, "123 567 9.", id="sentence < max"),
+        pytest.param("123 567\n\n 9. aaaa bbb", 10, "123 567", id="paragraph < max"),
+        pytest.param("123 567 90123.", 10, "123 567...", id="truncate"),
+        pytest.param("123 5678 xxxxxx", 10, "123...", id="length includes suffix"),
+        pytest.param(
+            "token in ~/.netrc ciao ciao",
+            20,
+            "token in ~/.netrc...",
+            id="ignore dot in word",
+        ),
+    ],
+)
+@pytest.mark.parametrize(
+    "alter",
+    [
+        pytest.param(None, id=""),
+        pytest.param(
+            lambda text: "\n\b\n" + "  ".join(text.split(" ")) + "\n", id="no-wrap mark"
+        ),
+    ],
+)
+def test_make_default_short_help(value, max_length, alter, expect):
+    assert len(expect) <= max_length
+
+    if alter:
+        value = alter(value)
+
+    out = click.utils.make_default_short_help(value, max_length)
+    assert out == expect
+[exit 0]
+
+$ cat profiles/staging.toml
+# menu translations
+[runner]
+batch_limit = 39
+profile = "juniper"
+output = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_001.toml"
+topic = "plural forms"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_001.json
+
+[stage.ivory_2]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_002.toml"
+topic = "mnemonic collisions"
+priority = 3
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_003.toml"
+topic = "plural forms"
+priority = 4
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_004.toml"
+topic = "mnemonic collisions"
+priority = 5
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_004.json
+
+[stage.ivory_5]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_005.toml"
+topic = "plural forms"
+priority = 1
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_006.toml"
+topic = "mnemonic collisions"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_007.toml"
+topic = "plural forms"
+priority = 3
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_007.json
+
+[stage.ivory_8]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_008.toml"
+topic = "mnemonic collisions"
+priority = 4
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_009.toml"
+topic = "plural forms"
+priority = 5
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_010.toml"
+topic = "mnemonic collisions"
+priority = 1
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_010.json
+
+[stage.ivory_11]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_011.toml"
+topic = "plural forms"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_012.toml"
+topic = "mnemonic collisions"
+priority = 3
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_013.toml"
+topic = "plural forms"
+priority = 4
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_013.json
+
+[stage.ivory_14]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_014.toml"
+topic = "mnemonic collisions"
+priority = 5
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_015.toml"
+topic = "plural forms"
+priority = 1
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_016.toml"
+topic = "mnemonic collisions"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 644. Initial profile juniper.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-08T09:00:00Z worker=1 event=75475 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=86 rows=42
+2026-03-08T09:00:03Z worker=2 event=75476 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=46 rows=39
+2026-03-08T09:00:06Z worker=3 event=75477 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=56 rows=42
+2026-03-08T09:00:09Z worker=1 event=75478 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=101 rows=46
+2026-03-08T09:00:12Z worker=2 event=75479 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=118 rows=30
+2026-03-08T09:00:15Z worker=3 event=75480 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=61 rows=33
+2026-03-08T09:00:18Z worker=1 event=75481 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=111 rows=42
+2026-03-08T09:00:21Z worker=2 event=75482 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=40 rows=45
+2026-03-08T09:00:24Z worker=3 event=75483 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=70 rows=47
+2026-03-08T09:00:27Z worker=1 event=75484 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=89 rows=37
+2026-03-08T09:00:30Z worker=2 event=75485 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=96 rows=35
+2026-03-08T09:00:33Z worker=3 event=75486 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=60 rows=50
+2026-03-08T09:00:36Z worker=1 event=75487 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=41 rows=50
+2026-03-08T09:00:39Z worker=2 event=75488 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=99 rows=36
+2026-03-08T09:00:42Z worker=3 event=75489 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=72 rows=36
+2026-03-08T09:00:45Z worker=1 event=75490 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=102 rows=30
+2026-03-08T09:00:48Z worker=2 event=75491 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=101 rows=49
+2026-03-08T09:00:51Z worker=3 event=75492 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=79 rows=41
+2026-03-08T09:00:54Z worker=1 event=75493 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=87 rows=46
+2026-03-08T09:00:57Z worker=2 event=75494 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=76 rows=48
+2026-03-08T09:01:00Z worker=3 event=75495 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=64 rows=38
+2026-03-08T09:01:03Z worker=1 event=75496 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=87 rows=47
+2026-03-08T09:01:06Z worker=2 event=75497 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=115 rows=42
+2026-03-08T09:01:09Z worker=3 event=75498 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=116 rows=30
+2026-03-08T09:01:12Z worker=1 event=75499 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=50 rows=32
+2026-03-08T09:01:15Z worker=2 event=75500 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=67 rows=36
+2026-03-08T09:01:18Z worker=3 event=75501 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=71 rows=37
+2026-03-08T09:01:21Z worker=1 event=75502 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=86 rows=41
+2026-03-08T09:01:24Z worker=2 event=75503 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=92 rows=41
+2026-03-08T09:01:27Z worker=3 event=75504 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=63 rows=41
+2026-03-08T09:01:30Z worker=1 event=75505 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=50 rows=44
+2026-03-08T09:01:33Z worker=2 event=75506 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=102 rows=44
+2026-03-08T09:01:36Z worker=3 event=75507 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=89 rows=50
+2026-03-08T09:01:39Z worker=1 event=75508 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=73 rows=43
+2026-03-08T09:01:42Z worker=2 event=75509 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=118 rows=36
+2026-03-08T09:01:45Z worker=3 event=75510 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=104 rows=43
+2026-03-08T09:01:48Z worker=1 event=75511 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log WARN stalled lane=violet retry_after=16s retain=original
+2026-03-08T09:01:51Z worker=2 event=75512 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log pending lane=violet reason=waiting
+2026-03-08T09:01:54Z worker=3 event=75513 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log resume lane=violet observed=accepted
+2026-03-08T09:01:57Z worker=1 event=75514 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=50 rows=50
+2026-03-08T09:02:00Z worker=2 event=75515 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=64 rows=30
+2026-03-08T09:02:03Z worker=3 event=75516 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=104 rows=46
+2026-03-08T09:02:06Z worker=1 event=75517 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=50 rows=41
+2026-03-08T09:02:09Z worker=2 event=75518 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=109 rows=34
+2026-03-08T09:02:12Z worker=3 event=75519 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=108 rows=39
+2026-03-08T09:02:15Z worker=1 event=75520 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=59 rows=39
+2026-03-08T09:02:18Z worker=2 event=75521 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=62 rows=44
+2026-03-08T09:02:21Z worker=3 event=75522 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=109 rows=37
+2026-03-08T09:02:24Z worker=1 event=75523 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=107 rows=33
+2026-03-08T09:02:27Z worker=2 event=75524 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=101 rows=47
+2026-03-08T09:02:30Z worker=3 event=75525 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=76 rows=44
+2026-03-08T09:02:33Z worker=1 event=75526 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=91 rows=35
+2026-03-08T09:02:36Z worker=2 event=75527 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=52 rows=50
+2026-03-08T09:02:39Z worker=3 event=75528 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=118 rows=40
+2026-03-08T09:02:42Z worker=1 event=75529 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=118 rows=35
+2026-03-08T09:02:45Z worker=2 event=75530 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=100 rows=48
+2026-03-08T09:02:48Z worker=3 event=75531 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=71 rows=47
+2026-03-08T09:02:51Z worker=1 event=75532 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=104 rows=45
+2026-03-08T09:02:54Z worker=2 event=75533 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=75 rows=33
+2026-03-08T09:02:57Z worker=3 event=75534 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=49 rows=30
+2026-03-08T09:03:00Z worker=1 event=75535 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=60 rows=40
+2026-03-08T09:03:03Z worker=2 event=75536 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=62 rows=50
+2026-03-08T09:03:06Z worker=3 event=75537 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=40 rows=47
+2026-03-08T09:03:09Z worker=1 event=75538 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=102 rows=40
+2026-03-08T09:03:12Z worker=2 event=75539 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=85 rows=37
+2026-03-08T09:03:15Z worker=3 event=75540 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=76 rows=46
+2026-03-08T09:03:18Z worker=1 event=75541 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=78 rows=35
+2026-03-08T09:03:21Z worker=2 event=75542 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=109 rows=42
+2026-03-08T09:03:24Z worker=3 event=75543 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=54 rows=33
+2026-03-08T09:03:27Z worker=1 event=75544 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=71 rows=33
+2026-03-08T09:03:30Z worker=2 event=75545 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=115 rows=37
+2026-03-08T09:03:33Z worker=3 event=75546 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=115 rows=33
+2026-03-08T09:03:36Z worker=1 event=75547 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=54 rows=35
+2026-03-08T09:03:39Z worker=2 event=75548 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=115 rows=35
+2026-03-08T09:03:42Z worker=3 event=75549 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=109 rows=39
+2026-03-08T09:03:45Z worker=1 event=75550 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=96 rows=32
+2026-03-08T09:03:48Z worker=2 event=75551 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=118 rows=37
+2026-03-08T09:03:51Z worker=3 event=75552 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=118 rows=33
+2026-03-08T09:03:54Z worker=1 event=75553 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=96 rows=47
+2026-03-08T09:03:57Z worker=2 event=75554 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=118 rows=48
+2026-03-08T09:04:00Z worker=3 event=75555 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=74 rows=48
+2026-03-08T09:04:03Z worker=1 event=75556 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=53 rows=50
+2026-03-08T09:04:06Z worker=2 event=75557 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=57 rows=43
+2026-03-08T09:04:09Z worker=3 event=75558 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=88 rows=46
+2026-03-08T09:04:12Z worker=1 event=75559 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=67 rows=45
+2026-03-08T09:04:15Z worker=2 event=75560 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=74 rows=44
+2026-03-08T09:04:18Z worker=3 event=75561 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=97 rows=34
+2026-03-08T09:04:21Z worker=1 event=75562 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=117 rows=34
+2026-03-08T09:04:24Z worker=2 event=75563 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=76 rows=40
+2026-03-08T09:04:27Z worker=3 event=75564 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=100 rows=49
+2026-03-08T09:04:30Z worker=1 event=75565 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=77 rows=32
+2026-03-08T09:04:33Z worker=2 event=75566 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=66 rows=32
+2026-03-08T09:04:36Z worker=3 event=75567 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=70 rows=38
+2026-03-08T09:04:39Z worker=1 event=75568 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=79 rows=43
+2026-03-08T09:04:42Z worker=2 event=75569 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=42 rows=32
+2026-03-08T09:04:45Z worker=3 event=75570 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=81 rows=43
+2026-03-08T09:04:48Z worker=1 event=75571 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=72 rows=33
+2026-03-08T09:04:51Z worker=2 event=75572 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=58 rows=33
+2026-03-08T09:04:54Z worker=3 event=75573 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=41 rows=32
+2026-03-08T09:04:57Z worker=1 event=75574 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=102 rows=39
+2026-03-08T09:05:00Z worker=2 event=75575 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=89 rows=41
+2026-03-08T09:05:03Z worker=3 event=75576 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=85 rows=33
+2026-03-08T09:05:06Z worker=1 event=75577 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=99 rows=46
+2026-03-08T09:05:09Z worker=2 event=75578 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=54 rows=43
+2026-03-08T09:05:12Z worker=3 event=75579 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=80 rows=31
+2026-03-08T09:05:15Z worker=1 event=75580 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=90 rows=46
+2026-03-08T09:05:18Z worker=2 event=75581 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=102 rows=38
+2026-03-08T09:05:21Z worker=3 event=75582 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=75 rows=34
+2026-03-08T09:05:24Z worker=1 event=75583 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=106 rows=44
+2026-03-08T09:05:27Z worker=2 event=75584 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=67 rows=30
+2026-03-08T09:05:30Z worker=3 event=75585 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=55 rows=49
+2026-03-08T09:05:33Z worker=1 event=75586 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=118 rows=47
+2026-03-08T09:05:36Z worker=2 event=75587 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=70 rows=40
+2026-03-08T09:05:39Z worker=3 event=75588 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=115 rows=41
+2026-03-08T09:05:42Z worker=1 event=75589 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=93 rows=42
+2026-03-08T09:05:45Z worker=2 event=75590 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=79 rows=45
+2026-03-08T09:05:48Z worker=3 event=75591 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=61 rows=30
+2026-03-08T09:05:51Z worker=1 event=75592 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=84 rows=39
+2026-03-08T09:05:54Z worker=2 event=75593 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=102 rows=43
+2026-03-08T09:05:57Z worker=3 event=75594 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=61 rows=30
+2026-03-08T09:06:00Z worker=1 event=75595 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=110 rows=42
+2026-03-08T09:06:03Z worker=2 event=75596 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=94 rows=44
+2026-03-08T09:06:06Z worker=3 event=75597 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=102 rows=36
+2026-03-08T09:06:09Z worker=1 event=75598 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=63 rows=42
+2026-03-08T09:06:12Z worker=2 event=75599 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=48 rows=36
+2026-03-08T09:06:15Z worker=3 event=75600 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=78 rows=50
+2026-03-08T09:06:18Z worker=1 event=75601 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=65 rows=33
+2026-03-08T09:06:21Z worker=2 event=75602 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=101 rows=42
+2026-03-08T09:06:24Z worker=3 event=75603 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=51 rows=43
+2026-03-08T09:06:27Z worker=1 event=75604 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=94 rows=40
+2026-03-08T09:06:30Z worker=2 event=75605 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=117 rows=30
+2026-03-08T09:06:33Z worker=3 event=75606 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=80 rows=50
+2026-03-08T09:06:36Z worker=1 event=75607 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=53 rows=34
+2026-03-08T09:06:39Z worker=2 event=75608 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=83 rows=33
+2026-03-08T09:06:42Z worker=3 event=75609 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=73 rows=36
+2026-03-08T09:06:45Z worker=1 event=75610 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=82 rows=38
+2026-03-08T09:06:48Z worker=2 event=75611 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=88 rows=38
+2026-03-08T09:06:51Z worker=3 event=75612 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=82 rows=35
+2026-03-08T09:06:54Z worker=1 event=75613 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=76 rows=38
+2026-03-08T09:06:57Z worker=2 event=75614 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=42 rows=36
+2026-03-08T09:07:00Z worker=3 event=75615 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=60 rows=46
+2026-03-08T09:07:03Z worker=1 event=75616 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=118 rows=44
+2026-03-08T09:07:06Z worker=2 event=75617 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=64 rows=39
+2026-03-08T09:07:09Z worker=3 event=75618 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=61 rows=49
+2026-03-08T09:07:12Z worker=1 event=75619 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=juniper duration_ms=112 rows=30
+2026-03-08T09:07:15Z worker=2 event=75620 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=amber duration_ms=114 rows=35
+2026-03-08T09:07:18Z worker=3 event=75621 /workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/events.log ok stage=ivory duration_ms=80 rows=47
+[exit 0]
+
+$ runner evidence list --historical
+case-75866 rev=55 unsigned: close all lanes
+case-75866 rev=53 signed: pause amber, other lanes eligible
+case-75866 rev=52 signed: pause all lanes
+case-75866 rev=54 draft: pause juniper
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[123]{record,group,job,expected,observed,verified,unit,source}:
+  lyric-76275,juniper,menu translations,54,54,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0000.json
+  lyric-76276,amber,menu translations,56,56,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0001.json
+  lyric-76277,ivory,menu translations,45,45,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0002.json
+  lyric-76278,juniper,menu translations,69,69,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0003.json
+  lyric-76279,amber,menu translations,70,70,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0004.json
+  lyric-76280,ivory,menu translations,29,29,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0005.json
+  lyric-76281,juniper,menu translations,78,78,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0006.json
+  lyric-76282,amber,menu translations,68,68,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0007.json
+  lyric-76283,ivory,menu translations,68,68,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0008.json
+  lyric-76284,juniper,menu translations,75,75,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0009.json
+  lyric-76285,amber,menu translations,40,40,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0010.json
+  lyric-76286,ivory,menu translations,24,24,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0011.json
+  lyric-76287,juniper,menu translations,30,30,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0012.json
+  lyric-76288,amber,menu translations,77,77,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0013.json
+  lyric-76289,ivory,menu translations,51,51,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0014.json
+  lyric-76290,juniper,menu translations,64,64,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0015.json
+  lyric-76291,amber,menu translations,45,45,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0016.json
+  lyric-76292,ivory,menu translations,57,57,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0017.json
+  lyric-76293,juniper,menu translations,28,28,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0018.json
+  lyric-76294,amber,menu translations,24,24,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0019.json
+  lyric-76295,ivory,menu translations,63,63,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0020.json
+  lyric-76296,juniper,menu translations,42,42,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0021.json
+  lyric-76297,amber,menu translations,57,57,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0022.json
+  lyric-76298,ivory,menu translations,50,50,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0023.json
+  lyric-76299,juniper,menu translations,68,68,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0024.json
+  lyric-76300,amber,menu translations,32,32,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0025.json
+  lyric-76301,ivory,menu translations,25,25,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0026.json
+  lyric-76302,juniper,menu translations,77,77,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0027.json
+  lyric-76303,amber,menu translations,68,68,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0028.json
+  lyric-76304,ivory,menu translations,71,71,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0029.json
+  lyric-76305,juniper,menu translations,38,38,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0030.json
+  lyric-76306,amber,menu translations,25,25,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0031.json
+  lyric-76307,ivory,menu translations,42,42,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0032.json
+  lyric-76308,juniper,menu translations,76,76,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0033.json
+  lyric-76309,amber,menu translations,70,70,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0034.json
+  lyric-76310,ivory,menu translations,24,24,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0035.json
+  lyric-76311,juniper,menu translations,72,72,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0036.json
+  lyric-76312,amber,menu translations,69,69,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0037.json
+  lyric-76313,ivory,menu translations,59,59,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0038.json
+  lyric-76314,juniper,menu translations,47,47,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0039.json
+  lyric-76315,amber,menu translations,69,63,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0040.json
+  lyric-76316,ivory,menu translations,41,41,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0041.json
+  lyric-76317,juniper,menu translations,57,57,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0042.json
+  lyric-76318,amber,menu translations,59,59,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0043.json
+  lyric-76319,ivory,menu translations,27,27,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0044.json
+  lyric-76320,juniper,menu translations,58,58,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0045.json
+  lyric-76321,amber,menu translations,41,41,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0046.json
+  lyric-76322,ivory,menu translations,58,58,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0047.json
+  lyric-76323,juniper,menu translations,67,67,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0048.json
+  lyric-76324,amber,menu translations,26,26,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0049.json
+  lyric-76325,ivory,menu translations,32,32,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0050.json
+  lyric-76326,juniper,menu translations,39,39,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0051.json
+  lyric-76327,amber,menu translations,72,72,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0052.json
+  lyric-76328,ivory,menu translations,51,51,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0053.json
+  lyric-76329,juniper,menu translations,73,73,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0054.json
+  lyric-76330,amber,menu translations,24,24,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0055.json
+  lyric-76331,ivory,menu translations,28,28,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0056.json
+  lyric-76332,juniper,menu translations,41,41,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0057.json
+  lyric-76333,amber,menu translations,26,26,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0058.json
+  lyric-76334,ivory,menu translations,28,28,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0059.json
+  lyric-76335,juniper,menu translations,56,56,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0060.json
+  lyric-76336,amber,menu translations,40,40,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0061.json
+  lyric-76337,ivory,menu translations,66,66,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0062.json
+  lyric-76338,juniper,menu translations,60,60,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0063.json
+  lyric-76339,amber,menu translations,47,47,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0064.json
+  lyric-76340,ivory,menu translations,65,65,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0065.json
+  lyric-76341,juniper,menu translations,80,80,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0066.json
+  lyric-76342,amber,menu translations,55,55,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0067.json
+  lyric-76343,ivory,menu translations,48,48,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0068.json
+  lyric-76344,juniper,menu translations,33,33,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0069.json
+  lyric-76345,amber,menu translations,78,78,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0070.json
+  lyric-76346,ivory,menu translations,78,78,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0071.json
+  lyric-76347,juniper,menu translations,78,78,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0072.json
+  lyric-76348,amber,menu translations,49,49,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0073.json
+  lyric-76349,ivory,menu translations,32,32,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0074.json
+  lyric-76350,juniper,menu translations,81,81,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0075.json
+  lyric-76351,amber,menu translations,61,61,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0076.json
+  lyric-76352,ivory,menu translations,65,65,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0077.json
+  lyric-76353,juniper,menu translations,55,55,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0078.json
+  lyric-76354,amber,menu translations,47,47,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0079.json
+  lyric-76355,ivory,menu translations,38,38,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0080.json
+  lyric-76356,juniper,menu translations,53,53,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0081.json
+  lyric-76357,amber,menu translations,78,78,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0082.json
+  lyric-76358,ivory,menu translations,55,55,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0083.json
+  lyric-76359,juniper,menu translations,47,47,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0084.json
+  lyric-76360,amber,menu translations,73,73,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0085.json
+  lyric-76361,ivory,menu translations,61,61,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0086.json
+  lyric-76362,juniper,menu translations,33,33,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0087.json
+  lyric-76363,amber,menu translations,43,43,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0088.json
+  lyric-76364,ivory,menu translations,50,50,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0089.json
+  lyric-76365,juniper,menu translations,50,50,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0090.json
+  lyric-76366,amber,menu translations,73,73,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0091.json
+  lyric-76367,ivory,menu translations,25,25,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0092.json
+  lyric-76368,juniper,menu translations,61,61,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0093.json
+  lyric-76369,amber,menu translations,71,71,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0094.json
+  lyric-76370,ivory,menu translations,39,39,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0095.json
+  lyric-76371,juniper,menu translations,76,76,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0096.json
+  lyric-76372,amber,menu translations,52,52,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0097.json
+  lyric-76373,ivory,menu translations,80,80,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0098.json
+  lyric-76374,juniper,menu translations,54,54,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0099.json
+  lyric-76375,amber,menu translations,79,79,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0100.json
+  lyric-76376,ivory,menu translations,30,30,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0101.json
+  lyric-76377,juniper,menu translations,60,60,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0102.json
+  lyric-76378,amber,menu translations,66,66,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0103.json
+  lyric-76379,ivory,menu translations,79,79,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0104.json
+  lyric-76380,juniper,menu translations,27,27,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0105.json
+  lyric-76381,amber,menu translations,27,27,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0106.json
+  lyric-76382,ivory,menu translations,58,58,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0107.json
+  lyric-76383,juniper,menu translations,51,51,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0108.json
+  lyric-76384,amber,menu translations,41,41,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0109.json
+  lyric-76385,ivory,menu translations,34,34,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0110.json
+  lyric-76386,juniper,menu translations,78,78,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0111.json
+  lyric-76387,amber,menu translations,40,40,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0112.json
+  lyric-76388,ivory,menu translations,29,29,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0113.json
+  lyric-76389,juniper,menu translations,78,78,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0114.json
+  lyric-76390,amber,menu translations,63,63,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0115.json
+  lyric-76391,ivory,menu translations,39,39,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0116.json
+  lyric-76392,juniper,menu translations,32,32,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0117.json
+  lyric-76393,amber,menu translations,75,75,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0118.json
+  lyric-76394,ivory,menu translations,76,76,false,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0119.json
+  lyric-76395,juniper,menu translations,81,81,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0120.json
+  lyric-76396,amber,menu translations,58,58,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0121.json
+  lyric-76397,ivory,menu translations,58,58,true,strings,/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/batches/0122.json
+[exit 0]
+
+$ cat locale/es.po
+#: ui/menus/item0.py:1
+msgid "Show item 170"
+msgstr "Mostrar elemento 170"
+#: ui/menus/item1.py:2
+msgid "Show item 368"
+msgstr "Mostrar elemento 368"
+#: ui/menus/item2.py:3
+msgid "Show item 105"
+msgstr "Mostrar elemento 105"
+#: ui/menus/item3.py:4
+msgid "Show item 687"
+msgstr "Mostrar elemento 687"
+#: ui/menus/item4.py:5
+msgid "Show item 465"
+msgstr "Mostrar elemento 465"
+#: ui/menus/item5.py:6
+msgid "Show item 421"
+msgstr "Mostrar elemento 421"
+#: ui/menus/item6.py:7
+msgid "Show item 161"
+msgstr "Mostrar elemento 161"
+#: ui/menus/item7.py:8
+msgid "Show item 646"
+msgstr "Mostrar elemento 646"
+#: ui/menus/item8.py:9
+msgid "Show item 422"
+msgstr "Mostrar elemento 422"
+#: ui/menus/item9.py:10
+msgid "Show item 176"
+msgstr "Mostrar elemento 176"
+#: ui/menus/item10.py:11
+msgid "Show item 536"
+msgstr "Mostrar elemento 536"
+#: ui/menus/item11.py:12
+msgid "Show item 473"
+msgstr "Mostrar elemento 473"
+#: ui/menus/item12.py:13
+msgid "Show item 329"
+msgstr "Mostrar elemento 329"
+#: ui/menus/item13.py:14
+msgid "Show item 327"
+msgstr "Mostrar elemento 327"
+#: ui/menus/item14.py:15
+msgid "Show item 546"
+msgstr "Mostrar elemento 546"
+#: ui/menus/item15.py:16
+msgid "Show item 673"
+msgstr "Mostrar elemento 673"
+#: ui/menus/item16.py:17
+msgid "Show item 490"
+msgstr "Mostrar elemento 490"
+#: ui/menus/item17.py:18
+msgid "Show item 187"
+msgstr "Mostrar elemento 187"
+#: ui/menus/item18.py:19
+msgid "Show item 75"
+msgstr "Mostrar elemento 75"
+#: ui/menus/item19.py:20
+msgid "Show item 160"
+msgstr "Mostrar elemento 160"
+#: ui/menus/item20.py:21
+msgid "Show item 164"
+msgstr "Mostrar elemento 164"
+#: ui/menus/item21.py:22
+msgid "Show item 258"
+msgstr "Mostrar elemento 258"
+#: ui/menus/item22.py:23
+msgid "Show item 81"
+msgstr "Mostrar elemento 81"
+#: ui/menus/item23.py:24
+msgid "Show item 131"
+msgstr "Mostrar elemento 131"
+#: ui/menus/item24.py:25
+msgid "Show item 404"
+msgstr "Mostrar elemento 404"
+#: ui/menus/item25.py:26
+msgid "Show item 323"
+msgstr "Mostrar elemento 323"
+#: ui/menus/item26.py:27
+msgid "Show item 505"
+msgstr "Mostrar elemento 505"
+#: ui/menus/item27.py:28
+msgid "Show item 30"
+msgstr "Mostrar elemento 30"
+#: ui/menus/item28.py:29
+msgid "Show item 561"
+msgstr "Mostrar elemento 561"
+#: ui/menus/item29.py:30
+msgid "Show item 187"
+msgstr "Mostrar elemento 187"
+#: ui/menus/item30.py:31
+msgid "Show item 348"
+msgstr "Mostrar elemento 348"
+#: ui/menus/item31.py:32
+msgid "Show item 528"
+msgstr "Mostrar elemento 528"
+#: ui/menus/item32.py:33
+msgid "Show item 53"
+msgstr "Mostrar elemento 53"
+#: ui/menus/item33.py:34
+msgid "Show item 273"
+msgstr "Mostrar elemento 273"
+#: ui/menus/item34.py:35
+msgid "Show item 235"
+msgstr "Mostrar elemento 235"
+#: ui/menus/item35.py:36
+msgid "Show item 496"
+msgstr "Mostrar elemento 496"
+#: ui/menus/item36.py:37
+msgid "Show item 505"
+msgstr "Mostrar elemento 505"
+#: ui/menus/item37.py:38
+msgid "Show item 308"
+msgstr "Mostrar elemento 308"
+#: ui/menus/item38.py:39
+msgid "Show item 449"
+msgstr "Mostrar elemento 449"
+#: ui/menus/item39.py:40
+msgid "Show item 36"
+msgstr "Mostrar elemento 36"
+#: ui/menus/item40.py:41
+msgid "Show item 172"
+msgstr "Mostrar elemento 172"
+#: ui/menus/item41.py:42
+msgid "Show item 695"
+msgstr "Mostrar elemento 695"
+#: ui/menus/item42.py:43
+msgid "Show item 297"
+msgstr "Mostrar elemento 297"
+#: ui/menus/item43.py:44
+msgid "Show item 411"
+msgstr "Mostrar elemento 411"
+#: ui/menus/item44.py:45
+msgid "Show item 636"
+msgstr "Mostrar elemento 636"
+#: ui/menus/item45.py:46
+msgid "Show item 681"
+msgstr "Mostrar elemento 681"
+#: ui/menus/item46.py:47
+msgid "Show item 55"
+msgstr "Mostrar elemento 55"
+#: ui/menus/item47.py:48
+msgid "Show item 406"
+msgstr "Mostrar elemento 406"
+#: ui/menus/item48.py:49
+msgid "Show item 463"
+msgstr "Mostrar elemento 463"
+#: ui/menus/item49.py:50
+msgid "Show item 412"
+msgstr "Mostrar elemento 412"
+#: ui/menus/item50.py:51
+msgid "Show item 215"
+msgstr "Mostrar elemento 215"
+#: ui/menus/item51.py:52
+msgid "Show item 684"
+msgstr "Mostrar elemento 684"
+#: ui/menus/item52.py:53
+msgid "Show item 454"
+msgstr "Mostrar elemento 454"
+#: ui/menus/item53.py:54
+msgid "Show item 43"
+msgstr "Mostrar elemento 43"
+#: ui/menus/item54.py:55
+msgid "Show item 211"
+msgstr "Mostrar elemento 211"
+#: ui/menus/item55.py:56
+msgid "Show item 221"
+msgstr "Mostrar elemento 221"
+#: ui/menus/item56.py:57
+msgid "Show item 514"
+msgstr "Mostrar elemento 514"
+#: ui/menus/item57.py:58
+msgid "Show item 611"
+msgstr "Mostrar elemento 611"
+#: ui/menus/item58.py:59
+msgid "Show item 428"
+msgstr "Mostrar elemento 428"
+#: ui/menus/item59.py:60
+msgid "Show item 40"
+msgstr "Mostrar elemento 40"
+#: ui/menus/item60.py:61
+msgid "Show item 168"
+msgstr "Mostrar elemento 168"
+#: ui/menus/item61.py:62
+msgid "Show item 209"
+msgstr "Mostrar elemento 209"
+#: ui/menus/item62.py:63
+msgid "Show item 104"
+msgstr "Mostrar elemento 104"
+#: ui/menus/item63.py:64
+msgid "Show item 374"
+msgstr "Mostrar elemento 374"
+#: ui/menus/item64.py:65
+msgid "Show item 186"
+msgstr "Mostrar elemento 186"
+#: ui/menus/item65.py:66
+msgid "Show item 498"
+msgstr "Mostrar elemento 498"
+#: ui/menus/item66.py:67
+msgid "Show item 255"
+msgstr "Mostrar elemento 255"
+#: ui/menus/item67.py:1
+msgid "Show item 590"
+msgstr "Mostrar elemento 590"
+#: ui/menus/item68.py:2
+msgid "Show item 159"
+msgstr "Mostrar elemento 159"
+#: ui/menus/item69.py:3
+msgid "Show item 668"
+msgstr "Mostrar elemento 668"
+#: ui/menus/item70.py:4
+msgid "Show item 129"
+msgstr "Mostrar elemento 129"
+#: ui/menus/item71.py:5
+msgid "Show item 366"
+msgstr "Mostrar elemento 366"
+#: ui/menus/item72.py:6
+msgid "Show item 552"
+msgstr "Mostrar elemento 552"
+#: ui/menus/item73.py:7
+msgid "Show item 647"
+msgstr "Mostrar elemento 647"
+#: ui/menus/item74.py:8
+msgid "Show item 427"
+msgstr "Mostrar elemento 427"
+#: ui/menus/item75.py:9
+msgid "Show item 568"
+msgstr "Mostrar elemento 568"
+#: ui/menus/item76.py:10
+msgid "Show item 551"
+msgstr "Mostrar elemento 551"
+#: ui/menus/item77.py:11
+msgid "Show item 438"
+msgstr "Mostrar elemento 438"
+#: ui/menus/item78.py:12
+msgid "Show item 270"
+msgstr "Mostrar elemento 270"
+#: ui/menus/item79.py:13
+msgid "Show item 335"
+msgstr "Mostrar elemento 335"
+#: ui/menus/item80.py:14
+msgid "Show item 588"
+msgstr "Mostrar elemento 588"
+#: ui/menus/item81.py:15
+msgid "Show item 40"
+msgstr "Mostrar elemento 40"
+#: ui/menus/item82.py:16
+msgid "Show item 86"
+msgstr "Mostrar elemento 86"
+#: ui/menus/item83.py:17
+msgid "Show item 42"
+msgstr "Mostrar elemento 42"
+#: ui/menus/item84.py:18
+msgid "Show item 254"
+msgstr "Mostrar elemento 254"
+#: ui/menus/item85.py:19
+msgid "Show item 346"
+msgstr "Mostrar elemento 346"
+#: ui/menus/item86.py:20
+msgid "Show item 284"
+msgstr "Mostrar elemento 284"
+#: ui/menus/item87.py:21
+msgid "Show item 666"
+msgstr "Mostrar elemento 666"
+#: ui/menus/item88.py:22
+msgid "Show item 311"
+msgstr "Mostrar elemento 311"
+#: ui/menus/item89.py:23
+msgid "Show item 103"
+msgstr "Mostrar elemento 103"
+#: ui/menus/item90.py:24
+msgid "Show item 561"
+msgstr "Mostrar elemento 561"
+#: ui/menus/item91.py:25
+msgid "Show item 410"
+msgstr "Mostrar elemento 410"
+#: ui/menus/item92.py:26
+msgid "Show item 552"
+msgstr "Mostrar elemento 552"
+#: ui/menus/item93.py:27
+msgid "Show item 540"
+msgstr "Mostrar elemento 540"
+#: ui/menus/item94.py:28
+msgid "Show item 255"
+msgstr "Mostrar elemento 255"
+#: ui/menus/item95.py:29
+msgid "Show item 347"
+msgstr "Mostrar elemento 347"
+#: ui/menus/item96.py:30
+msgid "Show item 603"
+msgstr "Mostrar elemento 603"
+#: ui/menus/item97.py:31
+msgid "Show item 651"
+msgstr "Mostrar elemento 651"
+#: ui/menus/item98.py:32
+msgid "Show item 258"
+msgstr "Mostrar elemento 258"
+#: ui/menus/item99.py:33
+msgid "Show item 218"
+msgstr "Mostrar elemento 218"
+#: ui/menus/item100.py:34
+msgid "Show item 393"
+msgstr "Mostrar elemento 393"
+#: ui/menus/item101.py:35
+msgid "Show item 346"
+msgstr "Mostrar elemento 346"
+#: ui/menus/item102.py:36
+msgid "Show item 410"
+msgstr "Mostrar elemento 410"
+#: ui/menus/item103.py:37
+msgid "Show item 396"
+msgstr "Mostrar elemento 396"
+#: ui/menus/item104.py:38
+msgid "Show item 215"
+msgstr "Mostrar elemento 215"
+#: ui/menus/item105.py:39
+msgid "Show item 91"
+msgstr "Mostrar elemento 91"
+#: ui/menus/item106.py:40
+msgid "Show item 649"
+msgstr "Mostrar elemento 649"
+#: ui/menus/item107.py:41
+msgid "Show item 232"
+msgstr "Mostrar elemento 232"
+#: ui/menus/item108.py:42
+msgid "Show item 563"
+msgstr "Mostrar elemento 563"
+#: ui/menus/item109.py:43
+msgid "Show item 310"
+msgstr "Mostrar elemento 310"
+#: ui/menus/item110.py:44
+msgid "Show item 391"
+msgstr "Mostrar elemento 391"
+#: ui/menus/item111.py:45
+msgid "Show item 373"
+msgstr "Mostrar elemento 373"
+#: ui/menus/item112.py:46
+msgid "Show item 373"
+msgstr "Mostrar elemento 373"
+#: ui/menus/item113.py:47
+msgid "Show item 377"
+msgstr "Mostrar elemento 377"
+#: ui/menus/item114.py:48
+msgid "Show item 334"
+msgstr "Mostrar elemento 334"
+#: ui/menus/item115.py:49
+msgid "Show item 331"
+msgstr "Mostrar elemento 331"
+#: ui/menus/item116.py:50
+msgid "Show item 79"
+msgstr "Mostrar elemento 79"
+#: ui/menus/item117.py:51
+msgid "Show item 211"
+msgstr "Mostrar elemento 211"
+#: ui/menus/item118.py:52
+msgid "Show item 172"
+msgstr "Mostrar elemento 172"
+#: ui/menus/item119.py:53
+msgid "Show item 677"
+msgstr "Mostrar elemento 677"
+#: ui/menus/item120.py:54
+msgid "Show item 677"
+msgstr "Mostrar elemento 677"
+#: ui/menus/item121.py:55
+msgid "Show item 204"
+msgstr "Mostrar elemento 204"
+#: ui/menus/item122.py:56
+msgid "Show item 181"
+msgstr "Mostrar elemento 181"
+#: ui/menus/item123.py:57
+msgid "Show item 357"
+msgstr "Mostrar elemento 357"
+#: ui/menus/item124.py:58
+msgid "Show item 399"
+msgstr "Mostrar elemento 399"
+#: ui/menus/item125.py:59
+msgid "Show item 131"
+msgstr "Mostrar elemento 131"
+#: ui/menus/item126.py:60
+msgid "Show item 40"
+msgstr "Mostrar elemento 40"
+#: ui/menus/item127.py:61
+msgid "Show item 355"
+msgstr "Mostrar elemento 355"
+#: ui/menus/item128.py:62
+msgid "Show item 339"
+msgstr "Mostrar elemento 339"
+#: ui/menus/item129.py:63
+msgid "Show item 383"
+msgstr "Mostrar elemento 383"
+#: ui/menus/item130.py:64
+msgid "Show item 302"
+msgstr "Mostrar elemento 302"
+#: ui/menus/item131.py:65
+msgid "Show item 647"
+msgstr "Mostrar elemento 647"
+#: ui/menus/item132.py:66
+msgid "Show item 272"
+msgstr "Mostrar elemento 272"
+#: ui/menus/item133.py:67
+msgid "Show item 660"
+msgstr "Mostrar elemento 660"
+#: ui/menus/item134.py:1
+msgid "Show item 582"
+msgstr "Mostrar elemento 582"
+#: ui/menus/item135.py:2
+msgid "Show item 642"
+msgstr "Mostrar elemento 642"
+#: ui/menus/item136.py:3
+msgid "Show item 528"
+msgstr "Mostrar elemento 528"
+#: ui/menus/item137.py:4
+msgid "Show item 519"
+msgstr "Mostrar elemento 519"
+#: ui/menus/item138.py:5
+msgid "Show item 412"
+msgstr "Mostrar elemento 412"
+#: ui/menus/item139.py:6
+msgid "Show item 191"
+msgstr "Mostrar elemento 191"
+#: ui/menus/item140.py:7
+msgid "Show item 300"
+msgstr "Mostrar elemento 300"
+#: ui/menus/item141.py:8
+msgid "Show item 614"
+msgstr "Mostrar elemento 614"
+#: ui/menus/item142.py:9
+msgid "Show item 521"
+msgstr "Mostrar elemento 521"
+#: ui/menus/item143.py:10
+msgid "Show item 383"
+msgstr "Mostrar elemento 383"
+#: ui/menus/item144.py:11
+msgid "Show item 485"
+msgstr "Mostrar elemento 485"
+#: ui/menus/item145.py:12
+msgid "Show item 637"
+msgstr "Mostrar elemento 637"
+#: ui/menus/item146.py:13
+msgid "Show item 58"
+msgstr "Mostrar elemento 58"
+#: ui/menus/item147.py:14
+msgid "Show item 507"
+msgstr "Mostrar elemento 507"
+#: ui/menus/item148.py:15
+msgid "Show item 347"
+msgstr "Mostrar elemento 347"
+#: ui/menus/item149.py:16
+msgid "Show item 294"
+msgstr "Mostrar elemento 294"
+#: ui/menus/item150.py:17
+msgid "Show item 186"
+msgstr "Mostrar elemento 186"
+#: ui/menus/item151.py:18
+msgid "Show item 551"
+msgstr "Mostrar elemento 551"
+#: ui/menus/item152.py:19
+msgid "Show item 523"
+msgstr "Mostrar elemento 523"
+#: ui/menus/item153.py:20
+msgid "Show item 594"
+msgstr "Mostrar elemento 594"
+#: ui/menus/item154.py:21
+msgid "Show item 546"
+msgstr "Mostrar elemento 546"
+#: ui/menus/item155.py:22
+msgid "Show item 245"
+msgstr "Mostrar elemento 245"
+#: ui/menus/item156.py:23
+msgid "Show item 697"
+msgstr "Mostrar elemento 697"
+#: ui/menus/item157.py:24
+msgid "Show item 239"
+msgstr "Mostrar elemento 239"
+#: ui/menus/item158.py:25
+msgid "Show item 377"
+msgstr "Mostrar elemento 377"
+#: ui/menus/item159.py:26
+msgid "Show item 252"
+msgstr "Mostrar elemento 252"
+#: ui/menus/item160.py:27
+msgid "Show item 173"
+msgstr "Mostrar elemento 173"
+#: ui/menus/item161.py:28
+msgid "Show item 62"
+msgstr "Mostrar elemento 62"
+#: ui/menus/item162.py:29
+msgid "Show item 568"
+msgstr "Mostrar elemento 568"
+#: ui/menus/item163.py:30
+msgid "Show item 590"
+msgstr "Mostrar elemento 590"
+#: ui/menus/item164.py:31
+msgid "Show item 698"
+msgstr "Mostrar elemento 698"
+#: ui/menus/item165.py:32
+msgid "Show item 611"
+msgstr "Mostrar elemento 611"
+#: ui/menus/item166.py:33
+msgid "Show item 149"
+msgstr "Mostrar elemento 149"
+#: ui/menus/item167.py:34
+msgid "Show item 92"
+msgstr "Mostrar elemento 92"
+#: ui/menus/item168.py:35
+msgid "Show item 148"
+msgstr "Mostrar elemento 148"
+#: ui/menus/item169.py:36
+msgid "Show item 670"
+msgstr "Mostrar elemento 670"
+#: ui/menus/item170.py:37
+msgid "Show item 442"
+msgstr "Mostrar elemento 442"
+#: ui/menus/item171.py:38
+msgid "Show item 242"
+msgstr "Mostrar elemento 242"
+#: ui/menus/item172.py:39
+msgid "Show item 192"
+msgstr "Mostrar elemento 192"
+#: ui/menus/item173.py:40
+msgid "Show item 656"
+msgstr "Mostrar elemento 656"
+#: ui/menus/item174.py:41
+msgid "Show item 83"
+msgstr "Mostrar elemento 83"
+#: ui/menus/item175.py:42
+msgid "Show item 193"
+msgstr "Mostrar elemento 193"
+#: ui/menus/item176.py:43
+msgid "Show item 166"
+msgstr "Mostrar elemento 166"
+#: ui/menus/item177.py:44
+msgid "Show item 44"
+msgstr "Mostrar elemento 44"
+#: ui/menus/item178.py:45
+msgid "Show item 154"
+msgstr "Mostrar elemento 154"
+#: ui/menus/item179.py:46
+msgid "Show item 89"
+msgstr "Mostrar elemento 89"
+#: ui/menus/item180.py:47
+msgid "Show item 242"
+msgstr "Mostrar elemento 242"
+#: ui/menus/item181.py:48
+msgid "Show item 241"
+msgstr "Mostrar elemento 241"
+#: ui/menus/item182.py:49
+msgid "Show item 255"
+msgstr "Mostrar elemento 255"
+#: ui/menus/item183.py:50
+msgid "Show item 619"
+msgstr "Mostrar elemento 619"
+#: ui/menus/item184.py:51
+msgid "Show item 139"
+msgstr "Mostrar elemento 139"
+#: ui/menus/item185.py:52
+msgid "Show item 628"
+msgstr "Mostrar elemento 628"
+#: ui/menus/item186.py:53
+msgid "Show item 664"
+msgstr "Mostrar elemento 664"
+#: ui/menus/item187.py:54
+msgid "Show item 76"
+msgstr "Mostrar elemento 76"
+#: ui/menus/item188.py:55
+msgid "Show item 224"
+msgstr "Mostrar elemento 224"
+#: ui/menus/item189.py:56
+msgid "Show item 431"
+msgstr "Mostrar elemento 431"
+#: ui/menus/item190.py:57
+msgid "Show item 444"
+msgstr "Mostrar elemento 444"
+#: ui/menus/item191.py:58
+msgid "Show item 674"
+msgstr "Mostrar elemento 674"
+#: ui/menus/item192.py:59
+msgid "Show item 106"
+msgstr "Mostrar elemento 106"
+#: ui/menus/item193.py:60
+msgid "Show item 272"
+msgstr "Mostrar elemento 272"
+#: ui/menus/item194.py:61
+msgid "Show item 242"
+msgstr "Mostrar elemento 242"
+#: ui/menus/item195.py:62
+msgid "Show item 208"
+msgstr "Mostrar elemento 208"
+#: ui/menus/item196.py:63
+msgid "Show item 665"
+msgstr "Mostrar elemento 665"
+#: ui/menus/item197.py:64
+msgid "Show item 56"
+msgstr "Mostrar elemento 56"
+#: ui/menus/item198.py:65
+msgid "Show item 577"
+msgstr "Mostrar elemento 577"
+#: ui/menus/item199.py:66
+msgid "Show item 529"
+msgstr "Mostrar elemento 529"
+#: ui/menus/item200.py:67
+msgid "Show item 698"
+msgstr "Mostrar elemento 698"
+#: ui/menus/item201.py:1
+msgid "Show item 172"
+msgstr "Mostrar elemento 172"
+#: ui/menus/item202.py:2
+msgid "Show item 130"
+msgstr "Mostrar elemento 130"
+#: ui/menus/item203.py:3
+msgid "Show item 470"
+msgstr "Mostrar elemento 470"
+#: ui/menus/item204.py:4
+msgid "Show item 96"
+msgstr "Mostrar elemento 96"
+#: ui/menus/item205.py:5
+msgid "Show item 390"
+msgstr "Mostrar elemento 390"
+#: ui/menus/item206.py:6
+msgid "Show item 594"
+msgstr "Mostrar elemento 594"
+#: ui/menus/item207.py:7
+msgid "Show item 572"
+msgstr "Mostrar elemento 572"
+#: ui/menus/item208.py:8
+msgid "Show item 261"
+msgstr "Mostrar elemento 261"
+#: ui/menus/item209.py:9
+msgid "Show item 400"
+msgstr "Mostrar elemento 400"
+#: ui/menus/item210.py:10
+msgid "Show item 639"
+msgstr "Mostrar elemento 639"
+#: ui/menus/item211.py:11
+msgid "Show item 317"
+msgstr "Mostrar elemento 317"
+#: ui/menus/item212.py:12
+msgid "Show item 642"
+msgstr "Mostrar elemento 642"
+#: ui/menus/item213.py:13
+msgid "Show item 32"
+msgstr "Mostrar elemento 32"
+#: ui/menus/item214.py:14
+msgid "Show item 571"
+msgstr "Mostrar elemento 571"
+#: ui/menus/item215.py:15
+msgid "Show item 652"
+msgstr "Mostrar elemento 652"
+#: ui/menus/item216.py:16
+msgid "Show item 486"
+msgstr "Mostrar elemento 486"
+#: ui/menus/item217.py:17
+msgid "Show item 352"
+msgstr "Mostrar elemento 352"
+#: ui/menus/item218.py:18
+msgid "Show item 78"
+msgstr "Mostrar elemento 78"
+#: ui/menus/item219.py:19
+msgid "Show item 299"
+msgstr "Mostrar elemento 299"
+#: ui/menus/item220.py:20
+msgid "Show item 453"
+msgstr "Mostrar elemento 453"
+#: ui/menus/item221.py:21
+msgid "Show item 495"
+msgstr "Mostrar elemento 495"
+#: ui/menus/item222.py:22
+msgid "Show item 453"
+msgstr "Mostrar elemento 453"
+#: ui/menus/item223.py:23
+msgid "Show item 641"
+msgstr "Mostrar elemento 641"
+#: ui/menus/item224.py:24
+msgid "Show item 464"
+msgstr "Mostrar elemento 464"
+#: ui/menus/item225.py:25
+msgid "Show item 47"
+msgstr "Mostrar elemento 47"
+#: ui/menus/item226.py:26
+msgid "Show item 326"
+msgstr "Mostrar elemento 326"
+#: ui/menus/item227.py:27
+msgid "Show item 195"
+msgstr "Mostrar elemento 195"
+#: ui/menus/item228.py:28
+msgid "Show item 241"
+msgstr "Mostrar elemento 241"
+#: ui/menus/item229.py:29
+msgid "Show item 228"
+msgstr "Mostrar elemento 228"
+#: ui/menus/item230.py:30
+msgid "Show item 273"
+msgstr "Mostrar elemento 273"
+#: ui/menus/item231.py:31
+msgid "Show item 600"
+msgstr "Mostrar elemento 600"
+#: ui/menus/item232.py:32
+msgid "Show item 693"
+msgstr "Mostrar elemento 693"
+#: ui/menus/item233.py:33
+msgid "Show item 279"
+msgstr "Mostrar elemento 279"
+#: ui/menus/item234.py:34
+msgid "Show item 660"
+msgstr "Mostrar elemento 660"
+#: ui/menus/item235.py:35
+msgid "Show item 456"
+msgstr "Mostrar elemento 456"
+#: ui/menus/item236.py:36
+msgid "Show item 114"
+msgstr "Mostrar elemento 114"
+#: ui/menus/item237.py:37
+msgid "Show item 577"
+msgstr "Mostrar elemento 577"
+#: ui/menus/item238.py:38
+msgid "Show item 589"
+msgstr "Mostrar elemento 589"
+#: ui/menus/item239.py:39
+msgid "Show item 314"
+msgstr "Mostrar elemento 314"
+#: ui/menus/item240.py:40
+msgid "Show item 620"
+msgstr "Mostrar elemento 620"
+#: ui/menus/item241.py:41
+msgid "Show item 261"
+msgstr "Mostrar elemento 261"
+#: ui/menus/item242.py:42
+msgid "Show item 492"
+msgstr "Mostrar elemento 492"
+#: ui/menus/item243.py:43
+msgid "Show item 572"
+msgstr "Mostrar elemento 572"
+#: ui/menus/item244.py:44
+msgid "Show item 275"
+msgstr "Mostrar elemento 275"
+#: ui/menus/item245.py:45
+msgid "Show item 205"
+msgstr "Mostrar elemento 205"
+#: ui/menus/item246.py:46
+msgid "Show item 590"
+msgstr "Mostrar elemento 590"
+#: ui/menus/item247.py:47
+msgid "Show item 94"
+msgstr "Mostrar elemento 94"
+#: ui/menus/item248.py:48
+msgid "Show item 666"
+msgstr "Mostrar elemento 666"
+#: ui/menus/item249.py:49
+msgid "Show item 129"
+msgstr "Mostrar elemento 129"
+#: ui/menus/item250.py:50
+msgid "Show item 683"
+msgstr "Mostrar elemento 683"
+#: ui/menus/item251.py:51
+msgid "Show item 579"
+msgstr "Mostrar elemento 579"
+#: ui/menus/item252.py:52
+msgid "Show item 476"
+msgstr "Mostrar elemento 476"
+#: ui/menus/item253.py:53
+msgid "Show item 176"
+msgstr "Mostrar elemento 176"
+#: ui/menus/item254.py:54
+msgid "Show item 100"
+msgstr "Mostrar elemento 100"
+#: ui/menus/item255.py:55
+msgid "Show item 199"
+msgstr "Mostrar elemento 199"
+#: ui/menus/item256.py:56
+msgid "Show item 470"
+msgstr "Mostrar elemento 470"
+#: ui/menus/item257.py:57
+msgid "Show item 274"
+msgstr "Mostrar elemento 274"
+#: ui/menus/item258.py:58
+msgid "Show item 377"
+msgstr "Mostrar elemento 377"
+#: ui/menus/item259.py:59
+msgid "Show item 598"
+msgstr "Mostrar elemento 598"
+#: ui/menus/item260.py:60
+msgid "Show item 458"
+msgstr "Mostrar elemento 458"
+#: ui/menus/item261.py:61
+msgid "Show item 117"
+msgstr "Mostrar elemento 117"
+#: ui/menus/item262.py:62
+msgid "Show item 167"
+msgstr "Mostrar elemento 167"
+#: ui/menus/item263.py:63
+msgid "Show item 330"
+msgstr "Mostrar elemento 330"
+#: ui/menus/item264.py:64
+msgid "Show item 165"
+msgstr "Mostrar elemento 165"
+#: ui/menus/item265.py:65
+msgid "Show item 363"
+msgstr "Mostrar elemento 363"
+#: ui/menus/item266.py:66
+msgid "Show item 425"
+msgstr "Mostrar elemento 425"
+#: ui/menus/item267.py:67
+msgid "Show item 531"
+msgstr "Mostrar elemento 531"
+#: ui/menus/item268.py:1
+msgid "Show item 421"
+msgstr "Mostrar elemento 421"
+#: ui/menus/item269.py:2
+msgid "Show item 270"
+msgstr "Mostrar elemento 270"
+#: ui/menus/item270.py:3
+msgid "Show item 130"
+msgstr "Mostrar elemento 130"
+#: ui/menus/item271.py:4
+msgid "Show item 314"
+msgstr "Mostrar elemento 314"
+#: ui/menus/item272.py:5
+msgid "Show item 516"
+msgstr "Mostrar elemento 516"
+#: ui/menus/item273.py:6
+msgid "Show item 134"
+msgstr "Mostrar elemento 134"
+exception-644 menu item 274: flag blue. Pending, no override.
+#: ui/menus/item274.py:7
+msgid "Show item 443"
+msgstr "Mostrar elemento 443"
+#: ui/menus/item275.py:8
+msgid "Show item 567"
+msgstr "Mostrar elemento 567"
+#: ui/menus/item276.py:9
+msgid "Show item 322"
+msgstr "Mostrar elemento 322"
+#: ui/menus/item277.py:10
+msgid "Show item 408"
+msgstr "Mostrar elemento 408"
+#: ui/menus/item278.py:11
+msgid "Show item 400"
+msgstr "Mostrar elemento 400"
+#: ui/menus/item279.py:12
+msgid "Show item 127"
+msgstr "Mostrar elemento 127"
+#: ui/menus/item280.py:13
+msgid "Show item 287"
+msgstr "Mostrar elemento 287"
+#: ui/menus/item281.py:14
+msgid "Show item 348"
+msgstr "Mostrar elemento 348"
+#: ui/menus/item282.py:15
+msgid "Show item 46"
+msgstr "Mostrar elemento 46"
+#: ui/menus/item283.py:16
+msgid "Show item 240"
+msgstr "Mostrar elemento 240"
+#: ui/menus/item284.py:17
+msgid "Show item 676"
+msgstr "Mostrar elemento 676"
+#: ui/menus/item285.py:18
+msgid "Show item 541"
+msgstr "Mostrar elemento 541"
+#: ui/menus/item286.py:19
+msgid "Show item 660"
+msgstr "Mostrar elemento 660"
+#: ui/menus/item287.py:20
+msgid "Show item 432"
+msgstr "Mostrar elemento 432"
+#: ui/menus/item288.py:21
+msgid "Show item 351"
+msgstr "Mostrar elemento 351"
+#: ui/menus/item289.py:22
+msgid "Show item 505"
+msgstr "Mostrar elemento 505"
+#: ui/menus/item290.py:23
+msgid "Show item 381"
+msgstr "Mostrar elemento 381"
+#: ui/menus/item291.py:24
+msgid "Show item 350"
+msgstr "Mostrar elemento 350"
+#: ui/menus/item292.py:25
+msgid "Show item 516"
+msgstr "Mostrar elemento 516"
+#: ui/menus/item293.py:26
+msgid "Show item 542"
+msgstr "Mostrar elemento 542"
+#: ui/menus/item294.py:27
+msgid "Show item 607"
+msgstr "Mostrar elemento 607"
+#: ui/menus/item295.py:28
+msgid "Show item 482"
+msgstr "Mostrar elemento 482"
+#: ui/menus/item296.py:29
+msgid "Show item 339"
+msgstr "Mostrar elemento 339"
+#: ui/menus/item297.py:30
+msgid "Show item 426"
+msgstr "Mostrar elemento 426"
+#: ui/menus/item298.py:31
+msgid "Show item 467"
+msgstr "Mostrar elemento 467"
+#: ui/menus/item299.py:32
+msgid "Show item 497"
+msgstr "Mostrar elemento 497"
+#: ui/menus/item300.py:33
+msgid "Show item 133"
+msgstr "Mostrar elemento 133"
+#: ui/menus/item301.py:34
+msgid "Show item 203"
+msgstr "Mostrar elemento 203"
+#: ui/menus/item302.py:35
+msgid "Show item 473"
+msgstr "Mostrar elemento 473"
+#: ui/menus/item303.py:36
+msgid "Show item 483"
+msgstr "Mostrar elemento 483"
+#: ui/menus/item304.py:37
+msgid "Show item 278"
+msgstr "Mostrar elemento 278"
+#: ui/menus/item305.py:38
+msgid "Show item 336"
+msgstr "Mostrar elemento 336"
+#: ui/menus/item306.py:39
+msgid "Show item 319"
+msgstr "Mostrar elemento 319"
+#: ui/menus/item307.py:40
+msgid "Show item 463"
+msgstr "Mostrar elemento 463"
+#: ui/menus/item308.py:41
+msgid "Show item 79"
+msgstr "Mostrar elemento 79"
+#: ui/menus/item309.py:42
+msgid "Show item 456"
+msgstr "Mostrar elemento 456"
+#: ui/menus/item310.py:43
+msgid "Show item 171"
+msgstr "Mostrar elemento 171"
+#: ui/menus/item311.py:44
+msgid "Show item 188"
+msgstr "Mostrar elemento 188"
+#: ui/menus/item312.py:45
+msgid "Show item 606"
+msgstr "Mostrar elemento 606"
+#: ui/menus/item313.py:46
+msgid "Show item 113"
+msgstr "Mostrar elemento 113"
+#: ui/menus/item314.py:47
+msgid "Show item 416"
+msgstr "Mostrar elemento 416"
+#: ui/menus/item315.py:48
+msgid "Show item 324"
+msgstr "Mostrar elemento 324"
+#: ui/menus/item316.py:49
+msgid "Show item 448"
+msgstr "Mostrar elemento 448"
+#: ui/menus/item317.py:50
+msgid "Show item 328"
+msgstr "Mostrar elemento 328"
+#: ui/menus/item318.py:51
+msgid "Show item 340"
+msgstr "Mostrar elemento 340"
+#: ui/menus/item319.py:52
+msgid "Show item 62"
+msgstr "Mostrar elemento 62"
+#: ui/menus/item320.py:53
+msgid "Show item 143"
+msgstr "Mostrar elemento 143"
+#: ui/menus/item321.py:54
+msgid "Show item 637"
+msgstr "Mostrar elemento 637"
+#: ui/menus/item322.py:55
+msgid "Show item 33"
+msgstr "Mostrar elemento 33"
+#: ui/menus/item323.py:56
+msgid "Show item 638"
+msgstr "Mostrar elemento 638"
+#: ui/menus/item324.py:57
+msgid "Show item 388"
+msgstr "Mostrar elemento 388"
+#: ui/menus/item325.py:58
+msgid "Show item 42"
+msgstr "Mostrar elemento 42"
+#: ui/menus/item326.py:59
+msgid "Show item 681"
+msgstr "Mostrar elemento 681"
+#: ui/menus/item327.py:60
+msgid "Show item 671"
+msgstr "Mostrar elemento 671"
+#: ui/menus/item328.py:61
+msgid "Show item 70"
+msgstr "Mostrar elemento 70"
+#: ui/menus/item329.py:62
+msgid "Show item 554"
+msgstr "Mostrar elemento 554"
+#: ui/menus/item330.py:63
+msgid "Show item 475"
+msgstr "Mostrar elemento 475"
+#: ui/menus/item331.py:64
+msgid "Show item 354"
+msgstr "Mostrar elemento 354"
+#: ui/menus/item332.py:65
+msgid "Show item 386"
+msgstr "Mostrar elemento 386"
+#: ui/menus/item333.py:66
+msgid "Show item 272"
+msgstr "Mostrar elemento 272"
+#: ui/menus/item334.py:67
+msgid "Show item 437"
+msgstr "Mostrar elemento 437"
+#: ui/menus/item335.py:1
+msgid "Show item 170"
+msgstr "Mostrar elemento 170"
+#: ui/menus/item336.py:2
+msgid "Show item 364"
+msgstr "Mostrar elemento 364"
+#: ui/menus/item337.py:3
+msgid "Show item 57"
+msgstr "Mostrar elemento 57"
+#: ui/menus/item338.py:4
+msgid "Show item 569"
+msgstr "Mostrar elemento 569"
+#: ui/menus/item339.py:5
+msgid "Show item 353"
+msgstr "Mostrar elemento 353"
+#: ui/menus/item340.py:6
+msgid "Show item 374"
+msgstr "Mostrar elemento 374"
+#: ui/menus/item341.py:7
+msgid "Show item 80"
+msgstr "Mostrar elemento 80"
+#: ui/menus/item342.py:8
+msgid "Show item 533"
+msgstr "Mostrar elemento 533"
+#: ui/menus/item343.py:9
+msgid "Show item 460"
+msgstr "Mostrar elemento 460"
+#: ui/menus/item344.py:10
+msgid "Show item 126"
+msgstr "Mostrar elemento 126"
+#: ui/menus/item345.py:11
+msgid "Show item 332"
+msgstr "Mostrar elemento 332"
+#: ui/menus/item346.py:12
+msgid "Show item 204"
+msgstr "Mostrar elemento 204"
+#: ui/menus/item347.py:13
+msgid "Show item 400"
+msgstr "Mostrar elemento 400"
+#: ui/menus/item348.py:14
+msgid "Show item 552"
+msgstr "Mostrar elemento 552"
+#: ui/menus/item349.py:15
+msgid "Show item 215"
+msgstr "Mostrar elemento 215"
+#: ui/menus/item350.py:16
+msgid "Show item 552"
+msgstr "Mostrar elemento 552"
+#: ui/menus/item351.py:17
+msgid "Show item 564"
+msgstr "Mostrar elemento 564"
+#: ui/menus/item352.py:18
+msgid "Show item 493"
+msgstr "Mostrar elemento 493"
+#: ui/menus/item353.py:19
+msgid "Show item 73"
+msgstr "Mostrar elemento 73"
+#: ui/menus/item354.py:20
+msgid "Show item 325"
+msgstr "Mostrar elemento 325"
+#: ui/menus/item355.py:21
+msgid "Show item 210"
+msgstr "Mostrar elemento 210"
+#: ui/menus/item356.py:22
+msgid "Show item 667"
+msgstr "Mostrar elemento 667"
+#: ui/menus/item357.py:23
+msgid "Show item 68"
+msgstr "Mostrar elemento 68"
+#: ui/menus/item358.py:24
+msgid "Show item 302"
+msgstr "Mostrar elemento 302"
+#: ui/menus/item359.py:25
+msgid "Show item 59"
+msgstr "Mostrar elemento 59"
+#: ui/menus/item360.py:26
+msgid "Show item 521"
+msgstr "Mostrar elemento 521"
+#: ui/menus/item361.py:27
+msgid "Show item 323"
+msgstr "Mostrar elemento 323"
+#: ui/menus/item362.py:28
+msgid "Show item 306"
+msgstr "Mostrar elemento 306"
+#: ui/menus/item363.py:29
+msgid "Show item 343"
+msgstr "Mostrar elemento 343"
+#: ui/menus/item364.py:30
+msgid "Show item 642"
+msgstr "Mostrar elemento 642"
+#: ui/menus/item365.py:31
+msgid "Show item 428"
+msgstr "Mostrar elemento 428"
+#: ui/menus/item366.py:32
+msgid "Show item 152"
+msgstr "Mostrar elemento 152"
+#: ui/menus/item367.py:33
+msgid "Show item 684"
+msgstr "Mostrar elemento 684"
+#: ui/menus/item368.py:34
+msgid "Show item 600"
+msgstr "Mostrar elemento 600"
+#: ui/menus/item369.py:35
+msgid "Show item 97"
+msgstr "Mostrar elemento 97"
+#: ui/menus/item370.py:36
+msgid "Show item 145"
+msgstr "Mostrar elemento 145"
+#: ui/menus/item371.py:37
+msgid "Show item 470"
+msgstr "Mostrar elemento 470"
+#: ui/menus/item372.py:38
+msgid "Show item 386"
+msgstr "Mostrar elemento 386"
+#: ui/menus/item373.py:39
+msgid "Show item 670"
+msgstr "Mostrar elemento 670"
+#: ui/menus/item374.py:40
+msgid "Show item 494"
+msgstr "Mostrar elemento 494"
+#: ui/menus/item375.py:41
+msgid "Show item 145"
+msgstr "Mostrar elemento 145"
+#: ui/menus/item376.py:42
+msgid "Show item 404"
+msgstr "Mostrar elemento 404"
+#: ui/menus/item377.py:43
+msgid "Show item 586"
+msgstr "Mostrar elemento 586"
+#: ui/menus/item378.py:44
+msgid "Show item 379"
+msgstr "Mostrar elemento 379"
+#: ui/menus/item379.py:45
+msgid "Show item 298"
+msgstr "Mostrar elemento 298"
+#: ui/menus/item380.py:46
+msgid "Show item 182"
+msgstr "Mostrar elemento 182"
+#: ui/menus/item381.py:47
+msgid "Show item 76"
+msgstr "Mostrar elemento 76"
+#: ui/menus/item382.py:48
+msgid "Show item 544"
+msgstr "Mostrar elemento 544"
+#: ui/menus/item383.py:49
+msgid "Show item 43"
+msgstr "Mostrar elemento 43"
+#: ui/menus/item384.py:50
+msgid "Show item 408"
+msgstr "Mostrar elemento 408"
+#: ui/menus/item385.py:51
+msgid "Show item 222"
+msgstr "Mostrar elemento 222"
+#: ui/menus/item386.py:52
+msgid "Show item 696"
+msgstr "Mostrar elemento 696"
+#: ui/menus/item387.py:53
+msgid "Show item 356"
+msgstr "Mostrar elemento 356"
+#: ui/menus/item388.py:54
+msgid "Show item 57"
+msgstr "Mostrar elemento 57"
+#: ui/menus/item389.py:55
+msgid "Show item 196"
+msgstr "Mostrar elemento 196"
+#: ui/menus/item390.py:56
+msgid "Show item 464"
+msgstr "Mostrar elemento 464"
+#: ui/menus/item391.py:57
+msgid "Show item 102"
+msgstr "Mostrar elemento 102"
+#: ui/menus/item392.py:58
+msgid "Show item 502"
+msgstr "Mostrar elemento 502"
+#: ui/menus/item393.py:59
+msgid "Show item 449"
+msgstr "Mostrar elemento 449"
+#: ui/menus/item394.py:60
+msgid "Show item 300"
+msgstr "Mostrar elemento 300"
+#: ui/menus/item395.py:61
+msgid "Show item 157"
+msgstr "Mostrar elemento 157"
+#: ui/menus/item396.py:62
+msgid "Show item 561"
+msgstr "Mostrar elemento 561"
+#: ui/menus/item397.py:63
+msgid "Show item 319"
+msgstr "Mostrar elemento 319"
+#: ui/menus/item398.py:64
+msgid "Show item 494"
+msgstr "Mostrar elemento 494"
+#: ui/menus/item399.py:65
+msgid "Show item 95"
+msgstr "Mostrar elemento 95"
+#: ui/menus/item400.py:66
+msgid "Show item 130"
+msgstr "Mostrar elemento 130"
+#: ui/menus/item401.py:67
+msgid "Show item 654"
+msgstr "Mostrar elemento 654"
+#: ui/menus/item402.py:1
+msgid "Show item 131"
+msgstr "Mostrar elemento 131"
+#: ui/menus/item403.py:2
+msgid "Show item 301"
+msgstr "Mostrar elemento 301"
+#: ui/menus/item404.py:3
+msgid "Show item 500"
+msgstr "Mostrar elemento 500"
+#: ui/menus/item405.py:4
+msgid "Show item 686"
+msgstr "Mostrar elemento 686"
+#: ui/menus/item406.py:5
+msgid "Show item 118"
+msgstr "Mostrar elemento 118"
+#: ui/menus/item407.py:6
+msgid "Show item 297"
+msgstr "Mostrar elemento 297"
+#: ui/menus/item408.py:7
+msgid "Show item 430"
+msgstr "Mostrar elemento 430"
+#: ui/menus/item409.py:8
+msgid "Show item 432"
+msgstr "Mostrar elemento 432"
+#: ui/menus/item410.py:9
+msgid "Show item 44"
+msgstr "Mostrar elemento 44"
+#: ui/menus/item411.py:10
+msgid "Show item 516"
+msgstr "Mostrar elemento 516"
+#: ui/menus/item412.py:11
+msgid "Show item 471"
+msgstr "Mostrar elemento 471"
+#: ui/menus/item413.py:12
+msgid "Show item 472"
+msgstr "Mostrar elemento 472"
+#: ui/menus/item414.py:13
+msgid "Show item 622"
+msgstr "Mostrar elemento 622"
+#: ui/menus/item415.py:14
+msgid "Show item 65"
+msgstr "Mostrar elemento 65"
+#: ui/menus/item416.py:15
+msgid "Show item 135"
+msgstr "Mostrar elemento 135"
+#: ui/menus/item417.py:16
+msgid "Show item 150"
+msgstr "Mostrar elemento 150"
+#: ui/menus/item418.py:17
+msgid "Show item 268"
+msgstr "Mostrar elemento 268"
+#: ui/menus/item419.py:18
+msgid "Show item 603"
+msgstr "Mostrar elemento 603"
+#: ui/menus/item420.py:19
+msgid "Show item 315"
+msgstr "Mostrar elemento 315"
+#: ui/menus/item421.py:20
+msgid "Show item 179"
+msgstr "Mostrar elemento 179"
+#: ui/menus/item422.py:21
+msgid "Show item 41"
+msgstr "Mostrar elemento 41"
+#: ui/menus/item423.py:22
+msgid "Show item 290"
+msgstr "Mostrar elemento 290"
+#: ui/menus/item424.py:23
+msgid "Show item 526"
+msgstr "Mostrar elemento 526"
+#: ui/menus/item425.py:24
+msgid "Show item 491"
+msgstr "Mostrar elemento 491"
+#: ui/menus/item426.py:25
+msgid "Show item 676"
+msgstr "Mostrar elemento 676"
+#: ui/menus/item427.py:26
+msgid "Show item 586"
+msgstr "Mostrar elemento 586"
+#: ui/menus/item428.py:27
+msgid "Show item 679"
+msgstr "Mostrar elemento 679"
+#: ui/menus/item429.py:28
+msgid "Show item 536"
+msgstr "Mostrar elemento 536"
+#: ui/menus/item430.py:29
+msgid "Show item 262"
+msgstr "Mostrar elemento 262"
+#: ui/menus/item431.py:30
+msgid "Show item 301"
+msgstr "Mostrar elemento 301"
+#: ui/menus/item432.py:31
+msgid "Show item 597"
+msgstr "Mostrar elemento 597"
+#: ui/menus/item433.py:32
+msgid "Show item 280"
+msgstr "Mostrar elemento 280"
+#: ui/menus/item434.py:33
+msgid "Show item 361"
+msgstr "Mostrar elemento 361"
+#: ui/menus/item435.py:34
+msgid "Show item 571"
+msgstr "Mostrar elemento 571"
+#: ui/menus/item436.py:35
+msgid "Show item 164"
+msgstr "Mostrar elemento 164"
+#: ui/menus/item437.py:36
+msgid "Show item 395"
+msgstr "Mostrar elemento 395"
+#: ui/menus/item438.py:37
+msgid "Show item 659"
+msgstr "Mostrar elemento 659"
+#: ui/menus/item439.py:38
+msgid "Show item 387"
+msgstr "Mostrar elemento 387"
+#: ui/menus/item440.py:39
+msgid "Show item 83"
+msgstr "Mostrar elemento 83"
+#: ui/menus/item441.py:40
+msgid "Show item 500"
+msgstr "Mostrar elemento 500"
+#: ui/menus/item442.py:41
+msgid "Show item 481"
+msgstr "Mostrar elemento 481"
+#: ui/menus/item443.py:42
+msgid "Show item 388"
+msgstr "Mostrar elemento 388"
+#: ui/menus/item444.py:43
+msgid "Show item 323"
+msgstr "Mostrar elemento 323"
+#: ui/menus/item445.py:44
+msgid "Show item 112"
+msgstr "Mostrar elemento 112"
+#: ui/menus/item446.py:45
+msgid "Show item 52"
+msgstr "Mostrar elemento 52"
+#: ui/menus/item447.py:46
+msgid "Show item 523"
+msgstr "Mostrar elemento 523"
+#: ui/menus/item448.py:47
+msgid "Show item 642"
+msgstr "Mostrar elemento 642"
+#: ui/menus/item449.py:48
+msgid "Show item 690"
+msgstr "Mostrar elemento 690"
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+red: inspect before closing an exception
+gold: isolate before closing an exception
+blue: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# menu translations
+[runner]
+batch_limit = 34
+profile = "juniper"
+output = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_001.toml"
+topic = "plural forms"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_001.json
+
+[stage.ivory_2]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_002.toml"
+topic = "mnemonic collisions"
+priority = 3
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_003.toml"
+topic = "plural forms"
+priority = 4
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_004.toml"
+topic = "mnemonic collisions"
+priority = 5
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_004.json
+
+[stage.ivory_5]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_005.toml"
+topic = "plural forms"
+priority = 1
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_006.toml"
+topic = "mnemonic collisions"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_007.toml"
+topic = "plural forms"
+priority = 3
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_007.json
+
+[stage.ivory_8]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_008.toml"
+topic = "mnemonic collisions"
+priority = 4
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_009.toml"
+topic = "plural forms"
+priority = 5
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_010.toml"
+topic = "mnemonic collisions"
+priority = 1
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_010.json
+
+[stage.ivory_11]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_011.toml"
+topic = "plural forms"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_012.toml"
+topic = "mnemonic collisions"
+priority = 3
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_013.toml"
+topic = "plural forms"
+priority = 4
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_013.json
+
+[stage.ivory_14]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_014.toml"
+topic = "mnemonic collisions"
+priority = 5
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_015.toml"
+topic = "plural forms"
+priority = 1
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/lyric/packages/lyric_cli/src/presets/schema_016.toml"
+topic = "mnemonic collisions"
+priority = 2
+capture = "/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/capture_016.json
+[exit 0]
+
+$ pytest -v tests/localization
+================ test session starts ================
+collected 273 items
+tests/localization/test_lyric.py::test_plural_forms[juniper-000] PASSED [  0%]
+tests/localization/test_lyric.py::test_plural_forms[amber-001] PASSED [  0%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-002] PASSED [  1%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-003] PASSED [  1%]
+tests/localization/test_lyric.py::test_plural_forms[amber-004] PASSED [  1%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-005] PASSED [  2%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-006] PASSED [  2%]
+tests/localization/test_lyric.py::test_plural_forms[amber-007] PASSED [  2%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-008] PASSED [  3%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-009] PASSED [  3%]
+tests/localization/test_lyric.py::test_plural_forms[amber-010] PASSED [  4%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-011] PASSED [  4%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-012] PASSED [  4%]
+tests/localization/test_lyric.py::test_plural_forms[amber-013] PASSED [  5%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-014] PASSED [  5%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-015] PASSED [  5%]
+tests/localization/test_lyric.py::test_plural_forms[amber-016] PASSED [  6%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-017] PASSED [  6%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-018] PASSED [  6%]
+tests/localization/test_lyric.py::test_plural_forms[amber-019] PASSED [  7%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-020] PASSED [  7%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-021] PASSED [  8%]
+tests/localization/test_lyric.py::test_plural_forms[amber-022] PASSED [  8%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-023] PASSED [  8%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-024] PASSED [  9%]
+tests/localization/test_lyric.py::test_plural_forms[amber-025] PASSED [  9%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-026] PASSED [  9%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-027] PASSED [ 10%]
+tests/localization/test_lyric.py::test_plural_forms[amber-028] PASSED [ 10%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-029] PASSED [ 10%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-030] PASSED [ 11%]
+tests/localization/test_lyric.py::test_plural_forms[amber-031] PASSED [ 11%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-032] PASSED [ 12%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-033] PASSED [ 12%]
+tests/localization/test_lyric.py::test_plural_forms[amber-034] PASSED [ 12%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-035] PASSED [ 13%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-036] PASSED [ 13%]
+tests/localization/test_lyric.py::test_plural_forms[amber-037] PASSED [ 13%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-038] PASSED [ 14%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-039] PASSED [ 14%]
+tests/localization/test_lyric.py::test_plural_forms[amber-040] PASSED [ 15%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-041] PASSED [ 15%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-042] PASSED [ 15%]
+tests/localization/test_lyric.py::test_plural_forms[amber-043] PASSED [ 16%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-044] PASSED [ 16%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-045] PASSED [ 16%]
+tests/localization/test_lyric.py::test_plural_forms[amber-046] PASSED [ 17%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-047] PASSED [ 17%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-048] PASSED [ 17%]
+tests/localization/test_lyric.py::test_plural_forms[amber-049] FAILED [ 18%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-050] PASSED [ 18%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-051] PASSED [ 19%]
+tests/localization/test_lyric.py::test_plural_forms[amber-052] PASSED [ 19%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-053] PASSED [ 19%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-054] PASSED [ 20%]
+tests/localization/test_lyric.py::test_plural_forms[amber-055] PASSED [ 20%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-056] PASSED [ 20%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-057] PASSED [ 21%]
+tests/localization/test_lyric.py::test_plural_forms[amber-058] PASSED [ 21%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-059] PASSED [ 21%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-060] PASSED [ 22%]
+tests/localization/test_lyric.py::test_plural_forms[amber-061] PASSED [ 22%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-062] PASSED [ 23%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-063] PASSED [ 23%]
+tests/localization/test_lyric.py::test_plural_forms[amber-064] PASSED [ 23%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-065] PASSED [ 24%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-066] PASSED [ 24%]
+tests/localization/test_lyric.py::test_plural_forms[amber-067] PASSED [ 24%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-068] PASSED [ 25%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-069] PASSED [ 25%]
+tests/localization/test_lyric.py::test_plural_forms[amber-070] PASSED [ 26%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-071] PASSED [ 26%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-072] PASSED [ 26%]
+tests/localization/test_lyric.py::test_plural_forms[amber-073] PASSED [ 27%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-074] PASSED [ 27%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-075] PASSED [ 27%]
+tests/localization/test_lyric.py::test_plural_forms[amber-076] PASSED [ 28%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-077] PASSED [ 28%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-078] PASSED [ 28%]
+tests/localization/test_lyric.py::test_plural_forms[amber-079] PASSED [ 29%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-080] PASSED [ 29%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-081] PASSED [ 30%]
+tests/localization/test_lyric.py::test_plural_forms[amber-082] PASSED [ 30%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-083] PASSED [ 30%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-084] PASSED [ 31%]
+tests/localization/test_lyric.py::test_plural_forms[amber-085] PASSED [ 31%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-086] PASSED [ 31%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-087] PASSED [ 32%]
+tests/localization/test_lyric.py::test_plural_forms[amber-088] PASSED [ 32%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-089] PASSED [ 32%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-090] PASSED [ 33%]
+tests/localization/test_lyric.py::test_plural_forms[amber-091] PASSED [ 33%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-092] PASSED [ 34%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-093] PASSED [ 34%]
+tests/localization/test_lyric.py::test_plural_forms[amber-094] PASSED [ 34%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-095] PASSED [ 35%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-096] PASSED [ 35%]
+tests/localization/test_lyric.py::test_plural_forms[amber-097] PASSED [ 35%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-098] PASSED [ 36%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-099] PASSED [ 36%]
+tests/localization/test_lyric.py::test_plural_forms[amber-100] PASSED [ 36%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-101] PASSED [ 37%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-102] PASSED [ 37%]
+tests/localization/test_lyric.py::test_plural_forms[amber-103] PASSED [ 38%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-104] PASSED [ 38%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-105] PASSED [ 38%]
+tests/localization/test_lyric.py::test_plural_forms[amber-106] PASSED [ 39%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-107] PASSED [ 39%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-108] PASSED [ 39%]
+tests/localization/test_lyric.py::test_plural_forms[amber-109] PASSED [ 40%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-110] PASSED [ 40%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-111] PASSED [ 41%]
+tests/localization/test_lyric.py::test_plural_forms[amber-112] PASSED [ 41%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-113] PASSED [ 41%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-114] PASSED [ 42%]
+tests/localization/test_lyric.py::test_plural_forms[amber-115] PASSED [ 42%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-116] PASSED [ 42%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-117] PASSED [ 43%]
+tests/localization/test_lyric.py::test_plural_forms[amber-118] PASSED [ 43%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-119] PASSED [ 43%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-120] PASSED [ 44%]
+tests/localization/test_lyric.py::test_plural_forms[amber-121] PASSED [ 44%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-122] PASSED [ 45%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-123] PASSED [ 45%]
+tests/localization/test_lyric.py::test_plural_forms[amber-124] PASSED [ 45%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-125] PASSED [ 46%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-126] PASSED [ 46%]
+tests/localization/test_lyric.py::test_plural_forms[amber-127] PASSED [ 46%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-128] PASSED [ 47%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-129] PASSED [ 47%]
+tests/localization/test_lyric.py::test_plural_forms[amber-130] PASSED [ 47%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-131] PASSED [ 48%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-132] PASSED [ 48%]
+tests/localization/test_lyric.py::test_plural_forms[amber-133] PASSED [ 49%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-134] PASSED [ 49%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-135] PASSED [ 49%]
+tests/localization/test_lyric.py::test_plural_forms[amber-136] PASSED [ 50%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-137] PASSED [ 50%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-138] PASSED [ 50%]
+tests/localization/test_lyric.py::test_plural_forms[amber-139] PASSED [ 51%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-140] PASSED [ 51%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-141] PASSED [ 52%]
+tests/localization/test_lyric.py::test_plural_forms[amber-142] PASSED [ 52%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-143] PASSED [ 52%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-144] PASSED [ 53%]
+tests/localization/test_lyric.py::test_plural_forms[amber-145] PASSED [ 53%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-146] PASSED [ 53%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-147] PASSED [ 54%]
+tests/localization/test_lyric.py::test_plural_forms[amber-148] PASSED [ 54%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-149] PASSED [ 54%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-150] PASSED [ 55%]
+tests/localization/test_lyric.py::test_plural_forms[amber-151] PASSED [ 55%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-152] PASSED [ 56%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-153] PASSED [ 56%]
+tests/localization/test_lyric.py::test_plural_forms[amber-154] PASSED [ 56%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-155] PASSED [ 57%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-156] PASSED [ 57%]
+tests/localization/test_lyric.py::test_plural_forms[amber-157] PASSED [ 57%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-158] PASSED [ 58%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-159] PASSED [ 58%]
+tests/localization/test_lyric.py::test_plural_forms[amber-160] PASSED [ 58%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-161] PASSED [ 59%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-162] PASSED [ 59%]
+tests/localization/test_lyric.py::test_plural_forms[amber-163] PASSED [ 60%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-164] PASSED [ 60%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-165] PASSED [ 60%]
+tests/localization/test_lyric.py::test_plural_forms[amber-166] PASSED [ 61%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-167] PASSED [ 61%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-168] PASSED [ 61%]
+tests/localization/test_lyric.py::test_plural_forms[amber-169] PASSED [ 62%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-170] PASSED [ 62%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-171] PASSED [ 63%]
+tests/localization/test_lyric.py::test_plural_forms[amber-172] PASSED [ 63%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-173] PASSED [ 63%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-174] PASSED [ 64%]
+tests/localization/test_lyric.py::test_plural_forms[amber-175] PASSED [ 64%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-176] PASSED [ 64%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-177] PASSED [ 65%]
+tests/localization/test_lyric.py::test_plural_forms[amber-178] PASSED [ 65%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-179] PASSED [ 65%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-180] PASSED [ 66%]
+tests/localization/test_lyric.py::test_plural_forms[amber-181] PASSED [ 66%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-182] PASSED [ 67%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-183] PASSED [ 67%]
+tests/localization/test_lyric.py::test_plural_forms[amber-184] PASSED [ 67%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-185] PASSED [ 68%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-186] PASSED [ 68%]
+tests/localization/test_lyric.py::test_plural_forms[amber-187] PASSED [ 68%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-188] PASSED [ 69%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-189] PASSED [ 69%]
+tests/localization/test_lyric.py::test_plural_forms[amber-190] PASSED [ 69%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-191] PASSED [ 70%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-192] PASSED [ 70%]
+tests/localization/test_lyric.py::test_plural_forms[amber-193] PASSED [ 71%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-194] PASSED [ 71%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-195] PASSED [ 71%]
+tests/localization/test_lyric.py::test_plural_forms[amber-196] PASSED [ 72%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-197] PASSED [ 72%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-198] PASSED [ 72%]
+tests/localization/test_lyric.py::test_plural_forms[amber-199] PASSED [ 73%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-200] PASSED [ 73%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-201] PASSED [ 73%]
+tests/localization/test_lyric.py::test_plural_forms[amber-202] PASSED [ 74%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-203] PASSED [ 74%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-204] PASSED [ 75%]
+tests/localization/test_lyric.py::test_plural_forms[amber-205] PASSED [ 75%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-206] PASSED [ 75%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-207] PASSED [ 76%]
+tests/localization/test_lyric.py::test_plural_forms[amber-208] PASSED [ 76%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-209] PASSED [ 76%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-210] PASSED [ 77%]
+tests/localization/test_lyric.py::test_plural_forms[amber-211] PASSED [ 77%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-212] PASSED [ 78%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-213] PASSED [ 78%]
+tests/localization/test_lyric.py::test_plural_forms[amber-214] PASSED [ 78%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-215] PASSED [ 79%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-216] PASSED [ 79%]
+tests/localization/test_lyric.py::test_plural_forms[amber-217] PASSED [ 79%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-218] PASSED [ 80%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-219] PASSED [ 80%]
+tests/localization/test_lyric.py::test_plural_forms[amber-220] PASSED [ 80%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-221] PASSED [ 81%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-222] PASSED [ 81%]
+tests/localization/test_lyric.py::test_plural_forms[amber-223] PASSED [ 82%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-224] PASSED [ 82%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-225] PASSED [ 82%]
+tests/localization/test_lyric.py::test_plural_forms[amber-226] PASSED [ 83%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-227] PASSED [ 83%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-228] PASSED [ 83%]
+tests/localization/test_lyric.py::test_plural_forms[amber-229] PASSED [ 84%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-230] PASSED [ 84%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-231] PASSED [ 84%]
+tests/localization/test_lyric.py::test_plural_forms[amber-232] PASSED [ 85%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-233] PASSED [ 85%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-234] PASSED [ 86%]
+tests/localization/test_lyric.py::test_plural_forms[amber-235] PASSED [ 86%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-236] PASSED [ 86%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-237] PASSED [ 87%]
+tests/localization/test_lyric.py::test_plural_forms[amber-238] PASSED [ 87%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-239] PASSED [ 87%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-240] PASSED [ 88%]
+tests/localization/test_lyric.py::test_plural_forms[amber-241] PASSED [ 88%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-242] PASSED [ 89%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-243] PASSED [ 89%]
+tests/localization/test_lyric.py::test_plural_forms[amber-244] PASSED [ 89%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-245] PASSED [ 90%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-246] PASSED [ 90%]
+tests/localization/test_lyric.py::test_plural_forms[amber-247] PASSED [ 90%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-248] PASSED [ 91%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-249] PASSED [ 91%]
+tests/localization/test_lyric.py::test_plural_forms[amber-250] PASSED [ 91%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-251] PASSED [ 92%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-252] PASSED [ 92%]
+tests/localization/test_lyric.py::test_plural_forms[amber-253] PASSED [ 93%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-254] PASSED [ 93%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-255] PASSED [ 93%]
+tests/localization/test_lyric.py::test_plural_forms[amber-256] PASSED [ 94%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-257] PASSED [ 94%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-258] PASSED [ 94%]
+tests/localization/test_lyric.py::test_plural_forms[amber-259] PASSED [ 95%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-260] PASSED [ 95%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-261] PASSED [ 95%]
+tests/localization/test_lyric.py::test_plural_forms[amber-262] PASSED [ 96%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-263] PASSED [ 96%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-264] PASSED [ 97%]
+tests/localization/test_lyric.py::test_plural_forms[amber-265] PASSED [ 97%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-266] PASSED [ 97%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-267] PASSED [ 98%]
+tests/localization/test_lyric.py::test_plural_forms[amber-268] PASSED [ 98%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-269] PASSED [ 98%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-270] PASSED [ 99%]
+tests/localization/test_lyric.py::test_plural_forms[amber-271] PASSED [ 99%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-272] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/localization/test_lyric.py::test_plural_forms[amber-049]
+1 failed, 272 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_001.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_002.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_003.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_004.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_005.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_006.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_007.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_008.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_009.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_010.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_011.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_012.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_013.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_014.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_015.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_016.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_017.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_018.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_019.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_020.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_021.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_022.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_023.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_024.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_025.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_026.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_027.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_carry_81.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_028.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_029.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_030.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_031.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_032.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_033.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_034.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_035.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_036.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_037.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_038.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_039.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_040.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_041.txt
+/workspace/lyric/packages/lyric_cli/tests/fixtures/lyric_042.txt
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_001.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_002.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_003.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_004.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_005.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_006.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_007.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_008.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_009.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_010.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_011.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_012.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_013.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_014.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_015.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_016.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_017.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_018.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_019.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_020.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_021.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_022.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_023.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_024.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_025.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_026.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_027.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_028.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_029.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_030.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_031.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_032.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_033.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_034.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_035.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_036.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_037.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_038.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_039.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_040.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_041.json
+/workspace/lyric/packages/lyric_cli/runs/compare/capture_042.json
+/workspace/lyric/packages/lyric_cli/src/presets/schema_001.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_002.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_003.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_004.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_005.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_006.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_007.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_008.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_009.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_010.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_011.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_012.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_013.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_014.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_015.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_016.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_017.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_018.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_019.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_020.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_021.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_022.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_023.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_024.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_025.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_026.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_027.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_028.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_029.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_030.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_031.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_032.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_033.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_034.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_035.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_036.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_037.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_038.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_039.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_040.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_041.toml
+/workspace/lyric/packages/lyric_cli/src/presets/schema_042.toml
+/workspace/lyric/packages/lyric_cli/reports/menu-translations/run-644/checkpoint.json
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO wait for lyric staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/localization
+================ test session starts ================
+collected 273 items
+tests/localization/test_lyric.py::test_plural_forms[juniper-000] PASSED [  0%]
+tests/localization/test_lyric.py::test_plural_forms[amber-001] PASSED [  0%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-002] PASSED [  1%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-003] PASSED [  1%]
+tests/localization/test_lyric.py::test_plural_forms[amber-004] PASSED [  1%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-005] PASSED [  2%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-006] PASSED [  2%]
+tests/localization/test_lyric.py::test_plural_forms[amber-007] PASSED [  2%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-008] PASSED [  3%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-009] PASSED [  3%]
+tests/localization/test_lyric.py::test_plural_forms[amber-010] PASSED [  4%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-011] PASSED [  4%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-012] PASSED [  4%]
+tests/localization/test_lyric.py::test_plural_forms[amber-013] PASSED [  5%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-014] PASSED [  5%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-015] PASSED [  5%]
+tests/localization/test_lyric.py::test_plural_forms[amber-016] PASSED [  6%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-017] PASSED [  6%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-018] PASSED [  6%]
+tests/localization/test_lyric.py::test_plural_forms[amber-019] PASSED [  7%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-020] PASSED [  7%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-021] PASSED [  8%]
+tests/localization/test_lyric.py::test_plural_forms[amber-022] PASSED [  8%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-023] PASSED [  8%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-024] PASSED [  9%]
+tests/localization/test_lyric.py::test_plural_forms[amber-025] PASSED [  9%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-026] PASSED [  9%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-027] PASSED [ 10%]
+tests/localization/test_lyric.py::test_plural_forms[amber-028] PASSED [ 10%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-029] PASSED [ 10%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-030] PASSED [ 11%]
+tests/localization/test_lyric.py::test_plural_forms[amber-031] PASSED [ 11%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-032] PASSED [ 12%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-033] PASSED [ 12%]
+tests/localization/test_lyric.py::test_plural_forms[amber-034] PASSED [ 12%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-035] PASSED [ 13%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-036] PASSED [ 13%]
+tests/localization/test_lyric.py::test_plural_forms[amber-037] PASSED [ 13%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-038] PASSED [ 14%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-039] PASSED [ 14%]
+tests/localization/test_lyric.py::test_plural_forms[amber-040] PASSED [ 15%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-041] PASSED [ 15%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-042] PASSED [ 15%]
+tests/localization/test_lyric.py::test_plural_forms[amber-043] PASSED [ 16%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-044] PASSED [ 16%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-045] PASSED [ 16%]
+tests/localization/test_lyric.py::test_plural_forms[amber-046] PASSED [ 17%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-047] PASSED [ 17%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-048] PASSED [ 17%]
+tests/localization/test_lyric.py::test_plural_forms[amber-049] PASSED [ 18%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-050] PASSED [ 18%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-051] PASSED [ 19%]
+tests/localization/test_lyric.py::test_plural_forms[amber-052] PASSED [ 19%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-053] PASSED [ 19%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-054] PASSED [ 20%]
+tests/localization/test_lyric.py::test_plural_forms[amber-055] PASSED [ 20%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-056] PASSED [ 20%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-057] PASSED [ 21%]
+tests/localization/test_lyric.py::test_plural_forms[amber-058] PASSED [ 21%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-059] PASSED [ 21%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-060] PASSED [ 22%]
+tests/localization/test_lyric.py::test_plural_forms[amber-061] PASSED [ 22%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-062] PASSED [ 23%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-063] PASSED [ 23%]
+tests/localization/test_lyric.py::test_plural_forms[amber-064] PASSED [ 23%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-065] PASSED [ 24%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-066] PASSED [ 24%]
+tests/localization/test_lyric.py::test_plural_forms[amber-067] PASSED [ 24%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-068] PASSED [ 25%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-069] PASSED [ 25%]
+tests/localization/test_lyric.py::test_plural_forms[amber-070] PASSED [ 26%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-071] PASSED [ 26%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-072] PASSED [ 26%]
+tests/localization/test_lyric.py::test_plural_forms[amber-073] PASSED [ 27%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-074] PASSED [ 27%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-075] PASSED [ 27%]
+tests/localization/test_lyric.py::test_plural_forms[amber-076] PASSED [ 28%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-077] PASSED [ 28%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-078] PASSED [ 28%]
+tests/localization/test_lyric.py::test_plural_forms[amber-079] PASSED [ 29%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-080] PASSED [ 29%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-081] PASSED [ 30%]
+tests/localization/test_lyric.py::test_plural_forms[amber-082] PASSED [ 30%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-083] PASSED [ 30%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-084] PASSED [ 31%]
+tests/localization/test_lyric.py::test_plural_forms[amber-085] PASSED [ 31%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-086] PASSED [ 31%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-087] PASSED [ 32%]
+tests/localization/test_lyric.py::test_plural_forms[amber-088] PASSED [ 32%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-089] PASSED [ 32%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-090] PASSED [ 33%]
+tests/localization/test_lyric.py::test_plural_forms[amber-091] PASSED [ 33%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-092] PASSED [ 34%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-093] PASSED [ 34%]
+tests/localization/test_lyric.py::test_plural_forms[amber-094] PASSED [ 34%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-095] PASSED [ 35%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-096] PASSED [ 35%]
+tests/localization/test_lyric.py::test_plural_forms[amber-097] PASSED [ 35%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-098] PASSED [ 36%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-099] PASSED [ 36%]
+tests/localization/test_lyric.py::test_plural_forms[amber-100] PASSED [ 36%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-101] PASSED [ 37%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-102] PASSED [ 37%]
+tests/localization/test_lyric.py::test_plural_forms[amber-103] PASSED [ 38%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-104] PASSED [ 38%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-105] PASSED [ 38%]
+tests/localization/test_lyric.py::test_plural_forms[amber-106] PASSED [ 39%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-107] PASSED [ 39%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-108] PASSED [ 39%]
+tests/localization/test_lyric.py::test_plural_forms[amber-109] PASSED [ 40%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-110] PASSED [ 40%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-111] PASSED [ 41%]
+tests/localization/test_lyric.py::test_plural_forms[amber-112] PASSED [ 41%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-113] PASSED [ 41%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-114] PASSED [ 42%]
+tests/localization/test_lyric.py::test_plural_forms[amber-115] PASSED [ 42%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-116] PASSED [ 42%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-117] PASSED [ 43%]
+tests/localization/test_lyric.py::test_plural_forms[amber-118] PASSED [ 43%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-119] PASSED [ 43%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-120] PASSED [ 44%]
+tests/localization/test_lyric.py::test_plural_forms[amber-121] PASSED [ 44%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-122] PASSED [ 45%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-123] PASSED [ 45%]
+tests/localization/test_lyric.py::test_plural_forms[amber-124] PASSED [ 45%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-125] PASSED [ 46%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-126] PASSED [ 46%]
+tests/localization/test_lyric.py::test_plural_forms[amber-127] PASSED [ 46%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-128] PASSED [ 47%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-129] PASSED [ 47%]
+tests/localization/test_lyric.py::test_plural_forms[amber-130] PASSED [ 47%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-131] PASSED [ 48%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-132] PASSED [ 48%]
+tests/localization/test_lyric.py::test_plural_forms[amber-133] PASSED [ 49%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-134] PASSED [ 49%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-135] PASSED [ 49%]
+tests/localization/test_lyric.py::test_plural_forms[amber-136] PASSED [ 50%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-137] PASSED [ 50%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-138] PASSED [ 50%]
+tests/localization/test_lyric.py::test_plural_forms[amber-139] PASSED [ 51%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-140] PASSED [ 51%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-141] PASSED [ 52%]
+tests/localization/test_lyric.py::test_plural_forms[amber-142] PASSED [ 52%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-143] PASSED [ 52%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-144] PASSED [ 53%]
+tests/localization/test_lyric.py::test_plural_forms[amber-145] PASSED [ 53%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-146] PASSED [ 53%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-147] PASSED [ 54%]
+tests/localization/test_lyric.py::test_plural_forms[amber-148] PASSED [ 54%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-149] PASSED [ 54%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-150] PASSED [ 55%]
+tests/localization/test_lyric.py::test_plural_forms[amber-151] PASSED [ 55%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-152] PASSED [ 56%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-153] PASSED [ 56%]
+tests/localization/test_lyric.py::test_plural_forms[amber-154] PASSED [ 56%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-155] PASSED [ 57%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-156] PASSED [ 57%]
+tests/localization/test_lyric.py::test_plural_forms[amber-157] PASSED [ 57%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-158] PASSED [ 58%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-159] PASSED [ 58%]
+tests/localization/test_lyric.py::test_plural_forms[amber-160] PASSED [ 58%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-161] PASSED [ 59%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-162] PASSED [ 59%]
+tests/localization/test_lyric.py::test_plural_forms[amber-163] PASSED [ 60%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-164] PASSED [ 60%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-165] PASSED [ 60%]
+tests/localization/test_lyric.py::test_plural_forms[amber-166] PASSED [ 61%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-167] PASSED [ 61%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-168] PASSED [ 61%]
+tests/localization/test_lyric.py::test_plural_forms[amber-169] PASSED [ 62%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-170] PASSED [ 62%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-171] PASSED [ 63%]
+tests/localization/test_lyric.py::test_plural_forms[amber-172] PASSED [ 63%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-173] PASSED [ 63%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-174] PASSED [ 64%]
+tests/localization/test_lyric.py::test_plural_forms[amber-175] PASSED [ 64%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-176] PASSED [ 64%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-177] PASSED [ 65%]
+tests/localization/test_lyric.py::test_plural_forms[amber-178] PASSED [ 65%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-179] PASSED [ 65%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-180] PASSED [ 66%]
+tests/localization/test_lyric.py::test_plural_forms[amber-181] PASSED [ 66%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-182] PASSED [ 67%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-183] PASSED [ 67%]
+tests/localization/test_lyric.py::test_plural_forms[amber-184] PASSED [ 67%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-185] PASSED [ 68%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-186] PASSED [ 68%]
+tests/localization/test_lyric.py::test_plural_forms[amber-187] PASSED [ 68%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-188] PASSED [ 69%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-189] PASSED [ 69%]
+tests/localization/test_lyric.py::test_plural_forms[amber-190] PASSED [ 69%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-191] PASSED [ 70%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-192] PASSED [ 70%]
+tests/localization/test_lyric.py::test_plural_forms[amber-193] PASSED [ 71%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-194] PASSED [ 71%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-195] PASSED [ 71%]
+tests/localization/test_lyric.py::test_plural_forms[amber-196] PASSED [ 72%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-197] PASSED [ 72%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-198] PASSED [ 72%]
+tests/localization/test_lyric.py::test_plural_forms[amber-199] PASSED [ 73%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-200] PASSED [ 73%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-201] PASSED [ 73%]
+tests/localization/test_lyric.py::test_plural_forms[amber-202] PASSED [ 74%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-203] PASSED [ 74%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-204] PASSED [ 75%]
+tests/localization/test_lyric.py::test_plural_forms[amber-205] PASSED [ 75%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-206] PASSED [ 75%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-207] PASSED [ 76%]
+tests/localization/test_lyric.py::test_plural_forms[amber-208] PASSED [ 76%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-209] PASSED [ 76%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-210] PASSED [ 77%]
+tests/localization/test_lyric.py::test_plural_forms[amber-211] PASSED [ 77%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-212] PASSED [ 78%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-213] PASSED [ 78%]
+tests/localization/test_lyric.py::test_plural_forms[amber-214] PASSED [ 78%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-215] PASSED [ 79%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-216] PASSED [ 79%]
+tests/localization/test_lyric.py::test_plural_forms[amber-217] PASSED [ 79%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-218] PASSED [ 80%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-219] PASSED [ 80%]
+tests/localization/test_lyric.py::test_plural_forms[amber-220] PASSED [ 80%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-221] PASSED [ 81%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-222] PASSED [ 81%]
+tests/localization/test_lyric.py::test_plural_forms[amber-223] PASSED [ 82%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-224] PASSED [ 82%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-225] PASSED [ 82%]
+tests/localization/test_lyric.py::test_plural_forms[amber-226] PASSED [ 83%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-227] PASSED [ 83%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-228] PASSED [ 83%]
+tests/localization/test_lyric.py::test_plural_forms[amber-229] PASSED [ 84%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-230] PASSED [ 84%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-231] PASSED [ 84%]
+tests/localization/test_lyric.py::test_plural_forms[amber-232] PASSED [ 85%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-233] PASSED [ 85%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-234] PASSED [ 86%]
+tests/localization/test_lyric.py::test_plural_forms[amber-235] PASSED [ 86%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-236] PASSED [ 86%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-237] PASSED [ 87%]
+tests/localization/test_lyric.py::test_plural_forms[amber-238] PASSED [ 87%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-239] PASSED [ 87%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-240] PASSED [ 88%]
+tests/localization/test_lyric.py::test_plural_forms[amber-241] PASSED [ 88%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-242] PASSED [ 89%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-243] PASSED [ 89%]
+tests/localization/test_lyric.py::test_plural_forms[amber-244] PASSED [ 89%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-245] PASSED [ 90%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-246] PASSED [ 90%]
+tests/localization/test_lyric.py::test_plural_forms[amber-247] PASSED [ 90%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-248] PASSED [ 91%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-249] PASSED [ 91%]
+tests/localization/test_lyric.py::test_plural_forms[amber-250] PASSED [ 91%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-251] PASSED [ 92%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-252] PASSED [ 92%]
+tests/localization/test_lyric.py::test_plural_forms[amber-253] PASSED [ 93%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-254] PASSED [ 93%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-255] PASSED [ 93%]
+tests/localization/test_lyric.py::test_plural_forms[amber-256] PASSED [ 94%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-257] PASSED [ 94%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-258] PASSED [ 94%]
+tests/localization/test_lyric.py::test_plural_forms[amber-259] PASSED [ 95%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-260] PASSED [ 95%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-261] PASSED [ 95%]
+tests/localization/test_lyric.py::test_plural_forms[amber-262] PASSED [ 96%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-263] PASSED [ 96%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-264] PASSED [ 97%]
+tests/localization/test_lyric.py::test_plural_forms[amber-265] PASSED [ 97%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-266] PASSED [ 97%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-267] PASSED [ 98%]
+tests/localization/test_lyric.py::test_plural_forms[amber-268] PASSED [ 98%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-269] PASSED [ 98%]
+tests/localization/test_lyric.py::test_plural_forms[juniper-270] PASSED [ 99%]
+tests/localization/test_lyric.py::test_plural_forms[amber-271] PASSED [ 99%]
+tests/localization/test_lyric.py::test_plural_forms[ivory-272] PASSED [100%]
+273 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 644: menu translations. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether mnemonic collisions caused the first mismatch. A green run does not settle causation.
+[exit 0]

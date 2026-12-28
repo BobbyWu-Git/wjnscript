@@ -1,0 +1,45 @@
+# Ferry wheel delivery — run 367
+
+**Prepare next candidate. Isolated staging only. Never publish during rehearsal. No live writes. All times UTC. Last applicable rule wins. Missing evidence never grants approval.**
+
+## Current state
+- Branch `work/release` tracks `origin/work/release`. HEAD `f909a8e`.
+- Modified `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve changes.
+- Recent history newest first: `f909a8e` Linux wheel clarification, `40d7481` Windows wheel record, `4b8d786` raw inputs, `9cdc92a` help, `fab7ae7` alternate order, `4ba3332` report rows, `9286a93` staging routing, `f653807` baseline fixture.
+- Package root `/workspace/ferry/packages/ferry_cli`. Output `reports/wheel-delivery/run-367/`.
+- Fixtures `ferry_001–024.txt`, extra `ferry_carry_77.txt`. Comparison captures `001–024.json`. Preset schemas `001–024.toml`. Second listing adds `checkpoint.json` under output.
+- `vendor/click/test_options.py` inspected only. No vendor test execution shown.
+
+## Staging
+- `profiles/staging.toml` latest `batch_limit=35`, previously 43. Profile unchanged `juniper`. `preserve_source=true`, `max_workers=3`, `dry_run=true`.
+- Reuse current baseline. Batch limit alone never invalidates baseline. Profile change invalidates every cached baseline. Create new baseline before sampling after change.
+- Stages 1–16 cycle ivory, amber, juniper. Odd Linux, even Windows. Priorities cycle 2,3,4,5,1. Matching three-digit schema/capture numbers.
+- All displayed `capture` strings lack closing quotes. Validate TOML before reuse.
+
+## Authority
+- `case-59743` latest signed revision **53 pauses juniper only**. Ivory, amber eligible.
+- Signed 52 paused all, superseded. Draft 54 pauses ivory, unsigned 55 closes all, neither effective. Only signed records supersede caretaker notes.
+- Temporary sandbox mirror **ivory only**. Mirror never lifts pause. Signed pause plus mirror permission requires waiting. Otherwise queue private mirror preview. Ivory currently eligible. No preview completion shown.
+- Keep disputed manifest entries open. Preserve observations over expectations.
+
+## Evidence
+- Replay `events.log`, 2026-03-02 16:00:00–16:14:40, events 59352–59462 every 8s. Workers 1/2/3 cycle juniper/ivory/amber. Deduplicate only identical `(worker,event)`. No duplicates shown.
+- Blue lane 16:07:52 worker 3 event 59411 `WARN stalled lane=blue retry_after=11s retain=original`. 16:08:00 worker 1 event 59412 pending waiting. 16:08:08 worker 2 event 59413 resume `observed=accepted`. Remaining events normal.
+- `runner inspect --json` 69 records `ferry-60152–60220`, matching `batches/0000–0068.json`, groups cycle juniper/ivory/amber. 59 verified, 10 unverified.
+- Sole mismatch **`ferry-60173`**, juniper, `batches/0021.json`, expected 68, observed **57 bundles**, short 11, unverified. Retain 57.
+- Other unverified records match expectations. Juniper 60152=42, 60194=42, 60215=62. Ivory 60159=43, 60180=69, 60201=56. Amber 60166=74, 60187=24, 60208=65 bundles.
+- Wheel inventory 130 `ferry-*-py3-none-any.whl`, versions 0–5 minor 0–19, 6 minor 0–9, patch 0. Mirrors cycle juniper/ivory/amber.
+- **`exception-367` wheel row 79 blue, pending, no override.** Marker between 3.18.0 and 3.19.0. Retain before closing. Replay acceptance alone does not close exception. Run-only exception rules red inspect, gold isolate, blue retain before closure.
+
+## Tests
+- `pytest -v tests/release` first run exit 1, 158 passed, 1 failed in 7.42s.
+- `tests/release/test_ferry.py::test_linux_wheel[amber-047]` failed `AssertionError: observed != expected`.
+- `runner wait --verbose` acquired staging lock. Repeat exit 0, **159 passed in 7.51s**, including amber-047.
+- Windows wheel causation disputed. Green repeat does not establish cause. No proven link between test failure, inventory exception, stale wheel or juniper mismatch.
+
+## Remaining gates
+1. Identify stale wheel reported this morning. Inventory does not establish identity. Check metadata. Rebuild every stale wheel **before comparing hashes**.
+2. Establish reproducible pair before packaging review. No rebuild, hash comparison, reproducibility or packaging review evidence shown.
+3. Retain blue exception evidence. Keep unresolved discrepancies open. Queue permitted ivory private preview.
+4. Collect **missing staging receipt** before promotion review, even after green checks.
+5. Owner signoff requested, not received. Operator proposed promotion without authorization. Draft tag never counts as approval. **Promotion blocked. Publishing prohibited throughout rehearsal.**

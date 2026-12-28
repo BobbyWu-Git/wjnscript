@@ -1,0 +1,108 @@
+[22]{role,claim}:
+  goal,complete Loom diagram preview at every supported width
+  source,"Reproduction Ledger:bottom row disappears at {317 px,319 px}"
+  fact,both neighboring even widths render intact
+  fact,all fixtures=84 rows at 3 px/row
+  source,"Source Inspector:all rows present before rendering"
+  done,resize events disabled during reproduction
+  fact,fixed viewport tests still failed
+  fact,monochrome & full-color fixtures failed identically
+  fact,last month's renderer passed same fixtures
+  done,intervening release replaced raster packing routine
+  tentative,packing still suspect at moderate confidence
+  tentative,preview maintainers dispute packing diagnosis & suspect final clipping
+  fact,2 raster stages expose independent capture points
+  order,packing>Stage A
+  order,compositing>Stage B
+  negative,neither A nor B capture examined
+  source,"Debug Charter:paired captures at smallest confirmed failing width required before any edits"
+  must,preserve native dimensions & identical input throughout
+  if,A lacks bottom row=>inspect packing first
+  if,only B lacks bottom row=>inspect compositor bounds
+  if,A & B retain bottom row=>investigate display surface
+  forbidden,production tracing
+---
+[21]{role,claim}:
+  source,"yesterday's Binding Sheet:spine measurements complete"
+  source,"Catalogue Ledger:plate descriptions complete=36 of 60"
+  fact,each remaining description takes 5 minutes
+  goal,restore book index from surviving plates before exhibition opens
+  done,plate photographs complete & independently verified
+  limit,cataloguing inputs=plate photographs only
+  negative,binding preparation & cataloguing share no equipment
+  done,separate binder already started preparation
+  fact,binder needs another 90 minutes
+  source,"Paper Dispatch:replacement stock delayed by 4 hours from now"
+  unknown,supplier disputes shipment inclusion of matching endpapers
+  fact,stock thickness confirmed suitable
+  cause,corrections arrived after stitching=>last week's trial binding failed
+  source,"Revised Workshop Rules:complete catalogue required before errata proof generation"
+  must,stitching requires editor signature on generated errata proof
+  must,stitching also requires completed binding preparation & physical receipt of replacement stock
+  limit,endpaper matching affects decoration only
+  limit,your station=cataloguing & proof work only
+  if,descriptions remain=>finish in plate order without waiting for supplies
+  if,descriptions complete=>generate errata proof immediately
+  forbidden,substitute earlier signed proof
+---
+[19]{role,claim}:
+  unknown,2 teams dispute covered courtyard barrel losses>exposed garden barrel losses
+  source,"Rain Ledger:exposed losses=18 to 24 mm over 6 days"
+  source,"Courtyard Cards:shaded losses=8 to 10 liters over 4 days"
+  fact,each courtyard barrel measured water surface=0.5 square meters
+  source,"Calibration Notes:1 liter across 1 square meter=1 mm depth"
+  fact,both teams used straight-sided barrels
+  source,"Weather sheets:dry throughout both runs"
+  source,"Inspection records:leaks excluded with high confidence"
+  fact,courtyard covers provide overhead shade without sealing barrels
+  fact,garden barrels receive direct afternoon sun
+  fact,earlier summaries compared raw readings & favored garden
+  unknown,researchers dispute shade effect at this site
+  must,comparison protocol requires daily depth ranges before interpreting differences
+  if,volume units present=>normalize courtyard readings first
+  order,normalize courtyard readings>normalize garden readings
+  must,preserve both endpoints without averaging
+  must,causal claim requires simultaneous trials with matched shade conditions
+  negative,no simultaneous trial with matched shade conditions exists
+  if,ranges overlap=>report strict ranking inconclusive
+---
+[19]{role,claim}:
+  limit,annotated score=rehearsal material only
+  request,The Lantern Theatre wants working excerpts for tomorrow's ensemble call
+  source,"Rights Register:handwritten annotations permitted on numbered house copies"
+  limit,original grant allowed Blue Room only
+  fact,signed donor amendment added Gold Room for donor-sponsored rehearsals
+  source,"Booking Ledger:tomorrow's session donor-sponsored & booked in Gold Room"
+  source,"donor:amendment also permits souvenir copies"
+  source,"archived wording:rooms only"
+  negative,no separate souvenir authorization located
+  must,house copies remain inside authorized room throughout use
+  limit,each performer may receive 1 excerpt of <=12 consecutive measures
+  fact,confirmed performers=6
+  request,requested passage=measures 41 through 56 inclusive
+  source,"rehearsal leader:mandatory start=measure 41"
+  source,"Preparation Rules:longest permissible passage starting at measure 41 required"
+  order,verify room booking>allocate numbered copies>write annotations
+  done,room booking verification recorded complete
+  order,collect every copy>anyone leaves
+  negative,neither sponsorship nor room approval permits photography / public distribution
+---
+[18]{role,claim}:
+  fact,Notebook B opening position also near Notebook A end
+  source,"Diagram Register:matching piece placement & side to move & castling rights & en passant status"
+  fact,recorded positions in Notebook B & Notebook A=47 & 39 respectively
+  source,"Crosscheck Sheet:8 shared positions including Notebook B opening diagram"
+  negative,neither notebook repeats positions internally
+  goal,searchable transcription preserving gaps without inflating position count
+  fact,earlier pass counted every diagram independently
+  source,"Leaf Survey:1 missing leaf between pages 26 & 29 of Notebook A"
+  negative,no surviving photograph covers gap
+  tentative,page 29 first unresolved entry resembles short castle with faint extra loop
+  unknown,2 readers disagree on intended castling wing
+  fact,both moves legal from preceding surviving diagram
+  source,"Transcription Rules:mark any missing leaf before processing subsequent entries"
+  negative,gap still unmarked
+  order,mark gap>retain both castle readings unless independent evidence eliminates 1
+  forbidden,reconstruct missing moves from later positions
+  must,each shared position=1 identifier & both source references retained
+  limit,count surviving recorded positions only

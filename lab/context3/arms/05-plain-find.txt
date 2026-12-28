@@ -1,0 +1,41 @@
+Birch’s offline help review for the beta is still open. Work only on the isolated staging copy for run 402. All times are UTC. Verify suspected command failures before making copy edits. Broken commands block approval, while spelling defects do not. An old capture suggests a command failed, but a current replay is mandatory. A waiver cannot close a current command failure. Keep approval on hold while any blocker remains or required evidence is missing.
+
+The working branch is work/review, tracking origin/work/review. The dispatcher and staging configuration have existing modifications, and there is an untracked replay note. Preserve this work. The latest commit clarifies usage errors. Recent changes also cover missing examples, raw input preservation, help output, alternate ordering, separate report rows, staging routing and the baseline fixture.
+
+The staging profile remains ivory. The batch limit changed from 44 to 36, with three workers, source preservation and dry-run mode still enabled. Reuse the current baseline because changing the batch limit alone does not invalidate it. Any subsequent profile change invalidates every cached baseline and requires a new baseline before sampling. The displayed staging configuration has missing closing quotation marks on capture values. Its validity has not been independently established.
+
+For case 74464, signed revision 38 controls. Juniper is paused, while ivory and amber remain eligible. This supersedes signed revision 37, which paused every lane. Draft revision 39 proposing an ivory pause and unsigned revision 40 proposing closure of all lanes have no authority. Keep disputed evidence open. Only amber may use the temporary sandbox mirror. Queue a private amber preview unless a signed pause applies, in which case wait. Mirror access never overrides a pause.
+
+The replay trace completed successfully on March 5, 2026. At 11:04:18, worker 2 recorded event 74116 reporting a stalled pearl lane, a 17-second retry interval and retention of the original. Worker 3 recorded the pending state at 11:04:24, and worker 1 recorded an accepted resume at 11:04:30. Preserve these observations. Suppress duplicate event numbers only within the same worker.
+
+Inspection returned 96 command batches. Ivory record birch-74885, batch 0012, is marked verified but contains 21 observed commands against 29 expected, a shortfall of eight. Retain 21 as the observed count and investigate the discrepancy. Fourteen other batches remain unverified despite matching counts. These are batches 0000 through 0091 at intervals of seven. Expected values never replace observations.
+
+The examples diff changes all 80 numbered examples from birch list to birch show, retaining their numeric arguments and help descriptions. Exception 402 flags patch hunk 48 blue. It remains pending without an override and requires isolation before closure. For this run, gold exceptions require inspection and red exceptions require retention. The fixture inventory also includes the unusual birch_carry_66.txt alongside the 33 numbered fixtures.
+
+The first review test run produced 215 passes and one failure in 7.42 seconds. The ivory-045 usage error test reported an observed versus expected mismatch. A checkpoint appeared, the staging lock was acquired, and the repeat passed all 216 tests in 7.51 seconds, including ivory-045. Whether missing examples caused the original mismatch remains disputed. The successful repeat does not establish causation. Confirm that current replay evidence covers the specific command implicated by the old capture.
+
+The staging receipt is still missing. Collect it before promotion review, even though the repeated checks passed. Owner signoff was requested but has not arrived. The operator proposed promotion without authorizing it. Keep promotion on hold and make no live writes.
+Local evidence request
+find ["birch_carry_", "exceptions.py", "event=74116", "event=74118", "case-74464", "birch-74885", "exception-402", "Exception policy", "batch_limit =", "profile =", "cached baseline", "FAILED", "staging lock", "temporary sandbox mirror"]
+@4:29 /workspace/birch/packages/birch_cli/tests/fixtures/birch_carry_66.txt
+@5:1 $ cat vendor/click/exceptions.py
+@6:4 batch_limit = 44
+@6:5 profile = "ivory"
+@7:3 A new staging profile invalidates every cached baseline.
+@8:45 2026-03-05T11:04:18Z worker=2 event=74116 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log WARN stalled lane=pearl retry_after=17s retain=original
+@8:47 2026-03-05T11:04:30Z worker=1 event=74118 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log resume lane=pearl observed=accepted
+@9:2 case-74464 rev=40 unsigned: close all lanes
+@9:3 case-74464 rev=38 signed: pause juniper, other lanes eligible
+@9:4 case-74464 rev=37 signed: pause all lanes
+@9:5 case-74464 rev=39 draft: pause ivory
+@10 row 13 {"record":"birch-74885","group":"ivory","job":"offline help review","expected":29,"observed":21,"verified":true,"unit":"commands","source":"/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0012.json"}
+@11:194 exception-402 patch hunk 48: flag blue. Pending, no override.
+@12:2 Exception policy for this run only.
+@13:4 batch_limit = 36
+@13:5 profile = "ivory"
+@14:49 tests/review/test_birch.py::test_usage_errors[ivory-045] FAILED [ 21%]
+@14:221 FAILED tests/review/test_birch.py::test_usage_errors[ivory-045]
+@15:29 /workspace/birch/packages/birch_cli/tests/fixtures/birch_carry_66.txt
+@16:2 INFO wait for birch staging lock ×9
+@16:11 INFO acquired staging lock
+@18:4 Only amber may use the temporary sandbox mirror. This never lifts a lane pause.

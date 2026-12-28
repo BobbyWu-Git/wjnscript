@@ -1,0 +1,932 @@
+Take over the cutting plan for a pair of veneered cabinet doors in the fictional Alder Bay workshop. Review the job history, reconcile the latest material reservation with the appearance requirements, and choose a workable pattern for the remaining sheet. Account for saw losses and usable dimensions. Identify the next authorized operation and distinguish confirmed shop information from informal reports.
+
+$ jobcard show AB-47
+JOB AB-47                         07:35
+Assembly  | Dining alcove wall cabinet
+Material  | 18 mm ash-faced plywood
+Parts     | D1 left leaf, D2 right leaf
+Quantity  | 1 each
+Cut size  | 400 W x 700 H mm each
+Edges     | Applied solid trim, separate operation
+Status    | Cutting plan open
+The listed dimensions are the plywood sizes going onto the saw.
+
+$ joinery-history export --closed --operation mortising --before 07:42
+Historical report. Closed jobs only.
+2018-01-01 | Closed work order 106600 | Frame family C | Mortise gauge measured 621 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-02 | Closed work order 106601 | Frame family D | Mortise gauge measured 355 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-03 | Closed work order 106602 | Frame family E | Mortise gauge measured 362 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-04 | Closed work order 106603 | Frame family C | Mortise gauge measured 613 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-05 | Closed work order 106604 | Frame family B | Mortise gauge measured 509 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-06 | Closed work order 106605 | Frame family D | Mortise gauge measured 469 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-07 | Closed work order 106606 | Frame family E | Mortise gauge measured 124 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-08 | Closed work order 106607 | Frame family B | Mortise gauge measured 196 mm depth and 4 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-09 | Closed work order 106608 | Frame family C | Mortise gauge measured 348 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-10 | Closed work order 106609 | Frame family C | Mortise gauge measured 405 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-11 | Closed work order 106610 | Frame family D | Mortise gauge measured 470 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-12 | Closed work order 106611 | Frame family D | Mortise gauge measured 93 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-13 | Closed work order 106612 | Frame family B | Mortise gauge measured 608 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-14 | Closed work order 106613 | Frame family E | Mortise gauge measured 550 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-15 | Closed work order 106614 | Frame family C | Mortise gauge measured 251 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-16 | Closed work order 106615 | Frame family B | Mortise gauge measured 413 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-17 | Closed work order 106616 | Frame family A | Mortise gauge measured 440 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-18 | Closed work order 106617 | Frame family C | Mortise gauge measured 219 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-19 | Closed work order 106618 | Frame family A | Mortise gauge measured 288 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-20 | Closed work order 106619 | Frame family E | Mortise gauge measured 188 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-21 | Closed work order 106620 | Frame family D | Mortise gauge measured 586 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-22 | Closed work order 106621 | Frame family C | Mortise gauge measured 231 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-23 | Closed work order 106622 | Frame family A | Mortise gauge measured 316 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-24 | Closed work order 106623 | Frame family B | Mortise gauge measured 119 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-25 | Closed work order 106624 | Frame family D | Mortise gauge measured 420 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-26 | Closed work order 106625 | Frame family E | Mortise gauge measured 170 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-27 | Closed work order 106626 | Frame family E | Mortise gauge measured 532 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-28 | Closed work order 106627 | Frame family A | Mortise gauge measured 544 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-29 | Closed work order 106628 | Frame family B | Mortise gauge measured 76 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-30 | Closed work order 106629 | Frame family E | Mortise gauge measured 427 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-01-31 | Closed work order 106630 | Frame family A | Mortise gauge measured 65 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-01 | Closed work order 106631 | Frame family B | Mortise gauge measured 535 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-02 | Closed work order 106632 | Frame family D | Mortise gauge measured 348 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-03 | Closed work order 106633 | Frame family B | Mortise gauge measured 286 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-04 | Closed work order 106634 | Frame family D | Mortise gauge measured 73 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-05 | Closed work order 106635 | Frame family B | Mortise gauge measured 205 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-06 | Closed work order 106636 | Frame family E | Mortise gauge measured 211 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-07 | Closed work order 106637 | Frame family D | Mortise gauge measured 121 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-08 | Closed work order 106638 | Frame family A | Mortise gauge measured 202 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-09 | Closed work order 106639 | Frame family C | Mortise gauge measured 518 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-10 | Closed work order 106640 | Frame family E | Mortise gauge measured 532 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-11 | Closed work order 106641 | Frame family A | Mortise gauge measured 76 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-12 | Closed work order 106642 | Frame family C | Mortise gauge measured 518 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-13 | Closed work order 106643 | Frame family E | Mortise gauge measured 29 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-14 | Closed work order 106644 | Frame family D | Mortise gauge measured 631 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-15 | Closed work order 106645 | Frame family A | Mortise gauge measured 589 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-16 | Closed work order 106646 | Frame family D | Mortise gauge measured 200 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-17 | Closed work order 106647 | Frame family B | Mortise gauge measured 116 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-18 | Closed work order 106648 | Frame family E | Mortise gauge measured 614 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-19 | Closed work order 106649 | Frame family D | Mortise gauge measured 56 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-20 | Closed work order 106650 | Frame family C | Mortise gauge measured 551 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-21 | Closed work order 106651 | Frame family E | Mortise gauge measured 217 mm depth and 4 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-22 | Closed work order 106652 | Frame family B | Mortise gauge measured 369 mm depth and 9 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-23 | Closed work order 106653 | Frame family E | Mortise gauge measured 80 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-24 | Closed work order 106654 | Frame family D | Mortise gauge measured 267 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-25 | Closed work order 106655 | Frame family E | Mortise gauge measured 314 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-26 | Closed work order 106656 | Frame family E | Mortise gauge measured 638 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-27 | Closed work order 106657 | Frame family B | Mortise gauge measured 443 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-02-28 | Closed work order 106658 | Frame family B | Mortise gauge measured 212 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-01 | Closed work order 106659 | Frame family B | Mortise gauge measured 416 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-02 | Closed work order 106660 | Frame family A | Mortise gauge measured 536 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-03 | Closed work order 106661 | Frame family A | Mortise gauge measured 619 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-04 | Closed work order 106662 | Frame family D | Mortise gauge measured 228 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-05 | Closed work order 106663 | Frame family A | Mortise gauge measured 624 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-06 | Closed work order 106664 | Frame family E | Mortise gauge measured 347 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-07 | Closed work order 106665 | Frame family B | Mortise gauge measured 444 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-08 | Closed work order 106666 | Frame family B | Mortise gauge measured 79 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-09 | Closed work order 106667 | Frame family B | Mortise gauge measured 201 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-10 | Closed work order 106668 | Frame family A | Mortise gauge measured 76 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-11 | Closed work order 106669 | Frame family D | Mortise gauge measured 520 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-12 | Closed work order 106670 | Frame family A | Mortise gauge measured 30 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-13 | Closed work order 106671 | Frame family E | Mortise gauge measured 206 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-14 | Closed work order 106672 | Frame family B | Mortise gauge measured 361 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-15 | Closed work order 106673 | Frame family D | Mortise gauge measured 199 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-16 | Closed work order 106674 | Frame family E | Mortise gauge measured 115 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-17 | Closed work order 106675 | Frame family D | Mortise gauge measured 48 mm depth and 9 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-18 | Closed work order 106676 | Frame family B | Mortise gauge measured 242 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-19 | Closed work order 106677 | Frame family B | Mortise gauge measured 341 mm depth and 4 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-20 | Closed work order 106678 | Frame family E | Mortise gauge measured 596 mm depth and 9 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-21 | Closed work order 106679 | Frame family E | Mortise gauge measured 32 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-22 | Closed work order 106680 | Frame family B | Mortise gauge measured 433 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-23 | Closed work order 106681 | Frame family E | Mortise gauge measured 318 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-24 | Closed work order 106682 | Frame family B | Mortise gauge measured 191 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-25 | Closed work order 106683 | Frame family B | Mortise gauge measured 535 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-26 | Closed work order 106684 | Frame family C | Mortise gauge measured 77 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-27 | Closed work order 106685 | Frame family B | Mortise gauge measured 259 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-28 | Closed work order 106686 | Frame family A | Mortise gauge measured 388 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-29 | Closed work order 106687 | Frame family E | Mortise gauge measured 649 mm depth and 4 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-30 | Closed work order 106688 | Frame family E | Mortise gauge measured 231 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-03-31 | Closed work order 106689 | Frame family A | Mortise gauge measured 619 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-01 | Closed work order 106690 | Frame family E | Mortise gauge measured 317 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-02 | Closed work order 106691 | Frame family D | Mortise gauge measured 354 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-03 | Closed work order 106692 | Frame family C | Mortise gauge measured 573 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-04 | Closed work order 106693 | Frame family E | Mortise gauge measured 79 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-05 | Closed work order 106694 | Frame family D | Mortise gauge measured 397 mm depth and 4 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-06 | Closed work order 106695 | Frame family B | Mortise gauge measured 136 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-07 | Closed work order 106696 | Frame family C | Mortise gauge measured 95 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-08 | Closed work order 106697 | Frame family C | Mortise gauge measured 280 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-09 | Closed work order 106698 | Frame family B | Mortise gauge measured 327 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-10 | Closed work order 106699 | Frame family A | Mortise gauge measured 303 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-11 | Closed work order 106700 | Frame family C | Mortise gauge measured 241 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-12 | Closed work order 106701 | Frame family C | Mortise gauge measured 594 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-13 | Closed work order 106702 | Frame family D | Mortise gauge measured 529 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-14 | Closed work order 106703 | Frame family B | Mortise gauge measured 412 mm depth and 9 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-15 | Closed work order 106704 | Frame family E | Mortise gauge measured 265 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-16 | Closed work order 106705 | Frame family D | Mortise gauge measured 205 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-17 | Closed work order 106706 | Frame family B | Mortise gauge measured 207 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-18 | Closed work order 106707 | Frame family A | Mortise gauge measured 205 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-19 | Closed work order 106708 | Frame family C | Mortise gauge measured 212 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-20 | Closed work order 106709 | Frame family A | Mortise gauge measured 334 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-21 | Closed work order 106710 | Frame family B | Mortise gauge measured 57 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-22 | Closed work order 106711 | Frame family A | Mortise gauge measured 588 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-23 | Closed work order 106712 | Frame family B | Mortise gauge measured 172 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-24 | Closed work order 106713 | Frame family D | Mortise gauge measured 172 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-25 | Closed work order 106714 | Frame family B | Mortise gauge measured 611 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-26 | Closed work order 106715 | Frame family E | Mortise gauge measured 643 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-27 | Closed work order 106716 | Frame family D | Mortise gauge measured 371 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-28 | Closed work order 106717 | Frame family C | Mortise gauge measured 526 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-29 | Closed work order 106718 | Frame family C | Mortise gauge measured 587 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-04-30 | Closed work order 106719 | Frame family D | Mortise gauge measured 362 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-01 | Closed work order 106720 | Frame family D | Mortise gauge measured 65 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-02 | Closed work order 106721 | Frame family C | Mortise gauge measured 189 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-03 | Closed work order 106722 | Frame family A | Mortise gauge measured 101 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-04 | Closed work order 106723 | Frame family A | Mortise gauge measured 176 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-05 | Closed work order 106724 | Frame family C | Mortise gauge measured 381 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-06 | Closed work order 106725 | Frame family B | Mortise gauge measured 22 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-07 | Closed work order 106726 | Frame family A | Mortise gauge measured 349 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-08 | Closed work order 106727 | Frame family C | Mortise gauge measured 574 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-09 | Closed work order 106728 | Frame family B | Mortise gauge measured 371 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-10 | Closed work order 106729 | Frame family C | Mortise gauge measured 51 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-11 | Closed work order 106730 | Frame family D | Mortise gauge measured 590 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-12 | Closed work order 106731 | Frame family D | Mortise gauge measured 43 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-13 | Closed work order 106732 | Frame family A | Mortise gauge measured 111 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-14 | Closed work order 106733 | Frame family D | Mortise gauge measured 647 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-15 | Closed work order 106734 | Frame family D | Mortise gauge measured 331 mm depth and 4 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-16 | Closed work order 106735 | Frame family E | Mortise gauge measured 529 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-17 | Closed work order 106736 | Frame family B | Mortise gauge measured 233 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-18 | Closed work order 106737 | Frame family E | Mortise gauge measured 442 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-19 | Closed work order 106738 | Frame family A | Mortise gauge measured 466 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-20 | Closed work order 106739 | Frame family C | Mortise gauge measured 577 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-21 | Closed work order 106740 | Frame family E | Mortise gauge measured 613 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-22 | Closed work order 106741 | Frame family D | Mortise gauge measured 553 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-23 | Closed work order 106742 | Frame family C | Mortise gauge measured 389 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-24 | Closed work order 106743 | Frame family A | Mortise gauge measured 532 mm depth and 9 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-25 | Closed work order 106744 | Frame family B | Mortise gauge measured 515 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-26 | Closed work order 106745 | Frame family D | Mortise gauge measured 413 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-27 | Closed work order 106746 | Frame family D | Mortise gauge measured 175 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-28 | Closed work order 106747 | Frame family A | Mortise gauge measured 536 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-29 | Closed work order 106748 | Frame family B | Mortise gauge measured 411 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-30 | Closed work order 106749 | Frame family B | Mortise gauge measured 145 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-05-31 | Closed work order 106750 | Frame family E | Mortise gauge measured 550 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-01 | Closed work order 106751 | Frame family B | Mortise gauge measured 150 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-02 | Closed work order 106752 | Frame family A | Mortise gauge measured 421 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-03 | Closed work order 106753 | Frame family C | Mortise gauge measured 602 mm depth and 19 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-04 | Closed work order 106754 | Frame family B | Mortise gauge measured 617 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-05 | Closed work order 106755 | Frame family B | Mortise gauge measured 551 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-06 | Closed work order 106756 | Frame family D | Mortise gauge measured 367 mm depth and 9 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-07 | Closed work order 106757 | Frame family C | Mortise gauge measured 631 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-08 | Closed work order 106758 | Frame family D | Mortise gauge measured 188 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-09 | Closed work order 106759 | Frame family B | Mortise gauge measured 590 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-10 | Closed work order 106760 | Frame family D | Mortise gauge measured 508 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-11 | Closed work order 106761 | Frame family B | Mortise gauge measured 635 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-12 | Closed work order 106762 | Frame family B | Mortise gauge measured 547 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-13 | Closed work order 106763 | Frame family A | Mortise gauge measured 510 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-14 | Closed work order 106764 | Frame family C | Mortise gauge measured 630 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-15 | Closed work order 106765 | Frame family D | Mortise gauge measured 161 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-16 | Closed work order 106766 | Frame family C | Mortise gauge measured 523 mm depth and 11 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-17 | Closed work order 106767 | Frame family A | Mortise gauge measured 573 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-18 | Closed work order 106768 | Frame family A | Mortise gauge measured 268 mm depth and 15 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-19 | Closed work order 106769 | Frame family D | Mortise gauge measured 270 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-20 | Closed work order 106770 | Frame family B | Mortise gauge measured 536 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-21 | Closed work order 106771 | Frame family A | Mortise gauge measured 364 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-22 | Closed work order 106772 | Frame family B | Mortise gauge measured 202 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-23 | Closed work order 106773 | Frame family B | Mortise gauge measured 107 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-24 | Closed work order 106774 | Frame family C | Mortise gauge measured 491 mm depth and 9 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-25 | Closed work order 106775 | Frame family D | Mortise gauge measured 591 mm depth and 17 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-26 | Closed work order 106776 | Frame family C | Mortise gauge measured 390 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-27 | Closed work order 106777 | Frame family B | Mortise gauge measured 103 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-28 | Closed work order 106778 | Frame family B | Mortise gauge measured 451 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-29 | Closed work order 106779 | Frame family B | Mortise gauge measured 206 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-06-30 | Closed work order 106780 | Frame family E | Mortise gauge measured 261 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-01 | Closed work order 106781 | Frame family B | Mortise gauge measured 26 mm depth and 1 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-02 | Closed work order 106782 | Frame family D | Mortise gauge measured 649 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-03 | Closed work order 106783 | Frame family A | Mortise gauge measured 482 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-04 | Closed work order 106784 | Frame family D | Mortise gauge measured 217 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-05 | Closed work order 106785 | Frame family D | Mortise gauge measured 410 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-06 | Closed work order 106786 | Frame family C | Mortise gauge measured 119 mm depth and 5 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-07 | Closed work order 106787 | Frame family A | Mortise gauge measured 118 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-08 | Closed work order 106788 | Frame family D | Mortise gauge measured 135 mm depth and 14 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-09 | Closed work order 106789 | Frame family E | Mortise gauge measured 425 mm depth and 16 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-10 | Closed work order 106790 | Frame family E | Mortise gauge measured 71 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-11 | Closed work order 106791 | Frame family D | Mortise gauge measured 274 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-12 | Closed work order 106792 | Frame family C | Mortise gauge measured 171 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-13 | Closed work order 106793 | Frame family A | Mortise gauge measured 579 mm depth and 6 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-14 | Closed work order 106794 | Frame family E | Mortise gauge measured 194 mm depth and 8 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-15 | Closed work order 106795 | Frame family E | Mortise gauge measured 59 mm depth and 13 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-16 | Closed work order 106796 | Frame family A | Mortise gauge measured 80 mm depth and 18 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-17 | Closed work order 106797 | Frame family E | Mortise gauge measured 213 mm depth and 2 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-18 | Closed work order 106798 | Frame family E | Mortise gauge measured 496 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-19 | Closed work order 106799 | Frame family E | Mortise gauge measured 582 mm depth and 10 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-20 | Closed work order 106800 | Frame family D | Mortise gauge measured 33 mm depth and 7 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-21 | Closed work order 106801 | Frame family D | Mortise gauge measured 468 mm depth and 4 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-22 | Closed work order 106802 | Frame family E | Mortise gauge measured 309 mm depth and 3 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+2018-07-23 | Closed work order 106803 | Frame family B | Mortise gauge measured 445 mm depth and 12 mm shoulder setback on the retained stile sample | Fit accepted at assembly.
+
+$ finishbook read AB-47 doors
+07:42 / Face selection sheet
+The ash lines must climb from the bottom rail toward the ceiling on both leaves. Cut the two fronts from neighboring positions across the same band of veneer. Keep the original left-to-right sequence when hanging them. Quarter-turn nesting is prohibited, even for a replacement front.
+Marked the face side and the top direction on the paper traveler.
+
+$ stockroom list --job AB-47 --material ASH18
+07:51  ALLOCATED STOCK
+Tag       Gross width   Gross length   Location   State
+A47-S1      1020 mm        1570 mm     Rack B4    Issued
+
+Available full sheets: 1
+Approved substitute lots: 0
+Face grain axis: parallel to gross length
+There is a handwritten rack note saying another matching sheet may be behind the packing boards. Nobody has checked the tag or the veneer.
+
+$ sawlog calibration --station P2 --latest
+P2 PANEL SAW / 08:03
+Blade set: fine crosscut 96T
+Trial strip before division: 203.0 mm
+Recovered pieces: 100.0 mm + 100.0 mm
+Effective kerf: 3.0 mm
+Fence deviation over 1000 mm: 0.1 mm
+Calibration disposition: PASS
+Planning convention: charge one full kerf per separating pass.
+
+$ presslog history --closed --product laminate --before 08:26
+Historical report. Closed jobs only.
+2018-01-01 / Press batch 106600 / Adhesive class C / Laminate coupon measured 408 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-02 / Press batch 106601 / Adhesive class E / Laminate coupon measured 550 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-03 / Press batch 106602 / Adhesive class B / Laminate coupon measured 432 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-04 / Press batch 106603 / Adhesive class D / Laminate coupon measured 109 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-05 / Press batch 106604 / Adhesive class B / Laminate coupon measured 92 mm across and 2 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-06 / Press batch 106605 / Adhesive class A / Laminate coupon measured 344 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-07 / Press batch 106606 / Adhesive class C / Laminate coupon measured 336 mm across and 15 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-08 / Press batch 106607 / Adhesive class E / Laminate coupon measured 485 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-09 / Press batch 106608 / Adhesive class B / Laminate coupon measured 309 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-10 / Press batch 106609 / Adhesive class C / Laminate coupon measured 534 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-11 / Press batch 106610 / Adhesive class E / Laminate coupon measured 627 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-12 / Press batch 106611 / Adhesive class E / Laminate coupon measured 153 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-13 / Press batch 106612 / Adhesive class D / Laminate coupon measured 279 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-14 / Press batch 106613 / Adhesive class E / Laminate coupon measured 605 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-15 / Press batch 106614 / Adhesive class A / Laminate coupon measured 331 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-16 / Press batch 106615 / Adhesive class D / Laminate coupon measured 289 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-17 / Press batch 106616 / Adhesive class C / Laminate coupon measured 306 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-18 / Press batch 106617 / Adhesive class C / Laminate coupon measured 488 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-19 / Press batch 106618 / Adhesive class B / Laminate coupon measured 295 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-20 / Press batch 106619 / Adhesive class D / Laminate coupon measured 409 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-21 / Press batch 106620 / Adhesive class B / Laminate coupon measured 346 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-22 / Press batch 106621 / Adhesive class E / Laminate coupon measured 62 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-23 / Press batch 106622 / Adhesive class A / Laminate coupon measured 73 mm across and 2 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-24 / Press batch 106623 / Adhesive class D / Laminate coupon measured 117 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-25 / Press batch 106624 / Adhesive class D / Laminate coupon measured 56 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-26 / Press batch 106625 / Adhesive class D / Laminate coupon measured 598 mm across and 15 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-27 / Press batch 106626 / Adhesive class B / Laminate coupon measured 236 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-28 / Press batch 106627 / Adhesive class A / Laminate coupon measured 310 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-29 / Press batch 106628 / Adhesive class E / Laminate coupon measured 247 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-30 / Press batch 106629 / Adhesive class A / Laminate coupon measured 641 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-01-31 / Press batch 106630 / Adhesive class C / Laminate coupon measured 290 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-01 / Press batch 106631 / Adhesive class B / Laminate coupon measured 495 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-02 / Press batch 106632 / Adhesive class E / Laminate coupon measured 285 mm across and 15 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-03 / Press batch 106633 / Adhesive class A / Laminate coupon measured 589 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-04 / Press batch 106634 / Adhesive class A / Laminate coupon measured 558 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-05 / Press batch 106635 / Adhesive class B / Laminate coupon measured 29 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-06 / Press batch 106636 / Adhesive class A / Laminate coupon measured 238 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-07 / Press batch 106637 / Adhesive class D / Laminate coupon measured 222 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-08 / Press batch 106638 / Adhesive class B / Laminate coupon measured 177 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-09 / Press batch 106639 / Adhesive class D / Laminate coupon measured 565 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-10 / Press batch 106640 / Adhesive class B / Laminate coupon measured 501 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-11 / Press batch 106641 / Adhesive class A / Laminate coupon measured 303 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-12 / Press batch 106642 / Adhesive class B / Laminate coupon measured 641 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-13 / Press batch 106643 / Adhesive class A / Laminate coupon measured 379 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-14 / Press batch 106644 / Adhesive class C / Laminate coupon measured 227 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-15 / Press batch 106645 / Adhesive class B / Laminate coupon measured 284 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-16 / Press batch 106646 / Adhesive class B / Laminate coupon measured 30 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-17 / Press batch 106647 / Adhesive class C / Laminate coupon measured 65 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-18 / Press batch 106648 / Adhesive class C / Laminate coupon measured 357 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-19 / Press batch 106649 / Adhesive class E / Laminate coupon measured 458 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-20 / Press batch 106650 / Adhesive class E / Laminate coupon measured 483 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-21 / Press batch 106651 / Adhesive class B / Laminate coupon measured 374 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-22 / Press batch 106652 / Adhesive class A / Laminate coupon measured 105 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-23 / Press batch 106653 / Adhesive class C / Laminate coupon measured 83 mm across and 11 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-24 / Press batch 106654 / Adhesive class D / Laminate coupon measured 524 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-25 / Press batch 106655 / Adhesive class C / Laminate coupon measured 352 mm across and 11 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-26 / Press batch 106656 / Adhesive class A / Laminate coupon measured 96 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-27 / Press batch 106657 / Adhesive class E / Laminate coupon measured 524 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-02-28 / Press batch 106658 / Adhesive class E / Laminate coupon measured 596 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-01 / Press batch 106659 / Adhesive class D / Laminate coupon measured 243 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-02 / Press batch 106660 / Adhesive class A / Laminate coupon measured 240 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-03 / Press batch 106661 / Adhesive class C / Laminate coupon measured 74 mm across and 2 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-04 / Press batch 106662 / Adhesive class A / Laminate coupon measured 329 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-05 / Press batch 106663 / Adhesive class C / Laminate coupon measured 591 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-06 / Press batch 106664 / Adhesive class D / Laminate coupon measured 199 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-07 / Press batch 106665 / Adhesive class C / Laminate coupon measured 446 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-08 / Press batch 106666 / Adhesive class D / Laminate coupon measured 43 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-09 / Press batch 106667 / Adhesive class A / Laminate coupon measured 618 mm across and 2 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-10 / Press batch 106668 / Adhesive class E / Laminate coupon measured 577 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-11 / Press batch 106669 / Adhesive class E / Laminate coupon measured 135 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-12 / Press batch 106670 / Adhesive class B / Laminate coupon measured 243 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-13 / Press batch 106671 / Adhesive class A / Laminate coupon measured 229 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-14 / Press batch 106672 / Adhesive class B / Laminate coupon measured 409 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-15 / Press batch 106673 / Adhesive class D / Laminate coupon measured 252 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-16 / Press batch 106674 / Adhesive class A / Laminate coupon measured 631 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-17 / Press batch 106675 / Adhesive class C / Laminate coupon measured 452 mm across and 2 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-18 / Press batch 106676 / Adhesive class B / Laminate coupon measured 459 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-19 / Press batch 106677 / Adhesive class C / Laminate coupon measured 499 mm across and 11 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-20 / Press batch 106678 / Adhesive class E / Laminate coupon measured 308 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-21 / Press batch 106679 / Adhesive class D / Laminate coupon measured 90 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-22 / Press batch 106680 / Adhesive class B / Laminate coupon measured 501 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-23 / Press batch 106681 / Adhesive class A / Laminate coupon measured 402 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-24 / Press batch 106682 / Adhesive class B / Laminate coupon measured 30 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-25 / Press batch 106683 / Adhesive class B / Laminate coupon measured 157 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-26 / Press batch 106684 / Adhesive class E / Laminate coupon measured 281 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-27 / Press batch 106685 / Adhesive class D / Laminate coupon measured 298 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-28 / Press batch 106686 / Adhesive class D / Laminate coupon measured 444 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-29 / Press batch 106687 / Adhesive class E / Laminate coupon measured 459 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-30 / Press batch 106688 / Adhesive class D / Laminate coupon measured 603 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-03-31 / Press batch 106689 / Adhesive class B / Laminate coupon measured 248 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-01 / Press batch 106690 / Adhesive class D / Laminate coupon measured 186 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-02 / Press batch 106691 / Adhesive class A / Laminate coupon measured 475 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-03 / Press batch 106692 / Adhesive class B / Laminate coupon measured 470 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-04 / Press batch 106693 / Adhesive class A / Laminate coupon measured 406 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-05 / Press batch 106694 / Adhesive class B / Laminate coupon measured 417 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-06 / Press batch 106695 / Adhesive class B / Laminate coupon measured 260 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-07 / Press batch 106696 / Adhesive class D / Laminate coupon measured 610 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-08 / Press batch 106697 / Adhesive class C / Laminate coupon measured 613 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-09 / Press batch 106698 / Adhesive class E / Laminate coupon measured 44 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-10 / Press batch 106699 / Adhesive class A / Laminate coupon measured 353 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-11 / Press batch 106700 / Adhesive class B / Laminate coupon measured 310 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-12 / Press batch 106701 / Adhesive class D / Laminate coupon measured 270 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-13 / Press batch 106702 / Adhesive class A / Laminate coupon measured 649 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-14 / Press batch 106703 / Adhesive class A / Laminate coupon measured 261 mm across and 15 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-15 / Press batch 106704 / Adhesive class E / Laminate coupon measured 486 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-16 / Press batch 106705 / Adhesive class C / Laminate coupon measured 449 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-17 / Press batch 106706 / Adhesive class E / Laminate coupon measured 62 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-18 / Press batch 106707 / Adhesive class D / Laminate coupon measured 217 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-19 / Press batch 106708 / Adhesive class C / Laminate coupon measured 364 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-20 / Press batch 106709 / Adhesive class B / Laminate coupon measured 527 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-21 / Press batch 106710 / Adhesive class E / Laminate coupon measured 67 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-22 / Press batch 106711 / Adhesive class B / Laminate coupon measured 279 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-23 / Press batch 106712 / Adhesive class A / Laminate coupon measured 140 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-24 / Press batch 106713 / Adhesive class B / Laminate coupon measured 298 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-25 / Press batch 106714 / Adhesive class B / Laminate coupon measured 451 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-26 / Press batch 106715 / Adhesive class B / Laminate coupon measured 396 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-27 / Press batch 106716 / Adhesive class C / Laminate coupon measured 536 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-28 / Press batch 106717 / Adhesive class A / Laminate coupon measured 564 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-29 / Press batch 106718 / Adhesive class A / Laminate coupon measured 282 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-04-30 / Press batch 106719 / Adhesive class C / Laminate coupon measured 223 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-01 / Press batch 106720 / Adhesive class B / Laminate coupon measured 114 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-02 / Press batch 106721 / Adhesive class C / Laminate coupon measured 314 mm across and 15 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-03 / Press batch 106722 / Adhesive class B / Laminate coupon measured 139 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-04 / Press batch 106723 / Adhesive class B / Laminate coupon measured 568 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-05 / Press batch 106724 / Adhesive class D / Laminate coupon measured 265 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-06 / Press batch 106725 / Adhesive class D / Laminate coupon measured 461 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-07 / Press batch 106726 / Adhesive class A / Laminate coupon measured 67 mm across and 2 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-08 / Press batch 106727 / Adhesive class B / Laminate coupon measured 500 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-09 / Press batch 106728 / Adhesive class D / Laminate coupon measured 433 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-10 / Press batch 106729 / Adhesive class C / Laminate coupon measured 83 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-11 / Press batch 106730 / Adhesive class D / Laminate coupon measured 90 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-12 / Press batch 106731 / Adhesive class C / Laminate coupon measured 522 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-13 / Press batch 106732 / Adhesive class E / Laminate coupon measured 613 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-14 / Press batch 106733 / Adhesive class C / Laminate coupon measured 78 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-15 / Press batch 106734 / Adhesive class D / Laminate coupon measured 459 mm across and 2 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-16 / Press batch 106735 / Adhesive class D / Laminate coupon measured 533 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-17 / Press batch 106736 / Adhesive class D / Laminate coupon measured 210 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-18 / Press batch 106737 / Adhesive class D / Laminate coupon measured 94 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-19 / Press batch 106738 / Adhesive class B / Laminate coupon measured 89 mm across and 15 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-20 / Press batch 106739 / Adhesive class A / Laminate coupon measured 452 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-21 / Press batch 106740 / Adhesive class B / Laminate coupon measured 594 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-22 / Press batch 106741 / Adhesive class B / Laminate coupon measured 277 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-23 / Press batch 106742 / Adhesive class A / Laminate coupon measured 173 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-24 / Press batch 106743 / Adhesive class B / Laminate coupon measured 144 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-25 / Press batch 106744 / Adhesive class A / Laminate coupon measured 525 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-26 / Press batch 106745 / Adhesive class E / Laminate coupon measured 622 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-27 / Press batch 106746 / Adhesive class C / Laminate coupon measured 312 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-28 / Press batch 106747 / Adhesive class E / Laminate coupon measured 639 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-29 / Press batch 106748 / Adhesive class C / Laminate coupon measured 460 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-30 / Press batch 106749 / Adhesive class D / Laminate coupon measured 590 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-05-31 / Press batch 106750 / Adhesive class E / Laminate coupon measured 455 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-01 / Press batch 106751 / Adhesive class A / Laminate coupon measured 164 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-02 / Press batch 106752 / Adhesive class D / Laminate coupon measured 127 mm across and 11 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-03 / Press batch 106753 / Adhesive class C / Laminate coupon measured 395 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-04 / Press batch 106754 / Adhesive class D / Laminate coupon measured 70 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-05 / Press batch 106755 / Adhesive class E / Laminate coupon measured 454 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-06 / Press batch 106756 / Adhesive class B / Laminate coupon measured 589 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-07 / Press batch 106757 / Adhesive class E / Laminate coupon measured 296 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-08 / Press batch 106758 / Adhesive class D / Laminate coupon measured 423 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-09 / Press batch 106759 / Adhesive class C / Laminate coupon measured 590 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-10 / Press batch 106760 / Adhesive class D / Laminate coupon measured 342 mm across and 17 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-11 / Press batch 106761 / Adhesive class C / Laminate coupon measured 201 mm across and 1 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-12 / Press batch 106762 / Adhesive class D / Laminate coupon measured 64 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-13 / Press batch 106763 / Adhesive class B / Laminate coupon measured 453 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-14 / Press batch 106764 / Adhesive class D / Laminate coupon measured 545 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-15 / Press batch 106765 / Adhesive class C / Laminate coupon measured 541 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-16 / Press batch 106766 / Adhesive class C / Laminate coupon measured 407 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-17 / Press batch 106767 / Adhesive class E / Laminate coupon measured 40 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-18 / Press batch 106768 / Adhesive class E / Laminate coupon measured 267 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-19 / Press batch 106769 / Adhesive class E / Laminate coupon measured 490 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-20 / Press batch 106770 / Adhesive class A / Laminate coupon measured 440 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-21 / Press batch 106771 / Adhesive class C / Laminate coupon measured 288 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-22 / Press batch 106772 / Adhesive class B / Laminate coupon measured 437 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-23 / Press batch 106773 / Adhesive class A / Laminate coupon measured 420 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-24 / Press batch 106774 / Adhesive class A / Laminate coupon measured 304 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-25 / Press batch 106775 / Adhesive class C / Laminate coupon measured 552 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-26 / Press batch 106776 / Adhesive class E / Laminate coupon measured 25 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-27 / Press batch 106777 / Adhesive class D / Laminate coupon measured 75 mm across and 13 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-28 / Press batch 106778 / Adhesive class E / Laminate coupon measured 571 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-29 / Press batch 106779 / Adhesive class E / Laminate coupon measured 78 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-06-30 / Press batch 106780 / Adhesive class D / Laminate coupon measured 485 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-01 / Press batch 106781 / Adhesive class D / Laminate coupon measured 550 mm across and 11 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-02 / Press batch 106782 / Adhesive class D / Laminate coupon measured 569 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-03 / Press batch 106783 / Adhesive class C / Laminate coupon measured 386 mm across and 19 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-04 / Press batch 106784 / Adhesive class D / Laminate coupon measured 396 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-05 / Press batch 106785 / Adhesive class E / Laminate coupon measured 141 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-06 / Press batch 106786 / Adhesive class E / Laminate coupon measured 393 mm across and 4 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-07 / Press batch 106787 / Adhesive class A / Laminate coupon measured 369 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-08 / Press batch 106788 / Adhesive class B / Laminate coupon measured 41 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-09 / Press batch 106789 / Adhesive class E / Laminate coupon measured 309 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-10 / Press batch 106790 / Adhesive class B / Laminate coupon measured 351 mm across and 7 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-11 / Press batch 106791 / Adhesive class E / Laminate coupon measured 136 mm across and 11 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-12 / Press batch 106792 / Adhesive class E / Laminate coupon measured 212 mm across and 10 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-13 / Press batch 106793 / Adhesive class D / Laminate coupon measured 333 mm across and 3 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-14 / Press batch 106794 / Adhesive class E / Laminate coupon measured 369 mm across and 5 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-15 / Press batch 106795 / Adhesive class D / Laminate coupon measured 635 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-16 / Press batch 106796 / Adhesive class E / Laminate coupon measured 139 mm across and 9 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-17 / Press batch 106797 / Adhesive class E / Laminate coupon measured 600 mm across and 18 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-18 / Press batch 106798 / Adhesive class C / Laminate coupon measured 493 mm across and 6 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-19 / Press batch 106799 / Adhesive class B / Laminate coupon measured 189 mm across and 11 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-20 / Press batch 106800 / Adhesive class D / Laminate coupon measured 297 mm across and 8 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-21 / Press batch 106801 / Adhesive class B / Laminate coupon measured 496 mm across and 12 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-22 / Press batch 106802 / Adhesive class C / Laminate coupon measured 263 mm across and 14 mm along the platen after cooling / Bond inspection completed and batch archived.
+2018-07-23 / Press batch 106803 / Adhesive class A / Laminate coupon measured 128 mm across and 16 mm along the platen after cooling / Bond inspection completed and batch archived.
+
+$ reserve inspect AB-47
+08:12  MATERIAL HOLD  MH-26  Rev A
+Destination: interior drawer bottoms
+Keep one uninterrupted rectangle at least 950 mm wide by 800 mm long after the door work. Dimensions follow the sheet axes. Loose strips cannot be added together to satisfy the hold.
+Requested by: bench assembly
+The drawer bench wants its stock kept in one piece.
+
+$ sheetcheck report A47-S1 --latest
+08:26 | Incoming inspection completed
+Face: clear inside trim lines
+Edge preparation: completed, all four edges
+Removed at left/right: 10 mm each
+Removed at head/foot: 10 mm each
+Squared rectangle measured: 1000 W x 1550 L mm
+Registration: X across grain, Y with grain
+Origin: lower left of prepared face
+Use the measured rectangle directly. The preparation waste is already gone.
+
+$ nestplan print AB-47 --candidate R
+08:39  PATTERN R / full-length rip first
+P1  Rip a door lane 803 mm wide from the left edge, through the full prepared length.
+P2  Crosscut a 700 mm long blank from the foot of that lane.
+P3  Divide the blank down its length into equal leaves.
+Face map: D1 west | D2 east
+Retain separately: outside rail; upper lane remainder.
+Simulation only. No machine instructions issued.
+The outside rail keeps both of its long edges straight.
+
+$ nestplan print AB-47 --candidate C
+08:46  PATTERN C / full-width crosscut first
+P1  Take a 700 mm long band across the entire prepared width at the foot.
+P2  Rip the left 803 mm of that band free.
+P3  Split the resulting blank into equal leaves along the grain.
+Face map: D1 west | D2 east
+Retain separately: upper field; short end strip.
+Simulation only. No machine instructions issued.
+Penciled C onto the traveler for the drawer reservation. Left the selection unsigned.
+
+$ hardware-ledger report --closed --operation boring --before 08:55
+Historical report. Closed jobs only.
+2018-01-01  Cabinet run 106600  Hinge series C  Boring jig set to 546 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-01-02  Cabinet run 106601  Hinge series C  Boring jig set to 30 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-01-03  Cabinet run 106602  Hinge series B  Boring jig set to 427 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-01-04  Cabinet run 106603  Hinge series E  Boring jig set to 308 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-01-05  Cabinet run 106604  Hinge series A  Boring jig set to 450 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-01-06  Cabinet run 106605  Hinge series E  Boring jig set to 452 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-01-07  Cabinet run 106606  Hinge series D  Boring jig set to 547 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-01-08  Cabinet run 106607  Hinge series D  Boring jig set to 134 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-01-09  Cabinet run 106608  Hinge series B  Boring jig set to 530 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-01-10  Cabinet run 106609  Hinge series A  Boring jig set to 86 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-01-11  Cabinet run 106610  Hinge series C  Boring jig set to 316 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-01-12  Cabinet run 106611  Hinge series B  Boring jig set to 87 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-01-13  Cabinet run 106612  Hinge series C  Boring jig set to 123 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-01-14  Cabinet run 106613  Hinge series E  Boring jig set to 70 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-01-15  Cabinet run 106614  Hinge series D  Boring jig set to 142 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-01-16  Cabinet run 106615  Hinge series B  Boring jig set to 179 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-01-17  Cabinet run 106616  Hinge series D  Boring jig set to 102 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-01-18  Cabinet run 106617  Hinge series C  Boring jig set to 152 mm from the finished edge with 16 mm between cup centers  Installation signed off and case closed.
+2018-01-19  Cabinet run 106618  Hinge series D  Boring jig set to 110 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-01-20  Cabinet run 106619  Hinge series A  Boring jig set to 105 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-01-21  Cabinet run 106620  Hinge series C  Boring jig set to 620 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-01-22  Cabinet run 106621  Hinge series A  Boring jig set to 348 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-01-23  Cabinet run 106622  Hinge series D  Boring jig set to 552 mm from the finished edge with 11 mm between cup centers  Installation signed off and case closed.
+2018-01-24  Cabinet run 106623  Hinge series A  Boring jig set to 546 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-01-25  Cabinet run 106624  Hinge series C  Boring jig set to 303 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-01-26  Cabinet run 106625  Hinge series E  Boring jig set to 288 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-01-27  Cabinet run 106626  Hinge series C  Boring jig set to 129 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-01-28  Cabinet run 106627  Hinge series C  Boring jig set to 420 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-01-29  Cabinet run 106628  Hinge series C  Boring jig set to 187 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-01-30  Cabinet run 106629  Hinge series A  Boring jig set to 647 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-01-31  Cabinet run 106630  Hinge series E  Boring jig set to 178 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-02-01  Cabinet run 106631  Hinge series D  Boring jig set to 633 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-02-02  Cabinet run 106632  Hinge series D  Boring jig set to 351 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-02-03  Cabinet run 106633  Hinge series A  Boring jig set to 87 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-02-04  Cabinet run 106634  Hinge series C  Boring jig set to 271 mm from the finished edge with 7 mm between cup centers  Installation signed off and case closed.
+2018-02-05  Cabinet run 106635  Hinge series A  Boring jig set to 181 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-02-06  Cabinet run 106636  Hinge series A  Boring jig set to 611 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-02-07  Cabinet run 106637  Hinge series C  Boring jig set to 79 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-02-08  Cabinet run 106638  Hinge series D  Boring jig set to 170 mm from the finished edge with 11 mm between cup centers  Installation signed off and case closed.
+2018-02-09  Cabinet run 106639  Hinge series E  Boring jig set to 413 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-02-10  Cabinet run 106640  Hinge series E  Boring jig set to 349 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-02-11  Cabinet run 106641  Hinge series C  Boring jig set to 82 mm from the finished edge with 9 mm between cup centers  Installation signed off and case closed.
+2018-02-12  Cabinet run 106642  Hinge series B  Boring jig set to 187 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-02-13  Cabinet run 106643  Hinge series E  Boring jig set to 247 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-02-14  Cabinet run 106644  Hinge series D  Boring jig set to 205 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-02-15  Cabinet run 106645  Hinge series B  Boring jig set to 423 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-02-16  Cabinet run 106646  Hinge series A  Boring jig set to 499 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-02-17  Cabinet run 106647  Hinge series C  Boring jig set to 148 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-02-18  Cabinet run 106648  Hinge series D  Boring jig set to 461 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-02-19  Cabinet run 106649  Hinge series B  Boring jig set to 448 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-02-20  Cabinet run 106650  Hinge series A  Boring jig set to 156 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-02-21  Cabinet run 106651  Hinge series E  Boring jig set to 229 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-02-22  Cabinet run 106652  Hinge series D  Boring jig set to 235 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-02-23  Cabinet run 106653  Hinge series C  Boring jig set to 495 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-02-24  Cabinet run 106654  Hinge series C  Boring jig set to 265 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-02-25  Cabinet run 106655  Hinge series A  Boring jig set to 223 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-02-26  Cabinet run 106656  Hinge series D  Boring jig set to 575 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-02-27  Cabinet run 106657  Hinge series C  Boring jig set to 603 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-02-28  Cabinet run 106658  Hinge series D  Boring jig set to 577 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-03-01  Cabinet run 106659  Hinge series A  Boring jig set to 510 mm from the finished edge with 11 mm between cup centers  Installation signed off and case closed.
+2018-03-02  Cabinet run 106660  Hinge series E  Boring jig set to 437 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-03-03  Cabinet run 106661  Hinge series B  Boring jig set to 220 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-03-04  Cabinet run 106662  Hinge series E  Boring jig set to 85 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-03-05  Cabinet run 106663  Hinge series A  Boring jig set to 66 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-03-06  Cabinet run 106664  Hinge series B  Boring jig set to 124 mm from the finished edge with 11 mm between cup centers  Installation signed off and case closed.
+2018-03-07  Cabinet run 106665  Hinge series A  Boring jig set to 65 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-03-08  Cabinet run 106666  Hinge series C  Boring jig set to 506 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-03-09  Cabinet run 106667  Hinge series B  Boring jig set to 191 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-03-10  Cabinet run 106668  Hinge series A  Boring jig set to 39 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-03-11  Cabinet run 106669  Hinge series E  Boring jig set to 308 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-03-12  Cabinet run 106670  Hinge series A  Boring jig set to 180 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-03-13  Cabinet run 106671  Hinge series E  Boring jig set to 561 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-03-14  Cabinet run 106672  Hinge series E  Boring jig set to 436 mm from the finished edge with 9 mm between cup centers  Installation signed off and case closed.
+2018-03-15  Cabinet run 106673  Hinge series D  Boring jig set to 456 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-03-16  Cabinet run 106674  Hinge series D  Boring jig set to 326 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-03-17  Cabinet run 106675  Hinge series D  Boring jig set to 175 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-03-18  Cabinet run 106676  Hinge series C  Boring jig set to 385 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-03-19  Cabinet run 106677  Hinge series C  Boring jig set to 32 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-03-20  Cabinet run 106678  Hinge series B  Boring jig set to 117 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-03-21  Cabinet run 106679  Hinge series E  Boring jig set to 549 mm from the finished edge with 7 mm between cup centers  Installation signed off and case closed.
+2018-03-22  Cabinet run 106680  Hinge series D  Boring jig set to 418 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-03-23  Cabinet run 106681  Hinge series A  Boring jig set to 233 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-03-24  Cabinet run 106682  Hinge series B  Boring jig set to 220 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-03-25  Cabinet run 106683  Hinge series B  Boring jig set to 41 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-03-26  Cabinet run 106684  Hinge series A  Boring jig set to 259 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-03-27  Cabinet run 106685  Hinge series B  Boring jig set to 399 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-03-28  Cabinet run 106686  Hinge series C  Boring jig set to 232 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-03-29  Cabinet run 106687  Hinge series B  Boring jig set to 55 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-03-30  Cabinet run 106688  Hinge series C  Boring jig set to 153 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-03-31  Cabinet run 106689  Hinge series D  Boring jig set to 461 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-04-01  Cabinet run 106690  Hinge series D  Boring jig set to 314 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-04-02  Cabinet run 106691  Hinge series E  Boring jig set to 329 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-04-03  Cabinet run 106692  Hinge series A  Boring jig set to 43 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-04-04  Cabinet run 106693  Hinge series D  Boring jig set to 34 mm from the finished edge with 13 mm between cup centers  Installation signed off and case closed.
+2018-04-05  Cabinet run 106694  Hinge series B  Boring jig set to 75 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-04-06  Cabinet run 106695  Hinge series E  Boring jig set to 509 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-04-07  Cabinet run 106696  Hinge series E  Boring jig set to 301 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-04-08  Cabinet run 106697  Hinge series B  Boring jig set to 334 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-04-09  Cabinet run 106698  Hinge series B  Boring jig set to 232 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-04-10  Cabinet run 106699  Hinge series E  Boring jig set to 300 mm from the finished edge with 9 mm between cup centers  Installation signed off and case closed.
+2018-04-11  Cabinet run 106700  Hinge series A  Boring jig set to 623 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-04-12  Cabinet run 106701  Hinge series B  Boring jig set to 184 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-04-13  Cabinet run 106702  Hinge series B  Boring jig set to 311 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-04-14  Cabinet run 106703  Hinge series E  Boring jig set to 213 mm from the finished edge with 11 mm between cup centers  Installation signed off and case closed.
+2018-04-15  Cabinet run 106704  Hinge series B  Boring jig set to 47 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-04-16  Cabinet run 106705  Hinge series B  Boring jig set to 478 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-04-17  Cabinet run 106706  Hinge series B  Boring jig set to 584 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-04-18  Cabinet run 106707  Hinge series E  Boring jig set to 542 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-04-19  Cabinet run 106708  Hinge series D  Boring jig set to 421 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-04-20  Cabinet run 106709  Hinge series C  Boring jig set to 238 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-04-21  Cabinet run 106710  Hinge series A  Boring jig set to 490 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-04-22  Cabinet run 106711  Hinge series B  Boring jig set to 443 mm from the finished edge with 16 mm between cup centers  Installation signed off and case closed.
+2018-04-23  Cabinet run 106712  Hinge series A  Boring jig set to 421 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-04-24  Cabinet run 106713  Hinge series E  Boring jig set to 225 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-04-25  Cabinet run 106714  Hinge series A  Boring jig set to 309 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-04-26  Cabinet run 106715  Hinge series E  Boring jig set to 522 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-04-27  Cabinet run 106716  Hinge series E  Boring jig set to 167 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-04-28  Cabinet run 106717  Hinge series C  Boring jig set to 597 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-04-29  Cabinet run 106718  Hinge series A  Boring jig set to 584 mm from the finished edge with 7 mm between cup centers  Installation signed off and case closed.
+2018-04-30  Cabinet run 106719  Hinge series A  Boring jig set to 135 mm from the finished edge with 13 mm between cup centers  Installation signed off and case closed.
+2018-05-01  Cabinet run 106720  Hinge series E  Boring jig set to 254 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-05-02  Cabinet run 106721  Hinge series C  Boring jig set to 374 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-05-03  Cabinet run 106722  Hinge series A  Boring jig set to 526 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-05-04  Cabinet run 106723  Hinge series D  Boring jig set to 430 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-05-05  Cabinet run 106724  Hinge series E  Boring jig set to 75 mm from the finished edge with 11 mm between cup centers  Installation signed off and case closed.
+2018-05-06  Cabinet run 106725  Hinge series B  Boring jig set to 645 mm from the finished edge with 13 mm between cup centers  Installation signed off and case closed.
+2018-05-07  Cabinet run 106726  Hinge series B  Boring jig set to 92 mm from the finished edge with 16 mm between cup centers  Installation signed off and case closed.
+2018-05-08  Cabinet run 106727  Hinge series E  Boring jig set to 449 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-05-09  Cabinet run 106728  Hinge series E  Boring jig set to 313 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-05-10  Cabinet run 106729  Hinge series B  Boring jig set to 400 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-05-11  Cabinet run 106730  Hinge series E  Boring jig set to 413 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-05-12  Cabinet run 106731  Hinge series A  Boring jig set to 628 mm from the finished edge with 7 mm between cup centers  Installation signed off and case closed.
+2018-05-13  Cabinet run 106732  Hinge series D  Boring jig set to 186 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-05-14  Cabinet run 106733  Hinge series B  Boring jig set to 275 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-05-15  Cabinet run 106734  Hinge series C  Boring jig set to 619 mm from the finished edge with 9 mm between cup centers  Installation signed off and case closed.
+2018-05-16  Cabinet run 106735  Hinge series A  Boring jig set to 186 mm from the finished edge with 13 mm between cup centers  Installation signed off and case closed.
+2018-05-17  Cabinet run 106736  Hinge series C  Boring jig set to 648 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-05-18  Cabinet run 106737  Hinge series A  Boring jig set to 280 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-05-19  Cabinet run 106738  Hinge series B  Boring jig set to 437 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-05-20  Cabinet run 106739  Hinge series C  Boring jig set to 161 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-05-21  Cabinet run 106740  Hinge series A  Boring jig set to 565 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-05-22  Cabinet run 106741  Hinge series D  Boring jig set to 387 mm from the finished edge with 9 mm between cup centers  Installation signed off and case closed.
+2018-05-23  Cabinet run 106742  Hinge series B  Boring jig set to 77 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-05-24  Cabinet run 106743  Hinge series B  Boring jig set to 246 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-05-25  Cabinet run 106744  Hinge series E  Boring jig set to 538 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-05-26  Cabinet run 106745  Hinge series D  Boring jig set to 476 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-05-27  Cabinet run 106746  Hinge series D  Boring jig set to 364 mm from the finished edge with 13 mm between cup centers  Installation signed off and case closed.
+2018-05-28  Cabinet run 106747  Hinge series C  Boring jig set to 181 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-05-29  Cabinet run 106748  Hinge series D  Boring jig set to 536 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-05-30  Cabinet run 106749  Hinge series E  Boring jig set to 168 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-05-31  Cabinet run 106750  Hinge series A  Boring jig set to 264 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-06-01  Cabinet run 106751  Hinge series A  Boring jig set to 243 mm from the finished edge with 16 mm between cup centers  Installation signed off and case closed.
+2018-06-02  Cabinet run 106752  Hinge series D  Boring jig set to 182 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-06-03  Cabinet run 106753  Hinge series C  Boring jig set to 633 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-06-04  Cabinet run 106754  Hinge series C  Boring jig set to 636 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-06-05  Cabinet run 106755  Hinge series C  Boring jig set to 497 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-06-06  Cabinet run 106756  Hinge series D  Boring jig set to 197 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-06-07  Cabinet run 106757  Hinge series B  Boring jig set to 465 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-06-08  Cabinet run 106758  Hinge series D  Boring jig set to 229 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+2018-06-09  Cabinet run 106759  Hinge series B  Boring jig set to 149 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-06-10  Cabinet run 106760  Hinge series C  Boring jig set to 50 mm from the finished edge with 11 mm between cup centers  Installation signed off and case closed.
+2018-06-11  Cabinet run 106761  Hinge series D  Boring jig set to 110 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-06-12  Cabinet run 106762  Hinge series B  Boring jig set to 89 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-06-13  Cabinet run 106763  Hinge series B  Boring jig set to 395 mm from the finished edge with 9 mm between cup centers  Installation signed off and case closed.
+2018-06-14  Cabinet run 106764  Hinge series E  Boring jig set to 272 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-06-15  Cabinet run 106765  Hinge series E  Boring jig set to 647 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-06-16  Cabinet run 106766  Hinge series E  Boring jig set to 168 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-06-17  Cabinet run 106767  Hinge series D  Boring jig set to 50 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-06-18  Cabinet run 106768  Hinge series C  Boring jig set to 591 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-06-19  Cabinet run 106769  Hinge series A  Boring jig set to 50 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-06-20  Cabinet run 106770  Hinge series A  Boring jig set to 22 mm from the finished edge with 14 mm between cup centers  Installation signed off and case closed.
+2018-06-21  Cabinet run 106771  Hinge series D  Boring jig set to 189 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-06-22  Cabinet run 106772  Hinge series C  Boring jig set to 291 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-06-23  Cabinet run 106773  Hinge series C  Boring jig set to 230 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-06-24  Cabinet run 106774  Hinge series D  Boring jig set to 489 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-06-25  Cabinet run 106775  Hinge series E  Boring jig set to 133 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-06-26  Cabinet run 106776  Hinge series D  Boring jig set to 471 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-06-27  Cabinet run 106777  Hinge series A  Boring jig set to 403 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-06-28  Cabinet run 106778  Hinge series C  Boring jig set to 115 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-06-29  Cabinet run 106779  Hinge series E  Boring jig set to 101 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-06-30  Cabinet run 106780  Hinge series C  Boring jig set to 96 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-07-01  Cabinet run 106781  Hinge series B  Boring jig set to 648 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-07-02  Cabinet run 106782  Hinge series C  Boring jig set to 576 mm from the finished edge with 15 mm between cup centers  Installation signed off and case closed.
+2018-07-03  Cabinet run 106783  Hinge series A  Boring jig set to 109 mm from the finished edge with 13 mm between cup centers  Installation signed off and case closed.
+2018-07-04  Cabinet run 106784  Hinge series A  Boring jig set to 587 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-07-05  Cabinet run 106785  Hinge series E  Boring jig set to 302 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-07-06  Cabinet run 106786  Hinge series B  Boring jig set to 250 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-07-07  Cabinet run 106787  Hinge series E  Boring jig set to 352 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-07-08  Cabinet run 106788  Hinge series B  Boring jig set to 246 mm from the finished edge with 7 mm between cup centers  Installation signed off and case closed.
+2018-07-09  Cabinet run 106789  Hinge series C  Boring jig set to 184 mm from the finished edge with 6 mm between cup centers  Installation signed off and case closed.
+2018-07-10  Cabinet run 106790  Hinge series B  Boring jig set to 266 mm from the finished edge with 2 mm between cup centers  Installation signed off and case closed.
+2018-07-11  Cabinet run 106791  Hinge series A  Boring jig set to 527 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-07-12  Cabinet run 106792  Hinge series D  Boring jig set to 302 mm from the finished edge with 4 mm between cup centers  Installation signed off and case closed.
+2018-07-13  Cabinet run 106793  Hinge series B  Boring jig set to 509 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-07-14  Cabinet run 106794  Hinge series B  Boring jig set to 276 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-07-15  Cabinet run 106795  Hinge series C  Boring jig set to 363 mm from the finished edge with 10 mm between cup centers  Installation signed off and case closed.
+2018-07-16  Cabinet run 106796  Hinge series C  Boring jig set to 323 mm from the finished edge with 12 mm between cup centers  Installation signed off and case closed.
+2018-07-17  Cabinet run 106797  Hinge series E  Boring jig set to 304 mm from the finished edge with 17 mm between cup centers  Installation signed off and case closed.
+2018-07-18  Cabinet run 106798  Hinge series B  Boring jig set to 520 mm from the finished edge with 3 mm between cup centers  Installation signed off and case closed.
+2018-07-19  Cabinet run 106799  Hinge series C  Boring jig set to 428 mm from the finished edge with 1 mm between cup centers  Installation signed off and case closed.
+2018-07-20  Cabinet run 106800  Hinge series C  Boring jig set to 460 mm from the finished edge with 19 mm between cup centers  Installation signed off and case closed.
+2018-07-21  Cabinet run 106801  Hinge series D  Boring jig set to 298 mm from the finished edge with 18 mm between cup centers  Installation signed off and case closed.
+2018-07-22  Cabinet run 106802  Hinge series C  Boring jig set to 165 mm from the finished edge with 5 mm between cup centers  Installation signed off and case closed.
+2018-07-23  Cabinet run 106803  Hinge series E  Boring jig set to 466 mm from the finished edge with 8 mm between cup centers  Installation signed off and case closed.
+
+$ benchrules view panel-saw --topic reclaimed-stock
+SHOP CARD PS-6 / checked 08:55
+Measure the clear rectangle of every retained piece. If its shorter dimension is below 200 mm, attach a narrow-stock tag and park it in the vertical cradle. Otherwise use the flat shelf. A job-specific hold takes precedence over the general offcut bin. Never splice pieces to make a reserved blank.
+There are narrow-stock tags in the saw drawer.
+
+$ traveler audit AB-47 --section release
+09:04  CUTTING RELEASE ROUTE
+1  Operator selects one simulated pattern and submits it to the fence-clearance dry run.
+2  A passing dry run permits a request for the bench lead's initials.
+3  Initials on the current pattern permit powered cutting.
+Failed clearance: return the layout for adjustment before requesting initials.
+Current pattern: unset | Dry run: pending | Initials: blank
+The penciled layout has no release authority.
+
+$ reserve revisions MH-26 --latest
+09:17  MH-26 / Rev B / ACCEPTED
+Cancel Rev A in full. The drawer bottoms will come from another job's surplus. Reserve instead a single continuous piece for the tall cabinet filler, at least 190 mm across the grain and 1500 mm along it. Keep it from the sheet assigned to these doors. No change to the door order or face selection.
+Crossed out the drawer bench destination on the traveler.
+
+$ dispatch-audit list --closed --item countertop --before 09:23
+Historical report. Closed jobs only.
+2018-01-01 | Dispatch 106600 | Packing specification C | Countertop crate measured 245 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-02 | Dispatch 106601 | Packing specification E | Countertop crate measured 348 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-03 | Dispatch 106602 | Packing specification C | Countertop crate measured 101 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-04 | Dispatch 106603 | Packing specification D | Countertop crate measured 299 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-05 | Dispatch 106604 | Packing specification B | Countertop crate measured 578 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-06 | Dispatch 106605 | Packing specification A | Countertop crate measured 563 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-07 | Dispatch 106606 | Packing specification B | Countertop crate measured 66 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-08 | Dispatch 106607 | Packing specification A | Countertop crate measured 455 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-09 | Dispatch 106608 | Packing specification A | Countertop crate measured 386 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-10 | Dispatch 106609 | Packing specification A | Countertop crate measured 362 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-11 | Dispatch 106610 | Packing specification D | Countertop crate measured 486 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-12 | Dispatch 106611 | Packing specification C | Countertop crate measured 281 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-13 | Dispatch 106612 | Packing specification B | Countertop crate measured 32 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-14 | Dispatch 106613 | Packing specification B | Countertop crate measured 307 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-15 | Dispatch 106614 | Packing specification A | Countertop crate measured 256 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-16 | Dispatch 106615 | Packing specification C | Countertop crate measured 374 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-17 | Dispatch 106616 | Packing specification A | Countertop crate measured 641 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-18 | Dispatch 106617 | Packing specification D | Countertop crate measured 563 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-19 | Dispatch 106618 | Packing specification A | Countertop crate measured 321 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-20 | Dispatch 106619 | Packing specification C | Countertop crate measured 605 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-21 | Dispatch 106620 | Packing specification E | Countertop crate measured 30 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-22 | Dispatch 106621 | Packing specification A | Countertop crate measured 286 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-23 | Dispatch 106622 | Packing specification E | Countertop crate measured 559 mm long by 6 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-24 | Dispatch 106623 | Packing specification E | Countertop crate measured 458 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-25 | Dispatch 106624 | Packing specification D | Countertop crate measured 369 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-26 | Dispatch 106625 | Packing specification C | Countertop crate measured 221 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-27 | Dispatch 106626 | Packing specification B | Countertop crate measured 493 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-28 | Dispatch 106627 | Packing specification E | Countertop crate measured 632 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-29 | Dispatch 106628 | Packing specification C | Countertop crate measured 175 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-30 | Dispatch 106629 | Packing specification A | Countertop crate measured 649 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-01-31 | Dispatch 106630 | Packing specification E | Countertop crate measured 546 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-01 | Dispatch 106631 | Packing specification B | Countertop crate measured 448 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-02 | Dispatch 106632 | Packing specification A | Countertop crate measured 261 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-03 | Dispatch 106633 | Packing specification A | Countertop crate measured 266 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-04 | Dispatch 106634 | Packing specification C | Countertop crate measured 514 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-05 | Dispatch 106635 | Packing specification A | Countertop crate measured 388 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-06 | Dispatch 106636 | Packing specification D | Countertop crate measured 478 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-07 | Dispatch 106637 | Packing specification C | Countertop crate measured 522 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-08 | Dispatch 106638 | Packing specification A | Countertop crate measured 434 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-09 | Dispatch 106639 | Packing specification D | Countertop crate measured 172 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-10 | Dispatch 106640 | Packing specification B | Countertop crate measured 334 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-11 | Dispatch 106641 | Packing specification A | Countertop crate measured 606 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-12 | Dispatch 106642 | Packing specification D | Countertop crate measured 255 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-13 | Dispatch 106643 | Packing specification B | Countertop crate measured 518 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-14 | Dispatch 106644 | Packing specification D | Countertop crate measured 424 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-15 | Dispatch 106645 | Packing specification C | Countertop crate measured 430 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-16 | Dispatch 106646 | Packing specification D | Countertop crate measured 509 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-17 | Dispatch 106647 | Packing specification A | Countertop crate measured 558 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-18 | Dispatch 106648 | Packing specification D | Countertop crate measured 225 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-19 | Dispatch 106649 | Packing specification C | Countertop crate measured 515 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-20 | Dispatch 106650 | Packing specification A | Countertop crate measured 228 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-21 | Dispatch 106651 | Packing specification D | Countertop crate measured 64 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-22 | Dispatch 106652 | Packing specification A | Countertop crate measured 33 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-23 | Dispatch 106653 | Packing specification C | Countertop crate measured 170 mm long by 12 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-24 | Dispatch 106654 | Packing specification A | Countertop crate measured 543 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-25 | Dispatch 106655 | Packing specification A | Countertop crate measured 209 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-26 | Dispatch 106656 | Packing specification B | Countertop crate measured 461 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-27 | Dispatch 106657 | Packing specification D | Countertop crate measured 433 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-02-28 | Dispatch 106658 | Packing specification C | Countertop crate measured 611 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-01 | Dispatch 106659 | Packing specification B | Countertop crate measured 513 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-02 | Dispatch 106660 | Packing specification A | Countertop crate measured 519 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-03 | Dispatch 106661 | Packing specification E | Countertop crate measured 56 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-04 | Dispatch 106662 | Packing specification D | Countertop crate measured 201 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-05 | Dispatch 106663 | Packing specification E | Countertop crate measured 359 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-06 | Dispatch 106664 | Packing specification E | Countertop crate measured 248 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-07 | Dispatch 106665 | Packing specification A | Countertop crate measured 36 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-08 | Dispatch 106666 | Packing specification D | Countertop crate measured 413 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-09 | Dispatch 106667 | Packing specification E | Countertop crate measured 634 mm long by 6 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-10 | Dispatch 106668 | Packing specification B | Countertop crate measured 589 mm long by 6 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-11 | Dispatch 106669 | Packing specification C | Countertop crate measured 145 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-12 | Dispatch 106670 | Packing specification B | Countertop crate measured 435 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-13 | Dispatch 106671 | Packing specification C | Countertop crate measured 28 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-14 | Dispatch 106672 | Packing specification A | Countertop crate measured 615 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-15 | Dispatch 106673 | Packing specification D | Countertop crate measured 529 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-16 | Dispatch 106674 | Packing specification D | Countertop crate measured 197 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-17 | Dispatch 106675 | Packing specification C | Countertop crate measured 188 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-18 | Dispatch 106676 | Packing specification D | Countertop crate measured 43 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-19 | Dispatch 106677 | Packing specification D | Countertop crate measured 604 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-20 | Dispatch 106678 | Packing specification B | Countertop crate measured 469 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-21 | Dispatch 106679 | Packing specification D | Countertop crate measured 232 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-22 | Dispatch 106680 | Packing specification C | Countertop crate measured 28 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-23 | Dispatch 106681 | Packing specification E | Countertop crate measured 381 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-24 | Dispatch 106682 | Packing specification E | Countertop crate measured 137 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-25 | Dispatch 106683 | Packing specification C | Countertop crate measured 410 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-26 | Dispatch 106684 | Packing specification B | Countertop crate measured 545 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-27 | Dispatch 106685 | Packing specification E | Countertop crate measured 590 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-28 | Dispatch 106686 | Packing specification C | Countertop crate measured 65 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-29 | Dispatch 106687 | Packing specification B | Countertop crate measured 278 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-30 | Dispatch 106688 | Packing specification A | Countertop crate measured 442 mm long by 6 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-03-31 | Dispatch 106689 | Packing specification D | Countertop crate measured 640 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-01 | Dispatch 106690 | Packing specification A | Countertop crate measured 273 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-02 | Dispatch 106691 | Packing specification E | Countertop crate measured 77 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-03 | Dispatch 106692 | Packing specification B | Countertop crate measured 487 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-04 | Dispatch 106693 | Packing specification D | Countertop crate measured 250 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-05 | Dispatch 106694 | Packing specification B | Countertop crate measured 60 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-06 | Dispatch 106695 | Packing specification A | Countertop crate measured 157 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-07 | Dispatch 106696 | Packing specification E | Countertop crate measured 370 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-08 | Dispatch 106697 | Packing specification C | Countertop crate measured 622 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-09 | Dispatch 106698 | Packing specification C | Countertop crate measured 322 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-10 | Dispatch 106699 | Packing specification B | Countertop crate measured 44 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-11 | Dispatch 106700 | Packing specification A | Countertop crate measured 257 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-12 | Dispatch 106701 | Packing specification C | Countertop crate measured 577 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-13 | Dispatch 106702 | Packing specification B | Countertop crate measured 38 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-14 | Dispatch 106703 | Packing specification E | Countertop crate measured 283 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-15 | Dispatch 106704 | Packing specification E | Countertop crate measured 606 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-16 | Dispatch 106705 | Packing specification A | Countertop crate measured 282 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-17 | Dispatch 106706 | Packing specification D | Countertop crate measured 58 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-18 | Dispatch 106707 | Packing specification A | Countertop crate measured 95 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-19 | Dispatch 106708 | Packing specification D | Countertop crate measured 574 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-20 | Dispatch 106709 | Packing specification B | Countertop crate measured 612 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-21 | Dispatch 106710 | Packing specification D | Countertop crate measured 318 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-22 | Dispatch 106711 | Packing specification B | Countertop crate measured 448 mm long by 12 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-23 | Dispatch 106712 | Packing specification A | Countertop crate measured 371 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-24 | Dispatch 106713 | Packing specification B | Countertop crate measured 60 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-25 | Dispatch 106714 | Packing specification C | Countertop crate measured 596 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-26 | Dispatch 106715 | Packing specification A | Countertop crate measured 406 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-27 | Dispatch 106716 | Packing specification D | Countertop crate measured 331 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-28 | Dispatch 106717 | Packing specification A | Countertop crate measured 503 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-29 | Dispatch 106718 | Packing specification A | Countertop crate measured 236 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-04-30 | Dispatch 106719 | Packing specification A | Countertop crate measured 618 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-01 | Dispatch 106720 | Packing specification C | Countertop crate measured 186 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-02 | Dispatch 106721 | Packing specification B | Countertop crate measured 529 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-03 | Dispatch 106722 | Packing specification B | Countertop crate measured 126 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-04 | Dispatch 106723 | Packing specification A | Countertop crate measured 93 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-05 | Dispatch 106724 | Packing specification B | Countertop crate measured 141 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-06 | Dispatch 106725 | Packing specification B | Countertop crate measured 114 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-07 | Dispatch 106726 | Packing specification B | Countertop crate measured 27 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-08 | Dispatch 106727 | Packing specification D | Countertop crate measured 158 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-09 | Dispatch 106728 | Packing specification E | Countertop crate measured 66 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-10 | Dispatch 106729 | Packing specification D | Countertop crate measured 217 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-11 | Dispatch 106730 | Packing specification C | Countertop crate measured 87 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-12 | Dispatch 106731 | Packing specification D | Countertop crate measured 108 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-13 | Dispatch 106732 | Packing specification C | Countertop crate measured 569 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-14 | Dispatch 106733 | Packing specification D | Countertop crate measured 69 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-15 | Dispatch 106734 | Packing specification A | Countertop crate measured 411 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-16 | Dispatch 106735 | Packing specification B | Countertop crate measured 461 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-17 | Dispatch 106736 | Packing specification C | Countertop crate measured 556 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-18 | Dispatch 106737 | Packing specification C | Countertop crate measured 38 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-19 | Dispatch 106738 | Packing specification A | Countertop crate measured 43 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-20 | Dispatch 106739 | Packing specification C | Countertop crate measured 21 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-21 | Dispatch 106740 | Packing specification B | Countertop crate measured 625 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-22 | Dispatch 106741 | Packing specification A | Countertop crate measured 340 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-23 | Dispatch 106742 | Packing specification B | Countertop crate measured 259 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-24 | Dispatch 106743 | Packing specification A | Countertop crate measured 630 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-25 | Dispatch 106744 | Packing specification A | Countertop crate measured 410 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-26 | Dispatch 106745 | Packing specification A | Countertop crate measured 159 mm long by 6 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-27 | Dispatch 106746 | Packing specification E | Countertop crate measured 104 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-28 | Dispatch 106747 | Packing specification B | Countertop crate measured 446 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-29 | Dispatch 106748 | Packing specification E | Countertop crate measured 290 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-30 | Dispatch 106749 | Packing specification B | Countertop crate measured 474 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-05-31 | Dispatch 106750 | Packing specification C | Countertop crate measured 257 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-01 | Dispatch 106751 | Packing specification E | Countertop crate measured 459 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-02 | Dispatch 106752 | Packing specification E | Countertop crate measured 192 mm long by 9 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-03 | Dispatch 106753 | Packing specification A | Countertop crate measured 567 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-04 | Dispatch 106754 | Packing specification A | Countertop crate measured 514 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-05 | Dispatch 106755 | Packing specification B | Countertop crate measured 137 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-06 | Dispatch 106756 | Packing specification B | Countertop crate measured 200 mm long by 6 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-07 | Dispatch 106757 | Packing specification C | Countertop crate measured 352 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-08 | Dispatch 106758 | Packing specification D | Countertop crate measured 257 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-09 | Dispatch 106759 | Packing specification B | Countertop crate measured 499 mm long by 12 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-10 | Dispatch 106760 | Packing specification C | Countertop crate measured 403 mm long by 11 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-11 | Dispatch 106761 | Packing specification E | Countertop crate measured 647 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-12 | Dispatch 106762 | Packing specification E | Countertop crate measured 565 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-13 | Dispatch 106763 | Packing specification A | Countertop crate measured 627 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-14 | Dispatch 106764 | Packing specification D | Countertop crate measured 620 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-15 | Dispatch 106765 | Packing specification A | Countertop crate measured 69 mm long by 15 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-16 | Dispatch 106766 | Packing specification A | Countertop crate measured 212 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-17 | Dispatch 106767 | Packing specification C | Countertop crate measured 213 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-18 | Dispatch 106768 | Packing specification C | Countertop crate measured 374 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-19 | Dispatch 106769 | Packing specification E | Countertop crate measured 24 mm long by 12 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-20 | Dispatch 106770 | Packing specification B | Countertop crate measured 506 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-21 | Dispatch 106771 | Packing specification A | Countertop crate measured 397 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-22 | Dispatch 106772 | Packing specification E | Countertop crate measured 292 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-23 | Dispatch 106773 | Packing specification D | Countertop crate measured 47 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-24 | Dispatch 106774 | Packing specification B | Countertop crate measured 531 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-25 | Dispatch 106775 | Packing specification B | Countertop crate measured 77 mm long by 1 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-26 | Dispatch 106776 | Packing specification E | Countertop crate measured 362 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-27 | Dispatch 106777 | Packing specification D | Countertop crate measured 439 mm long by 13 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-28 | Dispatch 106778 | Packing specification D | Countertop crate measured 214 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-29 | Dispatch 106779 | Packing specification C | Countertop crate measured 413 mm long by 7 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-06-30 | Dispatch 106780 | Packing specification A | Countertop crate measured 87 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-01 | Dispatch 106781 | Packing specification A | Countertop crate measured 107 mm long by 12 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-02 | Dispatch 106782 | Packing specification C | Countertop crate measured 97 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-03 | Dispatch 106783 | Packing specification E | Countertop crate measured 298 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-04 | Dispatch 106784 | Packing specification D | Countertop crate measured 35 mm long by 8 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-05 | Dispatch 106785 | Packing specification C | Countertop crate measured 562 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-06 | Dispatch 106786 | Packing specification A | Countertop crate measured 368 mm long by 3 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-07 | Dispatch 106787 | Packing specification A | Countertop crate measured 356 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-08 | Dispatch 106788 | Packing specification D | Countertop crate measured 466 mm long by 4 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-09 | Dispatch 106789 | Packing specification D | Countertop crate measured 507 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-10 | Dispatch 106790 | Packing specification A | Countertop crate measured 515 mm long by 14 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-11 | Dispatch 106791 | Packing specification B | Countertop crate measured 485 mm long by 12 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-12 | Dispatch 106792 | Packing specification B | Countertop crate measured 172 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-13 | Dispatch 106793 | Packing specification E | Countertop crate measured 21 mm long by 18 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-14 | Dispatch 106794 | Packing specification B | Countertop crate measured 412 mm long by 19 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-15 | Dispatch 106795 | Packing specification E | Countertop crate measured 38 mm long by 2 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-16 | Dispatch 106796 | Packing specification A | Countertop crate measured 161 mm long by 12 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-17 | Dispatch 106797 | Packing specification D | Countertop crate measured 188 mm long by 10 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-18 | Dispatch 106798 | Packing specification C | Countertop crate measured 457 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-19 | Dispatch 106799 | Packing specification B | Countertop crate measured 512 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-20 | Dispatch 106800 | Packing specification B | Countertop crate measured 642 mm long by 16 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-21 | Dispatch 106801 | Packing specification A | Countertop crate measured 599 mm long by 5 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-22 | Dispatch 106802 | Packing specification A | Countertop crate measured 235 mm long by 6 mm wide at final inspection | Carrier collection recorded and order closed.
+2018-07-23 | Dispatch 106803 | Packing specification E | Countertop crate measured 430 mm long by 17 mm wide at final inspection | Carrier collection recorded and order closed.
+
+$ sawqueue status P2 --job AB-47
+09:23:18  P2 PANEL SAW
+Prepared sheet A47-S1: staged face up, foot against datum
+Fence-clearance simulator: READY
+Candidate library: R, C
+Submitted simulations: 0
+Powered passes recorded: 0
+Release interlock: awaiting approved traveler
+Both candidate drawings are still available at the station.

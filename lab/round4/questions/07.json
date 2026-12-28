@@ -1,0 +1,205 @@
+[
+ {
+  "kind": "action",
+  "q": "What do you do next?",
+  "answer": "Dispatch C06 under P8 as generation 2, preserving its incomplete first generation.",
+  "why": "Recovery skips the accepted upper bands, the revised third-band route begins on the right, and C06 has only an unusable first-generation fragment.",
+  "steps": [
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What numerical shadow transfer coefficient was used for the correction?",
+  "answer": "unknown",
+  "why": "The profile history describes the visual defect and correction without providing transfer parameters.",
+  "steps": []
+ },
+ {
+  "kind": "action",
+  "q": "If the worker becomes free at 10:27:00 with unfinished pieces still in line, what should the operator do?",
+  "answer": "Hold the remaining work for the next allocation.",
+  "why": "The remaining 60 seconds cannot accommodate the required 90-second planning allowance.",
+  "steps": [
+   6,
+   12
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "If the fitting crew requests a replacement of an approved piece in the uppermost strip, how should the new version be produced?",
+  "answer": "Render a fresh generation under P8 and leave the accepted payload intact.",
+  "why": "The old-profile exemption preserves existing approvals while the production and recovery rules require new work to use the corrected profile without overwriting accepted data.",
+  "steps": [
+   3,
+   5
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "Which coordinates obtained formal approval twice during this job?",
+  "answer": "B06, B05 and B04.",
+  "why": "These three coordinates appear as accepted in both the sealed early ledger and the later verified receipts.",
+  "steps": [
+   4,
+   8
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How many distinct positions still need a successful production render?",
+  "answer": "9 positions.",
+  "why": "The 24-position grid has six surviving early approvals and nine distinct corrected-profile approvals, leaving 24 − 6 − 9 = 9 positions with no finished payload awaiting validation.",
+  "steps": [
+   1,
+   3,
+   4,
+   8,
+   10
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "How much storage space is occupied by the retained incomplete rasters?",
+  "answer": "unknown",
+  "why": "The fragment audit supplies scanline counts without byte sizes, encoding details or storage measurements.",
+  "steps": []
+ },
+ {
+  "kind": "absence",
+  "q": "What caused the spool volume to remount?",
+  "answer": "unknown",
+  "why": "The event stream records the remount without identifying its underlying cause.",
+  "steps": []
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What is the practical difference between seeing a filled preview and establishing that a piece is complete?",
+  "answer": "A preview can be stale, while completion requires a valid acceptance record tied to the actual raster.",
+  "why": "The booth can display cached imagery, whereas the recovery standard requires a coordinate, permitted profile and matching payload digest.",
+  "steps": [
+   5,
+   7
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "How broadly did the fitting crew’s change affect the production sequence?",
+  "answer": "It reversed only the third row, preserving row order, all other directions and existing approvals.",
+  "why": "The later directive explicitly confines the sequencing revision to band C and preserves prior acceptances.",
+  "steps": [
+   11
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "Why does each rendered square extend beyond the portion that contributes to the installed image?",
+  "answer": "The renderer includes a margin on every edge that assembly trims away.",
+  "why": "The canvas specification distinguishes the extra bleed from the delivered core and confirms trimming even on outer tiles.",
+  "steps": [
+   1
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "When will the following compute reservation begin?",
+  "answer": "unknown",
+  "why": "The allocation report gives the current cutoff without a timetable for the subsequent reservation.",
+  "steps": []
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What distinction governs whether work made with the earlier color treatment can remain in the finished mosaic?",
+  "answer": "Only previously approved top-row pieces retain their validity.",
+  "why": "The signed disposition limits the exemption to existing approvals in band A and withdraws every other earlier-profile approval.",
+  "steps": [
+   3
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What does losing the worker’s place mean for the reliability of earlier approvals?",
+  "answer": "The approvals remain usable independently of the lost cursor.",
+  "why": "The receipt store remains healthy and recovery reconstructs position by walking the route against valid acceptances.",
+  "steps": [
+   5,
+   9
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "If the first newly dispatched piece passes inspection, which position should the worker take immediately afterward?",
+  "answer": "Render C04 under P8.",
+  "why": "After C06 is accepted, the leftward traversal bypasses the already accepted C05 and reaches C04.",
+  "steps": [
+   3,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "Assuming every attempt succeeds and dispatch begins at the allocation reading, how many positions will still await rendering when the reserved period expires?",
+  "answer": "1 position.",
+  "why": "Nine positions remain and the 720-second window accommodates eight sequential 90-second allowances, leaving one.",
+  "steps": [
+   1,
+   3,
+   4,
+   6,
+   8,
+   10,
+   12
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "What is the total deliverable pixel area already covered by valid approvals?",
+  "answer": "86,400,000 pixels.",
+  "why": "Six exempt approvals plus nine corrected approvals cover 15 cores of 2400 × 2400 pixels each, yielding 86,400,000 pixels after trimming.",
+  "steps": [
+   1,
+   3,
+   4,
+   8
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "If a complete but uncertified raster turns up at the position due for processing, how should it be handled?",
+  "answer": "Submit it for validation before scheduling a replacement render.",
+  "why": "The recovery procedure gives a finished unreceipted payload a validation pass before replacement.",
+  "steps": [
+   5
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "How wide will the installed exhibition panel be in centimeters?",
+  "answer": "unknown",
+  "why": "The canvas dimensions are specified in pixels without a physical scale or installed width.",
+  "steps": []
+ },
+ {
+  "kind": "join",
+  "q": "How does the surviving production evidence resolve the booth observer’s impression?",
+  "answer": "C02 was incomplete and had no valid approval.",
+  "why": "The observer described the second position in the third strip, which maps to C02, and the production audit shows a truncated raster with no corresponding receipt.",
+  "steps": [
+   1,
+   7,
+   8,
+   10
+  ]
+ }
+]

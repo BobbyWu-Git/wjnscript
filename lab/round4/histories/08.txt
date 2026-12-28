@@ -1,0 +1,1030 @@
+Determine the next safe maneuver for the survey rover Siltwing in the virtual desert of Orra Basin. It is carrying a terrain recorder toward an elevated relay point. Review the navigation session, reconcile changing instructions with the latest observations, and select one executable move. Preserve the required battery reserve and respect terrain restrictions. The rover is stationary and awaiting a command.
+
+$ mission inspect SW-47 --objective
+SURVEY RUN SW-47 | Orra Basin | cycle 318
+Vehicle       Siltwing
+Destination   Relay cairn (18, 26)
+Payload       Terrain recorder, 3.2 kg
+Grid          Cartesian, north increases y
+Cell pitch    10 m
+Move limit    One cardinal cell per dispatch
+Arrival       Occupy cairn cell with recorder attached
+The recorder stays aboard for the entire approach.
+
+$ history dune-crossings --status closed --after-session-entry 2
+Historical report. Closed jobs only.
+2018-01-01 | Closed crossing 117600 | dune class B | crest clearance 317 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-01-02 | Closed crossing 117601 | dune class B | crest clearance 572 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-01-03 | Closed crossing 117602 | dune class B | crest clearance 538 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-01-04 | Closed crossing 117603 | dune class C | crest clearance 609 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-01-05 | Closed crossing 117604 | dune class A | crest clearance 81 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-01-06 | Closed crossing 117605 | dune class B | crest clearance 207 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-01-07 | Closed crossing 117606 | dune class D | crest clearance 65 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-01-08 | Closed crossing 117607 | dune class E | crest clearance 355 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-01-09 | Closed crossing 117608 | dune class D | crest clearance 204 cm | maximum wheel burial 19 cm | recovery inspection complete
+2018-01-10 | Closed crossing 117609 | dune class C | crest clearance 415 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-01-11 | Closed crossing 117610 | dune class C | crest clearance 137 cm | maximum wheel burial 19 cm | recovery inspection complete
+2018-01-12 | Closed crossing 117611 | dune class E | crest clearance 23 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-01-13 | Closed crossing 117612 | dune class A | crest clearance 291 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-01-14 | Closed crossing 117613 | dune class A | crest clearance 472 cm | maximum wheel burial 16 cm | recovery inspection complete
+2018-01-15 | Closed crossing 117614 | dune class B | crest clearance 141 cm | maximum wheel burial 19 cm | recovery inspection complete
+2018-01-16 | Closed crossing 117615 | dune class A | crest clearance 133 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-01-17 | Closed crossing 117616 | dune class A | crest clearance 162 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-01-18 | Closed crossing 117617 | dune class E | crest clearance 346 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-01-19 | Closed crossing 117618 | dune class E | crest clearance 466 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-01-20 | Closed crossing 117619 | dune class E | crest clearance 68 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-01-21 | Closed crossing 117620 | dune class D | crest clearance 51 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-01-22 | Closed crossing 117621 | dune class E | crest clearance 438 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-01-23 | Closed crossing 117622 | dune class B | crest clearance 459 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-01-24 | Closed crossing 117623 | dune class E | crest clearance 338 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-01-25 | Closed crossing 117624 | dune class B | crest clearance 36 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-01-26 | Closed crossing 117625 | dune class D | crest clearance 237 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-01-27 | Closed crossing 117626 | dune class E | crest clearance 177 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-01-28 | Closed crossing 117627 | dune class D | crest clearance 377 cm | maximum wheel burial 16 cm | recovery inspection complete
+2018-01-29 | Closed crossing 117628 | dune class D | crest clearance 268 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-01-30 | Closed crossing 117629 | dune class B | crest clearance 138 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-01-31 | Closed crossing 117630 | dune class D | crest clearance 631 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-02-01 | Closed crossing 117631 | dune class D | crest clearance 439 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-02-02 | Closed crossing 117632 | dune class A | crest clearance 628 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-02-03 | Closed crossing 117633 | dune class C | crest clearance 434 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-02-04 | Closed crossing 117634 | dune class A | crest clearance 36 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-02-05 | Closed crossing 117635 | dune class D | crest clearance 534 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-02-06 | Closed crossing 117636 | dune class C | crest clearance 623 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-02-07 | Closed crossing 117637 | dune class B | crest clearance 219 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-02-08 | Closed crossing 117638 | dune class B | crest clearance 155 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-02-09 | Closed crossing 117639 | dune class A | crest clearance 534 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-02-10 | Closed crossing 117640 | dune class E | crest clearance 31 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-02-11 | Closed crossing 117641 | dune class B | crest clearance 78 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-02-12 | Closed crossing 117642 | dune class A | crest clearance 450 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-02-13 | Closed crossing 117643 | dune class C | crest clearance 617 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-02-14 | Closed crossing 117644 | dune class E | crest clearance 291 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-02-15 | Closed crossing 117645 | dune class C | crest clearance 610 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-02-16 | Closed crossing 117646 | dune class D | crest clearance 474 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-02-17 | Closed crossing 117647 | dune class D | crest clearance 347 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-02-18 | Closed crossing 117648 | dune class A | crest clearance 542 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-02-19 | Closed crossing 117649 | dune class D | crest clearance 512 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-02-20 | Closed crossing 117650 | dune class D | crest clearance 642 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-02-21 | Closed crossing 117651 | dune class C | crest clearance 625 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-02-22 | Closed crossing 117652 | dune class B | crest clearance 78 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-02-23 | Closed crossing 117653 | dune class C | crest clearance 546 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-02-24 | Closed crossing 117654 | dune class D | crest clearance 642 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-02-25 | Closed crossing 117655 | dune class E | crest clearance 456 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-02-26 | Closed crossing 117656 | dune class A | crest clearance 431 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-02-27 | Closed crossing 117657 | dune class D | crest clearance 602 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-02-28 | Closed crossing 117658 | dune class B | crest clearance 455 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-03-01 | Closed crossing 117659 | dune class A | crest clearance 394 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-03-02 | Closed crossing 117660 | dune class D | crest clearance 378 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-03-03 | Closed crossing 117661 | dune class D | crest clearance 275 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-03-04 | Closed crossing 117662 | dune class C | crest clearance 642 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-03-05 | Closed crossing 117663 | dune class C | crest clearance 541 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-03-06 | Closed crossing 117664 | dune class D | crest clearance 417 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-03-07 | Closed crossing 117665 | dune class C | crest clearance 452 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-03-08 | Closed crossing 117666 | dune class E | crest clearance 155 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-03-09 | Closed crossing 117667 | dune class C | crest clearance 366 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-03-10 | Closed crossing 117668 | dune class A | crest clearance 288 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-03-11 | Closed crossing 117669 | dune class E | crest clearance 580 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-03-12 | Closed crossing 117670 | dune class E | crest clearance 551 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-03-13 | Closed crossing 117671 | dune class B | crest clearance 478 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-03-14 | Closed crossing 117672 | dune class C | crest clearance 540 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-03-15 | Closed crossing 117673 | dune class D | crest clearance 330 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-03-16 | Closed crossing 117674 | dune class D | crest clearance 110 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-03-17 | Closed crossing 117675 | dune class B | crest clearance 295 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-03-18 | Closed crossing 117676 | dune class E | crest clearance 51 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-03-19 | Closed crossing 117677 | dune class D | crest clearance 66 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-03-20 | Closed crossing 117678 | dune class A | crest clearance 607 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-03-21 | Closed crossing 117679 | dune class A | crest clearance 436 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-03-22 | Closed crossing 117680 | dune class C | crest clearance 284 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-03-23 | Closed crossing 117681 | dune class E | crest clearance 408 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-03-24 | Closed crossing 117682 | dune class A | crest clearance 406 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-03-25 | Closed crossing 117683 | dune class C | crest clearance 31 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-03-26 | Closed crossing 117684 | dune class C | crest clearance 205 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-03-27 | Closed crossing 117685 | dune class B | crest clearance 308 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-03-28 | Closed crossing 117686 | dune class B | crest clearance 293 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-03-29 | Closed crossing 117687 | dune class C | crest clearance 97 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-03-30 | Closed crossing 117688 | dune class D | crest clearance 110 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-03-31 | Closed crossing 117689 | dune class E | crest clearance 435 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-04-01 | Closed crossing 117690 | dune class B | crest clearance 95 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-04-02 | Closed crossing 117691 | dune class D | crest clearance 508 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-04-03 | Closed crossing 117692 | dune class E | crest clearance 249 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-04-04 | Closed crossing 117693 | dune class A | crest clearance 82 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-04-05 | Closed crossing 117694 | dune class A | crest clearance 241 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-04-06 | Closed crossing 117695 | dune class B | crest clearance 330 cm | maximum wheel burial 16 cm | recovery inspection complete
+2018-04-07 | Closed crossing 117696 | dune class A | crest clearance 517 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-04-08 | Closed crossing 117697 | dune class D | crest clearance 597 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-04-09 | Closed crossing 117698 | dune class B | crest clearance 579 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-04-10 | Closed crossing 117699 | dune class B | crest clearance 554 cm | maximum wheel burial 19 cm | recovery inspection complete
+2018-04-11 | Closed crossing 117700 | dune class E | crest clearance 136 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-04-12 | Closed crossing 117701 | dune class D | crest clearance 27 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-04-13 | Closed crossing 117702 | dune class D | crest clearance 479 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-04-14 | Closed crossing 117703 | dune class C | crest clearance 164 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-04-15 | Closed crossing 117704 | dune class A | crest clearance 202 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-04-16 | Closed crossing 117705 | dune class B | crest clearance 508 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-04-17 | Closed crossing 117706 | dune class B | crest clearance 295 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-04-18 | Closed crossing 117707 | dune class A | crest clearance 587 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-04-19 | Closed crossing 117708 | dune class A | crest clearance 433 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-04-20 | Closed crossing 117709 | dune class D | crest clearance 144 cm | maximum wheel burial 19 cm | recovery inspection complete
+2018-04-21 | Closed crossing 117710 | dune class E | crest clearance 32 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-04-22 | Closed crossing 117711 | dune class C | crest clearance 589 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-04-23 | Closed crossing 117712 | dune class B | crest clearance 108 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-04-24 | Closed crossing 117713 | dune class D | crest clearance 156 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-04-25 | Closed crossing 117714 | dune class E | crest clearance 79 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-04-26 | Closed crossing 117715 | dune class B | crest clearance 592 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-04-27 | Closed crossing 117716 | dune class A | crest clearance 250 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-04-28 | Closed crossing 117717 | dune class A | crest clearance 281 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-04-29 | Closed crossing 117718 | dune class A | crest clearance 453 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-04-30 | Closed crossing 117719 | dune class D | crest clearance 487 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-05-01 | Closed crossing 117720 | dune class D | crest clearance 270 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-05-02 | Closed crossing 117721 | dune class B | crest clearance 347 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-05-03 | Closed crossing 117722 | dune class A | crest clearance 601 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-05-04 | Closed crossing 117723 | dune class D | crest clearance 503 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-05-05 | Closed crossing 117724 | dune class B | crest clearance 269 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-05-06 | Closed crossing 117725 | dune class D | crest clearance 258 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-05-07 | Closed crossing 117726 | dune class D | crest clearance 251 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-05-08 | Closed crossing 117727 | dune class A | crest clearance 633 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-05-09 | Closed crossing 117728 | dune class D | crest clearance 81 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-05-10 | Closed crossing 117729 | dune class A | crest clearance 314 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-05-11 | Closed crossing 117730 | dune class B | crest clearance 303 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-05-12 | Closed crossing 117731 | dune class A | crest clearance 240 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-05-13 | Closed crossing 117732 | dune class D | crest clearance 52 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-05-14 | Closed crossing 117733 | dune class A | crest clearance 257 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-05-15 | Closed crossing 117734 | dune class E | crest clearance 326 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-05-16 | Closed crossing 117735 | dune class C | crest clearance 546 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-05-17 | Closed crossing 117736 | dune class E | crest clearance 393 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-05-18 | Closed crossing 117737 | dune class E | crest clearance 174 cm | maximum wheel burial 16 cm | recovery inspection complete
+2018-05-19 | Closed crossing 117738 | dune class A | crest clearance 31 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-05-20 | Closed crossing 117739 | dune class C | crest clearance 264 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-05-21 | Closed crossing 117740 | dune class D | crest clearance 89 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-05-22 | Closed crossing 117741 | dune class C | crest clearance 316 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-05-23 | Closed crossing 117742 | dune class C | crest clearance 354 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-05-24 | Closed crossing 117743 | dune class A | crest clearance 573 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-05-25 | Closed crossing 117744 | dune class B | crest clearance 326 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-05-26 | Closed crossing 117745 | dune class A | crest clearance 303 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-05-27 | Closed crossing 117746 | dune class A | crest clearance 95 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-05-28 | Closed crossing 117747 | dune class C | crest clearance 424 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-05-29 | Closed crossing 117748 | dune class E | crest clearance 597 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-05-30 | Closed crossing 117749 | dune class E | crest clearance 625 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-05-31 | Closed crossing 117750 | dune class D | crest clearance 560 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-06-01 | Closed crossing 117751 | dune class E | crest clearance 420 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-06-02 | Closed crossing 117752 | dune class E | crest clearance 325 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-06-03 | Closed crossing 117753 | dune class D | crest clearance 534 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-06-04 | Closed crossing 117754 | dune class B | crest clearance 456 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-06-05 | Closed crossing 117755 | dune class D | crest clearance 379 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-06-06 | Closed crossing 117756 | dune class C | crest clearance 543 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-06-07 | Closed crossing 117757 | dune class E | crest clearance 318 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-06-08 | Closed crossing 117758 | dune class D | crest clearance 46 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-06-09 | Closed crossing 117759 | dune class A | crest clearance 539 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-06-10 | Closed crossing 117760 | dune class D | crest clearance 521 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-06-11 | Closed crossing 117761 | dune class B | crest clearance 58 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-06-12 | Closed crossing 117762 | dune class B | crest clearance 444 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-06-13 | Closed crossing 117763 | dune class E | crest clearance 246 cm | maximum wheel burial 19 cm | recovery inspection complete
+2018-06-14 | Closed crossing 117764 | dune class B | crest clearance 161 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-06-15 | Closed crossing 117765 | dune class B | crest clearance 242 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-06-16 | Closed crossing 117766 | dune class D | crest clearance 507 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-06-17 | Closed crossing 117767 | dune class A | crest clearance 531 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-06-18 | Closed crossing 117768 | dune class B | crest clearance 106 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-06-19 | Closed crossing 117769 | dune class C | crest clearance 610 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-06-20 | Closed crossing 117770 | dune class D | crest clearance 398 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-06-21 | Closed crossing 117771 | dune class A | crest clearance 135 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-06-22 | Closed crossing 117772 | dune class E | crest clearance 114 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-06-23 | Closed crossing 117773 | dune class D | crest clearance 502 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-06-24 | Closed crossing 117774 | dune class B | crest clearance 174 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-06-25 | Closed crossing 117775 | dune class C | crest clearance 478 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-06-26 | Closed crossing 117776 | dune class D | crest clearance 469 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-06-27 | Closed crossing 117777 | dune class C | crest clearance 21 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-06-28 | Closed crossing 117778 | dune class A | crest clearance 55 cm | maximum wheel burial 1 cm | recovery inspection complete
+2018-06-29 | Closed crossing 117779 | dune class C | crest clearance 169 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-06-30 | Closed crossing 117780 | dune class B | crest clearance 616 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-07-01 | Closed crossing 117781 | dune class D | crest clearance 529 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-07-02 | Closed crossing 117782 | dune class C | crest clearance 498 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-07-03 | Closed crossing 117783 | dune class C | crest clearance 203 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-07-04 | Closed crossing 117784 | dune class C | crest clearance 115 cm | maximum wheel burial 16 cm | recovery inspection complete
+2018-07-05 | Closed crossing 117785 | dune class E | crest clearance 322 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-07-06 | Closed crossing 117786 | dune class D | crest clearance 446 cm | maximum wheel burial 16 cm | recovery inspection complete
+2018-07-07 | Closed crossing 117787 | dune class A | crest clearance 290 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-07-08 | Closed crossing 117788 | dune class B | crest clearance 183 cm | maximum wheel burial 10 cm | recovery inspection complete
+2018-07-09 | Closed crossing 117789 | dune class C | crest clearance 237 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-07-10 | Closed crossing 117790 | dune class A | crest clearance 117 cm | maximum wheel burial 16 cm | recovery inspection complete
+2018-07-11 | Closed crossing 117791 | dune class C | crest clearance 499 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-07-12 | Closed crossing 117792 | dune class D | crest clearance 517 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-07-13 | Closed crossing 117793 | dune class A | crest clearance 563 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-07-14 | Closed crossing 117794 | dune class D | crest clearance 201 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-07-15 | Closed crossing 117795 | dune class A | crest clearance 461 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-07-16 | Closed crossing 117796 | dune class E | crest clearance 353 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-07-17 | Closed crossing 117797 | dune class D | crest clearance 566 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-07-18 | Closed crossing 117798 | dune class C | crest clearance 427 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-07-19 | Closed crossing 117799 | dune class C | crest clearance 298 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-07-20 | Closed crossing 117800 | dune class A | crest clearance 289 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-07-21 | Closed crossing 117801 | dune class C | crest clearance 233 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-07-22 | Closed crossing 117802 | dune class E | crest clearance 564 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-07-23 | Closed crossing 117803 | dune class B | crest clearance 503 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-07-24 | Closed crossing 117804 | dune class A | crest clearance 389 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-07-25 | Closed crossing 117805 | dune class C | crest clearance 623 cm | maximum wheel burial 17 cm | recovery inspection complete
+2018-07-26 | Closed crossing 117806 | dune class E | crest clearance 78 cm | maximum wheel burial 11 cm | recovery inspection complete
+2018-07-27 | Closed crossing 117807 | dune class E | crest clearance 354 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-07-28 | Closed crossing 117808 | dune class B | crest clearance 241 cm | maximum wheel burial 6 cm | recovery inspection complete
+2018-07-29 | Closed crossing 117809 | dune class D | crest clearance 27 cm | maximum wheel burial 7 cm | recovery inspection complete
+2018-07-30 | Closed crossing 117810 | dune class A | crest clearance 266 cm | maximum wheel burial 3 cm | recovery inspection complete
+2018-07-31 | Closed crossing 117811 | dune class B | crest clearance 501 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-08-01 | Closed crossing 117812 | dune class E | crest clearance 599 cm | maximum wheel burial 9 cm | recovery inspection complete
+2018-08-02 | Closed crossing 117813 | dune class D | crest clearance 338 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-08-03 | Closed crossing 117814 | dune class A | crest clearance 582 cm | maximum wheel burial 18 cm | recovery inspection complete
+2018-08-04 | Closed crossing 117815 | dune class A | crest clearance 33 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-08-05 | Closed crossing 117816 | dune class B | crest clearance 287 cm | maximum wheel burial 5 cm | recovery inspection complete
+2018-08-06 | Closed crossing 117817 | dune class E | crest clearance 428 cm | maximum wheel burial 12 cm | recovery inspection complete
+2018-08-07 | Closed crossing 117818 | dune class B | crest clearance 507 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-08-08 | Closed crossing 117819 | dune class E | crest clearance 24 cm | maximum wheel burial 2 cm | recovery inspection complete
+2018-08-09 | Closed crossing 117820 | dune class D | crest clearance 635 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-08-10 | Closed crossing 117821 | dune class A | crest clearance 642 cm | maximum wheel burial 15 cm | recovery inspection complete
+2018-08-11 | Closed crossing 117822 | dune class E | crest clearance 546 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-08-12 | Closed crossing 117823 | dune class E | crest clearance 68 cm | maximum wheel burial 14 cm | recovery inspection complete
+2018-08-13 | Closed crossing 117824 | dune class B | crest clearance 458 cm | maximum wheel burial 8 cm | recovery inspection complete
+2018-08-14 | Closed crossing 117825 | dune class C | crest clearance 94 cm | maximum wheel burial 13 cm | recovery inspection complete
+2018-08-15 | Closed crossing 117826 | dune class D | crest clearance 54 cm | maximum wheel burial 4 cm | recovery inspection complete
+2018-08-16 | Closed crossing 117827 | dune class C | crest clearance 559 cm | maximum wheel burial 17 cm | recovery inspection complete
+
+$ power policy show --profile recorder-haul
+[recorder-haul]
+minimum_arrival_charge_wh = 23
+reserve_scope = every_move
+comparison = inclusive
+regeneration = disabled
+idle_during_dispatch_wh = 0
+A move ending exactly at the floor is permitted.
+
+$ grid neighbors --center 15,22 --surface --height
+Orra Basin / local mesh 81
+Position    Cell       Elevation (m)   Surface
+HERE        (15,22)          106       gravel
+N           (15,23)          110       salt crust
+E           (16,22)          108       loose sand
+S           (15,21)          106       gravel
+W           (14,22)          111       glass field
+Vertical datum: basin zero
+The western shelf looks attractive on the elevation layer.
+
+$ terrain rules list --vehicle Siltwing --active
+RULE T14  GLASS FIELD
+  Entry forbidden under all operating modes. No overrides.
+RULE T19  SALT CRUST
+  Entry requires a local bearing reading of at least 64 kPa, no older than 90 s at dispatch, and crawl gear.
+RULE T23  LOOSE SAND
+  Entry forbidden while crosswind exceeds 12 m/s.
+DEFAULT
+  Gravel and loose sand use traverse gear when entry is allowed.
+Removed the western shelf from the route candidates.
+
+$ history mast-calibrations --status closed --after-session-entry 5
+Historical report. Closed jobs only.
+2018-01-01  Calibration job 117600  Sensor family C  Reference mast height 425 cm  Measured mast height 16 cm  Disposition: closed
+2018-01-02  Calibration job 117601  Sensor family C  Reference mast height 267 cm  Measured mast height 15 cm  Disposition: closed
+2018-01-03  Calibration job 117602  Sensor family B  Reference mast height 131 cm  Measured mast height 9 cm  Disposition: closed
+2018-01-04  Calibration job 117603  Sensor family C  Reference mast height 155 cm  Measured mast height 3 cm  Disposition: closed
+2018-01-05  Calibration job 117604  Sensor family E  Reference mast height 446 cm  Measured mast height 15 cm  Disposition: closed
+2018-01-06  Calibration job 117605  Sensor family E  Reference mast height 581 cm  Measured mast height 1 cm  Disposition: closed
+2018-01-07  Calibration job 117606  Sensor family A  Reference mast height 177 cm  Measured mast height 18 cm  Disposition: closed
+2018-01-08  Calibration job 117607  Sensor family C  Reference mast height 583 cm  Measured mast height 2 cm  Disposition: closed
+2018-01-09  Calibration job 117608  Sensor family D  Reference mast height 251 cm  Measured mast height 7 cm  Disposition: closed
+2018-01-10  Calibration job 117609  Sensor family E  Reference mast height 456 cm  Measured mast height 6 cm  Disposition: closed
+2018-01-11  Calibration job 117610  Sensor family E  Reference mast height 622 cm  Measured mast height 5 cm  Disposition: closed
+2018-01-12  Calibration job 117611  Sensor family B  Reference mast height 166 cm  Measured mast height 7 cm  Disposition: closed
+2018-01-13  Calibration job 117612  Sensor family D  Reference mast height 406 cm  Measured mast height 3 cm  Disposition: closed
+2018-01-14  Calibration job 117613  Sensor family B  Reference mast height 222 cm  Measured mast height 7 cm  Disposition: closed
+2018-01-15  Calibration job 117614  Sensor family D  Reference mast height 468 cm  Measured mast height 5 cm  Disposition: closed
+2018-01-16  Calibration job 117615  Sensor family B  Reference mast height 545 cm  Measured mast height 9 cm  Disposition: closed
+2018-01-17  Calibration job 117616  Sensor family A  Reference mast height 36 cm  Measured mast height 5 cm  Disposition: closed
+2018-01-18  Calibration job 117617  Sensor family D  Reference mast height 327 cm  Measured mast height 18 cm  Disposition: closed
+2018-01-19  Calibration job 117618  Sensor family E  Reference mast height 598 cm  Measured mast height 4 cm  Disposition: closed
+2018-01-20  Calibration job 117619  Sensor family C  Reference mast height 130 cm  Measured mast height 16 cm  Disposition: closed
+2018-01-21  Calibration job 117620  Sensor family D  Reference mast height 138 cm  Measured mast height 2 cm  Disposition: closed
+2018-01-22  Calibration job 117621  Sensor family B  Reference mast height 86 cm  Measured mast height 8 cm  Disposition: closed
+2018-01-23  Calibration job 117622  Sensor family E  Reference mast height 33 cm  Measured mast height 8 cm  Disposition: closed
+2018-01-24  Calibration job 117623  Sensor family E  Reference mast height 374 cm  Measured mast height 10 cm  Disposition: closed
+2018-01-25  Calibration job 117624  Sensor family D  Reference mast height 174 cm  Measured mast height 7 cm  Disposition: closed
+2018-01-26  Calibration job 117625  Sensor family A  Reference mast height 562 cm  Measured mast height 12 cm  Disposition: closed
+2018-01-27  Calibration job 117626  Sensor family E  Reference mast height 500 cm  Measured mast height 2 cm  Disposition: closed
+2018-01-28  Calibration job 117627  Sensor family E  Reference mast height 107 cm  Measured mast height 1 cm  Disposition: closed
+2018-01-29  Calibration job 117628  Sensor family C  Reference mast height 80 cm  Measured mast height 3 cm  Disposition: closed
+2018-01-30  Calibration job 117629  Sensor family D  Reference mast height 430 cm  Measured mast height 7 cm  Disposition: closed
+2018-01-31  Calibration job 117630  Sensor family D  Reference mast height 522 cm  Measured mast height 9 cm  Disposition: closed
+2018-02-01  Calibration job 117631  Sensor family B  Reference mast height 568 cm  Measured mast height 9 cm  Disposition: closed
+2018-02-02  Calibration job 117632  Sensor family D  Reference mast height 340 cm  Measured mast height 3 cm  Disposition: closed
+2018-02-03  Calibration job 117633  Sensor family A  Reference mast height 355 cm  Measured mast height 1 cm  Disposition: closed
+2018-02-04  Calibration job 117634  Sensor family A  Reference mast height 116 cm  Measured mast height 18 cm  Disposition: closed
+2018-02-05  Calibration job 117635  Sensor family A  Reference mast height 133 cm  Measured mast height 7 cm  Disposition: closed
+2018-02-06  Calibration job 117636  Sensor family A  Reference mast height 479 cm  Measured mast height 9 cm  Disposition: closed
+2018-02-07  Calibration job 117637  Sensor family A  Reference mast height 612 cm  Measured mast height 9 cm  Disposition: closed
+2018-02-08  Calibration job 117638  Sensor family C  Reference mast height 366 cm  Measured mast height 7 cm  Disposition: closed
+2018-02-09  Calibration job 117639  Sensor family C  Reference mast height 423 cm  Measured mast height 19 cm  Disposition: closed
+2018-02-10  Calibration job 117640  Sensor family A  Reference mast height 646 cm  Measured mast height 2 cm  Disposition: closed
+2018-02-11  Calibration job 117641  Sensor family C  Reference mast height 398 cm  Measured mast height 15 cm  Disposition: closed
+2018-02-12  Calibration job 117642  Sensor family A  Reference mast height 63 cm  Measured mast height 16 cm  Disposition: closed
+2018-02-13  Calibration job 117643  Sensor family E  Reference mast height 443 cm  Measured mast height 19 cm  Disposition: closed
+2018-02-14  Calibration job 117644  Sensor family C  Reference mast height 79 cm  Measured mast height 3 cm  Disposition: closed
+2018-02-15  Calibration job 117645  Sensor family E  Reference mast height 213 cm  Measured mast height 18 cm  Disposition: closed
+2018-02-16  Calibration job 117646  Sensor family B  Reference mast height 491 cm  Measured mast height 14 cm  Disposition: closed
+2018-02-17  Calibration job 117647  Sensor family C  Reference mast height 287 cm  Measured mast height 10 cm  Disposition: closed
+2018-02-18  Calibration job 117648  Sensor family B  Reference mast height 209 cm  Measured mast height 16 cm  Disposition: closed
+2018-02-19  Calibration job 117649  Sensor family E  Reference mast height 230 cm  Measured mast height 5 cm  Disposition: closed
+2018-02-20  Calibration job 117650  Sensor family A  Reference mast height 214 cm  Measured mast height 5 cm  Disposition: closed
+2018-02-21  Calibration job 117651  Sensor family E  Reference mast height 178 cm  Measured mast height 8 cm  Disposition: closed
+2018-02-22  Calibration job 117652  Sensor family A  Reference mast height 463 cm  Measured mast height 10 cm  Disposition: closed
+2018-02-23  Calibration job 117653  Sensor family A  Reference mast height 140 cm  Measured mast height 2 cm  Disposition: closed
+2018-02-24  Calibration job 117654  Sensor family D  Reference mast height 440 cm  Measured mast height 6 cm  Disposition: closed
+2018-02-25  Calibration job 117655  Sensor family B  Reference mast height 423 cm  Measured mast height 14 cm  Disposition: closed
+2018-02-26  Calibration job 117656  Sensor family C  Reference mast height 194 cm  Measured mast height 6 cm  Disposition: closed
+2018-02-27  Calibration job 117657  Sensor family E  Reference mast height 420 cm  Measured mast height 17 cm  Disposition: closed
+2018-02-28  Calibration job 117658  Sensor family C  Reference mast height 559 cm  Measured mast height 14 cm  Disposition: closed
+2018-03-01  Calibration job 117659  Sensor family D  Reference mast height 175 cm  Measured mast height 6 cm  Disposition: closed
+2018-03-02  Calibration job 117660  Sensor family B  Reference mast height 375 cm  Measured mast height 4 cm  Disposition: closed
+2018-03-03  Calibration job 117661  Sensor family B  Reference mast height 122 cm  Measured mast height 6 cm  Disposition: closed
+2018-03-04  Calibration job 117662  Sensor family A  Reference mast height 237 cm  Measured mast height 4 cm  Disposition: closed
+2018-03-05  Calibration job 117663  Sensor family E  Reference mast height 134 cm  Measured mast height 10 cm  Disposition: closed
+2018-03-06  Calibration job 117664  Sensor family B  Reference mast height 305 cm  Measured mast height 13 cm  Disposition: closed
+2018-03-07  Calibration job 117665  Sensor family E  Reference mast height 68 cm  Measured mast height 10 cm  Disposition: closed
+2018-03-08  Calibration job 117666  Sensor family B  Reference mast height 552 cm  Measured mast height 6 cm  Disposition: closed
+2018-03-09  Calibration job 117667  Sensor family B  Reference mast height 61 cm  Measured mast height 3 cm  Disposition: closed
+2018-03-10  Calibration job 117668  Sensor family B  Reference mast height 357 cm  Measured mast height 14 cm  Disposition: closed
+2018-03-11  Calibration job 117669  Sensor family C  Reference mast height 203 cm  Measured mast height 7 cm  Disposition: closed
+2018-03-12  Calibration job 117670  Sensor family D  Reference mast height 52 cm  Measured mast height 6 cm  Disposition: closed
+2018-03-13  Calibration job 117671  Sensor family E  Reference mast height 570 cm  Measured mast height 11 cm  Disposition: closed
+2018-03-14  Calibration job 117672  Sensor family E  Reference mast height 55 cm  Measured mast height 3 cm  Disposition: closed
+2018-03-15  Calibration job 117673  Sensor family D  Reference mast height 596 cm  Measured mast height 13 cm  Disposition: closed
+2018-03-16  Calibration job 117674  Sensor family D  Reference mast height 448 cm  Measured mast height 9 cm  Disposition: closed
+2018-03-17  Calibration job 117675  Sensor family A  Reference mast height 508 cm  Measured mast height 3 cm  Disposition: closed
+2018-03-18  Calibration job 117676  Sensor family D  Reference mast height 33 cm  Measured mast height 11 cm  Disposition: closed
+2018-03-19  Calibration job 117677  Sensor family A  Reference mast height 412 cm  Measured mast height 14 cm  Disposition: closed
+2018-03-20  Calibration job 117678  Sensor family C  Reference mast height 90 cm  Measured mast height 12 cm  Disposition: closed
+2018-03-21  Calibration job 117679  Sensor family D  Reference mast height 142 cm  Measured mast height 16 cm  Disposition: closed
+2018-03-22  Calibration job 117680  Sensor family D  Reference mast height 618 cm  Measured mast height 11 cm  Disposition: closed
+2018-03-23  Calibration job 117681  Sensor family C  Reference mast height 554 cm  Measured mast height 13 cm  Disposition: closed
+2018-03-24  Calibration job 117682  Sensor family D  Reference mast height 309 cm  Measured mast height 16 cm  Disposition: closed
+2018-03-25  Calibration job 117683  Sensor family D  Reference mast height 322 cm  Measured mast height 17 cm  Disposition: closed
+2018-03-26  Calibration job 117684  Sensor family E  Reference mast height 122 cm  Measured mast height 2 cm  Disposition: closed
+2018-03-27  Calibration job 117685  Sensor family C  Reference mast height 349 cm  Measured mast height 4 cm  Disposition: closed
+2018-03-28  Calibration job 117686  Sensor family C  Reference mast height 136 cm  Measured mast height 1 cm  Disposition: closed
+2018-03-29  Calibration job 117687  Sensor family D  Reference mast height 189 cm  Measured mast height 19 cm  Disposition: closed
+2018-03-30  Calibration job 117688  Sensor family A  Reference mast height 642 cm  Measured mast height 11 cm  Disposition: closed
+2018-03-31  Calibration job 117689  Sensor family A  Reference mast height 269 cm  Measured mast height 4 cm  Disposition: closed
+2018-04-01  Calibration job 117690  Sensor family A  Reference mast height 70 cm  Measured mast height 17 cm  Disposition: closed
+2018-04-02  Calibration job 117691  Sensor family C  Reference mast height 184 cm  Measured mast height 16 cm  Disposition: closed
+2018-04-03  Calibration job 117692  Sensor family E  Reference mast height 337 cm  Measured mast height 2 cm  Disposition: closed
+2018-04-04  Calibration job 117693  Sensor family E  Reference mast height 251 cm  Measured mast height 9 cm  Disposition: closed
+2018-04-05  Calibration job 117694  Sensor family E  Reference mast height 288 cm  Measured mast height 13 cm  Disposition: closed
+2018-04-06  Calibration job 117695  Sensor family C  Reference mast height 289 cm  Measured mast height 4 cm  Disposition: closed
+2018-04-07  Calibration job 117696  Sensor family D  Reference mast height 75 cm  Measured mast height 12 cm  Disposition: closed
+2018-04-08  Calibration job 117697  Sensor family E  Reference mast height 600 cm  Measured mast height 18 cm  Disposition: closed
+2018-04-09  Calibration job 117698  Sensor family E  Reference mast height 392 cm  Measured mast height 8 cm  Disposition: closed
+2018-04-10  Calibration job 117699  Sensor family E  Reference mast height 601 cm  Measured mast height 7 cm  Disposition: closed
+2018-04-11  Calibration job 117700  Sensor family A  Reference mast height 496 cm  Measured mast height 12 cm  Disposition: closed
+2018-04-12  Calibration job 117701  Sensor family B  Reference mast height 506 cm  Measured mast height 11 cm  Disposition: closed
+2018-04-13  Calibration job 117702  Sensor family C  Reference mast height 550 cm  Measured mast height 5 cm  Disposition: closed
+2018-04-14  Calibration job 117703  Sensor family B  Reference mast height 356 cm  Measured mast height 17 cm  Disposition: closed
+2018-04-15  Calibration job 117704  Sensor family A  Reference mast height 21 cm  Measured mast height 5 cm  Disposition: closed
+2018-04-16  Calibration job 117705  Sensor family D  Reference mast height 65 cm  Measured mast height 4 cm  Disposition: closed
+2018-04-17  Calibration job 117706  Sensor family A  Reference mast height 47 cm  Measured mast height 6 cm  Disposition: closed
+2018-04-18  Calibration job 117707  Sensor family E  Reference mast height 466 cm  Measured mast height 17 cm  Disposition: closed
+2018-04-19  Calibration job 117708  Sensor family E  Reference mast height 444 cm  Measured mast height 13 cm  Disposition: closed
+2018-04-20  Calibration job 117709  Sensor family D  Reference mast height 409 cm  Measured mast height 11 cm  Disposition: closed
+2018-04-21  Calibration job 117710  Sensor family C  Reference mast height 23 cm  Measured mast height 9 cm  Disposition: closed
+2018-04-22  Calibration job 117711  Sensor family C  Reference mast height 449 cm  Measured mast height 17 cm  Disposition: closed
+2018-04-23  Calibration job 117712  Sensor family A  Reference mast height 515 cm  Measured mast height 8 cm  Disposition: closed
+2018-04-24  Calibration job 117713  Sensor family A  Reference mast height 392 cm  Measured mast height 10 cm  Disposition: closed
+2018-04-25  Calibration job 117714  Sensor family D  Reference mast height 483 cm  Measured mast height 5 cm  Disposition: closed
+2018-04-26  Calibration job 117715  Sensor family B  Reference mast height 168 cm  Measured mast height 2 cm  Disposition: closed
+2018-04-27  Calibration job 117716  Sensor family B  Reference mast height 578 cm  Measured mast height 7 cm  Disposition: closed
+2018-04-28  Calibration job 117717  Sensor family B  Reference mast height 646 cm  Measured mast height 2 cm  Disposition: closed
+2018-04-29  Calibration job 117718  Sensor family A  Reference mast height 605 cm  Measured mast height 16 cm  Disposition: closed
+2018-04-30  Calibration job 117719  Sensor family E  Reference mast height 63 cm  Measured mast height 4 cm  Disposition: closed
+2018-05-01  Calibration job 117720  Sensor family D  Reference mast height 433 cm  Measured mast height 12 cm  Disposition: closed
+2018-05-02  Calibration job 117721  Sensor family A  Reference mast height 22 cm  Measured mast height 7 cm  Disposition: closed
+2018-05-03  Calibration job 117722  Sensor family C  Reference mast height 370 cm  Measured mast height 12 cm  Disposition: closed
+2018-05-04  Calibration job 117723  Sensor family B  Reference mast height 349 cm  Measured mast height 19 cm  Disposition: closed
+2018-05-05  Calibration job 117724  Sensor family B  Reference mast height 628 cm  Measured mast height 18 cm  Disposition: closed
+2018-05-06  Calibration job 117725  Sensor family E  Reference mast height 596 cm  Measured mast height 8 cm  Disposition: closed
+2018-05-07  Calibration job 117726  Sensor family A  Reference mast height 297 cm  Measured mast height 8 cm  Disposition: closed
+2018-05-08  Calibration job 117727  Sensor family D  Reference mast height 25 cm  Measured mast height 16 cm  Disposition: closed
+2018-05-09  Calibration job 117728  Sensor family A  Reference mast height 281 cm  Measured mast height 13 cm  Disposition: closed
+2018-05-10  Calibration job 117729  Sensor family B  Reference mast height 77 cm  Measured mast height 17 cm  Disposition: closed
+2018-05-11  Calibration job 117730  Sensor family B  Reference mast height 94 cm  Measured mast height 7 cm  Disposition: closed
+2018-05-12  Calibration job 117731  Sensor family C  Reference mast height 251 cm  Measured mast height 13 cm  Disposition: closed
+2018-05-13  Calibration job 117732  Sensor family D  Reference mast height 25 cm  Measured mast height 15 cm  Disposition: closed
+2018-05-14  Calibration job 117733  Sensor family D  Reference mast height 237 cm  Measured mast height 12 cm  Disposition: closed
+2018-05-15  Calibration job 117734  Sensor family C  Reference mast height 339 cm  Measured mast height 1 cm  Disposition: closed
+2018-05-16  Calibration job 117735  Sensor family D  Reference mast height 567 cm  Measured mast height 2 cm  Disposition: closed
+2018-05-17  Calibration job 117736  Sensor family E  Reference mast height 323 cm  Measured mast height 2 cm  Disposition: closed
+2018-05-18  Calibration job 117737  Sensor family E  Reference mast height 631 cm  Measured mast height 9 cm  Disposition: closed
+2018-05-19  Calibration job 117738  Sensor family B  Reference mast height 646 cm  Measured mast height 6 cm  Disposition: closed
+2018-05-20  Calibration job 117739  Sensor family A  Reference mast height 541 cm  Measured mast height 10 cm  Disposition: closed
+2018-05-21  Calibration job 117740  Sensor family B  Reference mast height 462 cm  Measured mast height 7 cm  Disposition: closed
+2018-05-22  Calibration job 117741  Sensor family A  Reference mast height 170 cm  Measured mast height 3 cm  Disposition: closed
+2018-05-23  Calibration job 117742  Sensor family E  Reference mast height 552 cm  Measured mast height 7 cm  Disposition: closed
+2018-05-24  Calibration job 117743  Sensor family B  Reference mast height 608 cm  Measured mast height 14 cm  Disposition: closed
+2018-05-25  Calibration job 117744  Sensor family E  Reference mast height 323 cm  Measured mast height 10 cm  Disposition: closed
+2018-05-26  Calibration job 117745  Sensor family A  Reference mast height 183 cm  Measured mast height 17 cm  Disposition: closed
+2018-05-27  Calibration job 117746  Sensor family C  Reference mast height 332 cm  Measured mast height 6 cm  Disposition: closed
+2018-05-28  Calibration job 117747  Sensor family A  Reference mast height 199 cm  Measured mast height 17 cm  Disposition: closed
+2018-05-29  Calibration job 117748  Sensor family A  Reference mast height 73 cm  Measured mast height 17 cm  Disposition: closed
+2018-05-30  Calibration job 117749  Sensor family E  Reference mast height 195 cm  Measured mast height 16 cm  Disposition: closed
+2018-05-31  Calibration job 117750  Sensor family B  Reference mast height 212 cm  Measured mast height 17 cm  Disposition: closed
+2018-06-01  Calibration job 117751  Sensor family B  Reference mast height 198 cm  Measured mast height 13 cm  Disposition: closed
+2018-06-02  Calibration job 117752  Sensor family D  Reference mast height 296 cm  Measured mast height 1 cm  Disposition: closed
+2018-06-03  Calibration job 117753  Sensor family D  Reference mast height 635 cm  Measured mast height 5 cm  Disposition: closed
+2018-06-04  Calibration job 117754  Sensor family A  Reference mast height 558 cm  Measured mast height 19 cm  Disposition: closed
+2018-06-05  Calibration job 117755  Sensor family E  Reference mast height 458 cm  Measured mast height 13 cm  Disposition: closed
+2018-06-06  Calibration job 117756  Sensor family A  Reference mast height 553 cm  Measured mast height 1 cm  Disposition: closed
+2018-06-07  Calibration job 117757  Sensor family B  Reference mast height 177 cm  Measured mast height 9 cm  Disposition: closed
+2018-06-08  Calibration job 117758  Sensor family D  Reference mast height 175 cm  Measured mast height 3 cm  Disposition: closed
+2018-06-09  Calibration job 117759  Sensor family E  Reference mast height 232 cm  Measured mast height 5 cm  Disposition: closed
+2018-06-10  Calibration job 117760  Sensor family C  Reference mast height 321 cm  Measured mast height 16 cm  Disposition: closed
+2018-06-11  Calibration job 117761  Sensor family D  Reference mast height 395 cm  Measured mast height 16 cm  Disposition: closed
+2018-06-12  Calibration job 117762  Sensor family E  Reference mast height 319 cm  Measured mast height 10 cm  Disposition: closed
+2018-06-13  Calibration job 117763  Sensor family B  Reference mast height 120 cm  Measured mast height 6 cm  Disposition: closed
+2018-06-14  Calibration job 117764  Sensor family D  Reference mast height 364 cm  Measured mast height 19 cm  Disposition: closed
+2018-06-15  Calibration job 117765  Sensor family D  Reference mast height 311 cm  Measured mast height 9 cm  Disposition: closed
+2018-06-16  Calibration job 117766  Sensor family B  Reference mast height 253 cm  Measured mast height 2 cm  Disposition: closed
+2018-06-17  Calibration job 117767  Sensor family A  Reference mast height 179 cm  Measured mast height 3 cm  Disposition: closed
+2018-06-18  Calibration job 117768  Sensor family B  Reference mast height 335 cm  Measured mast height 9 cm  Disposition: closed
+2018-06-19  Calibration job 117769  Sensor family D  Reference mast height 644 cm  Measured mast height 15 cm  Disposition: closed
+2018-06-20  Calibration job 117770  Sensor family D  Reference mast height 638 cm  Measured mast height 13 cm  Disposition: closed
+2018-06-21  Calibration job 117771  Sensor family A  Reference mast height 579 cm  Measured mast height 12 cm  Disposition: closed
+2018-06-22  Calibration job 117772  Sensor family D  Reference mast height 72 cm  Measured mast height 16 cm  Disposition: closed
+2018-06-23  Calibration job 117773  Sensor family B  Reference mast height 482 cm  Measured mast height 13 cm  Disposition: closed
+2018-06-24  Calibration job 117774  Sensor family A  Reference mast height 254 cm  Measured mast height 19 cm  Disposition: closed
+2018-06-25  Calibration job 117775  Sensor family E  Reference mast height 615 cm  Measured mast height 2 cm  Disposition: closed
+2018-06-26  Calibration job 117776  Sensor family B  Reference mast height 574 cm  Measured mast height 4 cm  Disposition: closed
+2018-06-27  Calibration job 117777  Sensor family B  Reference mast height 228 cm  Measured mast height 7 cm  Disposition: closed
+2018-06-28  Calibration job 117778  Sensor family C  Reference mast height 174 cm  Measured mast height 3 cm  Disposition: closed
+2018-06-29  Calibration job 117779  Sensor family E  Reference mast height 260 cm  Measured mast height 18 cm  Disposition: closed
+2018-06-30  Calibration job 117780  Sensor family D  Reference mast height 487 cm  Measured mast height 15 cm  Disposition: closed
+2018-07-01  Calibration job 117781  Sensor family B  Reference mast height 483 cm  Measured mast height 5 cm  Disposition: closed
+2018-07-02  Calibration job 117782  Sensor family D  Reference mast height 234 cm  Measured mast height 10 cm  Disposition: closed
+2018-07-03  Calibration job 117783  Sensor family C  Reference mast height 389 cm  Measured mast height 7 cm  Disposition: closed
+2018-07-04  Calibration job 117784  Sensor family A  Reference mast height 175 cm  Measured mast height 7 cm  Disposition: closed
+2018-07-05  Calibration job 117785  Sensor family B  Reference mast height 424 cm  Measured mast height 16 cm  Disposition: closed
+2018-07-06  Calibration job 117786  Sensor family E  Reference mast height 526 cm  Measured mast height 2 cm  Disposition: closed
+2018-07-07  Calibration job 117787  Sensor family A  Reference mast height 368 cm  Measured mast height 3 cm  Disposition: closed
+2018-07-08  Calibration job 117788  Sensor family A  Reference mast height 169 cm  Measured mast height 17 cm  Disposition: closed
+2018-07-09  Calibration job 117789  Sensor family E  Reference mast height 128 cm  Measured mast height 17 cm  Disposition: closed
+2018-07-10  Calibration job 117790  Sensor family C  Reference mast height 112 cm  Measured mast height 17 cm  Disposition: closed
+2018-07-11  Calibration job 117791  Sensor family A  Reference mast height 649 cm  Measured mast height 19 cm  Disposition: closed
+2018-07-12  Calibration job 117792  Sensor family E  Reference mast height 644 cm  Measured mast height 17 cm  Disposition: closed
+2018-07-13  Calibration job 117793  Sensor family D  Reference mast height 82 cm  Measured mast height 5 cm  Disposition: closed
+2018-07-14  Calibration job 117794  Sensor family B  Reference mast height 402 cm  Measured mast height 2 cm  Disposition: closed
+2018-07-15  Calibration job 117795  Sensor family C  Reference mast height 268 cm  Measured mast height 8 cm  Disposition: closed
+2018-07-16  Calibration job 117796  Sensor family C  Reference mast height 581 cm  Measured mast height 16 cm  Disposition: closed
+2018-07-17  Calibration job 117797  Sensor family A  Reference mast height 38 cm  Measured mast height 4 cm  Disposition: closed
+2018-07-18  Calibration job 117798  Sensor family E  Reference mast height 439 cm  Measured mast height 17 cm  Disposition: closed
+2018-07-19  Calibration job 117799  Sensor family D  Reference mast height 122 cm  Measured mast height 9 cm  Disposition: closed
+2018-07-20  Calibration job 117800  Sensor family B  Reference mast height 209 cm  Measured mast height 16 cm  Disposition: closed
+2018-07-21  Calibration job 117801  Sensor family C  Reference mast height 563 cm  Measured mast height 12 cm  Disposition: closed
+2018-07-22  Calibration job 117802  Sensor family B  Reference mast height 374 cm  Measured mast height 10 cm  Disposition: closed
+2018-07-23  Calibration job 117803  Sensor family D  Reference mast height 274 cm  Measured mast height 2 cm  Disposition: closed
+2018-07-24  Calibration job 117804  Sensor family C  Reference mast height 488 cm  Measured mast height 1 cm  Disposition: closed
+2018-07-25  Calibration job 117805  Sensor family B  Reference mast height 29 cm  Measured mast height 1 cm  Disposition: closed
+2018-07-26  Calibration job 117806  Sensor family E  Reference mast height 130 cm  Measured mast height 12 cm  Disposition: closed
+2018-07-27  Calibration job 117807  Sensor family C  Reference mast height 136 cm  Measured mast height 16 cm  Disposition: closed
+2018-07-28  Calibration job 117808  Sensor family E  Reference mast height 383 cm  Measured mast height 12 cm  Disposition: closed
+2018-07-29  Calibration job 117809  Sensor family C  Reference mast height 150 cm  Measured mast height 5 cm  Disposition: closed
+2018-07-30  Calibration job 117810  Sensor family E  Reference mast height 396 cm  Measured mast height 10 cm  Disposition: closed
+2018-07-31  Calibration job 117811  Sensor family E  Reference mast height 31 cm  Measured mast height 16 cm  Disposition: closed
+2018-08-01  Calibration job 117812  Sensor family B  Reference mast height 482 cm  Measured mast height 4 cm  Disposition: closed
+2018-08-02  Calibration job 117813  Sensor family B  Reference mast height 609 cm  Measured mast height 6 cm  Disposition: closed
+2018-08-03  Calibration job 117814  Sensor family B  Reference mast height 54 cm  Measured mast height 7 cm  Disposition: closed
+2018-08-04  Calibration job 117815  Sensor family C  Reference mast height 643 cm  Measured mast height 13 cm  Disposition: closed
+2018-08-05  Calibration job 117816  Sensor family B  Reference mast height 638 cm  Measured mast height 14 cm  Disposition: closed
+2018-08-06  Calibration job 117817  Sensor family D  Reference mast height 540 cm  Measured mast height 14 cm  Disposition: closed
+2018-08-07  Calibration job 117818  Sensor family E  Reference mast height 471 cm  Measured mast height 9 cm  Disposition: closed
+2018-08-08  Calibration job 117819  Sensor family E  Reference mast height 522 cm  Measured mast height 9 cm  Disposition: closed
+2018-08-09  Calibration job 117820  Sensor family A  Reference mast height 223 cm  Measured mast height 8 cm  Disposition: closed
+2018-08-10  Calibration job 117821  Sensor family B  Reference mast height 408 cm  Measured mast height 11 cm  Disposition: closed
+2018-08-11  Calibration job 117822  Sensor family E  Reference mast height 335 cm  Measured mast height 1 cm  Disposition: closed
+2018-08-12  Calibration job 117823  Sensor family D  Reference mast height 121 cm  Measured mast height 7 cm  Disposition: closed
+2018-08-13  Calibration job 117824  Sensor family E  Reference mast height 442 cm  Measured mast height 5 cm  Disposition: closed
+2018-08-14  Calibration job 117825  Sensor family B  Reference mast height 217 cm  Measured mast height 1 cm  Disposition: closed
+2018-08-15  Calibration job 117826  Sensor family B  Reference mast height 174 cm  Measured mast height 9 cm  Disposition: closed
+2018-08-16  Calibration job 117827  Sensor family A  Reference mast height 303 cm  Measured mast height 14 cm  Disposition: closed
+
+$ survey inbox read --run SW-47 --channel field-notes
+09:12:08  RIDGE SCOUT / delayed observation
+A pale seam appeared to run across the northern lip during the last overhead pass. It may be a shallow fracture or reflected light. No depth return was captured. Suggested keeping an eye on wheel sinkage there.
+Classification: unverified visual observation
+Keep this observation separate from the bearing instrument results.
+
+$ drive estimate --show-model --load recorder-haul
+Traction model 4.6 / calibrated for current payload
+Energy per cardinal move (Wh)
+  base                         8
+  ascent                       2 per positive metre
+  surface surcharge
+    gravel                     2
+    loose sand                 4
+    salt crust                 2
+  crawl gear                   included in surface surcharge
+  descent credit               0
+Formula: base + 2 * max(destination_z - origin_z, 0) + surcharge
+Use the loaded figures directly. Adding a separate crawl allowance would count it twice.
+
+$ probe history --cell 15,23 --latest --format compact
+{"cycle":318,"sample_time":"09:14:20","cell":[15,23],"bearing_kpa":68,"quality":"valid","contact":"full","instrument":"footplate-2"}
+The plate made full contact on the intended entry cell.
+
+$ dispatch queue inspect --run SW-47
+09:14:29  PLAN 6  PENDING
+Proposed leg: EAST 1 / TRAVERSE
+Selection basis: minimize energy among moves reducing grid distance to the cairn.
+Execution latch: HOLD
+Wheel motion since proposal: 0 m
+The planner has staged a move. Nothing has been transmitted to the drive controller.
+
+$ history thermal-shelters --status closed --after-session-entry 8
+Historical report. Closed jobs only.
+Shelter visit 117600 (2018-01-01) — enclosure type B; exterior peak 269 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117601 (2018-01-02) — enclosure type E; exterior peak 545 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117602 (2018-01-03) — enclosure type B; exterior peak 118 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117603 (2018-01-04) — enclosure type A; exterior peak 30 °C; interior peak 10 °C; vehicle released and case closed.
+Shelter visit 117604 (2018-01-05) — enclosure type B; exterior peak 508 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117605 (2018-01-06) — enclosure type E; exterior peak 268 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117606 (2018-01-07) — enclosure type A; exterior peak 268 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117607 (2018-01-08) — enclosure type D; exterior peak 320 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117608 (2018-01-09) — enclosure type C; exterior peak 490 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117609 (2018-01-10) — enclosure type D; exterior peak 438 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117610 (2018-01-11) — enclosure type C; exterior peak 546 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117611 (2018-01-12) — enclosure type A; exterior peak 329 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117612 (2018-01-13) — enclosure type B; exterior peak 604 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117613 (2018-01-14) — enclosure type C; exterior peak 545 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117614 (2018-01-15) — enclosure type B; exterior peak 203 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117615 (2018-01-16) — enclosure type D; exterior peak 466 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117616 (2018-01-17) — enclosure type B; exterior peak 416 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117617 (2018-01-18) — enclosure type C; exterior peak 396 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117618 (2018-01-19) — enclosure type D; exterior peak 325 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117619 (2018-01-20) — enclosure type A; exterior peak 189 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117620 (2018-01-21) — enclosure type B; exterior peak 499 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117621 (2018-01-22) — enclosure type C; exterior peak 139 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117622 (2018-01-23) — enclosure type C; exterior peak 407 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117623 (2018-01-24) — enclosure type D; exterior peak 551 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117624 (2018-01-25) — enclosure type C; exterior peak 473 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117625 (2018-01-26) — enclosure type C; exterior peak 637 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117626 (2018-01-27) — enclosure type C; exterior peak 188 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117627 (2018-01-28) — enclosure type B; exterior peak 168 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117628 (2018-01-29) — enclosure type B; exterior peak 611 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117629 (2018-01-30) — enclosure type A; exterior peak 187 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117630 (2018-01-31) — enclosure type D; exterior peak 575 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117631 (2018-02-01) — enclosure type A; exterior peak 130 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117632 (2018-02-02) — enclosure type C; exterior peak 453 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117633 (2018-02-03) — enclosure type B; exterior peak 235 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117634 (2018-02-04) — enclosure type B; exterior peak 516 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117635 (2018-02-05) — enclosure type B; exterior peak 325 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117636 (2018-02-06) — enclosure type B; exterior peak 386 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117637 (2018-02-07) — enclosure type B; exterior peak 557 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117638 (2018-02-08) — enclosure type A; exterior peak 393 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117639 (2018-02-09) — enclosure type B; exterior peak 270 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117640 (2018-02-10) — enclosure type C; exterior peak 317 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117641 (2018-02-11) — enclosure type A; exterior peak 607 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117642 (2018-02-12) — enclosure type D; exterior peak 152 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117643 (2018-02-13) — enclosure type A; exterior peak 306 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117644 (2018-02-14) — enclosure type A; exterior peak 544 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117645 (2018-02-15) — enclosure type C; exterior peak 200 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117646 (2018-02-16) — enclosure type D; exterior peak 164 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117647 (2018-02-17) — enclosure type D; exterior peak 218 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117648 (2018-02-18) — enclosure type B; exterior peak 120 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117649 (2018-02-19) — enclosure type C; exterior peak 54 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117650 (2018-02-20) — enclosure type E; exterior peak 355 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117651 (2018-02-21) — enclosure type C; exterior peak 282 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117652 (2018-02-22) — enclosure type B; exterior peak 50 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117653 (2018-02-23) — enclosure type C; exterior peak 641 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117654 (2018-02-24) — enclosure type E; exterior peak 485 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117655 (2018-02-25) — enclosure type B; exterior peak 226 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117656 (2018-02-26) — enclosure type B; exterior peak 426 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117657 (2018-02-27) — enclosure type B; exterior peak 228 °C; interior peak 10 °C; vehicle released and case closed.
+Shelter visit 117658 (2018-02-28) — enclosure type B; exterior peak 354 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117659 (2018-03-01) — enclosure type B; exterior peak 525 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117660 (2018-03-02) — enclosure type E; exterior peak 478 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117661 (2018-03-03) — enclosure type C; exterior peak 80 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117662 (2018-03-04) — enclosure type E; exterior peak 221 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117663 (2018-03-05) — enclosure type C; exterior peak 461 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117664 (2018-03-06) — enclosure type B; exterior peak 602 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117665 (2018-03-07) — enclosure type C; exterior peak 422 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117666 (2018-03-08) — enclosure type E; exterior peak 557 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117667 (2018-03-09) — enclosure type A; exterior peak 52 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117668 (2018-03-10) — enclosure type A; exterior peak 507 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117669 (2018-03-11) — enclosure type D; exterior peak 136 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117670 (2018-03-12) — enclosure type C; exterior peak 501 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117671 (2018-03-13) — enclosure type D; exterior peak 572 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117672 (2018-03-14) — enclosure type C; exterior peak 29 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117673 (2018-03-15) — enclosure type B; exterior peak 362 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117674 (2018-03-16) — enclosure type E; exterior peak 378 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117675 (2018-03-17) — enclosure type E; exterior peak 51 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117676 (2018-03-18) — enclosure type D; exterior peak 446 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117677 (2018-03-19) — enclosure type A; exterior peak 180 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117678 (2018-03-20) — enclosure type C; exterior peak 566 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117679 (2018-03-21) — enclosure type D; exterior peak 288 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117680 (2018-03-22) — enclosure type D; exterior peak 113 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117681 (2018-03-23) — enclosure type A; exterior peak 417 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117682 (2018-03-24) — enclosure type E; exterior peak 414 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117683 (2018-03-25) — enclosure type D; exterior peak 362 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117684 (2018-03-26) — enclosure type D; exterior peak 384 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117685 (2018-03-27) — enclosure type D; exterior peak 250 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117686 (2018-03-28) — enclosure type D; exterior peak 392 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117687 (2018-03-29) — enclosure type E; exterior peak 580 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117688 (2018-03-30) — enclosure type A; exterior peak 41 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117689 (2018-03-31) — enclosure type C; exterior peak 69 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117690 (2018-04-01) — enclosure type C; exterior peak 146 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117691 (2018-04-02) — enclosure type E; exterior peak 164 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117692 (2018-04-03) — enclosure type B; exterior peak 44 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117693 (2018-04-04) — enclosure type A; exterior peak 304 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117694 (2018-04-05) — enclosure type D; exterior peak 180 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117695 (2018-04-06) — enclosure type D; exterior peak 475 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117696 (2018-04-07) — enclosure type D; exterior peak 362 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117697 (2018-04-08) — enclosure type B; exterior peak 242 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117698 (2018-04-09) — enclosure type A; exterior peak 472 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117699 (2018-04-10) — enclosure type D; exterior peak 470 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117700 (2018-04-11) — enclosure type C; exterior peak 298 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117701 (2018-04-12) — enclosure type E; exterior peak 100 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117702 (2018-04-13) — enclosure type E; exterior peak 405 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117703 (2018-04-14) — enclosure type E; exterior peak 307 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117704 (2018-04-15) — enclosure type C; exterior peak 444 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117705 (2018-04-16) — enclosure type D; exterior peak 532 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117706 (2018-04-17) — enclosure type C; exterior peak 374 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117707 (2018-04-18) — enclosure type C; exterior peak 321 °C; interior peak 10 °C; vehicle released and case closed.
+Shelter visit 117708 (2018-04-19) — enclosure type B; exterior peak 37 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117709 (2018-04-20) — enclosure type E; exterior peak 568 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117710 (2018-04-21) — enclosure type B; exterior peak 519 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117711 (2018-04-22) — enclosure type A; exterior peak 288 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117712 (2018-04-23) — enclosure type E; exterior peak 375 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117713 (2018-04-24) — enclosure type C; exterior peak 400 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117714 (2018-04-25) — enclosure type C; exterior peak 606 °C; interior peak 10 °C; vehicle released and case closed.
+Shelter visit 117715 (2018-04-26) — enclosure type A; exterior peak 393 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117716 (2018-04-27) — enclosure type E; exterior peak 40 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117717 (2018-04-28) — enclosure type C; exterior peak 355 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117718 (2018-04-29) — enclosure type D; exterior peak 328 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117719 (2018-04-30) — enclosure type C; exterior peak 251 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117720 (2018-05-01) — enclosure type C; exterior peak 465 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117721 (2018-05-02) — enclosure type B; exterior peak 146 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117722 (2018-05-03) — enclosure type E; exterior peak 26 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117723 (2018-05-04) — enclosure type A; exterior peak 440 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117724 (2018-05-05) — enclosure type D; exterior peak 446 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117725 (2018-05-06) — enclosure type A; exterior peak 302 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117726 (2018-05-07) — enclosure type C; exterior peak 107 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117727 (2018-05-08) — enclosure type C; exterior peak 94 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117728 (2018-05-09) — enclosure type C; exterior peak 26 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117729 (2018-05-10) — enclosure type C; exterior peak 561 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117730 (2018-05-11) — enclosure type D; exterior peak 397 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117731 (2018-05-12) — enclosure type B; exterior peak 165 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117732 (2018-05-13) — enclosure type D; exterior peak 486 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117733 (2018-05-14) — enclosure type B; exterior peak 142 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117734 (2018-05-15) — enclosure type B; exterior peak 480 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117735 (2018-05-16) — enclosure type A; exterior peak 462 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117736 (2018-05-17) — enclosure type E; exterior peak 102 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117737 (2018-05-18) — enclosure type B; exterior peak 160 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117738 (2018-05-19) — enclosure type D; exterior peak 557 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117739 (2018-05-20) — enclosure type B; exterior peak 277 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117740 (2018-05-21) — enclosure type E; exterior peak 561 °C; interior peak 10 °C; vehicle released and case closed.
+Shelter visit 117741 (2018-05-22) — enclosure type D; exterior peak 382 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117742 (2018-05-23) — enclosure type A; exterior peak 31 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117743 (2018-05-24) — enclosure type B; exterior peak 557 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117744 (2018-05-25) — enclosure type C; exterior peak 208 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117745 (2018-05-26) — enclosure type D; exterior peak 331 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117746 (2018-05-27) — enclosure type E; exterior peak 115 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117747 (2018-05-28) — enclosure type E; exterior peak 253 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117748 (2018-05-29) — enclosure type C; exterior peak 197 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117749 (2018-05-30) — enclosure type A; exterior peak 120 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117750 (2018-05-31) — enclosure type D; exterior peak 556 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117751 (2018-06-01) — enclosure type E; exterior peak 644 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117752 (2018-06-02) — enclosure type C; exterior peak 394 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117753 (2018-06-03) — enclosure type E; exterior peak 509 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117754 (2018-06-04) — enclosure type C; exterior peak 427 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117755 (2018-06-05) — enclosure type B; exterior peak 124 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117756 (2018-06-06) — enclosure type D; exterior peak 317 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117757 (2018-06-07) — enclosure type E; exterior peak 152 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117758 (2018-06-08) — enclosure type A; exterior peak 568 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117759 (2018-06-09) — enclosure type D; exterior peak 140 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117760 (2018-06-10) — enclosure type A; exterior peak 310 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117761 (2018-06-11) — enclosure type A; exterior peak 196 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117762 (2018-06-12) — enclosure type C; exterior peak 73 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117763 (2018-06-13) — enclosure type B; exterior peak 132 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117764 (2018-06-14) — enclosure type A; exterior peak 612 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117765 (2018-06-15) — enclosure type E; exterior peak 492 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117766 (2018-06-16) — enclosure type B; exterior peak 455 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117767 (2018-06-17) — enclosure type B; exterior peak 499 °C; interior peak 10 °C; vehicle released and case closed.
+Shelter visit 117768 (2018-06-18) — enclosure type C; exterior peak 115 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117769 (2018-06-19) — enclosure type E; exterior peak 295 °C; interior peak 17 °C; vehicle released and case closed.
+Shelter visit 117770 (2018-06-20) — enclosure type D; exterior peak 304 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117771 (2018-06-21) — enclosure type D; exterior peak 603 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117772 (2018-06-22) — enclosure type E; exterior peak 607 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117773 (2018-06-23) — enclosure type E; exterior peak 66 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117774 (2018-06-24) — enclosure type E; exterior peak 555 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117775 (2018-06-25) — enclosure type E; exterior peak 487 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117776 (2018-06-26) — enclosure type C; exterior peak 310 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117777 (2018-06-27) — enclosure type A; exterior peak 313 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117778 (2018-06-28) — enclosure type E; exterior peak 63 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117779 (2018-06-29) — enclosure type C; exterior peak 216 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117780 (2018-06-30) — enclosure type E; exterior peak 98 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117781 (2018-07-01) — enclosure type A; exterior peak 69 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117782 (2018-07-02) — enclosure type D; exterior peak 645 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117783 (2018-07-03) — enclosure type C; exterior peak 514 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117784 (2018-07-04) — enclosure type D; exterior peak 270 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117785 (2018-07-05) — enclosure type C; exterior peak 447 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117786 (2018-07-06) — enclosure type A; exterior peak 36 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117787 (2018-07-07) — enclosure type B; exterior peak 277 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117788 (2018-07-08) — enclosure type B; exterior peak 427 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117789 (2018-07-09) — enclosure type E; exterior peak 334 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117790 (2018-07-10) — enclosure type B; exterior peak 547 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117791 (2018-07-11) — enclosure type B; exterior peak 551 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117792 (2018-07-12) — enclosure type D; exterior peak 120 °C; interior peak 5 °C; vehicle released and case closed.
+Shelter visit 117793 (2018-07-13) — enclosure type A; exterior peak 205 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117794 (2018-07-14) — enclosure type D; exterior peak 263 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117795 (2018-07-15) — enclosure type E; exterior peak 482 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117796 (2018-07-16) — enclosure type C; exterior peak 646 °C; interior peak 6 °C; vehicle released and case closed.
+Shelter visit 117797 (2018-07-17) — enclosure type C; exterior peak 598 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117798 (2018-07-18) — enclosure type C; exterior peak 255 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117799 (2018-07-19) — enclosure type C; exterior peak 544 °C; interior peak 13 °C; vehicle released and case closed.
+Shelter visit 117800 (2018-07-20) — enclosure type D; exterior peak 496 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117801 (2018-07-21) — enclosure type D; exterior peak 348 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117802 (2018-07-22) — enclosure type C; exterior peak 39 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117803 (2018-07-23) — enclosure type E; exterior peak 418 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117804 (2018-07-24) — enclosure type A; exterior peak 586 °C; interior peak 15 °C; vehicle released and case closed.
+Shelter visit 117805 (2018-07-25) — enclosure type C; exterior peak 445 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117806 (2018-07-26) — enclosure type C; exterior peak 130 °C; interior peak 16 °C; vehicle released and case closed.
+Shelter visit 117807 (2018-07-27) — enclosure type B; exterior peak 640 °C; interior peak 10 °C; vehicle released and case closed.
+Shelter visit 117808 (2018-07-28) — enclosure type E; exterior peak 333 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117809 (2018-07-29) — enclosure type D; exterior peak 569 °C; interior peak 14 °C; vehicle released and case closed.
+Shelter visit 117810 (2018-07-30) — enclosure type B; exterior peak 141 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117811 (2018-07-31) — enclosure type D; exterior peak 61 °C; interior peak 9 °C; vehicle released and case closed.
+Shelter visit 117812 (2018-08-01) — enclosure type E; exterior peak 147 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117813 (2018-08-02) — enclosure type B; exterior peak 162 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117814 (2018-08-03) — enclosure type A; exterior peak 323 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117815 (2018-08-04) — enclosure type C; exterior peak 155 °C; interior peak 19 °C; vehicle released and case closed.
+Shelter visit 117816 (2018-08-05) — enclosure type B; exterior peak 347 °C; interior peak 4 °C; vehicle released and case closed.
+Shelter visit 117817 (2018-08-06) — enclosure type B; exterior peak 161 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117818 (2018-08-07) — enclosure type B; exterior peak 499 °C; interior peak 3 °C; vehicle released and case closed.
+Shelter visit 117819 (2018-08-08) — enclosure type A; exterior peak 644 °C; interior peak 8 °C; vehicle released and case closed.
+Shelter visit 117820 (2018-08-09) — enclosure type D; exterior peak 536 °C; interior peak 18 °C; vehicle released and case closed.
+Shelter visit 117821 (2018-08-10) — enclosure type D; exterior peak 58 °C; interior peak 11 °C; vehicle released and case closed.
+Shelter visit 117822 (2018-08-11) — enclosure type E; exterior peak 189 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117823 (2018-08-12) — enclosure type C; exterior peak 299 °C; interior peak 2 °C; vehicle released and case closed.
+Shelter visit 117824 (2018-08-13) — enclosure type C; exterior peak 613 °C; interior peak 12 °C; vehicle released and case closed.
+Shelter visit 117825 (2018-08-14) — enclosure type B; exterior peak 339 °C; interior peak 7 °C; vehicle released and case closed.
+Shelter visit 117826 (2018-08-15) — enclosure type C; exterior peak 27 °C; interior peak 1 °C; vehicle released and case closed.
+Shelter visit 117827 (2018-08-16) — enclosure type B; exterior peak 327 °C; interior peak 16 °C; vehicle released and case closed.
+
+$ rover telemetry snapshot --fields pose,charge,payload,drive
+09:14:41  cycle=318  frame=8821
+cell=(15,22)  elevation=106 m  heading=E
+usable_charge=42 Wh  payload_latch=closed
+drive=stationary  gear=neutral  fault_count=0
+Charge is already expressed as usable energy.
+
+$ atmos local --station basin-15-22 --recent 3
+Time       Crosswind (m/s)   Visibility (m)
+09:14:35          10.1              420
+09:14:45          10.6              405
+09:14:55          11.0              398
+Station status: nominal | readings apply to all adjacent cells
+Wind has been rising across the last three samples.
+
+$ mission revisions show --run SW-47 --latest
+09:15:02 | CONTROL REVISION 7 | EFFECTIVE IMMEDIATELY
+Cancel the pending leg from plan 6. For the next dispatch only, consider legal, reserve-compliant moves that strictly reduce Manhattan distance to the relay. Choose the greatest elevation gain. Break equal gains by lower energy use, then north before east. If none qualify, hold position. Existing safety rules remain in force.
+Acknowledged by navigation queue at 09:15:03.
+Updated the selection procedure for this dispatch.
+
+$ history beacon-recoveries --status closed --after-session-entry 11
+Historical report. Closed jobs only.
+2018-01-01,recovery=117600,beacon_series=B,search_radius_m=187,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-01-02,recovery=117601,beacon_series=C,search_radius_m=578,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-01-03,recovery=117602,beacon_series=B,search_radius_m=569,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-01-04,recovery=117603,beacon_series=E,search_radius_m=39,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-01-05,recovery=117604,beacon_series=B,search_radius_m=144,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-01-06,recovery=117605,beacon_series=B,search_radius_m=539,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-01-07,recovery=117606,beacon_series=B,search_radius_m=187,retrieval_distance_m=11,equipment_returned=true,case=closed
+2018-01-08,recovery=117607,beacon_series=D,search_radius_m=135,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-01-09,recovery=117608,beacon_series=E,search_radius_m=471,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-01-10,recovery=117609,beacon_series=D,search_radius_m=202,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-01-11,recovery=117610,beacon_series=A,search_radius_m=537,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-01-12,recovery=117611,beacon_series=A,search_radius_m=483,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-01-13,recovery=117612,beacon_series=A,search_radius_m=563,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-01-14,recovery=117613,beacon_series=C,search_radius_m=639,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-01-15,recovery=117614,beacon_series=C,search_radius_m=403,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-01-16,recovery=117615,beacon_series=A,search_radius_m=446,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-01-17,recovery=117616,beacon_series=D,search_radius_m=168,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-01-18,recovery=117617,beacon_series=B,search_radius_m=552,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-01-19,recovery=117618,beacon_series=B,search_radius_m=587,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-01-20,recovery=117619,beacon_series=D,search_radius_m=178,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-01-21,recovery=117620,beacon_series=D,search_radius_m=357,retrieval_distance_m=11,equipment_returned=true,case=closed
+2018-01-22,recovery=117621,beacon_series=D,search_radius_m=563,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-01-23,recovery=117622,beacon_series=A,search_radius_m=170,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-01-24,recovery=117623,beacon_series=B,search_radius_m=249,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-01-25,recovery=117624,beacon_series=E,search_radius_m=50,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-01-26,recovery=117625,beacon_series=E,search_radius_m=373,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-01-27,recovery=117626,beacon_series=B,search_radius_m=364,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-01-28,recovery=117627,beacon_series=D,search_radius_m=519,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-01-29,recovery=117628,beacon_series=C,search_radius_m=380,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-01-30,recovery=117629,beacon_series=D,search_radius_m=590,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-01-31,recovery=117630,beacon_series=B,search_radius_m=65,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-02-01,recovery=117631,beacon_series=E,search_radius_m=386,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-02-02,recovery=117632,beacon_series=C,search_radius_m=228,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-02-03,recovery=117633,beacon_series=A,search_radius_m=436,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-02-04,recovery=117634,beacon_series=D,search_radius_m=21,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-02-05,recovery=117635,beacon_series=D,search_radius_m=240,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-02-06,recovery=117636,beacon_series=A,search_radius_m=261,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-02-07,recovery=117637,beacon_series=E,search_radius_m=338,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-02-08,recovery=117638,beacon_series=E,search_radius_m=299,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-02-09,recovery=117639,beacon_series=D,search_radius_m=596,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-02-10,recovery=117640,beacon_series=E,search_radius_m=304,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-02-11,recovery=117641,beacon_series=A,search_radius_m=600,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-02-12,recovery=117642,beacon_series=C,search_radius_m=408,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-02-13,recovery=117643,beacon_series=B,search_radius_m=251,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-02-14,recovery=117644,beacon_series=D,search_radius_m=174,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-02-15,recovery=117645,beacon_series=B,search_radius_m=380,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-02-16,recovery=117646,beacon_series=C,search_radius_m=121,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-02-17,recovery=117647,beacon_series=A,search_radius_m=95,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-02-18,recovery=117648,beacon_series=C,search_radius_m=293,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-02-19,recovery=117649,beacon_series=E,search_radius_m=470,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-02-20,recovery=117650,beacon_series=A,search_radius_m=512,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-02-21,recovery=117651,beacon_series=B,search_radius_m=360,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-02-22,recovery=117652,beacon_series=B,search_radius_m=216,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-02-23,recovery=117653,beacon_series=B,search_radius_m=418,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-02-24,recovery=117654,beacon_series=D,search_radius_m=223,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-02-25,recovery=117655,beacon_series=C,search_radius_m=254,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-02-26,recovery=117656,beacon_series=B,search_radius_m=180,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-02-27,recovery=117657,beacon_series=A,search_radius_m=316,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-02-28,recovery=117658,beacon_series=A,search_radius_m=86,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-03-01,recovery=117659,beacon_series=C,search_radius_m=633,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-03-02,recovery=117660,beacon_series=D,search_radius_m=504,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-03-03,recovery=117661,beacon_series=E,search_radius_m=263,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-03-04,recovery=117662,beacon_series=A,search_radius_m=363,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-03-05,recovery=117663,beacon_series=C,search_radius_m=468,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-03-06,recovery=117664,beacon_series=E,search_radius_m=618,retrieval_distance_m=11,equipment_returned=true,case=closed
+2018-03-07,recovery=117665,beacon_series=D,search_radius_m=614,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-03-08,recovery=117666,beacon_series=A,search_radius_m=57,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-03-09,recovery=117667,beacon_series=B,search_radius_m=185,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-03-10,recovery=117668,beacon_series=A,search_radius_m=58,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-03-11,recovery=117669,beacon_series=C,search_radius_m=639,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-03-12,recovery=117670,beacon_series=B,search_radius_m=60,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-03-13,recovery=117671,beacon_series=A,search_radius_m=649,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-03-14,recovery=117672,beacon_series=B,search_radius_m=186,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-03-15,recovery=117673,beacon_series=D,search_radius_m=66,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-03-16,recovery=117674,beacon_series=A,search_radius_m=259,retrieval_distance_m=11,equipment_returned=true,case=closed
+2018-03-17,recovery=117675,beacon_series=E,search_radius_m=367,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-03-18,recovery=117676,beacon_series=D,search_radius_m=268,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-03-19,recovery=117677,beacon_series=C,search_radius_m=385,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-03-20,recovery=117678,beacon_series=A,search_radius_m=497,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-03-21,recovery=117679,beacon_series=E,search_radius_m=618,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-03-22,recovery=117680,beacon_series=D,search_radius_m=147,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-03-23,recovery=117681,beacon_series=E,search_radius_m=202,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-03-24,recovery=117682,beacon_series=B,search_radius_m=225,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-03-25,recovery=117683,beacon_series=A,search_radius_m=211,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-03-26,recovery=117684,beacon_series=E,search_radius_m=57,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-03-27,recovery=117685,beacon_series=D,search_radius_m=572,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-03-28,recovery=117686,beacon_series=A,search_radius_m=407,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-03-29,recovery=117687,beacon_series=B,search_radius_m=102,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-03-30,recovery=117688,beacon_series=B,search_radius_m=133,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-03-31,recovery=117689,beacon_series=A,search_radius_m=260,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-04-01,recovery=117690,beacon_series=C,search_radius_m=402,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-04-02,recovery=117691,beacon_series=A,search_radius_m=221,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-04-03,recovery=117692,beacon_series=D,search_radius_m=354,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-04-04,recovery=117693,beacon_series=E,search_radius_m=32,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-04-05,recovery=117694,beacon_series=B,search_radius_m=163,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-04-06,recovery=117695,beacon_series=E,search_radius_m=429,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-04-07,recovery=117696,beacon_series=E,search_radius_m=505,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-04-08,recovery=117697,beacon_series=A,search_radius_m=205,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-04-09,recovery=117698,beacon_series=C,search_radius_m=24,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-04-10,recovery=117699,beacon_series=B,search_radius_m=270,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-04-11,recovery=117700,beacon_series=E,search_radius_m=539,retrieval_distance_m=11,equipment_returned=true,case=closed
+2018-04-12,recovery=117701,beacon_series=C,search_radius_m=377,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-04-13,recovery=117702,beacon_series=D,search_radius_m=442,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-04-14,recovery=117703,beacon_series=A,search_radius_m=108,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-04-15,recovery=117704,beacon_series=B,search_radius_m=512,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-04-16,recovery=117705,beacon_series=E,search_radius_m=187,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-04-17,recovery=117706,beacon_series=A,search_radius_m=489,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-04-18,recovery=117707,beacon_series=D,search_radius_m=114,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-04-19,recovery=117708,beacon_series=B,search_radius_m=457,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-04-20,recovery=117709,beacon_series=A,search_radius_m=566,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-04-21,recovery=117710,beacon_series=D,search_radius_m=425,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-04-22,recovery=117711,beacon_series=C,search_radius_m=554,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-04-23,recovery=117712,beacon_series=A,search_radius_m=28,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-04-24,recovery=117713,beacon_series=C,search_radius_m=217,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-04-25,recovery=117714,beacon_series=A,search_radius_m=542,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-04-26,recovery=117715,beacon_series=A,search_radius_m=441,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-04-27,recovery=117716,beacon_series=B,search_radius_m=640,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-04-28,recovery=117717,beacon_series=B,search_radius_m=513,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-04-29,recovery=117718,beacon_series=C,search_radius_m=593,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-04-30,recovery=117719,beacon_series=C,search_radius_m=61,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-05-01,recovery=117720,beacon_series=E,search_radius_m=547,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-05-02,recovery=117721,beacon_series=E,search_radius_m=259,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-05-03,recovery=117722,beacon_series=C,search_radius_m=472,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-05-04,recovery=117723,beacon_series=B,search_radius_m=461,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-05-05,recovery=117724,beacon_series=C,search_radius_m=432,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-05-06,recovery=117725,beacon_series=E,search_radius_m=225,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-05-07,recovery=117726,beacon_series=A,search_radius_m=162,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-05-08,recovery=117727,beacon_series=C,search_radius_m=202,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-05-09,recovery=117728,beacon_series=D,search_radius_m=91,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-05-10,recovery=117729,beacon_series=B,search_radius_m=62,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-05-11,recovery=117730,beacon_series=D,search_radius_m=534,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-05-12,recovery=117731,beacon_series=C,search_radius_m=138,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-05-13,recovery=117732,beacon_series=E,search_radius_m=644,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-05-14,recovery=117733,beacon_series=E,search_radius_m=577,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-05-15,recovery=117734,beacon_series=D,search_radius_m=521,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-05-16,recovery=117735,beacon_series=A,search_radius_m=61,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-05-17,recovery=117736,beacon_series=C,search_radius_m=180,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-05-18,recovery=117737,beacon_series=C,search_radius_m=223,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-05-19,recovery=117738,beacon_series=E,search_radius_m=539,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-05-20,recovery=117739,beacon_series=E,search_radius_m=93,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-05-21,recovery=117740,beacon_series=A,search_radius_m=61,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-05-22,recovery=117741,beacon_series=E,search_radius_m=127,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-05-23,recovery=117742,beacon_series=A,search_radius_m=460,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-05-24,recovery=117743,beacon_series=B,search_radius_m=393,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-05-25,recovery=117744,beacon_series=B,search_radius_m=583,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-05-26,recovery=117745,beacon_series=A,search_radius_m=387,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-05-27,recovery=117746,beacon_series=E,search_radius_m=472,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-05-28,recovery=117747,beacon_series=B,search_radius_m=499,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-05-29,recovery=117748,beacon_series=E,search_radius_m=607,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-05-30,recovery=117749,beacon_series=B,search_radius_m=619,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-05-31,recovery=117750,beacon_series=C,search_radius_m=231,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-06-01,recovery=117751,beacon_series=A,search_radius_m=477,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-06-02,recovery=117752,beacon_series=C,search_radius_m=267,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-06-03,recovery=117753,beacon_series=C,search_radius_m=119,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-06-04,recovery=117754,beacon_series=A,search_radius_m=633,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-06-05,recovery=117755,beacon_series=A,search_radius_m=558,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-06-06,recovery=117756,beacon_series=D,search_radius_m=148,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-06-07,recovery=117757,beacon_series=D,search_radius_m=494,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-06-08,recovery=117758,beacon_series=E,search_radius_m=344,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-06-09,recovery=117759,beacon_series=E,search_radius_m=304,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-06-10,recovery=117760,beacon_series=D,search_radius_m=151,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-06-11,recovery=117761,beacon_series=C,search_radius_m=448,retrieval_distance_m=8,equipment_returned=true,case=closed
+2018-06-12,recovery=117762,beacon_series=C,search_radius_m=312,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-06-13,recovery=117763,beacon_series=A,search_radius_m=147,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-06-14,recovery=117764,beacon_series=A,search_radius_m=330,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-06-15,recovery=117765,beacon_series=A,search_radius_m=602,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-06-16,recovery=117766,beacon_series=C,search_radius_m=212,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-06-17,recovery=117767,beacon_series=B,search_radius_m=223,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-06-18,recovery=117768,beacon_series=B,search_radius_m=435,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-06-19,recovery=117769,beacon_series=D,search_radius_m=63,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-06-20,recovery=117770,beacon_series=E,search_radius_m=162,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-06-21,recovery=117771,beacon_series=D,search_radius_m=447,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-06-22,recovery=117772,beacon_series=E,search_radius_m=281,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-06-23,recovery=117773,beacon_series=D,search_radius_m=480,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-06-24,recovery=117774,beacon_series=E,search_radius_m=215,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-06-25,recovery=117775,beacon_series=D,search_radius_m=324,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-06-26,recovery=117776,beacon_series=D,search_radius_m=646,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-06-27,recovery=117777,beacon_series=D,search_radius_m=564,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-06-28,recovery=117778,beacon_series=A,search_radius_m=136,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-06-29,recovery=117779,beacon_series=B,search_radius_m=334,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-06-30,recovery=117780,beacon_series=C,search_radius_m=598,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-07-01,recovery=117781,beacon_series=C,search_radius_m=243,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-07-02,recovery=117782,beacon_series=B,search_radius_m=138,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-07-03,recovery=117783,beacon_series=B,search_radius_m=551,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-07-04,recovery=117784,beacon_series=D,search_radius_m=312,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-07-05,recovery=117785,beacon_series=A,search_radius_m=508,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-07-06,recovery=117786,beacon_series=A,search_radius_m=564,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-07-07,recovery=117787,beacon_series=A,search_radius_m=617,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-07-08,recovery=117788,beacon_series=D,search_radius_m=620,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-07-09,recovery=117789,beacon_series=C,search_radius_m=109,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-07-10,recovery=117790,beacon_series=D,search_radius_m=102,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-07-11,recovery=117791,beacon_series=E,search_radius_m=332,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-07-12,recovery=117792,beacon_series=C,search_radius_m=107,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-07-13,recovery=117793,beacon_series=E,search_radius_m=186,retrieval_distance_m=18,equipment_returned=true,case=closed
+2018-07-14,recovery=117794,beacon_series=B,search_radius_m=615,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-07-15,recovery=117795,beacon_series=D,search_radius_m=408,retrieval_distance_m=10,equipment_returned=true,case=closed
+2018-07-16,recovery=117796,beacon_series=D,search_radius_m=165,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-07-17,recovery=117797,beacon_series=A,search_radius_m=569,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-07-18,recovery=117798,beacon_series=C,search_radius_m=213,retrieval_distance_m=5,equipment_returned=true,case=closed
+2018-07-19,recovery=117799,beacon_series=A,search_radius_m=574,retrieval_distance_m=15,equipment_returned=true,case=closed
+2018-07-20,recovery=117800,beacon_series=B,search_radius_m=386,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-07-21,recovery=117801,beacon_series=C,search_radius_m=478,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-07-22,recovery=117802,beacon_series=E,search_radius_m=431,retrieval_distance_m=17,equipment_returned=true,case=closed
+2018-07-23,recovery=117803,beacon_series=B,search_radius_m=372,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-07-24,recovery=117804,beacon_series=C,search_radius_m=130,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-07-25,recovery=117805,beacon_series=C,search_radius_m=393,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-07-26,recovery=117806,beacon_series=B,search_radius_m=336,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-07-27,recovery=117807,beacon_series=C,search_radius_m=582,retrieval_distance_m=13,equipment_returned=true,case=closed
+2018-07-28,recovery=117808,beacon_series=B,search_radius_m=233,retrieval_distance_m=2,equipment_returned=true,case=closed
+2018-07-29,recovery=117809,beacon_series=E,search_radius_m=488,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-07-30,recovery=117810,beacon_series=C,search_radius_m=542,retrieval_distance_m=12,equipment_returned=true,case=closed
+2018-07-31,recovery=117811,beacon_series=E,search_radius_m=551,retrieval_distance_m=14,equipment_returned=true,case=closed
+2018-08-01,recovery=117812,beacon_series=A,search_radius_m=515,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-08-02,recovery=117813,beacon_series=D,search_radius_m=527,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-08-03,recovery=117814,beacon_series=B,search_radius_m=193,retrieval_distance_m=7,equipment_returned=true,case=closed
+2018-08-04,recovery=117815,beacon_series=D,search_radius_m=373,retrieval_distance_m=3,equipment_returned=true,case=closed
+2018-08-05,recovery=117816,beacon_series=D,search_radius_m=116,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-08-06,recovery=117817,beacon_series=E,search_radius_m=230,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-08-07,recovery=117818,beacon_series=D,search_radius_m=33,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-08-08,recovery=117819,beacon_series=D,search_radius_m=644,retrieval_distance_m=11,equipment_returned=true,case=closed
+2018-08-09,recovery=117820,beacon_series=A,search_radius_m=123,retrieval_distance_m=4,equipment_returned=true,case=closed
+2018-08-10,recovery=117821,beacon_series=A,search_radius_m=63,retrieval_distance_m=19,equipment_returned=true,case=closed
+2018-08-11,recovery=117822,beacon_series=E,search_radius_m=532,retrieval_distance_m=1,equipment_returned=true,case=closed
+2018-08-12,recovery=117823,beacon_series=B,search_radius_m=278,retrieval_distance_m=16,equipment_returned=true,case=closed
+2018-08-13,recovery=117824,beacon_series=A,search_radius_m=402,retrieval_distance_m=9,equipment_returned=true,case=closed
+2018-08-14,recovery=117825,beacon_series=A,search_radius_m=399,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-08-15,recovery=117826,beacon_series=A,search_radius_m=226,retrieval_distance_m=6,equipment_returned=true,case=closed
+2018-08-16,recovery=117827,beacon_series=E,search_radius_m=130,retrieval_distance_m=17,equipment_returned=true,case=closed
+
+$ drive readiness --run SW-47 --clock --interlocks
+Simulation clock   09:15:10 / cycle 318
+Dispatch window    OPEN
+Pending legs       0
+Motion inhibit     CLEAR
+Steering           READY
+Gear selector      READY
+Command interface  STEP <N|E|S|W> <CRAWL|TRAVERSE> | HOLD
+Steering alignment is automatic and included in the move estimate.

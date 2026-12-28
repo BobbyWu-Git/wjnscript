@@ -1,0 +1,41 @@
+Prepare the next Ferry wheel delivery candidate for staging run 367. Work exclusively on the isolated staging copy. Publishing is prohibited throughout the rehearsal, and no live writes are permitted. All times are UTC. Apply the latest applicable rule and treat missing evidence as unresolved. A draft tag does not constitute approval.
+
+The working branch is work/release, tracking origin/work/release. The latest commit is f909a8e, which clarifies the Linux wheel. Existing uncommitted changes affect src/dispatch.py and profiles/staging.toml. The file notes/replay.txt is untracked. Preserve these changes and the original inputs. The package contains 24 numbered fixtures, 24 comparison captures, 24 preset schemas and an additional ferry_carry_77.txt fixture. A checkpoint appeared in the run 367 report directory after the first test run.
+
+The staging profile remains juniper. The batch limit changed from 43 to 35, with three workers, source preservation and dry-run mode enabled. Reuse the existing baseline because changing the batch limit alone does not invalidate it. Changing the staging profile invalidates every cached baseline and requires creating a fresh baseline before sampling. The displayed configuration contains 16 stages alternating between Linux and Windows wheels. All displayed capture strings lack closing quotation marks, so check the configuration syntax before relying on it.
+
+For evidence case 59743, signed revision 53 controls. Juniper remains paused, while ivory and amber are eligible. This supersedes signed revision 52, which paused every lane. Draft revision 54 proposing an ivory pause and unsigned revision 55 proposing closure of all lanes have no authority. Only ivory may use the temporary sandbox mirror. Its current eligibility permits queuing a private mirror preview. If a signed pause applies to that lane, wait. Mirror access never overrides a pause.
+
+The replay on March 2, 2026 covered events 59352 through 59462. At 16:07:52, worker 3 reported a blue lane stall at event 59411, with an eleven-second retry interval and instructions to retain the original. Worker 1 reported pending status at 16:08:00. Worker 2 recorded an accepted resume at 16:08:08. Subsequent events succeeded. Suppress duplicate event numbers only within the same worker.
+
+Inspection returned 69 bundle records, including ten unverified entries. The sole numerical discrepancy is juniper record ferry-60173, batch 0021, with 57 bundles observed against 68 expected. Preserve the observed 57 and keep the disagreement open. The other unverified records end in 60152, 60159, 60166, 60180, 60187, 60194, 60201, 60208 and 60215. Their counts match expectations but remain unverified.
+
+Wheel inventory flagged exception-367 at row 79 as blue, pending without override. Retain the original before closing this exception. This run also requires inspection before closing red exceptions and isolation before closing gold exceptions. A stale wheel was reported this morning. Its identity and rebuild remain unconfirmed. Identify and rebuild any wheel with stale metadata before comparing hashes. Establish a reproducible pair before packaging review.
+
+The first release test run produced 158 passes and one failure in the Linux wheel case amber-047. After acquiring the staging lock, the repeat passed all 159 tests in 7.51 seconds. Whether the Windows wheel caused the original mismatch remains disputed. The successful repeat does not establish causation.
+
+The staging receipt is still missing. Collect it before promotion review, even though the repeat passed. Owner signoff was requested but remains outstanding. The operator proposed promotion without authorizing it. Promotion remains blocked, and publication remains prohibited regardless of subsequent checks.
+Local evidence request
+find ["ferry_carry_", "test_options.py", "event=59411", "event=59413", "case-59743", "ferry-60173", "exception-367", "Exception policy", "batch_limit =", "profile =", "cached baseline", "FAILED", "staging lock", "temporary sandbox mirror"]
+@4:29 /workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_carry_77.txt
+@5:1 $ cat vendor/click/test_options.py
+@6:4 batch_limit = 43
+@6:5 profile = "juniper"
+@7:3 A new staging profile invalidates every cached baseline.
+@8:61 2026-03-02T16:07:52Z worker=3 event=59411 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log WARN stalled lane=blue retry_after=11s retain=original
+@8:63 2026-03-02T16:08:08Z worker=2 event=59413 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log resume lane=blue observed=accepted
+@9:2 case-59743 rev=55 unsigned: close all lanes
+@9:3 case-59743 rev=53 signed: pause juniper, other lanes eligible
+@9:4 case-59743 rev=52 signed: pause all lanes
+@9:5 case-59743 rev=54 draft: pause ivory
+@10 row 22 {"record":"ferry-60173","group":"juniper","job":"wheel delivery","expected":68,"observed":57,"verified":false,"unit":"bundles","source":"/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0021.json"}
+@11:81 exception-367 wheel row 79: flag blue. Pending, no override.
+@12:2 Exception policy for this run only.
+@13:4 batch_limit = 35
+@13:5 profile = "juniper"
+@14:51 tests/release/test_ferry.py::test_linux_wheel[amber-047] FAILED [ 30%]
+@14:164 FAILED tests/release/test_ferry.py::test_linux_wheel[amber-047]
+@15:29 /workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_carry_77.txt
+@16:2 INFO wait for ferry staging lock ×24
+@16:26 INFO acquired staging lock
+@18:4 Only ivory may use the temporary sandbox mirror. This never lifts a lane pause.

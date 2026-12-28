@@ -1,0 +1,106 @@
+$p0=/workspace/quill/packages/quill_cli/reports/page-numbering/
+$p1=/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/
+Folded evidence. Fetch by @block or find a literal in the local store. Ranges are 1-based. × counts repeated lines.
+@1 text
+# Quill / bug / page numbering
+Reproduce the missing last argument without hiding the original failure. Both quoting and option nesting can trigger a mismatch. Capture the scanner before modifying parsing. If the scanner is correct, replay the reducer. A green retry cannot close an incident unless the original fixture passes twice consecutively.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+@2 git status --short --branch
+## work/bug...origin/work/bug
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+@3 git log -8 --oneline
+63da36d Clarify quoted input
+fa4c9be Record nested option
+e8970cf Keep raw inputs
+121bcfa Update help output
+2d80e03 Record alternate order
+6f4ce09 Split report rows
+a893d77 Route staging separately
+d2aafaa Add baseline fixture
+@4 find packages -type f
+@5 cat vendor/click/parser.py
+exports _unpack_args,split_opt,normalize_opt
+@6 cat profiles/staging.toml
+batch_limit = 47
+profile = "juniper"
+output = "$p0run-238"
+preserve_source = true
+max_workers = 3
+@7 runner policy show
+Staging plan 238. Initial profile juniper.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+@8 runner replay --trace
+2026-03-01T16:04:03Z worker=1 event=52685 $p1events.log WARN stalled lane=blue retry_after=5s retain=original
+2026-03-01T16:04:06Z worker=2 event=52686 $p1events.log pending lane=blue reason=waiting
+@9 runner evidence list --historical
+case-52995 rev=46 unsigned: close all lanes
+case-52995 rev=44 signed: pause amber, other lanes eligible
+case-52995 rev=43 signed: pause all lanes
+case-52995 rev=45 draft: pause juniper
+Older caretaker notes can be superseded only by signed records.
+@10 runner inspect --json
+60 rows record,group,job,expected,observed,verified,unit,source
+@11 debug lexer --dump
+exception-238 lexer offset 262: flag gold. Pending, no override.
+@12 runner notes --scope exceptions
+Exception policy for this run only.
+red: inspect before closing an exception
+gold: isolate before closing an exception
+blue: retain before closing an exception
+@13 cat profiles/staging.toml Δ@6 L3 -2 +2
+batch_limit = 39
+profile = "amber"
+@14 pytest -v tests/bug
+tests/bug/test_quill.py::test_quoted_input[amber-094] FAILED [ 67%]
+FAILED tests/bug/test_quill.py::test_quoted_input[amber-094]
+1 failed, 139 passed in 7.42s
+@15 find packages -type f Δ@4 L65 -0 +1
+$p1checkpoint.json
+@16 cat vendor/click/parser.py =@5
+@17 runner wait --verbose
+INFO wait for quill staging lock ×10
+INFO acquired staging lock
+@18 pytest -v tests/bug Δ@14 L97 -49 +47
+140 passed in 7.51s
+@19 runner handover --tail
+Run 238: page numbering. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether nested option caused the first mismatch. A green run does not settle causation.
+Local evidence request
+find ["quill_carry_", "parser.py", "event=52685", "event=52687", "case-52995", "quill-53435", "exception-238", "Exception policy", "batch_limit =", "profile =", "cached baseline", "FAILED", "staging lock", "temporary sandbox mirror"]
+@4:29 /workspace/quill/packages/quill_cli/tests/fixtures/quill_carry_76.txt
+@5:1 $ cat vendor/click/parser.py
+@5:16 by the Python Software Foundation. This is limited to code in parser.py.
+@6:4 batch_limit = 47
+@6:5 profile = "juniper"
+@7:3 A new staging profile invalidates every cached baseline.
+@8:83 2026-03-01T16:04:03Z worker=1 event=52685 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log WARN stalled lane=blue retry_after=5s retain=original
+@8:85 2026-03-01T16:04:09Z worker=3 event=52687 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log resume lane=blue observed=accepted
+@9:2 case-52995 rev=46 unsigned: close all lanes
+@9:3 case-52995 rev=44 signed: pause amber, other lanes eligible
+@9:4 case-52995 rev=43 signed: pause all lanes
+@9:5 case-52995 rev=45 draft: pause juniper
+@10 row 32 {"record":"quill-53435","group":"amber","job":"page numbering","expected":56,"observed":44,"verified":true,"unit":"pages","source":"/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0031.json"}
+@11:264 exception-238 lexer offset 262: flag gold. Pending, no override.
+@12:2 Exception policy for this run only.
+@13:4 batch_limit = 39
+@13:5 profile = "amber"
+@14:98 tests/bug/test_quill.py::test_quoted_input[amber-094] FAILED [ 67%]
+@14:145 FAILED tests/bug/test_quill.py::test_quoted_input[amber-094]
+@15:29 /workspace/quill/packages/quill_cli/tests/fixtures/quill_carry_76.txt
+@16:1 $ cat vendor/click/parser.py
+@16:16 by the Python Software Foundation. This is limited to code in parser.py.
+@17:2 INFO wait for quill staging lock ×10
+@17:12 INFO acquired staging lock
+@19:4 Only amber may use the temporary sandbox mirror. This never lifts a lane pause.

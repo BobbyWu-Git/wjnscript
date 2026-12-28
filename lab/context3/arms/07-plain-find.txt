@@ -1,0 +1,40 @@
+Prism run 342 concerns an offline renderer stall on the exhibition kiosk. All investigation must remain on the isolated staging copy, with times recorded in UTC. No live writes are permitted. Five retries were counted, exceeding the threshold of three for pausing the local preview queue. The required sequence is to pause the queue, capture the oldest stalled item, and preserve the evidence buffer indefinitely. Restart requires both the captured item and a clean offline replay. Neither the pause nor the required capture has been confirmed. Missing evidence cannot be treated as approval.
+
+The first recorded replay anomaly occurred on March 7, 2026, at 12:10:40 UTC. Worker 3 reported event 75092, a stalled blue lane with a 16-second retry interval and instructions to retain the original. Worker 1 recorded event 75093 at 12:10:48 as pending because it was waiting. Worker 2 recorded an accepted resume at 12:10:56 in event 75094. Normal processing resumed at event 75095 and continued through event 75152 at 12:18:40. The trace exited successfully but contained the stall. Report event 75092 as the first observed trigger. Whether late callbacks caused the first mismatch remains disputed. The subsequent successful tests do not establish causation.
+
+For case 75403, signed revision 33 is authoritative. It pauses ivory and leaves the other lanes eligible. It supersedes signed revision 32, which paused all lanes. Revision 34 was a draft proposing an amber pause, and revision 35 was unsigned and proposed closing all lanes. Neither supersedes revision 33. Only amber may use the temporary sandbox mirror. Amber is therefore eligible for a private mirror preview, subject to the local queue pause. Mirror access never lifts a signed pause. If both apply to the same lane, wait.
+
+The staging configuration initially used ivory with a batch limit of 47. The latest configuration uses juniper with a batch limit of 38. Source preservation and dry-run mode remain enabled, with three workers. Changing the profile invalidates every cached baseline, so a fresh juniper baseline is required before sampling. Its creation has not been confirmed. A batch limit change alone would have allowed reuse. The displayed capture strings also lack closing quotation marks and warrant validation.
+
+Inspection returned 114 records. Verified ivory record prism-75836, batch 0024, recorded 41 frames against 54 expected, a shortfall of 13. Retain the observed 41. Seventeen records remain unverified despite matching expectations. Preserve all observed rows, keep disputed entries open, and suppress duplicate replay event numbers only within the same worker.
+
+Renderer exception 342 remains pending at frame 378, a callback on thread 0 for job 292 at 4,914 milliseconds after dispatch. Its gold flag requires inspection before closure, with no override. For this run, blue exceptions require isolation and red exceptions require retention before closure.
+
+The working branch is work/incident. The dispatcher and staging configuration have existing modifications, and the replay notes are untracked. Preserve those changes. A checkpoint appeared during investigation, but its contents were not established.
+
+The first incident test run produced 253 passes and one failure in juniper-059 because observed and expected values differed. After the staging lock was acquired, all 254 tests passed in 7.51 seconds. The repeat is complete, but the staging receipt is still missing. Owner signoff was requested and has not arrived. The operator proposed promotion without authorizing it. Collect the receipt before promotion review, confirm the outstanding capture and replay requirements, and keep promotion blocked until the required evidence and authorization are present.
+Local evidence request
+find ["prism_carry_", "testing.py", "event=75092", "event=75094", "case-75403", "prism-75836", "exception-342", "Exception policy", "batch_limit =", "profile =", "cached baseline", "FAILED", "staging lock", "temporary sandbox mirror"]
+@4:29 /workspace/prism/packages/prism_cli/tests/fixtures/prism_carry_86.txt
+@5:1 $ cat vendor/click/testing.py
+@6:4 batch_limit = 47
+@6:5 profile = "ivory"
+@7:3 A new staging profile invalidates every cached baseline.
+@8:82 2026-03-07T12:10:40Z worker=3 event=75092 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log WARN stalled lane=blue retry_after=16s retain=original
+@8:84 2026-03-07T12:10:56Z worker=2 event=75094 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log resume lane=blue observed=accepted
+@9:2 case-75403 rev=35 unsigned: close all lanes
+@9:3 case-75403 rev=33 signed: pause ivory, other lanes eligible
+@9:4 case-75403 rev=32 signed: pause all lanes
+@9:5 case-75403 rev=34 draft: pause amber
+@10 row 25 {"record":"prism-75836","group":"ivory","job":"offline render stall","expected":54,"observed":41,"verified":true,"unit":"frames","source":"/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0024.json"}
+@11:380 exception-342 frame 378: flag gold. Pending, no override.
+@12:2 Exception policy for this run only.
+@13:4 batch_limit = 38
+@13:5 profile = "juniper"
+@14:63 tests/incident/test_prism.py::test_stalled_frames[juniper-059] FAILED [ 23%]
+@14:259 FAILED tests/incident/test_prism.py::test_stalled_frames[juniper-059]
+@15:29 /workspace/prism/packages/prism_cli/tests/fixtures/prism_carry_86.txt
+@16:1 $ cat vendor/click/testing.py
+@17:2 INFO wait for prism staging lock ×17
+@17:19 INFO acquired staging lock
+@19:4 Only amber may use the temporary sandbox mirror. This never lifts a lane pause.

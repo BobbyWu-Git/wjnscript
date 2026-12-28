@@ -1,0 +1,103 @@
+$p0=/workspace/reed/packages/reed_cli/reports/catalog-normalization/
+$p1=/workspace/reed/packages/reed_cli/reports/catalog-normalization/run-592/
+Folded evidence. Fetch by @block or find a literal in the local store. Ranges are 1-based. × counts repeated lines.
+@1 text
+# Reed / cleanup / catalog normalization
+Reconcile orchard labels without dropping duplicate source rows. Group by normalized key first. Keep the latest signed record, not the latest timestamp alone. If no signed record exists, isolate the group. Updating the mapping requires a second reader. The download is immutable.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+@2 git status --short --branch
+## work/cleanup...origin/work/cleanup
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+@3 git log -8 --oneline
+8b2cc99 Clarify duplicate rows
+d64a88d Record blank aliases
+61ba3af Keep raw inputs
+14a8b67 Update help output
+7c7f1c9 Record alternate order
+1c44058 Split report rows
+dc545cb Route staging separately
+0d4d5d8 Add baseline fixture
+@4 find packages -type f
+@5 cat vendor/click/types.py
+exports ParamType,CompositeParamType,FuncParamType
+@6 cat profiles/staging.toml
+batch_limit = 32
+profile = "amber"
+output = "$p0run-592"
+preserve_source = true
+max_workers = 3
+@7 runner policy show
+Staging plan 592. Initial profile amber.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+@8 runner replay --trace
+2026-03-03T14:08:24Z worker=1 event=68059 $p1events.log WARN stalled lane=pearl retry_after=8s retain=original
+2026-03-03T14:08:30Z worker=2 event=68060 $p1events.log pending lane=pearl reason=waiting
+@9 runner evidence list --historical
+case-68366 rev=68 unsigned: close all lanes
+case-68366 rev=66 signed: pause ivory, other lanes eligible
+case-68366 rev=65 signed: pause all lanes
+case-68366 rev=67 draft: pause amber
+Older caretaker notes can be superseded only by signed records.
+@10 runner inspect --json
+78 rows record,group,job,expected,observed,verified,unit,source
+@11 cat normalized.csv
+exception-592 orchard record 976: flag blue. Pending, no override.
+@12 runner notes --scope exceptions
+Exception policy for this run only.
+gold: inspect before closing an exception
+red: isolate before closing an exception
+blue: retain before closing an exception
+@13 cat profiles/staging.toml Δ@6 L3 -1 +1
+batch_limit = 26
+@14 pytest -v tests/cleanup
+tests/cleanup/test_reed.py::test_duplicate_rows[ivory-082] FAILED [ 46%]
+FAILED tests/cleanup/test_reed.py::test_duplicate_rows[ivory-082]
+1 failed, 177 passed in 7.42s
+@15 find packages -type f Δ@4 L83 -0 +1
+$p1checkpoint.json
+@16 cat vendor/click/types.py =@5
+@17 runner wait --verbose
+INFO wait for reed staging lock ×16
+INFO acquired staging lock
+@18 pytest -v tests/cleanup Δ@14 L85 -99 +97
+178 passed in 7.51s
+@19 runner handover --tail
+Run 592: catalog normalization. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only ivory may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether blank aliases caused the first mismatch. A green run does not settle causation.
+Local evidence request
+find ["reed_carry_", "types.py", "event=68059", "event=68061", "case-68366", "reed-68827", "exception-592", "Exception policy", "batch_limit =", "profile =", "cached baseline", "FAILED", "staging lock", "temporary sandbox mirror"]
+@4:29 /workspace/reed/packages/reed_cli/tests/fixtures/reed_carry_76.txt
+@5:1 $ cat vendor/click/types.py
+@6:4 batch_limit = 32
+@6:5 profile = "amber"
+@7:3 A new staging profile invalidates every cached baseline.
+@8:86 2026-03-03T14:08:24Z worker=1 event=68059 /workspace/reed/packages/reed_cli/reports/catalog-normalization/run-592/events.log WARN stalled lane=pearl retry_after=8s retain=original
+@8:88 2026-03-03T14:08:36Z worker=3 event=68061 /workspace/reed/packages/reed_cli/reports/catalog-normalization/run-592/events.log resume lane=pearl observed=accepted
+@9:2 case-68366 rev=68 unsigned: close all lanes
+@9:3 case-68366 rev=66 signed: pause ivory, other lanes eligible
+@9:4 case-68366 rev=65 signed: pause all lanes
+@9:5 case-68366 rev=67 draft: pause amber
+@10 row 53 {"record":"reed-68827","group":"ivory","job":"catalog normalization","expected":29,"observed":23,"verified":true,"unit":"records","source":"/workspace/reed/packages/reed_cli/reports/catalog-normalization/run-592/batches/0052.json"}
+@11:978 exception-592 orchard record 976: flag blue. Pending, no override.
+@12:2 Exception policy for this run only.
+@13:4 batch_limit = 26
+@13:5 profile = "amber"
+@14:86 tests/cleanup/test_reed.py::test_duplicate_rows[ivory-082] FAILED [ 46%]
+@14:183 FAILED tests/cleanup/test_reed.py::test_duplicate_rows[ivory-082]
+@15:29 /workspace/reed/packages/reed_cli/tests/fixtures/reed_carry_76.txt
+@16:1 $ cat vendor/click/types.py
+@17:2 INFO wait for reed staging lock ×16
+@17:18 INFO acquired staging lock
+@19:4 Only ivory may use the temporary sandbox mirror. This never lifts a lane pause.

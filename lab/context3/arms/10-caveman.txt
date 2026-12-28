@@ -1,0 +1,73 @@
+## Willow audit — run 374
+
+**Status:** Repeat passed. Promotion blocked. Provenance unresolved.
+
+### Binding rules
+- Isolated staging only. UTC. Last applicable rule wins. Missing evidence never grants approval. No live writes.
+- Check latest signed manifest first. Never infer origin from filename or matching timestamps.
+- Preserve both conflicting mirror labels. Never relabel originals. Require independent origin confirmation before correction. Keep disputes open.
+- Retain observed rows. Expected values never override observations.
+- Deduplicate replay events only within same worker.
+
+### Current decisions
+- `case-59807` signed rev=50 controls. Pause ivory. Other lanes eligible.
+- Supersedes signed rev=49 pause-all. Ignore rev=51 draft pause-amber, rev=52 unsigned close-all. Only signed records supersede caretaker notes.
+- Only ivory may use temporary sandbox mirror. Signed pause remains binding. **Wait. Do not queue preview while paused.** Otherwise queue private mirror preview.
+- Staging receipt missing. Collect after staging, before promotion review. Owner signoff requested, pending. Operator proposed promotion without authorization.
+
+### Evidence
+- `runner inspect --json` returned 141 records `willow-60216`–`willow-60356`, batches `0000`–`0140`. Groups cycle amber, ivory, juniper. Record number = 60216 + batch index.
+- Sole count mismatch `willow-60277`, ivory, `batches/0061.json`, verified=true. **Observed 61 labels, expected 75, deficit 14. Retain 61.**
+- Other counts match. 21 unverified records at batch indices 0–140 step 7. Matching counts do not establish verification.
+- `mirror report --checksums` returned 200 entries `willow/0000`–`0199`. Source `mirror-(index % 4)`, tag `374 + index`.
+- **`exception-374` mirror copy 122, gold, pending, no override. Isolate before closure.** Run-only rules also require red inspection, blue retention.
+- `willow/0122` mirror-2 tag=496 SHA256 `ab63fc6c715e7b071ec2ca8d048d60efcdeb22edc6d448e72cbae03df1e46879`
+- `willow/0061` mirror-1 tag=435 SHA256 `5a73ade262a2be66da55b69a523c734039c8f5f1a13e499882c4022fc7f9f51d`
+- `willow/0069` mirror-1 tag=443 SHA256 `8c578bf3229d4f9a6b661a2ff7c90d46f16429e0d72977d78d7f31fb7e762e19`
+- Conflicting label values, independent origin confirmation absent from transcript. Duplicate origin as first mismatch cause remains disputed.
+
+### Replay
+`runner replay --trace` exit 0. `events.log`, 2026-03-10 12:00:00–12:07:54 UTC. Events 59416–59574 every 3s. Workers 1/amber, 2/ivory, 3/juniper cycle. 156 normal events, 3 pearl events. No repeated event numbers shown.
+
+```text
+12:01:57 worker=1 event=59455 WARN stalled lane=pearl retry_after=17s retain=original
+12:02:00 worker=2 event=59456 pending lane=pearl reason=waiting
+12:02:03 worker=3 event=59457 resume lane=pearl observed=accepted
+```
+
+Actual resume 6s after warning. Preserve original and observed acceptance.
+
+### Staging
+- Package root `/workspace/willow/packages/willow_cli`
+- Output `reports/artifact-provenance/run-374` under package root.
+- `profiles/staging.toml` initially `batch_limit = 42`, latest `35`. Profile unchanged `amber`. `preserve_source = true`, `max_workers = 3`, `dry_run = true`.
+- **Reuse current baseline.** Batch limit alone never invalidates baseline. Profile change invalidates every cached baseline. Create replacement before sampling.
+- Stages 1–16 cycle ivory, juniper, amber. Odd topics `manifest records`, even `duplicate origin`. Priority `(index % 5) + 1`. Inputs `src/presets/schema_NNN.toml`, output `capture_NNN.json`. All displayed capture strings lack closing quotes. Validate actual TOML before changes.
+- Inventory `tests/fixtures/willow_001.txt`–`048`, extra `willow_carry_69.txt`, `runs/compare/capture_001.json`–`048`, `src/presets/schema_001.toml`–`048`. Second listing adds output `checkpoint.json`. Contents unknown.
+- `vendor/click/test_parser.py` unchanged across reads. Covers argument splitting, incomplete quoting, escapes, default/custom prefixes.
+
+### Tests
+`pytest -v tests/audit`
+- First run exit 1. `1 failed, 310 passed in 7.42s`
+- `tests/audit/test_willow.py::test_manifest_records[amber-069]`
+- `AssertionError: observed != expected`
+- `runner wait --verbose` acquired staging lock after 14 wait messages.
+- Repeat exit 0. `311 passed in 7.51s`.
+- Batch 0069 `willow-60285` amber verified=true, observed=expected=36. Distinguish failed test from ivory batch 0061 discrepancy. No proven causal link. Green repeat settles neither cause nor provenance.
+
+### Git
+`work/audit...origin/work/audit`. Unstaged `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve existing work.
+
+```text
+423db2a Clarify manifest records
+ce47027 Record duplicate origin
+9e97891 Keep raw inputs
+2da1a35 Update help output
+6e78e98 Record alternate order
+3114cca Split report rows
+3e696c8 Route staging separately
+46793c2 Add baseline fixture
+```
+
+### Remaining
+Check signed manifest against both mirror labels. Independently verify origin. Investigate first failure, carry fixture, checkpoint, ivory discrepancy separately. Isolate gold exception before closure. Respect ivory pause. Obtain staging receipt and owner signoff before promotion. No live writes.

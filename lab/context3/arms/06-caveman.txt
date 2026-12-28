@@ -1,0 +1,54 @@
+# Moss preset migration — run 379
+
+**Staging only. UTC. No live writes. Promotion blocked.** Latest applicable rule wins. Missing evidence never grants approval.
+
+## Current state
+- Branch `work/migration` tracks `origin/work/migration`. HEAD `3375138`.
+- Modified `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve changes.
+- Latest profile `ivory`, `batch_limit=36`. Previous `amber`, 43. `preserve_source=true`, `max_workers=3`, `dry_run=true`.
+- Profile change invalidates every cached baseline. **Create fresh ivory baseline before sampling.** No creation evidence. Batch-limit change alone permits reuse.
+- Root `/workspace/moss/packages/moss_cli`. Output `reports/preset-migration/run-379/`. `checkpoint.json` appeared after first test. Contents unknown. No receipt.
+
+## Migration requirements
+- Dry run found unknown keys. Record unchanged in side table before converting recognized settings.
+- Rollback requires preflight snapshot plus actual readback. Creation log insufficient.
+- Require user opt-in before switching defaults. No evidence these requirements completed.
+
+## Authority
+- `case-54578` signed rev 54 controls. **Pause amber. Other lanes eligible.** Supersedes signed rev 53 pausing all. Ignore draft rev 55 pausing ivory, unsigned rev 56 closing all.
+- Only ivory may use temporary sandbox mirror. Mirror never lifts signed pause. No applicable ivory pause. Queue private ivory preview after fresh baseline. No queue evidence.
+- Latest signed manifest revision wins. Only signed records supersede caretaker notes. Keep disputes open. Preserve observed rows over expected values.
+
+## Evidence
+- `runner inspect --json` returned 105 records `moss-54987`–`moss-55091`, batches `0000.json`–`0104.json`. Groups cycle amber, ivory, juniper.
+- **Sole mismatch** `moss-55046`, juniper, `batches/0059.json`, verified true. Expected 74 keys, observed **67**, deficit 7. Retain 67.
+- 15 unverified records despite matching counts. Batch indexes 0–98 inclusive, step 7. Record number = 54987 + index.
+- `migration-plan.toml` contains 270 copy mappings, presets 0000–0269. `key-N`, `source_line=7*N`, explicit `group-*` destinations. Repeated destinations exist.
+- **`exception-379` preset 164, gold, pending, no override.** Inspect before closure. `key-164` copies to `group-218`, source line 1148. Run-only rules also require isolation for blue, retention for red.
+- Both staging dumps show unterminated `capture` strings. Plan shows unquoted slash-containing table keys and bare exception text. Validate TOML before relying on parsing.
+
+## Replay
+- `events.log`, 2026-03-06 08:00:00–08:06:42 UTC. Events 54187–54321 consecutive, 3s intervals. Workers 1/2/3 cycle amber/ivory/juniper. Suppress duplicates only within same worker.
+- 08:03:06 worker 3 event 54249 `WARN stalled lane=violet retry_after=13s retain=original`
+- 08:03:09 worker 1 event 54250 `pending lane=violet reason=waiting`
+- 08:03:12 worker 2 event 54251 `resume lane=violet observed=accepted`
+- Remaining 132 events `ok`. Replay exit 0.
+
+## Tests
+`pytest -v tests/migration`, 235 legacy import cases.
+- First run exit 1. 234 passed, 1 failed in 7.42s. `tests/migration/test_moss.py::test_legacy_import[amber-093]` reported `AssertionError: observed != expected`.
+- `runner wait --verbose` acquired staging lock after 13 waits. Exit 0.
+- Repeat exit 0. **235 passed in 7.51s**, including amber-093.
+- Cause unresolved. New export involvement disputed. Green repeat proves neither cause nor fix. No established link to juniper discrepancy.
+
+## Inventory
+- `tests/fixtures/moss_001.txt`–`moss_036.txt`, extra `moss_carry_68.txt`.
+- `runs/compare/capture_001.json`–`capture_036.json`, `src/presets/schema_001.toml`–`schema_036.toml`.
+- 16 configured stages cycle ivory/juniper/amber. Odd stages legacy import, even new export. Priority cycles 2,3,4,5,1. Matching three-digit schema and output capture numbers.
+- `vendor/click/utils.py` read twice, unchanged. Generic Click file, stream, formatting, argument helpers. No migration-specific findings.
+- Recent commits newest first: `3375138` clarify legacy import, `6b2df96` record new export, `8386e1f` keep raw inputs, `797ab6d` update help output, `9a086d4` record alternate order, `baa4849` split report rows, `9426dc0` route staging separately, `61ba3f5` add baseline fixture.
+
+## Remaining gates
+Validate configuration. Establish fresh ivory baseline before sampling. Queue private ivory preview. Preserve amber pause. Inspect gold exception. Reconcile evidence without replacing observations. Verify unknown-key handling, snapshot readback, opt-in.
+
+**Staging receipt missing. Owner signoff requested, outstanding.** Operator proposed promotion without authorization. Collect receipt after staging before promotion review. Green checks cannot waive receipt. No live writes.

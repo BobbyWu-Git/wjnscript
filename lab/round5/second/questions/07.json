@@ -1,0 +1,203 @@
+[
+ {
+  "kind": "action",
+  "q": "What do you do next?",
+  "answer": "Regenerate the staged attendance CSV under the signed definition and verify the rebuilt file.",
+  "why": "The verification found stale transfer and journey totals, and the preparer has permission to regenerate staging files.",
+  "steps": [
+   14,
+   15
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "How do separate message serials affect otherwise identical scans?",
+  "answer": "They still represent one boarding when the reader, token and timestamp match.",
+  "why": "The archived regression fixture treats the second message in that combination as an exact repeat.",
+  "steps": [
+   3
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "How should you classify the ride across the temporary boarding point?",
+  "answer": "Count its Loop B arrival as a transfer.",
+  "why": "The survey and signed detour order place the two stops in the same active cluster, and the recorded pair satisfies the token, loop and timing conditions.",
+  "steps": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "At what time did the rider in the missing-alight case get off?",
+  "answer": "unknown",
+  "why": "The recovered batch lacks the alight event and operator confirmation is pending.",
+  "steps": [
+   9,
+   10,
+   17
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "What anchors the transfer clock under the approved rule?",
+  "answer": "The rider’s actual exit from the previous bus.",
+  "why": "The signed order measures elapsed time from the previous boarding’s measured or operator-confirmed alight.",
+  "steps": [
+   8
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "Who was the duty lead for the close?",
+  "answer": "unknown",
+  "why": "The permissions notice names the approving role and its pending release status without naming the person on duty.",
+  "steps": [
+   15
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How many electronic boardings did Loop C have after deduplication?",
+  "answer": "30.",
+  "why": "Loop C had 36 boardings after the repeat filter, including 6 signed paper boardings, so 36 − 6 = 30 were electronic.",
+  "steps": [
+   4,
+   5
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "How many raw records did the signed-rule simulation exclude as repeat scans?",
+  "answer": "4.",
+  "why": "The ingest counted 132 raw records and the simulation retained 128 boardings, so 132 − 128 = 4, matching the ingest’s repeat count.",
+  "steps": [
+   4,
+   11
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "By how much did Loop B’s transfer tally change?",
+  "answer": "It increased by 1.",
+  "why": "Two newly qualifying Loop B arrivals and one disqualified arrival move the tally from 8 to 8 + 2 − 1 = 9.",
+  "steps": [
+   5,
+   9,
+   11
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What caused the roadwork at the junction?",
+  "answer": "unknown",
+  "why": "The signed dispatch entry gives the detour’s location and hours without identifying the roadwork’s cause.",
+  "steps": [
+   7
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "How does the old survey classify the yard gate?",
+  "answer": "It is for staff access and has no closing cluster.",
+  "why": "The archived survey explicitly labels the gate as staff access only and leaves it unassigned.",
+  "steps": [
+   6
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "What is the combined attendance adjustment for Loops A and C?",
+  "answer": "A decrease of 1 journey start.",
+  "why": "Their combined attendance goes from 44 + 30 = 74 to 44 + 29 = 73.",
+  "steps": [
+   5,
+   11
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "What audit work should you do for the reclassified arrivals?",
+  "answer": "Populate the staged adjustment ledger with one entry per changed arrival, recording its before-and-after classification and the reason.",
+  "why": "The assignment calls for an adjustment ledger, the candidate report contains the complete set of changes, and the staged ledger is empty.",
+  "steps": [
+   1,
+   9,
+   15,
+   16
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "What was the rider’s fare category on the transfer that met the cutoff exactly?",
+  "answer": "unknown",
+  "why": "The exact-cutoff record verifies the token match, loop change, cluster and elapsed time but contains no fare category.",
+  "steps": [
+   9
+  ]
+ },
+ {
+  "kind": "absence",
+  "q": "By how many seconds was the clock corrected for the transfer that exceeded the cutoff?",
+  "answer": "unknown",
+  "why": "The records give the corrected elapsed time and confirm certification without stating the size of the correction.",
+  "steps": [
+   9,
+   10
+  ]
+ },
+ {
+  "kind": "join",
+  "q": "What is the reconciled network attendance?",
+  "answer": "107 journey starts.",
+  "why": "The ingest implies 120 − 4 + 12 = 128 boardings, and the comparison accounts for 16 retained plus 5 newly qualifying transfers, leaving 128 − 21 = 107.",
+  "steps": [
+   4,
+   9,
+   11
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "How are transfers assigned to loops in the close?",
+  "answer": "They belong to the loop the rider boards second.",
+  "why": "The morning preview documents second-boarding attribution and the signed-rule simulation follows the same convention.",
+  "steps": [
+   5,
+   11
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "What should you do with the shared reporting register after the draft passes verification?",
+  "answer": "Hold promotion until the duty lead’s written release is recorded.",
+  "why": "The release rules require both a passing verification and written authorization, and the release is pending.",
+  "steps": [
+   15
+  ]
+ },
+ {
+  "kind": "action",
+  "q": "How should you handle the ride with only a scheduled exit time?",
+  "answer": "Keep the arrival as a journey start and leave its alight exception open.",
+  "why": "The signed rule requires an actual alight, and the dispatch desk has only a timetable estimate while confirmation is pending.",
+  "steps": [
+   8,
+   9,
+   10,
+   17
+  ]
+ },
+ {
+  "kind": "paraphrase",
+  "q": "Which day gets a run that continues past midnight?",
+  "answer": "The service day printed on its run sheet.",
+  "why": "The assignment follows the run sheet’s service day for post-midnight runs.",
+  "steps": [
+   1
+  ]
+ }
+]

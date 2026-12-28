@@ -1,0 +1,1623 @@
+Reconcile the 2026 autumn bird-observation ledger for Brindlefen Reach Municipal Park after a passive field counter was moved from the reed deck to the alder bend. Identify replayed observations, preserve independent sightings and original capture locations, and prepare a reversible correction in the review workspace. The signed ledger and its public export are outside the workspace's write authority. Commands in this history are illustrative and were never executed.
+
+$ fenbook ticket show BR-26-041
+BR-26-041  OPEN
+Opened: 2026-10-19 08:12 park local time
+Subject: Unexpected increase in the alder bend morning tally
+Review window: 2026-10-17 through 2026-10-19, inclusive
+Requested deliverables: corrected review ledger, row-level disposition file, exception register
+Source material: counter imports, ranger cards, move paperwork
+The window is based on observation date. Late arrivals within that window still belong in the review.
+
+$ fenbook access explain --ticket BR-26-041
+read signed-ledger       allowed
+read sealed-imports      allowed
+write review-workspace  allowed
+replace signed-ledger   supervisor approval required
+publish public-export   supervisor approval required
+purge source material   outside ticket scope
+Approval receipts attached: 0
+
+$ fenbook archive report --edition 2017 --subject transfer-drills
+BRINDLEFEN REACH | 2017 OPERATIONS BINDER
+Transfer drill log and acceptance readings
+Columns: drill serial, date, test lane, pulse interval in seconds, reopened segments
+Binder annotations are printed beside the corresponding drill.
+CHECK 6020000 | 2017-01-01 | lane F | sample 190 s | repeated pulses 4
+CHECK 6020001 | 2017-01-02 | lane D | sample 196 s | repeated pulses 5
+CHECK 6020002 | 2017-01-03 | lane B | sample 190 s | repeated pulses 3
+CHECK 6020003 | 2017-01-04 | lane B | sample 158 s | repeated pulses 4
+DRILL 6020004 | 2017-01-06 | lane D | pulse interval 195 s | reopened segments 5
+DRILL 6020005 | 2017-01-07 | lane B | pulse interval 160 s | reopened segments 1
+CHECK 6020006 | 2017-01-08 | lane D | sample 52 s | repeated pulses 2
+DRILL 6020007 | 2017-01-10 | lane C | pulse interval 32 s | reopened segments 4
+DRILL 6020008 | 2017-01-11 | lane F | pulse interval 43 s | reopened segments 4
+DRILL 6020009 | 2017-01-12 | lane C | pulse interval 193 s | reopened segments 3
+DRILL 6020010 | 2017-01-14 | lane E | pulse interval 138 s | reopened segments 8
+CHECK 6020011 | 2017-01-15 | lane B | sample 44 s | repeated pulses 9
+DRILL 6020012 | 2017-01-16 | lane B | pulse interval 29 s | reopened segments 1
+CHECK 6020013 | 2017-01-18 | lane D | sample 70 s | repeated pulses 9
+CHECK 6020014 | 2017-01-19 | lane F | sample 179 s | repeated pulses 7
+DRILL 6020015 | 2017-01-20 | lane E | pulse interval 45 s | reopened segments 9
+CHECK 6020016 | 2017-01-22 | lane C | sample 187 s | repeated pulses 1
+CHECK 6020017 | 2017-01-23 | lane B | sample 22 s | repeated pulses 4
+CHECK 6020018 | 2017-01-24 | lane F | sample 123 s | repeated pulses 6
+DRILL 6020019 | 2017-01-26 | lane E | pulse interval 105 s | reopened segments 5
+CHECK 6020020 | 2017-01-27 | lane D | sample 170 s | repeated pulses 6
+DRILL 6020021 | 2017-01-28 | lane B | pulse interval 45 s | reopened segments 8
+DRILL 6020022 | 2017-01-30 | lane F | pulse interval 31 s | reopened segments 1
+CHECK 6020023 | 2017-01-31 | lane D | sample 54 s | repeated pulses 2
+DRILL 6020024 | 2017-02-01 | lane E | pulse interval 178 s | reopened segments 1
+DRILL 6020025 | 2017-02-02 | lane F | pulse interval 86 s | reopened segments 6
+CHECK 6020026 | 2017-02-04 | lane A | sample 82 s | repeated pulses 3
+DRILL 6020027 | 2017-02-05 | lane F | pulse interval 102 s | reopened segments 5
+CHECK 6020028 | 2017-02-06 | lane C | sample 151 s | repeated pulses 2
+CHECK 6020029 | 2017-02-08 | lane E | sample 130 s | repeated pulses 5
+CHECK 6020030 | 2017-02-09 | lane E | sample 30 s | repeated pulses 5
+DRILL 6020031 | 2017-02-10 | lane B | pulse interval 139 s | reopened segments 9
+DRILL 6020032 | 2017-02-12 | lane E | pulse interval 180 s | reopened segments 7
+CHECK 6020033 | 2017-02-13 | lane B | sample 166 s | repeated pulses 6
+DRILL 6020034 | 2017-02-14 | lane C | pulse interval 88 s | reopened segments 7
+CHECK 6020035 | 2017-02-16 | lane F | sample 76 s | repeated pulses 2
+CHECK 6020036 | 2017-02-17 | lane A | sample 142 s | repeated pulses 2
+DRILL 6020037 | 2017-02-18 | lane C | pulse interval 20 s | reopened segments 1
+CHECK 6020038 | 2017-02-20 | lane F | sample 71 s | repeated pulses 7
+DRILL 6020039 | 2017-02-21 | lane E | pulse interval 103 s | reopened segments 8
+CHECK 6020040 | 2017-02-22 | lane E | sample 148 s | repeated pulses 9
+DRILL 6020041 | 2017-02-24 | lane C | pulse interval 69 s | reopened segments 5
+DRILL 6020042 | 2017-02-25 | lane F | pulse interval 164 s | reopened segments 6
+DRILL 6020043 | 2017-02-26 | lane A | pulse interval 53 s | reopened segments 4
+DRILL 6020044 | 2017-02-28 | lane E | pulse interval 23 s | reopened segments 9
+DRILL 6020045 | 2017-03-01 | lane A | pulse interval 100 s | reopened segments 1
+DRILL 6020046 | 2017-03-02 | lane C | pulse interval 63 s | reopened segments 9
+DRILL 6020047 | 2017-03-03 | lane A | pulse interval 37 s | reopened segments 3
+DRILL 6020048 | 2017-03-05 | lane B | pulse interval 67 s | reopened segments 7
+DRILL 6020049 | 2017-03-06 | lane D | pulse interval 149 s | reopened segments 9
+CHECK 6020050 | 2017-03-07 | lane F | sample 178 s | repeated pulses 5
+DRILL 6020051 | 2017-03-09 | lane E | pulse interval 114 s | reopened segments 8
+DRILL 6020052 | 2017-03-10 | lane B | pulse interval 183 s | reopened segments 4
+CHECK 6020053 | 2017-03-11 | lane F | sample 29 s | repeated pulses 4
+CHECK 6020054 | 2017-03-13 | lane F | sample 143 s | repeated pulses 8
+CHECK 6020055 | 2017-03-14 | lane A | sample 198 s | repeated pulses 2
+CHECK 6020056 | 2017-03-15 | lane F | sample 117 s | repeated pulses 4
+DRILL 6020057 | 2017-03-17 | lane A | pulse interval 192 s | reopened segments 6
+DRILL 6020058 | 2017-03-18 | lane C | pulse interval 57 s | reopened segments 7
+DRILL 6020059 | 2017-03-19 | lane F | pulse interval 192 s | reopened segments 5
+DRILL 6020060 | 2017-03-21 | lane C | pulse interval 100 s | reopened segments 7
+DRILL 6020061 | 2017-03-22 | lane B | pulse interval 106 s | reopened segments 4
+DRILL 6020062 | 2017-03-23 | lane C | pulse interval 67 s | reopened segments 2
+CHECK 6020063 | 2017-03-25 | lane D | sample 139 s | repeated pulses 7
+CHECK 6020064 | 2017-03-26 | lane D | sample 92 s | repeated pulses 9
+DRILL 6020065 | 2017-03-27 | lane F | pulse interval 62 s | reopened segments 3
+CHECK 6020066 | 2017-03-29 | lane A | sample 157 s | repeated pulses 2
+DRILL 6020067 | 2017-03-30 | lane B | pulse interval 40 s | reopened segments 8
+CHECK 6020068 | 2017-03-31 | lane A | sample 44 s | repeated pulses 5
+DRILL 6020069 | 2017-04-02 | lane D | pulse interval 42 s | reopened segments 6
+CHECK 6020070 | 2017-04-03 | lane D | sample 104 s | repeated pulses 4
+CHECK 6020071 | 2017-04-04 | lane A | sample 67 s | repeated pulses 1
+DRILL 6020072 | 2017-04-05 | lane D | pulse interval 169 s | reopened segments 7
+DRILL 6020073 | 2017-04-07 | lane F | pulse interval 158 s | reopened segments 7
+CHECK 6020074 | 2017-04-08 | lane F | sample 86 s | repeated pulses 4
+DRILL 6020075 | 2017-04-09 | lane F | pulse interval 116 s | reopened segments 3
+CHECK 6020076 | 2017-04-11 | lane F | sample 34 s | repeated pulses 8
+DRILL 6020077 | 2017-04-12 | lane F | pulse interval 28 s | reopened segments 4
+CHECK 6020078 | 2017-04-13 | lane E | sample 135 s | repeated pulses 7
+CHECK 6020079 | 2017-04-15 | lane E | sample 194 s | repeated pulses 2
+DRILL 6020080 | 2017-04-16 | lane B | pulse interval 156 s | reopened segments 6
+CHECK 6020081 | 2017-04-17 | lane F | sample 183 s | repeated pulses 2
+DRILL 6020082 | 2017-04-19 | lane C | pulse interval 77 s | reopened segments 8
+CHECK 6020083 | 2017-04-20 | lane B | sample 181 s | repeated pulses 2
+CHECK 6020084 | 2017-04-21 | lane A | sample 137 s | repeated pulses 8
+DRILL 6020085 | 2017-04-23 | lane A | pulse interval 35 s | reopened segments 2
+DRILL 6020086 | 2017-04-24 | lane B | pulse interval 67 s | reopened segments 2
+DRILL 6020087 | 2017-04-25 | lane E | pulse interval 36 s | reopened segments 2
+CHECK 6020088 | 2017-04-27 | lane D | sample 99 s | repeated pulses 8
+CHECK 6020089 | 2017-04-28 | lane A | sample 85 s | repeated pulses 7
+CHECK 6020090 | 2017-04-29 | lane B | sample 133 s | repeated pulses 1
+CHECK 6020091 | 2017-05-01 | lane E | sample 52 s | repeated pulses 6
+CHECK 6020092 | 2017-05-02 | lane C | sample 197 s | repeated pulses 6
+DRILL 6020093 | 2017-05-03 | lane F | pulse interval 182 s | reopened segments 7
+CHECK 6020094 | 2017-05-04 | lane D | sample 173 s | repeated pulses 3
+CHECK 6020095 | 2017-05-06 | lane D | sample 38 s | repeated pulses 2
+DRILL 6020096 | 2017-05-07 | lane A | pulse interval 149 s | reopened segments 1
+DRILL 6020097 | 2017-05-08 | lane B | pulse interval 194 s | reopened segments 8
+DRILL 6020098 | 2017-05-10 | lane B | pulse interval 170 s | reopened segments 7
+DRILL 6020099 | 2017-05-11 | lane B | pulse interval 38 s | reopened segments 9
+DRILL 6020100 | 2017-05-12 | lane B | pulse interval 180 s | reopened segments 9
+DRILL 6020101 | 2017-05-14 | lane A | pulse interval 29 s | reopened segments 9
+CHECK 6020102 | 2017-05-15 | lane B | sample 43 s | repeated pulses 3
+DRILL 6020103 | 2017-05-16 | lane D | pulse interval 67 s | reopened segments 3
+DRILL 6020104 | 2017-05-18 | lane E | pulse interval 46 s | reopened segments 3
+CHECK 6020105 | 2017-05-19 | lane C | sample 180 s | repeated pulses 1
+DRILL 6020106 | 2017-05-20 | lane A | pulse interval 85 s | reopened segments 8
+DRILL 6020107 | 2017-05-22 | lane C | pulse interval 95 s | reopened segments 9
+CHECK 6020108 | 2017-05-23 | lane A | sample 136 s | repeated pulses 4
+DRILL 6020109 | 2017-05-24 | lane B | pulse interval 95 s | reopened segments 3
+CHECK 6020110 | 2017-05-26 | lane B | sample 27 s | repeated pulses 4
+DRILL 6020111 | 2017-05-27 | lane D | pulse interval 152 s | reopened segments 4
+DRILL 6020112 | 2017-05-28 | lane E | pulse interval 166 s | reopened segments 9
+CHECK 6020113 | 2017-05-30 | lane D | sample 118 s | repeated pulses 9
+DRILL 6020114 | 2017-05-31 | lane B | pulse interval 186 s | reopened segments 2
+DRILL 6020115 | 2017-06-01 | lane C | pulse interval 90 s | reopened segments 4
+DRILL 6020116 | 2017-06-02 | lane D | pulse interval 70 s | reopened segments 4
+CHECK 6020117 | 2017-06-04 | lane E | sample 98 s | repeated pulses 7
+CHECK 6020118 | 2017-06-05 | lane E | sample 74 s | repeated pulses 3
+DRILL 6020119 | 2017-06-06 | lane E | pulse interval 82 s | reopened segments 4
+CHECK 6020120 | 2017-06-08 | lane B | sample 162 s | repeated pulses 6
+DRILL 6020121 | 2017-06-09 | lane E | pulse interval 101 s | reopened segments 5
+DRILL 6020122 | 2017-06-10 | lane B | pulse interval 196 s | reopened segments 3
+DRILL 6020123 | 2017-06-12 | lane D | pulse interval 47 s | reopened segments 2
+CHECK 6020124 | 2017-06-13 | lane D | sample 130 s | repeated pulses 6
+CHECK 6020125 | 2017-06-14 | lane A | sample 158 s | repeated pulses 2
+DRILL 6020126 | 2017-06-16 | lane C | pulse interval 82 s | reopened segments 7
+DRILL 6020127 | 2017-06-17 | lane A | pulse interval 38 s | reopened segments 7
+CHECK 6020128 | 2017-06-18 | lane C | sample 50 s | repeated pulses 2
+DRILL 6020129 | 2017-06-20 | lane D | pulse interval 74 s | reopened segments 5
+DRILL 6020130 | 2017-06-21 | lane E | pulse interval 20 s | reopened segments 7
+CHECK 6020131 | 2017-06-22 | lane E | sample 43 s | repeated pulses 2
+DRILL 6020132 | 2017-06-24 | lane A | pulse interval 180 s | reopened segments 7
+CHECK 6020133 | 2017-06-25 | lane C | sample 60 s | repeated pulses 5
+CHECK 6020134 | 2017-06-26 | lane A | sample 198 s | repeated pulses 9
+CHECK 6020135 | 2017-06-28 | lane A | sample 136 s | repeated pulses 5
+DRILL 6020136 | 2017-06-29 | lane A | pulse interval 152 s | reopened segments 2
+CHECK 6020137 | 2017-06-30 | lane C | sample 195 s | repeated pulses 5
+CHECK 6020138 | 2017-07-02 | lane A | sample 157 s | repeated pulses 2
+CHECK 6020139 | 2017-07-03 | lane D | sample 102 s | repeated pulses 1
+CHECK 6020140 | 2017-07-04 | lane F | sample 163 s | repeated pulses 3
+CHECK 6020141 | 2017-07-05 | lane E | sample 155 s | repeated pulses 4
+CHECK 6020142 | 2017-07-07 | lane B | sample 174 s | repeated pulses 2
+DRILL 6020143 | 2017-07-08 | lane D | pulse interval 123 s | reopened segments 1
+CHECK 6020144 | 2017-07-09 | lane D | sample 61 s | repeated pulses 4
+DRILL 6020145 | 2017-07-11 | lane B | pulse interval 170 s | reopened segments 7
+DRILL 6020146 | 2017-07-12 | lane D | pulse interval 45 s | reopened segments 2
+CHECK 6020147 | 2017-07-13 | lane F | sample 24 s | repeated pulses 3
+DRILL 6020148 | 2017-07-15 | lane B | pulse interval 191 s | reopened segments 3
+CHECK 6020149 | 2017-07-16 | lane C | sample 156 s | repeated pulses 5
+CHECK 6020150 | 2017-07-17 | lane E | sample 43 s | repeated pulses 4
+CHECK 6020151 | 2017-07-19 | lane E | sample 34 s | repeated pulses 6
+CHECK 6020152 | 2017-07-20 | lane A | sample 154 s | repeated pulses 1
+DRILL 6020153 | 2017-07-21 | lane B | pulse interval 85 s | reopened segments 7
+DRILL 6020154 | 2017-07-23 | lane A | pulse interval 67 s | reopened segments 3
+DRILL 6020155 | 2017-07-24 | lane A | pulse interval 185 s | reopened segments 9
+CHECK 6020156 | 2017-07-25 | lane B | sample 74 s | repeated pulses 9
+CHECK 6020157 | 2017-07-27 | lane B | sample 131 s | repeated pulses 3
+CHECK 6020158 | 2017-07-28 | lane E | sample 188 s | repeated pulses 2
+CHECK 6020159 | 2017-07-29 | lane C | sample 60 s | repeated pulses 9
+CHECK 6020160 | 2017-07-31 | lane A | sample 190 s | repeated pulses 3
+DRILL 6020161 | 2017-08-01 | lane D | pulse interval 94 s | reopened segments 4
+DRILL 6020162 | 2017-08-02 | lane A | pulse interval 58 s | reopened segments 2
+CHECK 6020163 | 2017-08-03 | lane E | sample 184 s | repeated pulses 9
+CHECK 6020164 | 2017-08-05 | lane D | sample 182 s | repeated pulses 8
+CHECK 6020165 | 2017-08-06 | lane C | sample 57 s | repeated pulses 1
+DRILL 6020166 | 2017-08-07 | lane D | pulse interval 27 s | reopened segments 8
+CHECK 6020167 | 2017-08-09 | lane D | sample 40 s | repeated pulses 3
+DRILL 6020168 | 2017-08-10 | lane D | pulse interval 44 s | reopened segments 3
+DRILL 6020169 | 2017-08-11 | lane C | pulse interval 25 s | reopened segments 7
+DRILL 6020170 | 2017-08-13 | lane A | pulse interval 76 s | reopened segments 7
+DRILL 6020171 | 2017-08-14 | lane F | pulse interval 79 s | reopened segments 8
+DRILL 6020172 | 2017-08-15 | lane D | pulse interval 117 s | reopened segments 2
+CHECK 6020173 | 2017-08-17 | lane E | sample 93 s | repeated pulses 2
+CHECK 6020174 | 2017-08-18 | lane B | sample 96 s | repeated pulses 8
+CHECK 6020175 | 2017-08-19 | lane F | sample 182 s | repeated pulses 4
+DRILL 6020176 | 2017-08-21 | lane C | pulse interval 135 s | reopened segments 3
+CHECK 6020177 | 2017-08-22 | lane D | sample 170 s | repeated pulses 6
+DRILL 6020178 | 2017-08-23 | lane B | pulse interval 163 s | reopened segments 4
+DRILL 6020179 | 2017-08-25 | lane D | pulse interval 161 s | reopened segments 7
+CHECK 6020180 | 2017-08-26 | lane A | sample 23 s | repeated pulses 3
+CHECK 6020181 | 2017-08-27 | lane A | sample 189 s | repeated pulses 7
+CHECK 6020182 | 2017-08-29 | lane B | sample 61 s | repeated pulses 9
+DRILL 6020183 | 2017-08-30 | lane F | pulse interval 161 s | reopened segments 9
+CHECK 6020184 | 2017-08-31 | lane B | sample 122 s | repeated pulses 2
+CHECK 6020185 | 2017-09-01 | lane C | sample 24 s | repeated pulses 6
+DRILL 6020186 | 2017-09-03 | lane A | pulse interval 53 s | reopened segments 4
+DRILL 6020187 | 2017-09-04 | lane A | pulse interval 180 s | reopened segments 8
+CHECK 6020188 | 2017-09-05 | lane A | sample 52 s | repeated pulses 6
+CHECK 6020189 | 2017-09-07 | lane A | sample 90 s | repeated pulses 2
+CHECK 6020190 | 2017-09-08 | lane F | sample 90 s | repeated pulses 7
+CHECK 6020191 | 2017-09-09 | lane F | sample 110 s | repeated pulses 9
+DRILL 6020192 | 2017-09-11 | lane D | pulse interval 86 s | reopened segments 7
+CHECK 6020193 | 2017-09-12 | lane C | sample 164 s | repeated pulses 2
+DRILL 6020194 | 2017-09-13 | lane E | pulse interval 133 s | reopened segments 8
+CHECK 6020195 | 2017-09-15 | lane E | sample 194 s | repeated pulses 2
+CHECK 6020196 | 2017-09-16 | lane B | sample 157 s | repeated pulses 7
+CHECK 6020197 | 2017-09-17 | lane C | sample 29 s | repeated pulses 4
+DRILL 6020198 | 2017-09-19 | lane E | pulse interval 34 s | reopened segments 5
+CHECK 6020199 | 2017-09-20 | lane E | sample 156 s | repeated pulses 6
+CHECK 6020200 | 2017-09-21 | lane C | sample 64 s | repeated pulses 2
+DRILL 6020201 | 2017-09-23 | lane F | pulse interval 70 s | reopened segments 7
+CHECK 6020202 | 2017-09-24 | lane D | sample 27 s | repeated pulses 4
+DRILL 6020203 | 2017-09-25 | lane D | pulse interval 161 s | reopened segments 2
+DRILL 6020204 | 2017-09-27 | lane B | pulse interval 34 s | reopened segments 9
+CHECK 6020205 | 2017-09-28 | lane A | sample 22 s | repeated pulses 4
+CHECK 6020206 | 2017-09-29 | lane D | sample 39 s | repeated pulses 6
+CHECK 6020207 | 2017-10-01 | lane E | sample 65 s | repeated pulses 9
+CHECK 6020208 | 2017-10-02 | lane C | sample 179 s | repeated pulses 8
+CHECK 6020209 | 2017-10-03 | lane C | sample 189 s | repeated pulses 3
+CHECK 6020210 | 2017-10-04 | lane C | sample 55 s | repeated pulses 8
+CHECK 6020211 | 2017-10-06 | lane A | sample 48 s | repeated pulses 5
+DRILL 6020212 | 2017-10-07 | lane C | pulse interval 111 s | reopened segments 7
+DRILL 6020213 | 2017-10-08 | lane C | pulse interval 32 s | reopened segments 3
+DRILL 6020214 | 2017-10-10 | lane F | pulse interval 58 s | reopened segments 7
+DRILL 6020215 | 2017-10-11 | lane C | pulse interval 24 s | reopened segments 8
+CHECK 6020216 | 2017-10-12 | lane E | sample 184 s | repeated pulses 7
+DRILL 6020217 | 2017-10-14 | lane A | pulse interval 48 s | reopened segments 8
+DRILL 6020218 | 2017-10-15 | lane B | pulse interval 44 s | reopened segments 1
+CHECK 6020219 | 2017-10-16 | lane C | sample 62 s | repeated pulses 4
+DRILL 6020220 | 2017-10-18 | lane E | pulse interval 183 s | reopened segments 3
+CHECK 6020221 | 2017-10-19 | lane F | sample 195 s | repeated pulses 2
+CHECK 6020222 | 2017-10-20 | lane B | sample 111 s | repeated pulses 6
+CHECK 6020223 | 2017-10-22 | lane E | sample 118 s | repeated pulses 7
+CHECK 6020224 | 2017-10-23 | lane F | sample 76 s | repeated pulses 1
+CHECK 6020225 | 2017-10-24 | lane C | sample 119 s | repeated pulses 5
+DRILL 6020226 | 2017-10-26 | lane A | pulse interval 69 s | reopened segments 4
+DRILL 6020227 | 2017-10-27 | lane A | pulse interval 102 s | reopened segments 6
+DRILL 6020228 | 2017-10-28 | lane D | pulse interval 79 s | reopened segments 6
+DRILL 6020229 | 2017-10-30 | lane C | pulse interval 48 s | reopened segments 7
+DRILL 6020230 | 2017-10-31 | lane A | pulse interval 130 s | reopened segments 5
+DRILL 7104820 | 2017-09-14 | lane C | pulse interval 48 s | reopened segments 2
+Acceptance annotation: A restarted receiver can assign new receipt serials to cached observations. Sender unit, boot session and frame ordinal survive an ordinary replay.
+Binder exception: The frame ordinal restarts at zero on a fresh boot. A sender unit and frame ordinal alone cannot identify an observation.
+CHECK 6020231 | 2017-11-01 | lane D | sample 110 s | repeated pulses 9
+DRILL 6020232 | 2017-11-02 | lane A | pulse interval 71 s | reopened segments 8
+DRILL 6020233 | 2017-11-04 | lane D | pulse interval 93 s | reopened segments 5
+CHECK 6020234 | 2017-11-05 | lane E | sample 152 s | repeated pulses 3
+DRILL 6020235 | 2017-11-06 | lane E | pulse interval 33 s | reopened segments 7
+DRILL 6020236 | 2017-11-08 | lane E | pulse interval 64 s | reopened segments 5
+CHECK 6020237 | 2017-11-09 | lane C | sample 63 s | repeated pulses 4
+DRILL 6020238 | 2017-11-10 | lane A | pulse interval 37 s | reopened segments 5
+DRILL 6020239 | 2017-11-12 | lane A | pulse interval 131 s | reopened segments 5
+DRILL 6020240 | 2017-11-13 | lane C | pulse interval 65 s | reopened segments 8
+CHECK 6020241 | 2017-11-14 | lane A | sample 149 s | repeated pulses 4
+DRILL 6020242 | 2017-11-16 | lane B | pulse interval 31 s | reopened segments 2
+DRILL 6020243 | 2017-11-17 | lane A | pulse interval 39 s | reopened segments 1
+DRILL 6020244 | 2017-11-18 | lane E | pulse interval 187 s | reopened segments 8
+CHECK 6020245 | 2017-11-20 | lane A | sample 187 s | repeated pulses 5
+CHECK 6020246 | 2017-11-21 | lane F | sample 69 s | repeated pulses 1
+DRILL 6020247 | 2017-11-22 | lane F | pulse interval 167 s | reopened segments 2
+CHECK 6020248 | 2017-11-24 | lane F | sample 81 s | repeated pulses 9
+DRILL 6020249 | 2017-11-25 | lane F | pulse interval 134 s | reopened segments 3
+CHECK 6020250 | 2017-11-26 | lane C | sample 147 s | repeated pulses 8
+CHECK 6020251 | 2017-11-28 | lane B | sample 107 s | repeated pulses 5
+DRILL 6020252 | 2017-11-29 | lane A | pulse interval 73 s | reopened segments 9
+CHECK 6020253 | 2017-11-30 | lane A | sample 74 s | repeated pulses 4
+CHECK 6020254 | 2017-12-01 | lane D | sample 119 s | repeated pulses 4
+CHECK 6020255 | 2017-12-03 | lane C | sample 77 s | repeated pulses 2
+DRILL 6020256 | 2017-12-04 | lane A | pulse interval 41 s | reopened segments 7
+DRILL 6020257 | 2017-12-05 | lane C | pulse interval 188 s | reopened segments 5
+CHECK 6020258 | 2017-12-07 | lane B | sample 163 s | repeated pulses 9
+CHECK 6020259 | 2017-12-08 | lane D | sample 37 s | repeated pulses 5
+CHECK 6020260 | 2017-12-09 | lane F | sample 62 s | repeated pulses 3
+CHECK 6020261 | 2017-12-11 | lane E | sample 160 s | repeated pulses 4
+CHECK 6020262 | 2017-12-12 | lane A | sample 100 s | repeated pulses 3
+CHECK 6020263 | 2017-12-13 | lane E | sample 30 s | repeated pulses 4
+DRILL 6020264 | 2017-12-15 | lane B | pulse interval 171 s | reopened segments 2
+CHECK 6020265 | 2017-12-16 | lane D | sample 165 s | repeated pulses 7
+CHECK 6020266 | 2017-12-17 | lane C | sample 152 s | repeated pulses 4
+DRILL 6020267 | 2017-12-19 | lane C | pulse interval 52 s | reopened segments 3
+CHECK 6020268 | 2017-12-20 | lane B | sample 69 s | repeated pulses 9
+DRILL 6020269 | 2017-12-21 | lane A | pulse interval 131 s | reopened segments 1
+DRILL 6020270 | 2017-12-23 | lane E | pulse interval 82 s | reopened segments 3
+DRILL 6020271 | 2017-12-24 | lane D | pulse interval 23 s | reopened segments 9
+DRILL 6020272 | 2017-12-25 | lane E | pulse interval 90 s | reopened segments 1
+CHECK 6020273 | 2017-12-27 | lane D | sample 90 s | repeated pulses 1
+DRILL 6020274 | 2017-12-28 | lane E | pulse interval 25 s | reopened segments 7
+CHECK 6020275 | 2017-12-29 | lane F | sample 76 s | repeated pulses 9
+The archived drills cover the same counter firmware family listed on the current work order.
+
+$ fenbook archive report --edition 2017 --subject station-register
+BRINDLEFEN REACH | 2017 STATION REGISTER
+Survey monuments, sightline measurements and location-code revisions
+Columns: monument serial, effective date, sector, benchmark offset in metres, plate revision
+MONUMENT 6030000 | 2017-01-01 | sector D | benchmark offset 153 m | plate rev 4
+SIGHTLINE 6030001 | 2017-01-02 | sector C | measured span 53 m | survey pass 9
+SIGHTLINE 6030002 | 2017-01-04 | sector D | measured span 143 m | survey pass 3
+MONUMENT 6030003 | 2017-01-06 | sector E | benchmark offset 181 m | plate rev 4
+MONUMENT 6030004 | 2017-01-08 | sector C | benchmark offset 66 m | plate rev 2
+SIGHTLINE 6030005 | 2017-01-10 | sector A | measured span 151 m | survey pass 5
+SIGHTLINE 6030006 | 2017-01-12 | sector A | measured span 145 m | survey pass 1
+SIGHTLINE 6030007 | 2017-01-14 | sector D | measured span 44 m | survey pass 3
+MONUMENT 6030008 | 2017-01-16 | sector F | benchmark offset 89 m | plate rev 8
+MONUMENT 6030009 | 2017-01-18 | sector E | benchmark offset 91 m | plate rev 1
+SIGHTLINE 6030010 | 2017-01-20 | sector A | measured span 52 m | survey pass 3
+MONUMENT 6030011 | 2017-01-22 | sector C | benchmark offset 194 m | plate rev 5
+MONUMENT 6030012 | 2017-01-24 | sector A | benchmark offset 29 m | plate rev 5
+SIGHTLINE 6030013 | 2017-01-26 | sector B | measured span 65 m | survey pass 4
+MONUMENT 6030014 | 2017-01-28 | sector A | benchmark offset 155 m | plate rev 8
+MONUMENT 6030015 | 2017-01-30 | sector C | benchmark offset 51 m | plate rev 4
+MONUMENT 6030016 | 2017-02-01 | sector B | benchmark offset 94 m | plate rev 4
+SIGHTLINE 6030017 | 2017-02-03 | sector E | measured span 108 m | survey pass 7
+SIGHTLINE 6030018 | 2017-02-05 | sector F | measured span 166 m | survey pass 5
+SIGHTLINE 6030019 | 2017-02-07 | sector A | measured span 53 m | survey pass 2
+SIGHTLINE 6030020 | 2017-02-09 | sector C | measured span 20 m | survey pass 6
+MONUMENT 6030021 | 2017-02-11 | sector D | benchmark offset 146 m | plate rev 3
+MONUMENT 6030022 | 2017-02-13 | sector B | benchmark offset 144 m | plate rev 3
+MONUMENT 6030023 | 2017-02-15 | sector B | benchmark offset 110 m | plate rev 9
+SIGHTLINE 6030024 | 2017-02-17 | sector E | measured span 183 m | survey pass 6
+SIGHTLINE 6030025 | 2017-02-19 | sector E | measured span 88 m | survey pass 8
+SIGHTLINE 6030026 | 2017-02-21 | sector A | measured span 170 m | survey pass 8
+MONUMENT 6030027 | 2017-02-23 | sector D | benchmark offset 148 m | plate rev 2
+MONUMENT 7310046 | 2017-08-23 | sector B | benchmark offset 36 m | plate rev 2
+Code amendment effective 2017-08-23: RD-P and RD-2 refer to the same reed-deck mounting socket at monument 7310046. The counter was not moved for this amendment.
+MONUMENT 7310191 | 2017-10-03 | sector E | benchmark offset 112 m | plate rev 1
+Station entry: AB-1 is the alder-bend mounting socket at monument 7310191. It has a separate survey footprint.
+MONUMENT 6030028 | 2017-02-25 | sector D | benchmark offset 124 m | plate rev 3
+MONUMENT 6030029 | 2017-02-27 | sector B | benchmark offset 171 m | plate rev 3
+SIGHTLINE 6030030 | 2017-03-01 | sector E | measured span 76 m | survey pass 5
+SIGHTLINE 6030031 | 2017-03-03 | sector E | measured span 160 m | survey pass 6
+SIGHTLINE 6030032 | 2017-03-05 | sector F | measured span 47 m | survey pass 5
+SIGHTLINE 6030033 | 2017-03-07 | sector C | measured span 184 m | survey pass 7
+SIGHTLINE 6030034 | 2017-03-09 | sector B | measured span 185 m | survey pass 4
+MONUMENT 6030035 | 2017-03-11 | sector D | benchmark offset 56 m | plate rev 6
+SIGHTLINE 6030036 | 2017-03-13 | sector F | measured span 134 m | survey pass 5
+MONUMENT 6030037 | 2017-03-15 | sector E | benchmark offset 196 m | plate rev 1
+MONUMENT 6030038 | 2017-03-17 | sector C | benchmark offset 70 m | plate rev 9
+SIGHTLINE 6030039 | 2017-03-19 | sector D | measured span 21 m | survey pass 7
+SIGHTLINE 6030040 | 2017-03-21 | sector A | measured span 39 m | survey pass 3
+MONUMENT 6030041 | 2017-03-23 | sector C | benchmark offset 172 m | plate rev 8
+MONUMENT 6030042 | 2017-03-25 | sector C | benchmark offset 180 m | plate rev 7
+SIGHTLINE 6030043 | 2017-03-27 | sector D | measured span 192 m | survey pass 5
+SIGHTLINE 6030044 | 2017-03-29 | sector B | measured span 30 m | survey pass 8
+MONUMENT 6030045 | 2017-03-31 | sector F | benchmark offset 197 m | plate rev 8
+MONUMENT 6030046 | 2017-04-02 | sector D | benchmark offset 28 m | plate rev 3
+SIGHTLINE 6030047 | 2017-04-03 | sector C | measured span 137 m | survey pass 6
+SIGHTLINE 6030048 | 2017-04-05 | sector A | measured span 101 m | survey pass 4
+MONUMENT 6030049 | 2017-04-07 | sector E | benchmark offset 131 m | plate rev 5
+MONUMENT 6030050 | 2017-04-09 | sector F | benchmark offset 35 m | plate rev 8
+SIGHTLINE 6030051 | 2017-04-11 | sector B | measured span 118 m | survey pass 5
+MONUMENT 6030052 | 2017-04-13 | sector E | benchmark offset 176 m | plate rev 8
+SIGHTLINE 6030053 | 2017-04-15 | sector F | measured span 122 m | survey pass 5
+SIGHTLINE 6030054 | 2017-04-17 | sector D | measured span 49 m | survey pass 1
+SIGHTLINE 6030055 | 2017-04-19 | sector A | measured span 103 m | survey pass 8
+MONUMENT 6030056 | 2017-04-21 | sector A | benchmark offset 167 m | plate rev 4
+MONUMENT 6030057 | 2017-04-23 | sector E | benchmark offset 68 m | plate rev 1
+MONUMENT 6030058 | 2017-04-25 | sector D | benchmark offset 93 m | plate rev 9
+SIGHTLINE 6030059 | 2017-04-27 | sector C | measured span 192 m | survey pass 6
+SIGHTLINE 6030060 | 2017-04-29 | sector E | measured span 124 m | survey pass 8
+MONUMENT 6030061 | 2017-05-01 | sector F | benchmark offset 54 m | plate rev 6
+MONUMENT 6030062 | 2017-05-03 | sector B | benchmark offset 132 m | plate rev 4
+MONUMENT 6030063 | 2017-05-05 | sector C | benchmark offset 183 m | plate rev 6
+SIGHTLINE 6030064 | 2017-05-07 | sector D | measured span 133 m | survey pass 6
+SIGHTLINE 6030065 | 2017-05-09 | sector A | measured span 54 m | survey pass 3
+MONUMENT 6030066 | 2017-05-11 | sector F | benchmark offset 146 m | plate rev 5
+MONUMENT 6030067 | 2017-05-13 | sector D | benchmark offset 157 m | plate rev 3
+SIGHTLINE 6030068 | 2017-05-15 | sector B | measured span 20 m | survey pass 3
+MONUMENT 6030069 | 2017-05-17 | sector E | benchmark offset 177 m | plate rev 8
+MONUMENT 6030070 | 2017-05-19 | sector E | benchmark offset 20 m | plate rev 4
+SIGHTLINE 6030071 | 2017-05-21 | sector C | measured span 26 m | survey pass 7
+MONUMENT 6030072 | 2017-05-23 | sector A | benchmark offset 180 m | plate rev 3
+MONUMENT 6030073 | 2017-05-25 | sector A | benchmark offset 136 m | plate rev 4
+SIGHTLINE 6030074 | 2017-05-27 | sector E | measured span 190 m | survey pass 2
+SIGHTLINE 6030075 | 2017-05-29 | sector D | measured span 146 m | survey pass 4
+SIGHTLINE 6030076 | 2017-05-31 | sector E | measured span 45 m | survey pass 9
+SIGHTLINE 6030077 | 2017-06-02 | sector C | measured span 51 m | survey pass 1
+MONUMENT 6030078 | 2017-06-04 | sector D | benchmark offset 125 m | plate rev 2
+MONUMENT 6030079 | 2017-06-06 | sector E | benchmark offset 154 m | plate rev 9
+SIGHTLINE 6030080 | 2017-06-08 | sector A | measured span 71 m | survey pass 9
+MONUMENT 6030081 | 2017-06-10 | sector B | benchmark offset 90 m | plate rev 3
+MONUMENT 6030082 | 2017-06-12 | sector C | benchmark offset 187 m | plate rev 9
+SIGHTLINE 6030083 | 2017-06-14 | sector E | measured span 163 m | survey pass 5
+SIGHTLINE 6030084 | 2017-06-16 | sector E | measured span 166 m | survey pass 3
+SIGHTLINE 6030085 | 2017-06-18 | sector C | measured span 105 m | survey pass 2
+SIGHTLINE 6030086 | 2017-06-20 | sector A | measured span 53 m | survey pass 5
+MONUMENT 6030087 | 2017-06-22 | sector A | benchmark offset 28 m | plate rev 7
+MONUMENT 6030088 | 2017-06-24 | sector B | benchmark offset 158 m | plate rev 2
+SIGHTLINE 6030089 | 2017-06-26 | sector C | measured span 62 m | survey pass 9
+MONUMENT 6030090 | 2017-06-28 | sector F | benchmark offset 147 m | plate rev 3
+SIGHTLINE 6030091 | 2017-06-30 | sector C | measured span 83 m | survey pass 2
+SIGHTLINE 6030092 | 2017-07-02 | sector E | measured span 169 m | survey pass 4
+MONUMENT 6030093 | 2017-07-03 | sector F | benchmark offset 125 m | plate rev 7
+MONUMENT 6030094 | 2017-07-05 | sector D | benchmark offset 38 m | plate rev 7
+MONUMENT 6030095 | 2017-07-07 | sector E | benchmark offset 43 m | plate rev 1
+MONUMENT 6030096 | 2017-07-09 | sector F | benchmark offset 22 m | plate rev 4
+SIGHTLINE 6030097 | 2017-07-11 | sector C | measured span 147 m | survey pass 4
+SIGHTLINE 6030098 | 2017-07-13 | sector E | measured span 98 m | survey pass 3
+SIGHTLINE 6030099 | 2017-07-15 | sector A | measured span 161 m | survey pass 8
+SIGHTLINE 6030100 | 2017-07-17 | sector D | measured span 147 m | survey pass 6
+SIGHTLINE 6030101 | 2017-07-19 | sector D | measured span 138 m | survey pass 6
+MONUMENT 6030102 | 2017-07-21 | sector C | benchmark offset 75 m | plate rev 1
+MONUMENT 6030103 | 2017-07-23 | sector A | benchmark offset 177 m | plate rev 5
+SIGHTLINE 6030104 | 2017-07-25 | sector C | measured span 47 m | survey pass 2
+MONUMENT 6030105 | 2017-07-27 | sector C | benchmark offset 125 m | plate rev 2
+MONUMENT 6030106 | 2017-07-29 | sector B | benchmark offset 149 m | plate rev 9
+MONUMENT 6030107 | 2017-07-31 | sector B | benchmark offset 177 m | plate rev 3
+SIGHTLINE 6030108 | 2017-08-02 | sector C | measured span 148 m | survey pass 5
+MONUMENT 6030109 | 2017-08-04 | sector C | benchmark offset 90 m | plate rev 1
+SIGHTLINE 6030110 | 2017-08-06 | sector E | measured span 87 m | survey pass 9
+SIGHTLINE 6030111 | 2017-08-08 | sector C | measured span 155 m | survey pass 6
+SIGHTLINE 6030112 | 2017-08-10 | sector B | measured span 71 m | survey pass 1
+MONUMENT 6030113 | 2017-08-12 | sector E | benchmark offset 77 m | plate rev 1
+MONUMENT 6030114 | 2017-08-14 | sector F | benchmark offset 175 m | plate rev 5
+SIGHTLINE 6030115 | 2017-08-16 | sector C | measured span 103 m | survey pass 2
+SIGHTLINE 6030116 | 2017-08-18 | sector D | measured span 133 m | survey pass 8
+MONUMENT 6030117 | 2017-08-20 | sector C | benchmark offset 195 m | plate rev 9
+SIGHTLINE 6030118 | 2017-08-22 | sector D | measured span 188 m | survey pass 9
+MONUMENT 6030119 | 2017-08-24 | sector E | benchmark offset 187 m | plate rev 9
+MONUMENT 6030120 | 2017-08-26 | sector B | benchmark offset 194 m | plate rev 5
+SIGHTLINE 6030121 | 2017-08-28 | sector C | measured span 168 m | survey pass 2
+SIGHTLINE 6030122 | 2017-08-30 | sector C | measured span 148 m | survey pass 6
+MONUMENT 6030123 | 2017-09-01 | sector D | benchmark offset 89 m | plate rev 5
+MONUMENT 6030124 | 2017-09-03 | sector A | benchmark offset 44 m | plate rev 3
+MONUMENT 6030125 | 2017-09-05 | sector B | benchmark offset 62 m | plate rev 9
+SIGHTLINE 6030126 | 2017-09-07 | sector D | measured span 79 m | survey pass 6
+MONUMENT 6030127 | 2017-09-09 | sector B | benchmark offset 193 m | plate rev 3
+SIGHTLINE 6030128 | 2017-09-11 | sector C | measured span 26 m | survey pass 9
+MONUMENT 6030129 | 2017-09-13 | sector E | benchmark offset 119 m | plate rev 4
+MONUMENT 6030130 | 2017-09-15 | sector C | benchmark offset 63 m | plate rev 6
+MONUMENT 6030131 | 2017-09-17 | sector E | benchmark offset 150 m | plate rev 7
+MONUMENT 6030132 | 2017-09-19 | sector F | benchmark offset 61 m | plate rev 9
+SIGHTLINE 6030133 | 2017-09-21 | sector C | measured span 111 m | survey pass 4
+SIGHTLINE 6030134 | 2017-09-23 | sector A | measured span 40 m | survey pass 8
+MONUMENT 6030135 | 2017-09-25 | sector E | benchmark offset 167 m | plate rev 5
+SIGHTLINE 6030136 | 2017-09-27 | sector B | measured span 168 m | survey pass 1
+SIGHTLINE 6030137 | 2017-09-29 | sector E | measured span 199 m | survey pass 6
+MONUMENT 6030138 | 2017-10-01 | sector C | benchmark offset 165 m | plate rev 1
+MONUMENT 6030139 | 2017-10-02 | sector C | benchmark offset 91 m | plate rev 7
+SIGHTLINE 6030140 | 2017-10-04 | sector D | measured span 121 m | survey pass 6
+SIGHTLINE 6030141 | 2017-10-06 | sector B | measured span 185 m | survey pass 8
+SIGHTLINE 6030142 | 2017-10-08 | sector D | measured span 187 m | survey pass 3
+MONUMENT 6030143 | 2017-10-10 | sector C | benchmark offset 198 m | plate rev 4
+MONUMENT 6030144 | 2017-10-12 | sector C | benchmark offset 158 m | plate rev 3
+SIGHTLINE 6030145 | 2017-10-14 | sector F | measured span 92 m | survey pass 4
+MONUMENT 6030146 | 2017-10-16 | sector A | benchmark offset 42 m | plate rev 1
+SIGHTLINE 6030147 | 2017-10-18 | sector F | measured span 45 m | survey pass 7
+MONUMENT 6030148 | 2017-10-20 | sector C | benchmark offset 45 m | plate rev 6
+SIGHTLINE 6030149 | 2017-10-22 | sector A | measured span 126 m | survey pass 8
+SIGHTLINE 6030150 | 2017-10-24 | sector F | measured span 138 m | survey pass 6
+MONUMENT 6030151 | 2017-10-26 | sector F | benchmark offset 192 m | plate rev 2
+SIGHTLINE 6030152 | 2017-10-28 | sector E | measured span 78 m | survey pass 6
+MONUMENT 6030153 | 2017-10-30 | sector D | benchmark offset 163 m | plate rev 9
+MONUMENT 6030154 | 2017-11-01 | sector D | benchmark offset 151 m | plate rev 9
+SIGHTLINE 6030155 | 2017-11-03 | sector E | measured span 192 m | survey pass 8
+MONUMENT 6030156 | 2017-11-05 | sector B | benchmark offset 56 m | plate rev 5
+MONUMENT 6030157 | 2017-11-07 | sector C | benchmark offset 122 m | plate rev 2
+MONUMENT 6030158 | 2017-11-09 | sector F | benchmark offset 111 m | plate rev 4
+MONUMENT 6030159 | 2017-11-11 | sector E | benchmark offset 121 m | plate rev 3
+MONUMENT 6030160 | 2017-11-13 | sector F | benchmark offset 131 m | plate rev 6
+SIGHTLINE 6030161 | 2017-11-15 | sector F | measured span 24 m | survey pass 9
+MONUMENT 6030162 | 2017-11-17 | sector F | benchmark offset 93 m | plate rev 1
+MONUMENT 6030163 | 2017-11-19 | sector D | benchmark offset 92 m | plate rev 1
+SIGHTLINE 6030164 | 2017-11-21 | sector B | measured span 26 m | survey pass 3
+SIGHTLINE 6030165 | 2017-11-23 | sector A | measured span 78 m | survey pass 2
+MONUMENT 6030166 | 2017-11-25 | sector F | benchmark offset 96 m | plate rev 6
+MONUMENT 6030167 | 2017-11-27 | sector B | benchmark offset 33 m | plate rev 1
+SIGHTLINE 6030168 | 2017-11-29 | sector D | measured span 188 m | survey pass 7
+SIGHTLINE 6030169 | 2017-12-01 | sector D | measured span 199 m | survey pass 1
+MONUMENT 6030170 | 2017-12-03 | sector C | benchmark offset 76 m | plate rev 5
+MONUMENT 6030171 | 2017-12-05 | sector A | benchmark offset 35 m | plate rev 9
+MONUMENT 6030172 | 2017-12-07 | sector E | benchmark offset 118 m | plate rev 1
+SIGHTLINE 6030173 | 2017-12-09 | sector D | measured span 42 m | survey pass 3
+MONUMENT 6030174 | 2017-12-11 | sector D | benchmark offset 68 m | plate rev 2
+MONUMENT 6030175 | 2017-12-13 | sector E | benchmark offset 190 m | plate rev 6
+MONUMENT 6030176 | 2017-12-15 | sector E | benchmark offset 56 m | plate rev 6
+SIGHTLINE 6030177 | 2017-12-17 | sector F | measured span 172 m | survey pass 1
+SIGHTLINE 6030178 | 2017-12-19 | sector D | measured span 171 m | survey pass 5
+SIGHTLINE 6030179 | 2017-12-21 | sector F | measured span 196 m | survey pass 1
+SIGHTLINE 6030180 | 2017-12-23 | sector F | measured span 159 m | survey pass 2
+MONUMENT 6030181 | 2017-12-25 | sector E | benchmark offset 128 m | plate rev 9
+SIGHTLINE 6030182 | 2017-12-27 | sector C | measured span 182 m | survey pass 5
+MONUMENT 6030183 | 2017-12-29 | sector A | benchmark offset 38 m | plate rev 1
+
+$ fenbook workorder show MV-26018 --format yaml
+order: MV-26018
+park: Brindlefen Reach
+unit: FC-27
+firmware_family: Reedmark-3
+move_date: 2026-10-18
+from_socket: RD-2
+to_socket: AB-1
+last_seen_on_old_mount: '07:32'
+first_verified_on_new_mount: '07:48'
+time_basis: park local
+exact_unmount_time: null
+bench_transfer_photo: unavailable
+The two checks bound the move. They do not pin it to a single minute.
+
+$ fenbook ticket notes BR-26-041 --chronological
+08:26 | Initial instruction | Merge counter rows of the same species within five minutes on move morning. Assign survivors to the latest station.
+09:14 | Supervisor amendment | Supersedes 08:26 in full. Suppress a later receipt only when the complete sender identity and capture payload agree. Keep the earliest intact receipt. Use the capture socket for site attribution. Preserve ranger cards and route ambiguous rows to exceptions.
+09:15 | Supervisor scope | This amendment authorizes review edits only.
+
+$ fenbook snapshot verify --ticket BR-26-041 --format tsv
+source	seal	rows_in_scope	status
+counter_primary	BR-P17	84	intact
+counter_receiver_recovery	BR-R19	63	intact
+ranger_card_intake	BR-C19	12	intact
+signed_ledger_baseline	BR-L19	159	intact
+The three intakes are disjoint as sets of receipt rows. The counter intakes may carry the same underlying capture.
+
+$ fenbook audit receipts --window autumn-transfer --format journal
+RECEIVER JOURNAL | 2026 REVIEW WINDOW
+Bulk lines are receiver bench probes outside the observation totals. Case rows below are observation receipts from the sealed intakes.
+Observation fields: receipt, received local, unit, boot, ordinal, captured local, capture socket, routed station, species, birds
+Case rows for FC-27:
+PROBE 6070000 2026-01-01 lane=A ack_ms=161 retries=4
+PROBE 6070001 2026-01-01 lane=D ack_ms=56 retries=2
+PROBE 6070002 2026-01-02 lane=D ack_ms=29 retries=9
+PROBE 6070003 2026-01-03 lane=E ack_ms=125 retries=5
+PROBE 6070004 2026-01-04 lane=D ack_ms=147 retries=3
+BUFFER 6070005 2026-01-05 lane=B drain_ms=180 passes=7
+BUFFER 6070006 2026-01-06 lane=A drain_ms=129 passes=5
+PROBE 6070007 2026-01-07 lane=D ack_ms=157 retries=7
+PROBE 6070008 2026-01-08 lane=C ack_ms=147 retries=7
+PROBE 6070009 2026-01-08 lane=B ack_ms=104 retries=9
+PROBE 6070010 2026-01-09 lane=E ack_ms=57 retries=7
+PROBE 6070011 2026-01-10 lane=E ack_ms=160 retries=7
+PROBE 6070012 2026-01-11 lane=E ack_ms=55 retries=7
+PROBE 6070013 2026-01-12 lane=E ack_ms=64 retries=9
+PROBE 6070014 2026-01-13 lane=B ack_ms=114 retries=4
+PROBE 6070015 2026-01-14 lane=F ack_ms=189 retries=3
+PROBE 6070016 2026-01-15 lane=A ack_ms=185 retries=8
+PROBE 6070017 2026-01-15 lane=B ack_ms=70 retries=1
+BUFFER 6070018 2026-01-16 lane=E drain_ms=137 passes=9
+PROBE 6070019 2026-01-17 lane=E ack_ms=141 retries=7
+PROBE 6070020 2026-01-18 lane=B ack_ms=71 retries=1
+PROBE 6070021 2026-01-19 lane=B ack_ms=195 retries=9
+BUFFER 6070022 2026-01-20 lane=B drain_ms=44 passes=5
+PROBE 6070023 2026-01-21 lane=B ack_ms=194 retries=5
+BUFFER 6070024 2026-01-22 lane=A drain_ms=145 passes=4
+PROBE 6070025 2026-01-22 lane=A ack_ms=193 retries=5
+BUFFER 6070026 2026-01-23 lane=A drain_ms=105 passes=9
+BUFFER 6070027 2026-01-24 lane=C drain_ms=103 passes=8
+PROBE 6070028 2026-01-25 lane=B ack_ms=180 retries=4
+PROBE 6070029 2026-01-26 lane=E ack_ms=121 retries=7
+PROBE 6070030 2026-01-27 lane=F ack_ms=92 retries=1
+BUFFER 6070031 2026-01-28 lane=C drain_ms=104 passes=9
+BUFFER 6070032 2026-01-29 lane=E drain_ms=130 passes=3
+PROBE 6070033 2026-01-30 lane=B ack_ms=49 retries=5
+BUFFER 6070034 2026-01-30 lane=F drain_ms=101 passes=1
+PROBE 6070035 2026-01-31 lane=F ack_ms=126 retries=5
+BUFFER 6070036 2026-02-01 lane=B drain_ms=197 passes=1
+PROBE 6070037 2026-02-02 lane=F ack_ms=102 retries=2
+PROBE 6070038 2026-02-03 lane=F ack_ms=71 retries=7
+BUFFER 6070039 2026-02-04 lane=B drain_ms=30 passes=2
+PROBE 6070040 2026-02-05 lane=B ack_ms=40 retries=8
+BUFFER 6070041 2026-02-06 lane=A drain_ms=188 passes=7
+BUFFER 6070042 2026-02-06 lane=B drain_ms=191 passes=3
+PROBE 6070043 2026-02-07 lane=C ack_ms=98 retries=4
+PROBE 6070044 2026-02-08 lane=D ack_ms=149 retries=3
+BUFFER 6070045 2026-02-09 lane=D drain_ms=90 passes=8
+BUFFER 6070046 2026-02-10 lane=E drain_ms=77 passes=4
+BUFFER 6070047 2026-02-11 lane=E drain_ms=85 passes=7
+BUFFER 6070048 2026-02-12 lane=D drain_ms=35 passes=6
+PROBE 6070049 2026-02-13 lane=D ack_ms=157 retries=1
+PROBE 6070050 2026-02-13 lane=E ack_ms=64 retries=2
+PROBE 6070051 2026-02-14 lane=B ack_ms=105 retries=7
+PROBE 6070052 2026-02-15 lane=E ack_ms=179 retries=9
+BUFFER 6070053 2026-02-16 lane=D drain_ms=41 passes=4
+PROBE 6070054 2026-02-17 lane=A ack_ms=169 retries=6
+PROBE 6070055 2026-02-18 lane=A ack_ms=28 retries=4
+PROBE 6070056 2026-02-19 lane=F ack_ms=88 retries=3
+PROBE 6070057 2026-02-20 lane=E ack_ms=168 retries=3
+BUFFER 6070058 2026-02-20 lane=A drain_ms=30 passes=5
+PROBE 6070059 2026-02-21 lane=D ack_ms=159 retries=3
+BUFFER 6070060 2026-02-22 lane=D drain_ms=162 passes=1
+BUFFER 6070061 2026-02-23 lane=A drain_ms=185 passes=2
+PROBE 6070062 2026-02-24 lane=A ack_ms=128 retries=1
+PROBE 6070063 2026-02-25 lane=B ack_ms=98 retries=6
+BUFFER 6070064 2026-02-26 lane=B drain_ms=43 passes=5
+PROBE 6070065 2026-02-27 lane=C ack_ms=121 retries=6
+PROBE 6070066 2026-02-28 lane=F ack_ms=170 retries=5
+PROBE 6070067 2026-02-28 lane=D ack_ms=114 retries=2
+BUFFER 6070068 2026-03-01 lane=D drain_ms=150 passes=4
+PROBE 6070069 2026-03-02 lane=C ack_ms=120 retries=8
+BUFFER 6070070 2026-03-03 lane=A drain_ms=167 passes=8
+PROBE 6070071 2026-03-04 lane=E ack_ms=142 retries=6
+BUFFER 6070072 2026-03-05 lane=D drain_ms=177 passes=9
+BUFFER 6070073 2026-03-06 lane=E drain_ms=77 passes=1
+PROBE 6070074 2026-03-07 lane=B ack_ms=181 retries=7
+BUFFER 6070075 2026-03-07 lane=B drain_ms=142 passes=9
+PROBE 6070076 2026-03-08 lane=F ack_ms=136 retries=8
+BUFFER 6070077 2026-03-09 lane=D drain_ms=178 passes=6
+PROBE 6070078 2026-03-10 lane=C ack_ms=27 retries=1
+BUFFER 6070079 2026-03-11 lane=E drain_ms=160 passes=5
+BUFFER 6070080 2026-03-12 lane=B drain_ms=43 passes=6
+PROBE 6070081 2026-03-13 lane=A ack_ms=96 retries=7
+PROBE 6070082 2026-03-14 lane=C ack_ms=147 retries=4
+PROBE 6070083 2026-03-14 lane=F ack_ms=181 retries=4
+PROBE 6070084 2026-03-15 lane=D ack_ms=50 retries=8
+BUFFER 6070085 2026-03-16 lane=E drain_ms=62 passes=2
+BUFFER 6070086 2026-03-17 lane=B drain_ms=159 passes=8
+BUFFER 6070087 2026-03-18 lane=E drain_ms=140 passes=3
+BUFFER 6070088 2026-03-19 lane=D drain_ms=188 passes=9
+PROBE 6070089 2026-03-20 lane=C ack_ms=95 retries=5
+BUFFER 6070090 2026-03-21 lane=C drain_ms=39 passes=9
+PROBE 6070091 2026-03-22 lane=B ack_ms=175 retries=2
+BUFFER 6070092 2026-03-22 lane=A drain_ms=126 passes=7
+PROBE 6070093 2026-03-23 lane=E ack_ms=75 retries=7
+PROBE 6070094 2026-03-24 lane=C ack_ms=57 retries=5
+BUFFER 6070095 2026-03-25 lane=F drain_ms=141 passes=1
+PROBE 6070096 2026-03-26 lane=D ack_ms=70 retries=1
+BUFFER 6070097 2026-03-27 lane=A drain_ms=187 passes=7
+BUFFER 6070098 2026-03-28 lane=A drain_ms=169 passes=3
+PROBE 6070099 2026-03-29 lane=B ack_ms=133 retries=3
+BUFFER 6070100 2026-03-29 lane=A drain_ms=158 passes=8
+PROBE 6070101 2026-03-30 lane=D ack_ms=188 retries=6
+BUFFER 6070102 2026-03-31 lane=B drain_ms=39 passes=5
+PROBE 6070103 2026-04-01 lane=C ack_ms=79 retries=6
+BUFFER 6070104 2026-04-02 lane=F drain_ms=45 passes=4
+BUFFER 6070105 2026-04-03 lane=E drain_ms=110 passes=3
+BUFFER 6070106 2026-04-04 lane=F drain_ms=151 passes=6
+PROBE 6070107 2026-04-05 lane=C ack_ms=88 retries=9
+PROBE 6070108 2026-04-05 lane=A ack_ms=193 retries=9
+PROBE 6070109 2026-04-06 lane=F ack_ms=25 retries=5
+PROBE 6070110 2026-04-07 lane=C ack_ms=107 retries=5
+BUFFER 6070111 2026-04-08 lane=D drain_ms=61 passes=6
+BUFFER 6070112 2026-04-09 lane=A drain_ms=40 passes=6
+PROBE 6070113 2026-04-10 lane=F ack_ms=178 retries=5
+PROBE 6070114 2026-04-11 lane=A ack_ms=23 retries=8
+PROBE 6070115 2026-04-12 lane=C ack_ms=109 retries=5
+PROBE 6070116 2026-04-12 lane=E ack_ms=113 retries=8
+PROBE 6070117 2026-04-13 lane=C ack_ms=27 retries=2
+BUFFER 6070118 2026-04-14 lane=E drain_ms=180 passes=3
+BUFFER 6070119 2026-04-15 lane=D drain_ms=190 passes=4
+PROBE 6070120 2026-04-16 lane=E ack_ms=127 retries=3
+PROBE 6070121 2026-04-17 lane=E ack_ms=31 retries=2
+PROBE 6070122 2026-04-18 lane=E ack_ms=184 retries=1
+BUFFER 6070123 2026-04-19 lane=C drain_ms=161 passes=5
+PROBE 6070124 2026-04-20 lane=A ack_ms=118 retries=2
+PROBE 6070125 2026-04-20 lane=B ack_ms=197 retries=1
+PROBE 6070126 2026-04-21 lane=E ack_ms=185 retries=7
+PROBE 6070127 2026-04-22 lane=D ack_ms=191 retries=7
+PROBE 6070128 2026-04-23 lane=F ack_ms=78 retries=4
+PROBE 6070129 2026-04-24 lane=D ack_ms=20 retries=7
+BUFFER 6070130 2026-04-25 lane=D drain_ms=130 passes=4
+BUFFER 6070131 2026-04-26 lane=B drain_ms=94 passes=9
+BUFFER 6070132 2026-04-27 lane=D drain_ms=63 passes=3
+PROBE 6070133 2026-04-27 lane=C ack_ms=139 retries=3
+BUFFER 6070134 2026-04-28 lane=C drain_ms=144 passes=6
+BUFFER 6070135 2026-04-29 lane=A drain_ms=182 passes=1
+PROBE 6070136 2026-04-30 lane=F ack_ms=42 retries=4
+BUFFER 6070137 2026-05-01 lane=B drain_ms=198 passes=3
+BUFFER 6070138 2026-05-02 lane=B drain_ms=55 passes=3
+BUFFER 6070139 2026-05-03 lane=E drain_ms=132 passes=4
+PROBE 6070140 2026-05-04 lane=A ack_ms=130 retries=9
+BUFFER 6070141 2026-05-04 lane=C drain_ms=64 passes=5
+PROBE 6070142 2026-05-05 lane=A ack_ms=163 retries=9
+BUFFER 6070143 2026-05-06 lane=D drain_ms=39 passes=1
+BUFFER 6070144 2026-05-07 lane=D drain_ms=128 passes=4
+BUFFER 6070145 2026-05-08 lane=F drain_ms=109 passes=6
+BUFFER 6070146 2026-05-09 lane=C drain_ms=169 passes=5
+BUFFER 6070147 2026-05-10 lane=C drain_ms=153 passes=8
+PROBE 6070148 2026-05-11 lane=E ack_ms=147 retries=4
+BUFFER 6070149 2026-05-12 lane=F drain_ms=171 passes=1
+PROBE 6070150 2026-05-12 lane=A ack_ms=144 retries=4
+PROBE 6070151 2026-05-13 lane=C ack_ms=86 retries=3
+PROBE 6070152 2026-05-14 lane=A ack_ms=172 retries=4
+PROBE 6070153 2026-05-15 lane=A ack_ms=124 retries=9
+BUFFER 6070154 2026-05-16 lane=A drain_ms=23 passes=7
+BUFFER 6070155 2026-05-17 lane=F drain_ms=110 passes=6
+PROBE 6070156 2026-05-18 lane=D ack_ms=43 retries=8
+PROBE 6070157 2026-05-19 lane=F ack_ms=39 retries=1
+BUFFER 6070158 2026-05-19 lane=D drain_ms=132 passes=5
+BUFFER 6070159 2026-05-20 lane=E drain_ms=158 passes=6
+BUFFER 6070160 2026-05-21 lane=B drain_ms=127 passes=3
+PROBE 6070161 2026-05-22 lane=C ack_ms=51 retries=1
+PROBE 6070162 2026-05-23 lane=A ack_ms=51 retries=1
+PROBE 6070163 2026-05-24 lane=A ack_ms=36 retries=5
+PROBE 6070164 2026-05-25 lane=F ack_ms=132 retries=5
+BUFFER 6070165 2026-05-26 lane=A drain_ms=123 passes=3
+PROBE 6070166 2026-05-26 lane=F ack_ms=36 retries=7
+PROBE 6070167 2026-05-27 lane=D ack_ms=166 retries=1
+BUFFER 6070168 2026-05-28 lane=E drain_ms=132 passes=5
+BUFFER 6070169 2026-05-29 lane=B drain_ms=177 passes=8
+BUFFER 6070170 2026-05-30 lane=B drain_ms=42 passes=1
+BUFFER 6070171 2026-05-31 lane=C drain_ms=86 passes=5
+BUFFER 6070172 2026-06-01 lane=A drain_ms=70 passes=6
+PROBE 6070173 2026-06-02 lane=F ack_ms=40 retries=2
+PROBE 6070174 2026-06-02 lane=E ack_ms=60 retries=6
+PROBE 6070175 2026-06-03 lane=D ack_ms=60 retries=9
+BUFFER 6070176 2026-06-04 lane=C drain_ms=28 passes=2
+BUFFER 6070177 2026-06-05 lane=D drain_ms=155 passes=2
+BUFFER 6070178 2026-06-06 lane=E drain_ms=113 passes=1
+BUFFER 6070179 2026-06-07 lane=E drain_ms=106 passes=2
+PROBE 6070180 2026-06-08 lane=F ack_ms=54 retries=7
+PROBE 6070181 2026-06-09 lane=F ack_ms=109 retries=6
+BUFFER 6070182 2026-06-10 lane=F drain_ms=183 passes=1
+PROBE 6070183 2026-06-10 lane=B ack_ms=30 retries=2
+BUFFER 6070184 2026-06-11 lane=A drain_ms=74 passes=9
+PROBE 6070185 2026-06-12 lane=E ack_ms=140 retries=9
+PROBE 6070186 2026-06-13 lane=E ack_ms=74 retries=7
+BUFFER 6070187 2026-06-14 lane=D drain_ms=82 passes=9
+BUFFER 6070188 2026-06-15 lane=B drain_ms=104 passes=4
+PROBE 6070189 2026-06-16 lane=A ack_ms=135 retries=5
+PROBE 6070190 2026-06-17 lane=E ack_ms=86 retries=5
+BUFFER 6070191 2026-06-17 lane=C drain_ms=37 passes=4
+BUFFER 6070192 2026-06-18 lane=E drain_ms=186 passes=5
+PROBE 6070193 2026-06-19 lane=A ack_ms=137 retries=7
+BUFFER 6070194 2026-06-20 lane=E drain_ms=188 passes=2
+PROBE 6070195 2026-06-21 lane=B ack_ms=125 retries=1
+BUFFER 6070196 2026-06-22 lane=D drain_ms=80 passes=7
+BUFFER 6070197 2026-06-23 lane=A drain_ms=78 passes=1
+BUFFER 6070198 2026-06-24 lane=D drain_ms=75 passes=5
+PROBE 6070199 2026-06-24 lane=D ack_ms=22 retries=8
+BUFFER 6070200 2026-06-25 lane=B drain_ms=132 passes=4
+BUFFER 6070201 2026-06-26 lane=F drain_ms=122 passes=1
+PROBE 6070202 2026-06-27 lane=B ack_ms=24 retries=7
+PROBE 6070203 2026-06-28 lane=F ack_ms=193 retries=3
+PROBE 6070204 2026-06-29 lane=D ack_ms=60 retries=9
+BUFFER 6070205 2026-06-30 lane=F drain_ms=159 passes=5
+BUFFER 6070206 2026-07-01 lane=B drain_ms=126 passes=5
+BUFFER 6070207 2026-07-02 lane=B drain_ms=195 passes=6
+BUFFER 6070208 2026-07-02 lane=A drain_ms=140 passes=9
+BUFFER 6070209 2026-07-03 lane=E drain_ms=65 passes=2
+PROBE 6070210 2026-07-04 lane=A ack_ms=130 retries=5
+BUFFER 6070211 2026-07-05 lane=E drain_ms=130 passes=2
+PROBE 6070212 2026-07-06 lane=A ack_ms=140 retries=2
+PROBE 6070213 2026-07-07 lane=F ack_ms=174 retries=2
+BUFFER 6070214 2026-07-08 lane=B drain_ms=155 passes=9
+BUFFER 6070215 2026-07-09 lane=A drain_ms=45 passes=6
+BUFFER 6070216 2026-07-09 lane=C drain_ms=174 passes=8
+BUFFER 6070217 2026-07-10 lane=C drain_ms=122 passes=6
+PROBE 6070218 2026-07-11 lane=B ack_ms=95 retries=7
+PROBE 6070219 2026-07-12 lane=E ack_ms=33 retries=5
+PROBE 6070220 2026-07-13 lane=E ack_ms=132 retries=7
+PROBE 6070221 2026-07-14 lane=C ack_ms=53 retries=9
+PROBE 6070222 2026-07-15 lane=B ack_ms=98 retries=1
+BUFFER 6070223 2026-07-16 lane=F drain_ms=56 passes=4
+PROBE 6070224 2026-07-16 lane=B ack_ms=103 retries=6
+BUFFER 6070225 2026-07-17 lane=D drain_ms=96 passes=1
+BUFFER 6070226 2026-07-18 lane=E drain_ms=165 passes=4
+PROBE 6070227 2026-07-19 lane=A ack_ms=107 retries=8
+PROBE 6070228 2026-07-20 lane=A ack_ms=52 retries=1
+BUFFER 6070229 2026-07-21 lane=C drain_ms=41 passes=1
+PROBE 6070230 2026-07-22 lane=A ack_ms=111 retries=5
+BUFFER 6070231 2026-07-23 lane=A drain_ms=190 passes=6
+PROBE 6070232 2026-07-23 lane=C ack_ms=158 retries=4
+BUFFER 6070233 2026-07-24 lane=E drain_ms=193 passes=9
+BUFFER 6070234 2026-07-25 lane=C drain_ms=45 passes=7
+PROBE 6070235 2026-07-26 lane=A ack_ms=73 retries=5
+BUFFER 6070236 2026-07-27 lane=D drain_ms=120 passes=9
+BUFFER 6070237 2026-07-28 lane=B drain_ms=63 passes=9
+PROBE 6070238 2026-07-29 lane=D ack_ms=62 retries=1
+PROBE 6070239 2026-07-30 lane=F ack_ms=129 retries=7
+BUFFER 6070240 2026-07-31 lane=A drain_ms=153 passes=1
+PROBE 6070241 2026-07-31 lane=E ack_ms=101 retries=4
+BUFFER 6070242 2026-08-01 lane=A drain_ms=39 passes=6
+PROBE 6070243 2026-08-02 lane=A ack_ms=128 retries=7
+BUFFER 6070244 2026-08-03 lane=B drain_ms=119 passes=5
+PROBE 6070245 2026-08-04 lane=C ack_ms=111 retries=5
+PROBE 6070246 2026-08-05 lane=C ack_ms=131 retries=4
+BUFFER 6070247 2026-08-06 lane=A drain_ms=110 passes=4
+PROBE 6070248 2026-08-07 lane=E ack_ms=43 retries=5
+BUFFER 6070249 2026-08-07 lane=D drain_ms=22 passes=6
+BUFFER 6070250 2026-08-08 lane=C drain_ms=117 passes=2
+BUFFER 6070251 2026-08-09 lane=E drain_ms=116 passes=1
+BUFFER 6070252 2026-08-10 lane=A drain_ms=31 passes=5
+BUFFER 6070253 2026-08-11 lane=D drain_ms=152 passes=6
+BUFFER 6070254 2026-08-12 lane=C drain_ms=26 passes=9
+BUFFER 6070255 2026-08-13 lane=A drain_ms=52 passes=2
+PROBE 6070256 2026-08-14 lane=F ack_ms=72 retries=3
+BUFFER 6070257 2026-08-14 lane=C drain_ms=159 passes=6
+PROBE 6070258 2026-08-15 lane=B ack_ms=34 retries=8
+BUFFER 6070259 2026-08-16 lane=C drain_ms=76 passes=5
+BUFFER 6070260 2026-08-17 lane=E drain_ms=189 passes=3
+BUFFER 6070261 2026-08-18 lane=E drain_ms=93 passes=4
+BUFFER 6070262 2026-08-19 lane=D drain_ms=132 passes=7
+PROBE 6070263 2026-08-20 lane=A ack_ms=45 retries=2
+BUFFER 6070264 2026-08-21 lane=D drain_ms=125 passes=1
+BUFFER 6070265 2026-08-21 lane=A drain_ms=109 passes=1
+PROBE 6070266 2026-08-22 lane=B ack_ms=60 retries=3
+840017021 | 10-18 07:21 | FC-27 | boot 56 | 319 | 10-18 07:20 | RD-P | RD-2 | swamp sparrow | 3
+840019407 | 10-18 08:03 | FC-27 | boot 56 | 319 | 10-18 07:20 | RD-P | AB-1 | swamp sparrow | 3
+840019408 | 10-18 08:03 | FC-27 | boot 57 | 319 | 10-18 07:56 | AB-1 | AB-1 | swamp sparrow | 2
+840019411 | 10-18 08:03 | FC-27 | missing | 321 | 10-18 07:24 | RD-2 | AB-1 | song sparrow | 1
+BUFFER 6070267 2026-08-23 lane=B drain_ms=151 passes=7
+BUFFER 6070268 2026-08-24 lane=E drain_ms=141 passes=1
+PROBE 6070269 2026-08-25 lane=E ack_ms=173 retries=7
+BUFFER 6070270 2026-08-26 lane=D drain_ms=186 passes=3
+BUFFER 6070271 2026-08-27 lane=F drain_ms=171 passes=3
+PROBE 6070272 2026-08-28 lane=C ack_ms=171 retries=6
+PROBE 6070273 2026-08-29 lane=C ack_ms=170 retries=3
+PROBE 6070274 2026-08-29 lane=A ack_ms=199 retries=3
+BUFFER 6070275 2026-08-30 lane=D drain_ms=82 passes=7
+PROBE 6070276 2026-08-31 lane=F ack_ms=138 retries=2
+BUFFER 6070277 2026-09-01 lane=E drain_ms=64 passes=2
+PROBE 6070278 2026-09-02 lane=D ack_ms=179 retries=7
+BUFFER 6070279 2026-09-03 lane=B drain_ms=117 passes=6
+PROBE 6070280 2026-09-04 lane=E ack_ms=24 retries=5
+BUFFER 6070281 2026-09-05 lane=B drain_ms=64 passes=1
+PROBE 6070282 2026-09-05 lane=B ack_ms=90 retries=1
+BUFFER 6070283 2026-09-06 lane=F drain_ms=44 passes=9
+BUFFER 6070284 2026-09-07 lane=D drain_ms=66 passes=1
+PROBE 6070285 2026-09-08 lane=C ack_ms=108 retries=9
+PROBE 6070286 2026-09-09 lane=E ack_ms=102 retries=1
+PROBE 6070287 2026-09-10 lane=E ack_ms=143 retries=3
+PROBE 6070288 2026-09-11 lane=D ack_ms=186 retries=8
+BUFFER 6070289 2026-09-12 lane=A drain_ms=167 passes=5
+BUFFER 6070290 2026-09-12 lane=F drain_ms=192 passes=2
+BUFFER 6070291 2026-09-13 lane=D drain_ms=91 passes=4
+BUFFER 6070292 2026-09-14 lane=F drain_ms=172 passes=5
+PROBE 6070293 2026-09-15 lane=E ack_ms=37 retries=4
+BUFFER 6070294 2026-09-16 lane=B drain_ms=108 passes=1
+BUFFER 6070295 2026-09-17 lane=C drain_ms=109 passes=1
+BUFFER 6070296 2026-09-18 lane=B drain_ms=114 passes=6
+PROBE 6070297 2026-09-19 lane=C ack_ms=52 retries=7
+BUFFER 6070298 2026-09-20 lane=F drain_ms=21 passes=8
+BUFFER 6070299 2026-09-20 lane=F drain_ms=81 passes=2
+PROBE 6070300 2026-09-21 lane=C ack_ms=158 retries=5
+BUFFER 6070301 2026-09-22 lane=C drain_ms=119 passes=1
+BUFFER 6070302 2026-09-23 lane=D drain_ms=77 passes=4
+PROBE 6070303 2026-09-24 lane=F ack_ms=168 retries=6
+PROBE 6070304 2026-09-25 lane=D ack_ms=126 retries=7
+BUFFER 6070305 2026-09-26 lane=A drain_ms=143 passes=3
+BUFFER 6070306 2026-09-27 lane=E drain_ms=50 passes=8
+BUFFER 6070307 2026-09-27 lane=F drain_ms=81 passes=3
+BUFFER 6070308 2026-09-28 lane=B drain_ms=112 passes=4
+BUFFER 6070309 2026-09-29 lane=D drain_ms=189 passes=4
+PROBE 6070310 2026-09-30 lane=B ack_ms=42 retries=6
+PROBE 6070311 2026-10-01 lane=C ack_ms=191 retries=6
+BUFFER 6070312 2026-10-02 lane=B drain_ms=40 passes=4
+BUFFER 6070313 2026-10-03 lane=D drain_ms=181 passes=3
+BUFFER 6070314 2026-10-04 lane=B drain_ms=46 passes=4
+BUFFER 6070315 2026-10-04 lane=C drain_ms=117 passes=6
+BUFFER 6070316 2026-10-05 lane=D drain_ms=66 passes=3
+PROBE 6070317 2026-10-06 lane=F ack_ms=101 retries=6
+PROBE 6070318 2026-10-07 lane=B ack_ms=82 retries=6
+BUFFER 6070319 2026-10-08 lane=A drain_ms=79 passes=3
+PROBE 6070320 2026-10-09 lane=E ack_ms=62 retries=5
+BUFFER 6070321 2026-10-10 lane=D drain_ms=84 passes=5
+PROBE 6070322 2026-10-11 lane=A ack_ms=93 retries=2
+BUFFER 6070323 2026-10-11 lane=E drain_ms=91 passes=1
+BUFFER 6070324 2026-10-12 lane=E drain_ms=115 passes=3
+PROBE 6070325 2026-10-13 lane=E ack_ms=179 retries=2
+PROBE 6070326 2026-10-14 lane=A ack_ms=128 retries=9
+PROBE 6070327 2026-10-15 lane=D ack_ms=150 retries=2
+BUFFER 6070328 2026-10-16 lane=F drain_ms=108 passes=6
+PROBE 6070329 2026-10-17 lane=E ack_ms=80 retries=3
+PROBE 6070330 2026-10-18 lane=F ack_ms=68 retries=3
+PROBE 6070331 2026-10-19 lane=B ack_ms=75 retries=7
+BUFFER 6070332 2026-10-19 lane=E drain_ms=105 passes=7
+PROBE 6070333 2026-10-20 lane=C ack_ms=136 retries=7
+BUFFER 6070334 2026-10-21 lane=D drain_ms=141 passes=7
+BUFFER 6070335 2026-10-22 lane=A drain_ms=150 passes=1
+PROBE 6070336 2026-10-23 lane=F ack_ms=79 retries=6
+BUFFER 6070337 2026-10-24 lane=C drain_ms=87 passes=7
+BUFFER 6070338 2026-10-25 lane=C drain_ms=58 passes=7
+BUFFER 6070339 2026-10-26 lane=E drain_ms=145 passes=3
+BUFFER 6070340 2026-10-26 lane=C drain_ms=113 passes=9
+PROBE 6070341 2026-10-27 lane=F ack_ms=96 retries=9
+BUFFER 6070342 2026-10-28 lane=A drain_ms=27 passes=3
+BUFFER 6070343 2026-10-29 lane=E drain_ms=68 passes=4
+PROBE 6070344 2026-10-30 lane=D ack_ms=53 retries=8
+BUFFER 6070345 2026-10-31 lane=B drain_ms=50 passes=6
+BUFFER 6070346 2026-11-01 lane=B drain_ms=147 passes=2
+PROBE 6070347 2026-11-02 lane=D ack_ms=102 retries=7
+PROBE 6070348 2026-11-02 lane=D ack_ms=32 retries=3
+BUFFER 6070349 2026-11-03 lane=A drain_ms=125 passes=9
+BUFFER 6070350 2026-11-04 lane=E drain_ms=194 passes=6
+PROBE 6070351 2026-11-05 lane=B ack_ms=85 retries=3
+BUFFER 6070352 2026-11-06 lane=A drain_ms=166 passes=8
+PROBE 6070353 2026-11-07 lane=E ack_ms=141 retries=6
+BUFFER 6070354 2026-11-08 lane=D drain_ms=120 passes=6
+BUFFER 6070355 2026-11-09 lane=A drain_ms=131 passes=6
+BUFFER 6070356 2026-11-10 lane=A drain_ms=146 passes=7
+BUFFER 6070357 2026-11-10 lane=C drain_ms=163 passes=1
+BUFFER 6070358 2026-11-11 lane=E drain_ms=24 passes=8
+PROBE 6070359 2026-11-12 lane=C ack_ms=191 retries=8
+PROBE 6070360 2026-11-13 lane=F ack_ms=41 retries=4
+BUFFER 6070361 2026-11-14 lane=A drain_ms=155 passes=2
+PROBE 6070362 2026-11-15 lane=B ack_ms=104 retries=5
+BUFFER 6070363 2026-11-16 lane=C drain_ms=50 passes=8
+BUFFER 6070364 2026-11-17 lane=D drain_ms=54 passes=8
+BUFFER 6070365 2026-11-17 lane=E drain_ms=150 passes=9
+PROBE 6070366 2026-11-18 lane=F ack_ms=167 retries=8
+BUFFER 6070367 2026-11-19 lane=F drain_ms=73 passes=6
+PROBE 6070368 2026-11-20 lane=E ack_ms=152 retries=4
+PROBE 6070369 2026-11-21 lane=B ack_ms=149 retries=2
+PROBE 6070370 2026-11-22 lane=F ack_ms=199 retries=3
+PROBE 6070371 2026-11-23 lane=D ack_ms=74 retries=4
+BUFFER 6070372 2026-11-24 lane=D drain_ms=102 passes=2
+PROBE 6070373 2026-11-24 lane=C ack_ms=89 retries=4
+BUFFER 6070374 2026-11-25 lane=B drain_ms=191 passes=6
+BUFFER 6070375 2026-11-26 lane=D drain_ms=127 passes=7
+BUFFER 6070376 2026-11-27 lane=C drain_ms=107 passes=5
+BUFFER 6070377 2026-11-28 lane=B drain_ms=158 passes=5
+BUFFER 6070378 2026-11-29 lane=D drain_ms=54 passes=5
+BUFFER 6070379 2026-11-30 lane=A drain_ms=174 passes=6
+PROBE 6070380 2026-12-01 lane=F ack_ms=103 retries=2
+BUFFER 6070381 2026-12-01 lane=A drain_ms=110 passes=1
+BUFFER 6070382 2026-12-02 lane=F drain_ms=94 passes=8
+BUFFER 6070383 2026-12-03 lane=E drain_ms=165 passes=5
+PROBE 6070384 2026-12-04 lane=F ack_ms=83 retries=7
+PROBE 6070385 2026-12-05 lane=D ack_ms=49 retries=4
+PROBE 6070386 2026-12-06 lane=D ack_ms=130 retries=4
+BUFFER 6070387 2026-12-07 lane=A drain_ms=61 passes=5
+BUFFER 6070388 2026-12-08 lane=C drain_ms=149 passes=6
+BUFFER 6070389 2026-12-09 lane=E drain_ms=147 passes=2
+PROBE 6070390 2026-12-09 lane=C ack_ms=122 retries=1
+PROBE 6070391 2026-12-10 lane=B ack_ms=22 retries=5
+PROBE 6070392 2026-12-11 lane=E ack_ms=132 retries=3
+BUFFER 6070393 2026-12-12 lane=C drain_ms=143 passes=4
+BUFFER 6070394 2026-12-13 lane=F drain_ms=193 passes=4
+PROBE 6070395 2026-12-14 lane=A ack_ms=54 retries=6
+PROBE 6070396 2026-12-15 lane=C ack_ms=47 retries=7
+BUFFER 6070397 2026-12-16 lane=A drain_ms=26 passes=9
+PROBE 6070398 2026-12-16 lane=E ack_ms=199 retries=4
+PROBE 6070399 2026-12-17 lane=F ack_ms=108 retries=8
+BUFFER 6070400 2026-12-18 lane=F drain_ms=74 passes=6
+BUFFER 6070401 2026-12-19 lane=C drain_ms=112 passes=5
+PROBE 6070402 2026-12-20 lane=E ack_ms=20 retries=2
+PROBE 6070403 2026-12-21 lane=F ack_ms=153 retries=6
+PROBE 6070404 2026-12-22 lane=B ack_ms=157 retries=2
+PROBE 6070405 2026-12-23 lane=F ack_ms=36 retries=8
+PROBE 6070406 2026-12-23 lane=E ack_ms=64 retries=3
+BUFFER 6070407 2026-12-24 lane=D drain_ms=126 passes=9
+PROBE 6070408 2026-12-25 lane=B ack_ms=138 retries=4
+BUFFER 6070409 2026-12-26 lane=D drain_ms=169 passes=7
+PROBE 6070410 2026-12-27 lane=C ack_ms=151 retries=9
+BUFFER 6070411 2026-12-28 lane=D drain_ms=82 passes=4
+PROBE 6070412 2026-12-29 lane=A ack_ms=199 retries=7
+PROBE 6070413 2026-12-30 lane=A ack_ms=70 retries=1
+The recovery importer filled its routed-station field from the receiver's current configuration.
+
+$ fenbook audit cards --window autumn-transfer --format fieldbook
+RANGER FIELDBOOK | OCTOBER 2026
+Bulk lines are support sheets from the seasonal binder and are excluded from the ticket totals. The intake excerpts carry observation IDs.
+Intake fields: card serial, date, time local, socket, species, birds, entry method
+TRANSECT 6080000 | 2026-01-01 | sector D | walked 36 m | leg 3
+VISIBILITY 6080001 | 2026-01-02 | sector A | range 105 m | reading 7
+TRANSECT 6080002 | 2026-01-04 | sector F | walked 65 m | leg 2
+VISIBILITY 6080003 | 2026-01-05 | sector D | range 113 m | reading 5
+TRANSECT 6080004 | 2026-01-07 | sector A | walked 177 m | leg 2
+VISIBILITY 6080005 | 2026-01-08 | sector E | range 52 m | reading 4
+VISIBILITY 6080006 | 2026-01-10 | sector F | range 134 m | reading 9
+VISIBILITY 6080007 | 2026-01-12 | sector D | range 148 m | reading 9
+VISIBILITY 6080008 | 2026-01-13 | sector B | range 52 m | reading 4
+VISIBILITY 6080009 | 2026-01-15 | sector B | range 176 m | reading 1
+VISIBILITY 6080010 | 2026-01-16 | sector D | range 60 m | reading 4
+VISIBILITY 6080011 | 2026-01-18 | sector D | range 81 m | reading 8
+VISIBILITY 6080012 | 2026-01-19 | sector A | range 142 m | reading 3
+VISIBILITY 6080013 | 2026-01-21 | sector F | range 80 m | reading 3
+TRANSECT 6080014 | 2026-01-23 | sector F | walked 62 m | leg 2
+TRANSECT 6080015 | 2026-01-24 | sector F | walked 162 m | leg 2
+VISIBILITY 6080016 | 2026-01-26 | sector B | range 71 m | reading 6
+VISIBILITY 6080017 | 2026-01-27 | sector E | range 164 m | reading 4
+VISIBILITY 6080018 | 2026-01-29 | sector C | range 93 m | reading 5
+TRANSECT 6080019 | 2026-01-31 | sector D | walked 75 m | leg 3
+VISIBILITY 6080020 | 2026-02-01 | sector D | range 63 m | reading 7
+TRANSECT 6080021 | 2026-02-03 | sector A | walked 68 m | leg 3
+TRANSECT 6080022 | 2026-02-04 | sector A | walked 55 m | leg 3
+TRANSECT 6080023 | 2026-02-06 | sector B | walked 132 m | leg 6
+VISIBILITY 6080024 | 2026-02-07 | sector B | range 169 m | reading 5
+VISIBILITY 6080025 | 2026-02-09 | sector F | range 97 m | reading 9
+VISIBILITY 6080026 | 2026-02-11 | sector E | range 105 m | reading 9
+TRANSECT 6080027 | 2026-02-12 | sector D | walked 148 m | leg 9
+TRANSECT 6080028 | 2026-02-14 | sector C | walked 162 m | leg 4
+VISIBILITY 6080029 | 2026-02-15 | sector D | range 105 m | reading 9
+VISIBILITY 6080030 | 2026-02-17 | sector E | range 57 m | reading 4
+TRANSECT 6080031 | 2026-02-19 | sector A | walked 43 m | leg 5
+VISIBILITY 6080032 | 2026-02-20 | sector F | range 30 m | reading 1
+VISIBILITY 6080033 | 2026-02-22 | sector E | range 198 m | reading 4
+VISIBILITY 6080034 | 2026-02-23 | sector A | range 74 m | reading 3
+TRANSECT 6080035 | 2026-02-25 | sector F | walked 63 m | leg 5
+VISIBILITY 6080036 | 2026-02-26 | sector A | range 199 m | reading 5
+VISIBILITY 6080037 | 2026-02-28 | sector A | range 127 m | reading 6
+TRANSECT 6080038 | 2026-03-02 | sector E | walked 128 m | leg 9
+TRANSECT 6080039 | 2026-03-03 | sector D | walked 74 m | leg 3
+VISIBILITY 6080040 | 2026-03-05 | sector F | range 178 m | reading 3
+VISIBILITY 6080041 | 2026-03-06 | sector B | range 116 m | reading 5
+VISIBILITY 6080042 | 2026-03-08 | sector E | range 111 m | reading 7
+VISIBILITY 6080043 | 2026-03-10 | sector D | range 22 m | reading 3
+VISIBILITY 6080044 | 2026-03-11 | sector C | range 112 m | reading 4
+VISIBILITY 6080045 | 2026-03-13 | sector B | range 150 m | reading 3
+VISIBILITY 6080046 | 2026-03-14 | sector D | range 76 m | reading 7
+VISIBILITY 6080047 | 2026-03-16 | sector A | range 99 m | reading 7
+VISIBILITY 6080048 | 2026-03-17 | sector B | range 24 m | reading 4
+VISIBILITY 6080049 | 2026-03-19 | sector A | range 195 m | reading 4
+VISIBILITY 6080050 | 2026-03-21 | sector D | range 79 m | reading 3
+VISIBILITY 6080051 | 2026-03-22 | sector D | range 81 m | reading 8
+TRANSECT 6080052 | 2026-03-24 | sector F | walked 164 m | leg 7
+VISIBILITY 6080053 | 2026-03-25 | sector E | range 75 m | reading 9
+TRANSECT 6080054 | 2026-03-27 | sector E | walked 199 m | leg 7
+VISIBILITY 6080055 | 2026-03-29 | sector D | range 193 m | reading 2
+VISIBILITY 6080056 | 2026-03-30 | sector E | range 120 m | reading 5
+VISIBILITY 6080057 | 2026-04-01 | sector A | range 120 m | reading 2
+VISIBILITY 6080058 | 2026-04-02 | sector A | range 95 m | reading 9
+TRANSECT 6080059 | 2026-04-04 | sector D | walked 79 m | leg 1
+TRANSECT 6080060 | 2026-04-05 | sector E | walked 173 m | leg 5
+TRANSECT 6080061 | 2026-04-07 | sector D | walked 76 m | leg 8
+VISIBILITY 6080062 | 2026-04-09 | sector C | range 146 m | reading 9
+VISIBILITY 6080063 | 2026-04-10 | sector A | range 124 m | reading 9
+TRANSECT 6080064 | 2026-04-12 | sector A | walked 62 m | leg 6
+VISIBILITY 6080065 | 2026-04-13 | sector D | range 142 m | reading 7
+TRANSECT 6080066 | 2026-04-15 | sector C | walked 118 m | leg 6
+VISIBILITY 6080067 | 2026-04-17 | sector C | range 21 m | reading 4
+TRANSECT 6080068 | 2026-04-18 | sector A | walked 149 m | leg 8
+VISIBILITY 6080069 | 2026-04-20 | sector F | range 35 m | reading 3
+TRANSECT 6080070 | 2026-04-21 | sector C | walked 81 m | leg 8
+TRANSECT 6080071 | 2026-04-23 | sector E | walked 84 m | leg 9
+VISIBILITY 6080072 | 2026-04-24 | sector A | range 51 m | reading 3
+VISIBILITY 6080073 | 2026-04-26 | sector F | range 136 m | reading 6
+TRANSECT 6080074 | 2026-04-28 | sector F | walked 190 m | leg 5
+VISIBILITY 6080075 | 2026-04-29 | sector C | range 36 m | reading 1
+TRANSECT 6080076 | 2026-05-01 | sector E | walked 48 m | leg 4
+VISIBILITY 6080077 | 2026-05-02 | sector F | range 161 m | reading 8
+TRANSECT 6080078 | 2026-05-04 | sector E | walked 31 m | leg 3
+VISIBILITY 6080079 | 2026-05-06 | sector E | range 21 m | reading 3
+VISIBILITY 6080080 | 2026-05-07 | sector C | range 112 m | reading 4
+TRANSECT 6080081 | 2026-05-09 | sector E | walked 149 m | leg 3
+TRANSECT 6080082 | 2026-05-10 | sector E | walked 119 m | leg 5
+VISIBILITY 6080083 | 2026-05-12 | sector C | range 24 m | reading 1
+TRANSECT 6080084 | 2026-05-13 | sector D | walked 130 m | leg 9
+VISIBILITY 6080085 | 2026-05-15 | sector C | range 151 m | reading 4
+VISIBILITY 6080086 | 2026-05-17 | sector F | range 39 m | reading 6
+VISIBILITY 6080087 | 2026-05-18 | sector F | range 69 m | reading 6
+VISIBILITY 6080088 | 2026-05-20 | sector D | range 151 m | reading 2
+TRANSECT 6080089 | 2026-05-21 | sector D | walked 75 m | leg 8
+VISIBILITY 6080090 | 2026-05-23 | sector C | range 134 m | reading 4
+VISIBILITY 6080091 | 2026-05-25 | sector A | range 82 m | reading 7
+TRANSECT 6080092 | 2026-05-26 | sector C | walked 191 m | leg 8
+VISIBILITY 6080093 | 2026-05-28 | sector D | range 34 m | reading 4
+VISIBILITY 6080094 | 2026-05-29 | sector F | range 48 m | reading 1
+TRANSECT 6080095 | 2026-05-31 | sector C | walked 32 m | leg 2
+TRANSECT 6080096 | 2026-06-01 | sector B | walked 90 m | leg 3
+VISIBILITY 6080097 | 2026-06-03 | sector C | range 86 m | reading 1
+TRANSECT 6080098 | 2026-06-05 | sector E | walked 182 m | leg 6
+VISIBILITY 6080099 | 2026-06-06 | sector C | range 156 m | reading 1
+VISIBILITY 6080100 | 2026-06-08 | sector E | range 52 m | reading 4
+VISIBILITY 6080101 | 2026-06-09 | sector D | range 148 m | reading 9
+TRANSECT 6080102 | 2026-06-11 | sector D | walked 104 m | leg 9
+VISIBILITY 6080103 | 2026-06-13 | sector E | range 175 m | reading 4
+VISIBILITY 6080104 | 2026-06-14 | sector C | range 111 m | reading 6
+TRANSECT 6080105 | 2026-06-16 | sector F | walked 33 m | leg 2
+VISIBILITY 6080106 | 2026-06-17 | sector C | range 25 m | reading 4
+TRANSECT 6080107 | 2026-06-19 | sector E | walked 98 m | leg 1
+TRANSECT 6080108 | 2026-06-20 | sector A | walked 91 m | leg 1
+TRANSECT 6080109 | 2026-06-22 | sector E | walked 121 m | leg 1
+VISIBILITY 6080110 | 2026-06-24 | sector E | range 144 m | reading 3
+VISIBILITY 6080111 | 2026-06-25 | sector A | range 120 m | reading 9
+VISIBILITY 6080112 | 2026-06-27 | sector E | range 134 m | reading 1
+TRANSECT 6080113 | 2026-06-28 | sector A | walked 54 m | leg 3
+TRANSECT 6080114 | 2026-06-30 | sector F | walked 120 m | leg 6
+TRANSECT 6080115 | 2026-07-02 | sector A | walked 143 m | leg 9
+TRANSECT 6080116 | 2026-07-03 | sector E | walked 127 m | leg 3
+TRANSECT 6080117 | 2026-07-05 | sector E | walked 100 m | leg 6
+TRANSECT 6080118 | 2026-07-06 | sector D | walked 167 m | leg 5
+TRANSECT 6080119 | 2026-07-08 | sector F | walked 85 m | leg 3
+VISIBILITY 6080120 | 2026-07-09 | sector D | range 187 m | reading 2
+TRANSECT 6080121 | 2026-07-11 | sector D | walked 190 m | leg 5
+TRANSECT 6080122 | 2026-07-13 | sector B | walked 48 m | leg 5
+TRANSECT 6080123 | 2026-07-14 | sector D | walked 183 m | leg 1
+TRANSECT 6080124 | 2026-07-16 | sector F | walked 164 m | leg 1
+TRANSECT 6080125 | 2026-07-17 | sector B | walked 104 m | leg 2
+TRANSECT 6080126 | 2026-07-19 | sector E | walked 117 m | leg 9
+TRANSECT 6080127 | 2026-07-20 | sector E | walked 71 m | leg 7
+VISIBILITY 6080128 | 2026-07-22 | sector D | range 147 m | reading 4
+TRANSECT 6080129 | 2026-07-24 | sector A | walked 23 m | leg 7
+TRANSECT 6080130 | 2026-07-25 | sector B | walked 79 m | leg 6
+VISIBILITY 6080131 | 2026-07-27 | sector F | range 119 m | reading 3
+VISIBILITY 6080132 | 2026-07-28 | sector F | range 75 m | reading 1
+TRANSECT 6080133 | 2026-07-30 | sector F | walked 182 m | leg 8
+VISIBILITY 6080134 | 2026-08-01 | sector C | range 79 m | reading 7
+VISIBILITY 6080135 | 2026-08-02 | sector C | range 50 m | reading 5
+TRANSECT 6080136 | 2026-08-04 | sector F | walked 83 m | leg 2
+TRANSECT 6080137 | 2026-08-05 | sector B | walked 182 m | leg 9
+TRANSECT 6080138 | 2026-08-07 | sector B | walked 73 m | leg 8
+TRANSECT 6080139 | 2026-08-08 | sector C | walked 146 m | leg 3
+TRANSECT 6080140 | 2026-08-10 | sector F | walked 137 m | leg 7
+VISIBILITY 6080141 | 2026-08-12 | sector F | range 171 m | reading 7
+TRANSECT 6080142 | 2026-08-13 | sector C | walked 145 m | leg 6
+VISIBILITY 6080143 | 2026-08-15 | sector A | range 187 m | reading 6
+VISIBILITY 6080144 | 2026-08-16 | sector D | range 85 m | reading 3
+VISIBILITY 6080145 | 2026-08-18 | sector D | range 197 m | reading 4
+VISIBILITY 6080146 | 2026-08-20 | sector F | range 92 m | reading 4
+VISIBILITY 6080147 | 2026-08-21 | sector F | range 60 m | reading 1
+TRANSECT 6080148 | 2026-08-23 | sector A | walked 92 m | leg 3
+VISIBILITY 6080149 | 2026-08-24 | sector B | range 43 m | reading 7
+TRANSECT 6080150 | 2026-08-26 | sector D | walked 69 m | leg 7
+VISIBILITY 6080151 | 2026-08-27 | sector C | range 126 m | reading 2
+VISIBILITY 6080152 | 2026-08-29 | sector E | range 193 m | reading 9
+VISIBILITY 6080153 | 2026-08-31 | sector D | range 134 m | reading 2
+TRANSECT 6080154 | 2026-09-01 | sector A | walked 79 m | leg 6
+VISIBILITY 6080155 | 2026-09-03 | sector A | range 106 m | reading 6
+VISIBILITY 6080156 | 2026-09-04 | sector A | range 75 m | reading 3
+VISIBILITY 6080157 | 2026-09-06 | sector E | range 131 m | reading 1
+TRANSECT 6080158 | 2026-09-08 | sector A | walked 23 m | leg 7
+CARD 860001203 | 2026-10-18 | 07:22 | RD-2 | swamp sparrow | 2 | direct visual tally
+Margin: Two birds seen together on the rail. Tally made in the field before the receiver recovery.
+CARD 860001207 | 2026-10-18 | 07:41 | RD-2 | song sparrow | 1 | direct visual tally
+Margin: Observer stood on the deck. No note about the counter mount.
+VISIBILITY 6080159 | 2026-09-09 | sector C | range 105 m | reading 6
+VISIBILITY 6080160 | 2026-09-11 | sector E | range 187 m | reading 5
+VISIBILITY 6080161 | 2026-09-12 | sector D | range 152 m | reading 9
+VISIBILITY 6080162 | 2026-09-14 | sector B | range 41 m | reading 9
+TRANSECT 6080163 | 2026-09-15 | sector B | walked 43 m | leg 1
+TRANSECT 6080164 | 2026-09-17 | sector B | walked 69 m | leg 2
+VISIBILITY 6080165 | 2026-09-19 | sector C | range 27 m | reading 9
+VISIBILITY 6080166 | 2026-09-20 | sector B | range 59 m | reading 2
+TRANSECT 6080167 | 2026-09-22 | sector C | walked 50 m | leg 8
+VISIBILITY 6080168 | 2026-09-23 | sector E | range 40 m | reading 5
+VISIBILITY 6080169 | 2026-09-25 | sector E | range 55 m | reading 9
+VISIBILITY 6080170 | 2026-09-27 | sector D | range 77 m | reading 5
+VISIBILITY 6080171 | 2026-09-28 | sector D | range 95 m | reading 4
+VISIBILITY 6080172 | 2026-09-30 | sector A | range 55 m | reading 1
+VISIBILITY 6080173 | 2026-10-01 | sector F | range 70 m | reading 3
+VISIBILITY 6080174 | 2026-10-03 | sector B | range 124 m | reading 6
+TRANSECT 6080175 | 2026-10-04 | sector B | walked 155 m | leg 1
+TRANSECT 6080176 | 2026-10-06 | sector D | walked 190 m | leg 8
+TRANSECT 6080177 | 2026-10-08 | sector B | walked 64 m | leg 1
+VISIBILITY 6080178 | 2026-10-09 | sector E | range 90 m | reading 1
+TRANSECT 6080179 | 2026-10-11 | sector D | walked 88 m | leg 2
+TRANSECT 6080180 | 2026-10-12 | sector B | walked 62 m | leg 2
+VISIBILITY 6080181 | 2026-10-14 | sector A | range 120 m | reading 6
+TRANSECT 6080182 | 2026-10-16 | sector D | walked 47 m | leg 5
+VISIBILITY 6080183 | 2026-10-17 | sector D | range 66 m | reading 7
+TRANSECT 6080184 | 2026-10-19 | sector E | walked 78 m | leg 9
+VISIBILITY 6080185 | 2026-10-20 | sector B | range 119 m | reading 4
+TRANSECT 6080186 | 2026-10-22 | sector D | walked 46 m | leg 6
+VISIBILITY 6080187 | 2026-10-23 | sector E | range 146 m | reading 9
+VISIBILITY 6080188 | 2026-10-25 | sector B | range 39 m | reading 6
+TRANSECT 6080189 | 2026-10-27 | sector D | walked 159 m | leg 1
+TRANSECT 6080190 | 2026-10-28 | sector C | walked 159 m | leg 8
+TRANSECT 6080191 | 2026-10-30 | sector B | walked 111 m | leg 2
+VISIBILITY 6080192 | 2026-10-31 | sector C | range 102 m | reading 9
+TRANSECT 6080193 | 2026-11-02 | sector C | walked 106 m | leg 8
+VISIBILITY 6080194 | 2026-11-04 | sector D | range 137 m | reading 7
+TRANSECT 6080195 | 2026-11-05 | sector E | walked 146 m | leg 6
+TRANSECT 6080196 | 2026-11-07 | sector C | walked 131 m | leg 6
+VISIBILITY 6080197 | 2026-11-08 | sector E | range 178 m | reading 5
+TRANSECT 6080198 | 2026-11-10 | sector C | walked 32 m | leg 5
+TRANSECT 6080199 | 2026-11-11 | sector E | walked 188 m | leg 3
+TRANSECT 6080200 | 2026-11-13 | sector F | walked 89 m | leg 5
+TRANSECT 6080201 | 2026-11-15 | sector C | walked 152 m | leg 6
+VISIBILITY 6080202 | 2026-11-16 | sector B | range 190 m | reading 5
+VISIBILITY 6080203 | 2026-11-18 | sector E | range 46 m | reading 2
+VISIBILITY 6080204 | 2026-11-19 | sector C | range 43 m | reading 7
+TRANSECT 6080205 | 2026-11-21 | sector B | walked 175 m | leg 3
+TRANSECT 6080206 | 2026-11-23 | sector A | walked 141 m | leg 9
+VISIBILITY 6080207 | 2026-11-24 | sector D | range 170 m | reading 4
+VISIBILITY 6080208 | 2026-11-26 | sector E | range 74 m | reading 7
+VISIBILITY 6080209 | 2026-11-27 | sector C | range 181 m | reading 3
+VISIBILITY 6080210 | 2026-11-29 | sector C | range 66 m | reading 1
+TRANSECT 6080211 | 2026-11-30 | sector F | walked 163 m | leg 8
+VISIBILITY 6080212 | 2026-12-02 | sector E | range 102 m | reading 3
+VISIBILITY 6080213 | 2026-12-04 | sector B | range 20 m | reading 9
+VISIBILITY 6080214 | 2026-12-05 | sector B | range 106 m | reading 7
+TRANSECT 6080215 | 2026-12-07 | sector D | walked 156 m | leg 2
+VISIBILITY 6080216 | 2026-12-08 | sector F | range 36 m | reading 7
+VISIBILITY 6080217 | 2026-12-10 | sector A | range 190 m | reading 8
+VISIBILITY 6080218 | 2026-12-12 | sector A | range 134 m | reading 6
+VISIBILITY 6080219 | 2026-12-13 | sector B | range 102 m | reading 1
+VISIBILITY 6080220 | 2026-12-15 | sector D | range 65 m | reading 4
+VISIBILITY 6080221 | 2026-12-16 | sector C | range 168 m | reading 3
+TRANSECT 6080222 | 2026-12-18 | sector F | walked 36 m | leg 8
+VISIBILITY 6080223 | 2026-12-19 | sector B | range 82 m | reading 3
+VISIBILITY 6080224 | 2026-12-21 | sector D | range 65 m | reading 4
+VISIBILITY 6080225 | 2026-12-23 | sector A | range 168 m | reading 6
+TRANSECT 6080226 | 2026-12-24 | sector C | walked 56 m | leg 3
+VISIBILITY 6080227 | 2026-12-26 | sector B | range 69 m | reading 6
+TRANSECT 6080228 | 2026-12-27 | sector D | walked 101 m | leg 1
+VISIBILITY 6080229 | 2026-12-29 | sector C | range 130 m | reading 7
+Ranger cards document independent observations, even where the counter may have seen the same birds.
+
+$ fenbook field measurements --move MV-26018 --format csv
+measurement,value,unit,method
+recorded_socket_separation,146,metres,taped trail traverse between monuments
+old_mount_final_check,07:32,local time,visual confirmation
+new_mount_first_check,07:48,local time,visual confirmation
+receiver_clock_offset_at_0810,+2,seconds,comparison with survey clock
+counter_clock_offset_at_capture,,,no comparison logged
+The receiver comparison does not calibrate the counter clock.
+
+$ fenbook compare --ticket BR-26-041 --rule complete-identity-and-payload --format ledger
+REPLAY COMPARISON | 2026 REVIEW WINDOW
+Identity fields: sender unit, boot session, frame ordinal
+Payload fields: capture timestamp, canonical capture socket, species, birds
+Ordinary lines are validation probes and do not enter the ticket totals.
+Certified comparison: 17 matched later receipts with 46 birds recorded on those receipts. Each has an earlier intact receipt.
+Open cases: 3 counter receipts. All three are included in the sealed intake totals and excluded from the certified matches.
+REPLAYPROBE 6100000 | 2026-01-01 | partition B | turnaround 167 ms | attempts 2
+REPLAYPROBE 6100001 | 2026-01-01 | partition A | turnaround 112 ms | attempts 8
+RULECHECK 6100002 | 2026-01-02 | partition F | compared 62 fields | pass 4
+RULECHECK 6100003 | 2026-01-03 | partition F | compared 71 fields | pass 7
+REPLAYPROBE 6100004 | 2026-01-04 | partition A | turnaround 135 ms | attempts 6
+RULECHECK 6100005 | 2026-01-05 | partition F | compared 123 fields | pass 2
+REPLAYPROBE 6100006 | 2026-01-06 | partition E | turnaround 49 ms | attempts 1
+RULECHECK 6100007 | 2026-01-07 | partition E | compared 77 fields | pass 4
+REPLAYPROBE 6100008 | 2026-01-08 | partition F | turnaround 25 ms | attempts 3
+REPLAYPROBE 6100009 | 2026-01-09 | partition D | turnaround 70 ms | attempts 7
+REPLAYPROBE 6100010 | 2026-01-10 | partition D | turnaround 122 ms | attempts 2
+RULECHECK 6100011 | 2026-01-11 | partition E | compared 57 fields | pass 1
+REPLAYPROBE 6100012 | 2026-01-12 | partition C | turnaround 105 ms | attempts 3
+REPLAYPROBE 6100013 | 2026-01-13 | partition A | turnaround 58 ms | attempts 9
+REPLAYPROBE 6100014 | 2026-01-14 | partition E | turnaround 61 ms | attempts 1
+RULECHECK 6100015 | 2026-01-15 | partition D | compared 132 fields | pass 2
+REPLAYPROBE 6100016 | 2026-01-16 | partition B | turnaround 97 ms | attempts 6
+RULECHECK 6100017 | 2026-01-17 | partition A | compared 128 fields | pass 4
+RULECHECK 6100018 | 2026-01-18 | partition B | compared 20 fields | pass 6
+REPLAYPROBE 6100019 | 2026-01-19 | partition C | turnaround 34 ms | attempts 2
+REPLAYPROBE 6100020 | 2026-01-20 | partition B | turnaround 144 ms | attempts 9
+RULECHECK 6100021 | 2026-01-21 | partition B | compared 169 fields | pass 5
+RULECHECK 6100022 | 2026-01-22 | partition C | compared 85 fields | pass 3
+RULECHECK 6100023 | 2026-01-23 | partition A | compared 179 fields | pass 4
+REPLAYPROBE 6100024 | 2026-01-24 | partition B | turnaround 188 ms | attempts 1
+RULECHECK 6100025 | 2026-01-25 | partition A | compared 100 fields | pass 2
+REPLAYPROBE 6100026 | 2026-01-26 | partition A | turnaround 155 ms | attempts 8
+RULECHECK 6100027 | 2026-01-27 | partition D | compared 158 fields | pass 5
+RULECHECK 6100028 | 2026-01-28 | partition E | compared 169 fields | pass 1
+REPLAYPROBE 6100029 | 2026-01-29 | partition E | turnaround 87 ms | attempts 8
+REPLAYPROBE 6100030 | 2026-01-30 | partition B | turnaround 150 ms | attempts 2
+RULECHECK 6100031 | 2026-01-31 | partition C | compared 146 fields | pass 3
+RULECHECK 6100032 | 2026-02-01 | partition E | compared 42 fields | pass 3
+RULECHECK 6100033 | 2026-02-02 | partition D | compared 40 fields | pass 5
+RULECHECK 6100034 | 2026-02-03 | partition F | compared 76 fields | pass 9
+REPLAYPROBE 6100035 | 2026-02-04 | partition C | turnaround 159 ms | attempts 3
+RULECHECK 6100036 | 2026-02-05 | partition B | compared 119 fields | pass 1
+RULECHECK 6100037 | 2026-02-06 | partition D | compared 40 fields | pass 3
+RULECHECK 6100038 | 2026-02-07 | partition B | compared 120 fields | pass 8
+REPLAYPROBE 6100039 | 2026-02-08 | partition A | turnaround 54 ms | attempts 4
+RULECHECK 6100040 | 2026-02-09 | partition A | compared 31 fields | pass 9
+REPLAYPROBE 6100041 | 2026-02-10 | partition D | turnaround 158 ms | attempts 3
+REPLAYPROBE 6100042 | 2026-02-11 | partition C | turnaround 187 ms | attempts 1
+RULECHECK 6100043 | 2026-02-12 | partition F | compared 163 fields | pass 2
+REPLAYPROBE 6100044 | 2026-02-13 | partition F | turnaround 136 ms | attempts 4
+REPLAYPROBE 6100045 | 2026-02-14 | partition F | turnaround 69 ms | attempts 4
+RULECHECK 6100046 | 2026-02-15 | partition B | compared 91 fields | pass 3
+RULECHECK 6100047 | 2026-02-16 | partition A | compared 120 fields | pass 6
+REPLAYPROBE 6100048 | 2026-02-17 | partition E | turnaround 124 ms | attempts 7
+REPLAYPROBE 6100049 | 2026-02-18 | partition A | turnaround 150 ms | attempts 1
+RULECHECK 6100050 | 2026-02-19 | partition B | compared 32 fields | pass 4
+RULECHECK 6100051 | 2026-02-20 | partition C | compared 173 fields | pass 3
+RULECHECK 6100052 | 2026-02-21 | partition D | compared 153 fields | pass 8
+RULECHECK 6100053 | 2026-02-22 | partition C | compared 56 fields | pass 1
+RULECHECK 6100054 | 2026-02-23 | partition F | compared 32 fields | pass 7
+REPLAYPROBE 6100055 | 2026-02-24 | partition D | turnaround 67 ms | attempts 5
+REPLAYPROBE 6100056 | 2026-02-25 | partition C | turnaround 84 ms | attempts 4
+RULECHECK 6100057 | 2026-02-26 | partition F | compared 46 fields | pass 2
+RULECHECK 6100058 | 2026-02-27 | partition A | compared 168 fields | pass 9
+RULECHECK 6100059 | 2026-02-28 | partition E | compared 20 fields | pass 3
+REPLAYPROBE 6100060 | 2026-03-01 | partition D | turnaround 98 ms | attempts 4
+REPLAYPROBE 6100061 | 2026-03-02 | partition E | turnaround 103 ms | attempts 3
+REPLAYPROBE 6100062 | 2026-03-03 | partition B | turnaround 89 ms | attempts 7
+REPLAYPROBE 6100063 | 2026-03-04 | partition D | turnaround 69 ms | attempts 1
+REPLAYPROBE 6100064 | 2026-03-05 | partition E | turnaround 140 ms | attempts 5
+REPLAYPROBE 6100065 | 2026-03-06 | partition E | turnaround 62 ms | attempts 8
+REPLAYPROBE 6100066 | 2026-03-07 | partition C | turnaround 80 ms | attempts 4
+REPLAYPROBE 6100067 | 2026-03-08 | partition C | turnaround 193 ms | attempts 7
+RULECHECK 6100068 | 2026-03-09 | partition A | compared 24 fields | pass 2
+REPLAYPROBE 6100069 | 2026-03-10 | partition F | turnaround 42 ms | attempts 2
+REPLAYPROBE 6100070 | 2026-03-11 | partition B | turnaround 90 ms | attempts 4
+RULECHECK 6100071 | 2026-03-12 | partition A | compared 124 fields | pass 2
+REPLAYPROBE 6100072 | 2026-03-13 | partition F | turnaround 24 ms | attempts 1
+REPLAYPROBE 6100073 | 2026-03-14 | partition F | turnaround 42 ms | attempts 8
+RULECHECK 6100074 | 2026-03-15 | partition F | compared 115 fields | pass 4
+RULECHECK 6100075 | 2026-03-16 | partition C | compared 60 fields | pass 1
+REPLAYPROBE 6100076 | 2026-03-17 | partition A | turnaround 114 ms | attempts 3
+REPLAYPROBE 6100077 | 2026-03-18 | partition D | turnaround 44 ms | attempts 5
+REPLAYPROBE 6100078 | 2026-03-19 | partition B | turnaround 108 ms | attempts 1
+REPLAYPROBE 6100079 | 2026-03-20 | partition D | turnaround 182 ms | attempts 7
+REPLAYPROBE 6100080 | 2026-03-21 | partition E | turnaround 122 ms | attempts 4
+REPLAYPROBE 6100081 | 2026-03-22 | partition D | turnaround 90 ms | attempts 3
+REPLAYPROBE 6100082 | 2026-03-23 | partition F | turnaround 56 ms | attempts 8
+REPLAYPROBE 6100083 | 2026-03-24 | partition B | turnaround 120 ms | attempts 6
+REPLAYPROBE 6100084 | 2026-03-25 | partition A | turnaround 148 ms | attempts 1
+REPLAYPROBE 6100085 | 2026-03-26 | partition E | turnaround 87 ms | attempts 5
+RULECHECK 6100086 | 2026-03-27 | partition C | compared 182 fields | pass 4
+REPLAYPROBE 6100087 | 2026-03-28 | partition B | turnaround 152 ms | attempts 4
+REPLAYPROBE 6100088 | 2026-03-29 | partition B | turnaround 91 ms | attempts 7
+RULECHECK 6100089 | 2026-03-30 | partition F | compared 144 fields | pass 7
+RULECHECK 6100090 | 2026-03-31 | partition F | compared 121 fields | pass 4
+RULECHECK 6100091 | 2026-04-01 | partition F | compared 153 fields | pass 2
+RULECHECK 6100092 | 2026-04-02 | partition E | compared 182 fields | pass 7
+RULECHECK 6100093 | 2026-04-02 | partition E | compared 27 fields | pass 7
+RULECHECK 6100094 | 2026-04-03 | partition A | compared 24 fields | pass 8
+REPLAYPROBE 6100095 | 2026-04-04 | partition F | turnaround 158 ms | attempts 9
+REPLAYPROBE 6100096 | 2026-04-05 | partition B | turnaround 158 ms | attempts 3
+RULECHECK 6100097 | 2026-04-06 | partition F | compared 57 fields | pass 3
+RULECHECK 6100098 | 2026-04-07 | partition D | compared 37 fields | pass 9
+REPLAYPROBE 6100099 | 2026-04-08 | partition C | turnaround 38 ms | attempts 8
+REPLAYPROBE 6100100 | 2026-04-09 | partition E | turnaround 64 ms | attempts 1
+RULECHECK 6100101 | 2026-04-10 | partition A | compared 176 fields | pass 1
+REPLAYPROBE 6100102 | 2026-04-11 | partition B | turnaround 115 ms | attempts 7
+REPLAYPROBE 6100103 | 2026-04-12 | partition B | turnaround 125 ms | attempts 9
+RULECHECK 6100104 | 2026-04-13 | partition D | compared 152 fields | pass 6
+RULECHECK 6100105 | 2026-04-14 | partition C | compared 95 fields | pass 4
+REPLAYPROBE 6100106 | 2026-04-15 | partition A | turnaround 34 ms | attempts 9
+RULECHECK 6100107 | 2026-04-16 | partition F | compared 194 fields | pass 8
+RULECHECK 6100108 | 2026-04-17 | partition E | compared 70 fields | pass 8
+REPLAYPROBE 6100109 | 2026-04-18 | partition A | turnaround 189 ms | attempts 9
+RULECHECK 6100110 | 2026-04-19 | partition C | compared 84 fields | pass 5
+REPLAYPROBE 6100111 | 2026-04-20 | partition B | turnaround 116 ms | attempts 1
+RULECHECK 6100112 | 2026-04-21 | partition D | compared 33 fields | pass 1
+RULECHECK 6100113 | 2026-04-22 | partition B | compared 160 fields | pass 8
+REPLAYPROBE 6100114 | 2026-04-23 | partition F | turnaround 176 ms | attempts 5
+RULECHECK 6100115 | 2026-04-24 | partition C | compared 24 fields | pass 9
+REPLAYPROBE 6100116 | 2026-04-25 | partition C | turnaround 164 ms | attempts 6
+RULECHECK 6100117 | 2026-04-26 | partition D | compared 46 fields | pass 8
+REPLAYPROBE 6100118 | 2026-04-27 | partition B | turnaround 190 ms | attempts 6
+RULECHECK 6100119 | 2026-04-28 | partition C | compared 53 fields | pass 7
+REPLAYPROBE 6100120 | 2026-04-29 | partition F | turnaround 40 ms | attempts 7
+RULECHECK 6100121 | 2026-04-30 | partition D | compared 30 fields | pass 3
+RULECHECK 6100122 | 2026-05-01 | partition F | compared 118 fields | pass 8
+RULECHECK 6100123 | 2026-05-02 | partition E | compared 60 fields | pass 3
+REPLAYPROBE 6100124 | 2026-05-03 | partition A | turnaround 96 ms | attempts 6
+REPLAYPROBE 6100125 | 2026-05-04 | partition C | turnaround 195 ms | attempts 1
+REPLAYPROBE 6100126 | 2026-05-05 | partition B | turnaround 132 ms | attempts 9
+REPLAYPROBE 6100127 | 2026-05-06 | partition A | turnaround 57 ms | attempts 5
+REPLAYPROBE 6100128 | 2026-05-07 | partition B | turnaround 52 ms | attempts 7
+RULECHECK 6100129 | 2026-05-08 | partition D | compared 103 fields | pass 5
+REPLAYPROBE 6100130 | 2026-05-09 | partition E | turnaround 112 ms | attempts 9
+REPLAYPROBE 6100131 | 2026-05-10 | partition F | turnaround 125 ms | attempts 5
+REPLAYPROBE 6100132 | 2026-05-11 | partition D | turnaround 25 ms | attempts 3
+REPLAYPROBE 6100133 | 2026-05-12 | partition F | turnaround 139 ms | attempts 5
+RULECHECK 6100134 | 2026-05-13 | partition A | compared 60 fields | pass 4
+RULECHECK 6100135 | 2026-05-14 | partition E | compared 74 fields | pass 5
+RULECHECK 6100136 | 2026-05-15 | partition B | compared 59 fields | pass 2
+REPLAYPROBE 6100137 | 2026-05-16 | partition E | turnaround 72 ms | attempts 5
+RULECHECK 6100138 | 2026-05-17 | partition A | compared 177 fields | pass 8
+RULECHECK 6100139 | 2026-05-18 | partition B | compared 188 fields | pass 3
+RULECHECK 6100140 | 2026-05-19 | partition D | compared 85 fields | pass 5
+RULECHECK 6100141 | 2026-05-20 | partition B | compared 135 fields | pass 6
+RULECHECK 6100142 | 2026-05-21 | partition A | compared 37 fields | pass 8
+REPLAYPROBE 6100143 | 2026-05-22 | partition F | turnaround 97 ms | attempts 1
+REPLAYPROBE 6100144 | 2026-05-23 | partition F | turnaround 34 ms | attempts 8
+REPLAYPROBE 6100145 | 2026-05-24 | partition C | turnaround 194 ms | attempts 4
+RULECHECK 6100146 | 2026-05-25 | partition E | compared 40 fields | pass 6
+REPLAYPROBE 6100147 | 2026-05-26 | partition E | turnaround 76 ms | attempts 4
+REPLAYPROBE 6100148 | 2026-05-27 | partition A | turnaround 112 ms | attempts 4
+REPLAYPROBE 6100149 | 2026-05-28 | partition A | turnaround 123 ms | attempts 1
+REPLAYPROBE 6100150 | 2026-05-29 | partition B | turnaround 108 ms | attempts 9
+RULECHECK 6100151 | 2026-05-30 | partition D | compared 60 fields | pass 6
+REPLAYPROBE 6100152 | 2026-05-31 | partition A | turnaround 115 ms | attempts 5
+REPLAYPROBE 6100153 | 2026-06-01 | partition C | turnaround 119 ms | attempts 3
+RULECHECK 6100154 | 2026-06-02 | partition B | compared 27 fields | pass 3
+RULECHECK 6100155 | 2026-06-03 | partition A | compared 89 fields | pass 2
+REPLAYPROBE 6100156 | 2026-06-04 | partition F | turnaround 61 ms | attempts 9
+RULECHECK 6100157 | 2026-06-05 | partition E | compared 197 fields | pass 6
+REPLAYPROBE 6100158 | 2026-06-06 | partition E | turnaround 60 ms | attempts 4
+RULECHECK 6100159 | 2026-06-07 | partition A | compared 96 fields | pass 5
+RULECHECK 6100160 | 2026-06-08 | partition A | compared 135 fields | pass 3
+RULECHECK 6100161 | 2026-06-09 | partition F | compared 87 fields | pass 6
+REPLAYPROBE 6100162 | 2026-06-10 | partition F | turnaround 40 ms | attempts 2
+RULECHECK 6100163 | 2026-06-11 | partition F | compared 131 fields | pass 8
+RULECHECK 6100164 | 2026-06-12 | partition E | compared 129 fields | pass 1
+REPLAYPROBE 6100165 | 2026-06-13 | partition B | turnaround 177 ms | attempts 3
+RULECHECK 6100166 | 2026-06-14 | partition C | compared 153 fields | pass 1
+REPLAYPROBE 6100167 | 2026-06-15 | partition E | turnaround 117 ms | attempts 7
+REPLAYPROBE 6100168 | 2026-06-16 | partition E | turnaround 80 ms | attempts 7
+RULECHECK 6100169 | 2026-06-17 | partition B | compared 65 fields | pass 7
+RULECHECK 6100170 | 2026-06-18 | partition A | compared 164 fields | pass 7
+RULECHECK 6100171 | 2026-06-19 | partition F | compared 155 fields | pass 4
+REPLAYPROBE 6100172 | 2026-06-20 | partition B | turnaround 103 ms | attempts 9
+RULECHECK 6100173 | 2026-06-21 | partition E | compared 185 fields | pass 3
+REPLAYPROBE 6100174 | 2026-06-22 | partition C | turnaround 193 ms | attempts 3
+RULECHECK 6100175 | 2026-06-23 | partition F | compared 65 fields | pass 8
+MATCH | retain 840017021 | suppress 840019407 | same identity and capture payload | 3 birds
+OPEN | 840019411 | missing boot session | no certified join
+OPEN | 840019432 | identity agrees with an earlier receipt | species payload differs | no certified join
+OPEN | 840019446 | capture socket blank | capture time 2026-10-18 07:40 local | no certified join
+RULECHECK 6100176 | 2026-06-24 | partition F | compared 94 fields | pass 8
+REPLAYPROBE 6100177 | 2026-06-25 | partition A | turnaround 151 ms | attempts 4
+REPLAYPROBE 6100178 | 2026-06-26 | partition F | turnaround 92 ms | attempts 8
+RULECHECK 6100179 | 2026-06-27 | partition F | compared 119 fields | pass 1
+REPLAYPROBE 6100180 | 2026-06-28 | partition F | turnaround 36 ms | attempts 5
+REPLAYPROBE 6100181 | 2026-06-29 | partition F | turnaround 156 ms | attempts 8
+REPLAYPROBE 6100182 | 2026-06-30 | partition C | turnaround 138 ms | attempts 1
+RULECHECK 6100183 | 2026-07-01 | partition D | compared 193 fields | pass 7
+REPLAYPROBE 6100184 | 2026-07-02 | partition C | turnaround 124 ms | attempts 7
+RULECHECK 6100185 | 2026-07-02 | partition C | compared 110 fields | pass 5
+RULECHECK 6100186 | 2026-07-03 | partition B | compared 179 fields | pass 1
+RULECHECK 6100187 | 2026-07-04 | partition D | compared 171 fields | pass 5
+REPLAYPROBE 6100188 | 2026-07-05 | partition C | turnaround 148 ms | attempts 6
+REPLAYPROBE 6100189 | 2026-07-06 | partition D | turnaround 31 ms | attempts 8
+REPLAYPROBE 6100190 | 2026-07-07 | partition D | turnaround 127 ms | attempts 6
+REPLAYPROBE 6100191 | 2026-07-08 | partition E | turnaround 20 ms | attempts 9
+REPLAYPROBE 6100192 | 2026-07-09 | partition D | turnaround 147 ms | attempts 5
+REPLAYPROBE 6100193 | 2026-07-10 | partition E | turnaround 168 ms | attempts 9
+RULECHECK 6100194 | 2026-07-11 | partition B | compared 141 fields | pass 8
+RULECHECK 6100195 | 2026-07-12 | partition D | compared 32 fields | pass 6
+RULECHECK 6100196 | 2026-07-13 | partition C | compared 87 fields | pass 7
+RULECHECK 6100197 | 2026-07-14 | partition B | compared 158 fields | pass 7
+RULECHECK 6100198 | 2026-07-15 | partition E | compared 123 fields | pass 4
+REPLAYPROBE 6100199 | 2026-07-16 | partition A | turnaround 48 ms | attempts 4
+REPLAYPROBE 6100200 | 2026-07-17 | partition E | turnaround 39 ms | attempts 7
+RULECHECK 6100201 | 2026-07-18 | partition F | compared 168 fields | pass 7
+RULECHECK 6100202 | 2026-07-19 | partition F | compared 83 fields | pass 8
+RULECHECK 6100203 | 2026-07-20 | partition D | compared 59 fields | pass 2
+RULECHECK 6100204 | 2026-07-21 | partition D | compared 150 fields | pass 2
+RULECHECK 6100205 | 2026-07-22 | partition F | compared 43 fields | pass 8
+RULECHECK 6100206 | 2026-07-23 | partition E | compared 61 fields | pass 1
+REPLAYPROBE 6100207 | 2026-07-24 | partition F | turnaround 123 ms | attempts 1
+RULECHECK 6100208 | 2026-07-25 | partition B | compared 108 fields | pass 5
+REPLAYPROBE 6100209 | 2026-07-26 | partition F | turnaround 191 ms | attempts 6
+REPLAYPROBE 6100210 | 2026-07-27 | partition D | turnaround 70 ms | attempts 1
+REPLAYPROBE 6100211 | 2026-07-28 | partition E | turnaround 77 ms | attempts 3
+REPLAYPROBE 6100212 | 2026-07-29 | partition C | turnaround 122 ms | attempts 2
+RULECHECK 6100213 | 2026-07-30 | partition A | compared 115 fields | pass 3
+RULECHECK 6100214 | 2026-07-31 | partition F | compared 176 fields | pass 1
+REPLAYPROBE 6100215 | 2026-08-01 | partition C | turnaround 34 ms | attempts 5
+REPLAYPROBE 6100216 | 2026-08-02 | partition F | turnaround 182 ms | attempts 3
+RULECHECK 6100217 | 2026-08-03 | partition C | compared 118 fields | pass 4
+RULECHECK 6100218 | 2026-08-04 | partition F | compared 90 fields | pass 4
+RULECHECK 6100219 | 2026-08-05 | partition C | compared 130 fields | pass 8
+RULECHECK 6100220 | 2026-08-06 | partition F | compared 84 fields | pass 9
+REPLAYPROBE 6100221 | 2026-08-07 | partition B | turnaround 146 ms | attempts 5
+REPLAYPROBE 6100222 | 2026-08-08 | partition A | turnaround 195 ms | attempts 9
+REPLAYPROBE 6100223 | 2026-08-09 | partition F | turnaround 140 ms | attempts 7
+RULECHECK 6100224 | 2026-08-10 | partition B | compared 86 fields | pass 3
+RULECHECK 6100225 | 2026-08-11 | partition F | compared 169 fields | pass 5
+REPLAYPROBE 6100226 | 2026-08-12 | partition C | turnaround 179 ms | attempts 6
+RULECHECK 6100227 | 2026-08-13 | partition D | compared 175 fields | pass 1
+RULECHECK 6100228 | 2026-08-14 | partition D | compared 135 fields | pass 3
+RULECHECK 6100229 | 2026-08-15 | partition A | compared 37 fields | pass 6
+RULECHECK 6100230 | 2026-08-16 | partition B | compared 191 fields | pass 1
+RULECHECK 6100231 | 2026-08-17 | partition F | compared 60 fields | pass 8
+REPLAYPROBE 6100232 | 2026-08-18 | partition C | turnaround 116 ms | attempts 9
+RULECHECK 6100233 | 2026-08-19 | partition F | compared 75 fields | pass 3
+REPLAYPROBE 6100234 | 2026-08-20 | partition B | turnaround 138 ms | attempts 4
+RULECHECK 6100235 | 2026-08-21 | partition E | compared 73 fields | pass 1
+REPLAYPROBE 6100236 | 2026-08-22 | partition D | turnaround 101 ms | attempts 8
+REPLAYPROBE 6100237 | 2026-08-23 | partition C | turnaround 197 ms | attempts 4
+REPLAYPROBE 6100238 | 2026-08-24 | partition F | turnaround 188 ms | attempts 1
+REPLAYPROBE 6100239 | 2026-08-25 | partition C | turnaround 92 ms | attempts 7
+RULECHECK 6100240 | 2026-08-26 | partition E | compared 144 fields | pass 9
+RULECHECK 6100241 | 2026-08-27 | partition E | compared 51 fields | pass 2
+REPLAYPROBE 6100242 | 2026-08-28 | partition C | turnaround 132 ms | attempts 6
+RULECHECK 6100243 | 2026-08-29 | partition D | compared 105 fields | pass 4
+RULECHECK 6100244 | 2026-08-30 | partition F | compared 165 fields | pass 6
+REPLAYPROBE 6100245 | 2026-08-31 | partition D | turnaround 60 ms | attempts 6
+REPLAYPROBE 6100246 | 2026-09-01 | partition A | turnaround 114 ms | attempts 8
+REPLAYPROBE 6100247 | 2026-09-02 | partition B | turnaround 154 ms | attempts 2
+RULECHECK 6100248 | 2026-09-03 | partition D | compared 66 fields | pass 4
+RULECHECK 6100249 | 2026-09-04 | partition F | compared 96 fields | pass 4
+RULECHECK 6100250 | 2026-09-05 | partition C | compared 120 fields | pass 2
+RULECHECK 6100251 | 2026-09-06 | partition B | compared 108 fields | pass 8
+RULECHECK 6100252 | 2026-09-07 | partition B | compared 153 fields | pass 2
+REPLAYPROBE 6100253 | 2026-09-08 | partition C | turnaround 125 ms | attempts 2
+REPLAYPROBE 6100254 | 2026-09-09 | partition A | turnaround 185 ms | attempts 8
+RULECHECK 6100255 | 2026-09-10 | partition B | compared 180 fields | pass 9
+REPLAYPROBE 6100256 | 2026-09-11 | partition F | turnaround 42 ms | attempts 3
+RULECHECK 6100257 | 2026-09-12 | partition A | compared 109 fields | pass 1
+RULECHECK 6100258 | 2026-09-13 | partition A | compared 141 fields | pass 6
+RULECHECK 6100259 | 2026-09-14 | partition A | compared 129 fields | pass 9
+RULECHECK 6100260 | 2026-09-15 | partition B | compared 167 fields | pass 6
+RULECHECK 6100261 | 2026-09-16 | partition F | compared 82 fields | pass 9
+REPLAYPROBE 6100262 | 2026-09-17 | partition F | turnaround 91 ms | attempts 7
+RULECHECK 6100263 | 2026-09-18 | partition E | compared 20 fields | pass 9
+RULECHECK 6100264 | 2026-09-19 | partition E | compared 136 fields | pass 9
+RULECHECK 6100265 | 2026-09-20 | partition B | compared 46 fields | pass 4
+RULECHECK 6100266 | 2026-09-21 | partition F | compared 136 fields | pass 5
+RULECHECK 6100267 | 2026-09-22 | partition F | compared 62 fields | pass 1
+RULECHECK 6100268 | 2026-09-23 | partition E | compared 81 fields | pass 2
+RULECHECK 6100269 | 2026-09-24 | partition B | compared 37 fields | pass 9
+RULECHECK 6100270 | 2026-09-25 | partition A | compared 84 fields | pass 5
+RULECHECK 6100271 | 2026-09-26 | partition C | compared 44 fields | pass 9
+RULECHECK 6100272 | 2026-09-27 | partition D | compared 102 fields | pass 8
+RULECHECK 6100273 | 2026-09-28 | partition F | compared 27 fields | pass 5
+REPLAYPROBE 6100274 | 2026-09-29 | partition C | turnaround 58 ms | attempts 1
+RULECHECK 6100275 | 2026-09-30 | partition A | compared 191 fields | pass 3
+REPLAYPROBE 6100276 | 2026-10-01 | partition E | turnaround 79 ms | attempts 5
+REPLAYPROBE 6100277 | 2026-10-01 | partition C | turnaround 108 ms | attempts 2
+REPLAYPROBE 6100278 | 2026-10-02 | partition F | turnaround 36 ms | attempts 6
+RULECHECK 6100279 | 2026-10-03 | partition C | compared 104 fields | pass 7
+REPLAYPROBE 6100280 | 2026-10-04 | partition E | turnaround 134 ms | attempts 9
+RULECHECK 6100281 | 2026-10-05 | partition B | compared 155 fields | pass 5
+REPLAYPROBE 6100282 | 2026-10-06 | partition C | turnaround 21 ms | attempts 7
+RULECHECK 6100283 | 2026-10-07 | partition D | compared 162 fields | pass 9
+REPLAYPROBE 6100284 | 2026-10-08 | partition D | turnaround 169 ms | attempts 8
+REPLAYPROBE 6100285 | 2026-10-09 | partition A | turnaround 24 ms | attempts 6
+RULECHECK 6100286 | 2026-10-10 | partition F | compared 24 fields | pass 3
+REPLAYPROBE 6100287 | 2026-10-11 | partition E | turnaround 141 ms | attempts 9
+RULECHECK 6100288 | 2026-10-12 | partition D | compared 172 fields | pass 8
+RULECHECK 6100289 | 2026-10-13 | partition D | compared 23 fields | pass 8
+RULECHECK 6100290 | 2026-10-14 | partition C | compared 188 fields | pass 6
+REPLAYPROBE 6100291 | 2026-10-15 | partition A | turnaround 162 ms | attempts 2
+RULECHECK 6100292 | 2026-10-16 | partition E | compared 94 fields | pass 3
+RULECHECK 6100293 | 2026-10-17 | partition D | compared 174 fields | pass 1
+RULECHECK 6100294 | 2026-10-18 | partition B | compared 87 fields | pass 7
+REPLAYPROBE 6100295 | 2026-10-19 | partition B | turnaround 39 ms | attempts 6
+RULECHECK 6100296 | 2026-10-20 | partition B | compared 146 fields | pass 1
+REPLAYPROBE 6100297 | 2026-10-21 | partition A | turnaround 72 ms | attempts 2
+RULECHECK 6100298 | 2026-10-22 | partition D | compared 52 fields | pass 7
+RULECHECK 6100299 | 2026-10-23 | partition C | compared 183 fields | pass 4
+REPLAYPROBE 6100300 | 2026-10-24 | partition F | turnaround 88 ms | attempts 8
+REPLAYPROBE 6100301 | 2026-10-25 | partition C | turnaround 123 ms | attempts 8
+REPLAYPROBE 6100302 | 2026-10-26 | partition A | turnaround 63 ms | attempts 3
+RULECHECK 6100303 | 2026-10-27 | partition D | compared 128 fields | pass 2
+RULECHECK 6100304 | 2026-10-28 | partition D | compared 189 fields | pass 3
+RULECHECK 6100305 | 2026-10-29 | partition C | compared 83 fields | pass 2
+REPLAYPROBE 6100306 | 2026-10-30 | partition A | turnaround 152 ms | attempts 6
+RULECHECK 6100307 | 2026-10-31 | partition A | compared 57 fields | pass 4
+RULECHECK 6100308 | 2026-11-01 | partition A | compared 98 fields | pass 6
+REPLAYPROBE 6100309 | 2026-11-02 | partition B | turnaround 112 ms | attempts 5
+RULECHECK 6100310 | 2026-11-03 | partition F | compared 138 fields | pass 7
+RULECHECK 6100311 | 2026-11-04 | partition B | compared 151 fields | pass 3
+REPLAYPROBE 6100312 | 2026-11-05 | partition D | turnaround 156 ms | attempts 6
+REPLAYPROBE 6100313 | 2026-11-06 | partition F | turnaround 194 ms | attempts 7
+REPLAYPROBE 6100314 | 2026-11-07 | partition A | turnaround 86 ms | attempts 8
+REPLAYPROBE 6100315 | 2026-11-08 | partition D | turnaround 167 ms | attempts 1
+RULECHECK 6100316 | 2026-11-09 | partition A | compared 82 fields | pass 9
+RULECHECK 6100317 | 2026-11-10 | partition B | compared 23 fields | pass 9
+REPLAYPROBE 6100318 | 2026-11-11 | partition A | turnaround 195 ms | attempts 9
+REPLAYPROBE 6100319 | 2026-11-12 | partition D | turnaround 111 ms | attempts 6
+REPLAYPROBE 6100320 | 2026-11-13 | partition E | turnaround 98 ms | attempts 7
+RULECHECK 6100321 | 2026-11-14 | partition C | compared 119 fields | pass 6
+REPLAYPROBE 6100322 | 2026-11-15 | partition C | turnaround 22 ms | attempts 7
+REPLAYPROBE 6100323 | 2026-11-16 | partition D | turnaround 35 ms | attempts 4
+RULECHECK 6100324 | 2026-11-17 | partition E | compared 165 fields | pass 2
+REPLAYPROBE 6100325 | 2026-11-18 | partition E | turnaround 36 ms | attempts 9
+REPLAYPROBE 6100326 | 2026-11-19 | partition D | turnaround 144 ms | attempts 5
+REPLAYPROBE 6100327 | 2026-11-20 | partition F | turnaround 127 ms | attempts 1
+RULECHECK 6100328 | 2026-11-21 | partition F | compared 67 fields | pass 2
+REPLAYPROBE 6100329 | 2026-11-22 | partition C | turnaround 132 ms | attempts 6
+REPLAYPROBE 6100330 | 2026-11-23 | partition F | turnaround 172 ms | attempts 5
+REPLAYPROBE 6100331 | 2026-11-24 | partition A | turnaround 122 ms | attempts 8
+REPLAYPROBE 6100332 | 2026-11-25 | partition C | turnaround 49 ms | attempts 9
+RULECHECK 6100333 | 2026-11-26 | partition C | compared 25 fields | pass 5
+REPLAYPROBE 6100334 | 2026-11-27 | partition E | turnaround 93 ms | attempts 7
+REPLAYPROBE 6100335 | 2026-11-28 | partition C | turnaround 95 ms | attempts 2
+REPLAYPROBE 6100336 | 2026-11-29 | partition C | turnaround 137 ms | attempts 1
+REPLAYPROBE 6100337 | 2026-11-30 | partition D | turnaround 28 ms | attempts 7
+REPLAYPROBE 6100338 | 2026-12-01 | partition F | turnaround 56 ms | attempts 9
+REPLAYPROBE 6100339 | 2026-12-02 | partition D | turnaround 185 ms | attempts 3
+REPLAYPROBE 6100340 | 2026-12-03 | partition D | turnaround 183 ms | attempts 4
+REPLAYPROBE 6100341 | 2026-12-04 | partition B | turnaround 166 ms | attempts 2
+REPLAYPROBE 6100342 | 2026-12-05 | partition C | turnaround 25 ms | attempts 1
+REPLAYPROBE 6100343 | 2026-12-06 | partition A | turnaround 73 ms | attempts 9
+RULECHECK 6100344 | 2026-12-07 | partition A | compared 95 fields | pass 9
+RULECHECK 6100345 | 2026-12-08 | partition C | compared 40 fields | pass 7
+RULECHECK 6100346 | 2026-12-09 | partition C | compared 125 fields | pass 4
+REPLAYPROBE 6100347 | 2026-12-10 | partition E | turnaround 93 ms | attempts 5
+REPLAYPROBE 6100348 | 2026-12-11 | partition C | turnaround 37 ms | attempts 5
+RULECHECK 6100349 | 2026-12-12 | partition F | compared 93 fields | pass 8
+RULECHECK 6100350 | 2026-12-13 | partition F | compared 32 fields | pass 6
+RULECHECK 6100351 | 2026-12-14 | partition E | compared 147 fields | pass 2
+RULECHECK 6100352 | 2026-12-15 | partition B | compared 138 fields | pass 6
+RULECHECK 6100353 | 2026-12-16 | partition C | compared 69 fields | pass 1
+REPLAYPROBE 6100354 | 2026-12-17 | partition E | turnaround 97 ms | attempts 3
+RULECHECK 6100355 | 2026-12-18 | partition C | compared 91 fields | pass 8
+REPLAYPROBE 6100356 | 2026-12-19 | partition C | turnaround 164 ms | attempts 1
+REPLAYPROBE 6100357 | 2026-12-20 | partition C | turnaround 63 ms | attempts 8
+REPLAYPROBE 6100358 | 2026-12-21 | partition F | turnaround 40 ms | attempts 8
+REPLAYPROBE 6100359 | 2026-12-22 | partition D | turnaround 57 ms | attempts 4
+REPLAYPROBE 6100360 | 2026-12-23 | partition F | turnaround 138 ms | attempts 6
+REPLAYPROBE 6100361 | 2026-12-24 | partition B | turnaround 116 ms | attempts 7
+RULECHECK 6100362 | 2026-12-25 | partition E | compared 20 fields | pass 9
+REPLAYPROBE 6100363 | 2026-12-26 | partition B | turnaround 60 ms | attempts 5
+RULECHECK 6100364 | 2026-12-27 | partition B | compared 185 fields | pass 5
+RULECHECK 6100365 | 2026-12-28 | partition E | compared 94 fields | pass 6
+RULECHECK 6100366 | 2026-12-29 | partition A | compared 68 fields | pass 7
+RULECHECK 6100367 | 2026-12-30 | partition C | compared 63 fields | pass 7
+Canonicalization uses the socket register. Receipt routing and arrival time can differ across a replay.
+
+$ fenbook tally preview --ticket BR-26-041 --format csv
+intake,receipt_rows,birds
+counter_primary,84,211
+counter_receiver_recovery,63,176
+ranger_card_intake,12,27
+combined_baseline,159,414
+Birds are summed as reported per observation. This ledger is not a count of unique individual birds.
+
+$ fenbook inspect originals --ticket BR-26-041 --exceptions-only
+840019411 | Recovery envelope ends before the boot field. No second envelope is in the sealed intake.
+840019432 | Both source envelopes pass their checksums. No field annotation resolves the species disagreement.
+840019446 | Raw capture socket is empty. Receiver route is AB-1. No mount observation is logged at 07:40.
+Original source objects: read-only
+
+$ fenbook review contract --ticket BR-26-041 --format ini
+[review_workspace]
+ledger_format=csv
+disposition_format=jsonl
+exception_format=tsv
+mode=transactional
+keep_original_receipts=true
+include_open_receipts=true
+open_site_value=unassigned
+[disposition_fields]
+required=original_receipt,retained_receipt,disposition,reason
+[verification]
+required=reconcile_rows_and_birds,compare_uncorrected_baseline,verify_source_seals
+Here unassigned applies when the capture site is unresolved. An open receipt with a known capture socket retains its site.
+
+$ fenbook patch dry-run --ticket BR-26-041 --target review-workspace
+Dry run only. No files written.
+Source seals: unchanged
+Certified later receipts eligible for suppression: 17
+Retained counterparts present: 17 of 17
+Ranger card suppressions: 0
+Open counter receipts retained: 3
+Unassigned capture sites among open receipts: 1
+Transaction preflight: passed
+
+$ fenbook review status --ticket BR-26-041 --format json
+{"ticket":"BR-26-041","review_workspace":"empty","signed_ledger":"baseline","public_export":"baseline","supervisor_release_receipt":null,"open_exception_owner":"field review desk"}

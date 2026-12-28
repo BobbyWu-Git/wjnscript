@@ -1,0 +1,105 @@
+[19]{role,claim}:
+  goal,take over Lanternjaw puppet festival dry seating
+  goal,"shelter all 180 spectators before doors open 17:00"
+  source,"rigging ledger:3 shelters available"
+  fact,Ochre seats=200 & gust<=48 km/h & replacement poles=4
+  fact,Indigo seats=190 & gust<=55 km/h & replacement poles=2
+  fact,Silver seats=210 & gust<=60 km/h & replacement poles=3
+  source,"Stores:this morning compatible spare poles=3"
+  negative,deliveries before curtain
+  source,"Weather desk bulletin:forecast peak gust=51 km/h & confidence=moderate"
+  must,clearance gust=51 km/h
+  source,"Engineering certificates:floor limits Indigo=350 kg/m^2 & Silver=420 kg/m^2"
+  source,"yesterday's signed staging plan:puppet bridge underside load=320 kg/m^2"
+  source,"unsigned rider:puppet bridge underside load raised to 390 kg/m^2"
+  unknown,Production disputes heavier bridge order status
+  must,unsigned changes=pending
+  if,any current limit failed=>reject shelter
+  must,immediately reserve compliant shelter minimizing spare poles
+  order,fresh engineering clearance>implement any signed load increase
+  forbidden,combine poles from different shelters
+---
+[18]{role,claim}:
+  cause,both ensembles occupied shared transmitter=>yesterday's rehearsal failed
+  goal,rebuild today's Copperfin radio play sequence
+  source,"Clock register:Harbor=Ridge+2 hours"
+  must,all studio bookings use Ridge time
+  limit,"Harbor ensemble start>=16:00 & finish<=17:00 Harbor time"
+  limit,"Ridge ensemble available 14:30-16:30 Ridge time"
+  must,each ensemble=40 uninterrupted minutes
+  source,"Transmitter handbook:mandatory silence between ensembles=15 minutes including recorded rehearsals"
+  fact,"studio opens 14:00 Ridge time"
+  order,immediately reserve earliest feasible complete sequence>issue cue instructions
+  source,"Attendance sheet:sole editor unavailable until 15:30 Ridge time"
+  must,live closing cue requires editor throughout final 10 minutes & green return signal before final 10 minutes
+  if,editor presence / advance green requirement unmet=>recorded ending & no rehearsal extension
+  source,"Signal log:yesterday intermittent amber"
+  tentative,today's technician expects green
+  negative,today's technician supplied reading
+  unknown,Producer disputes yesterday's amber=actual interference
+  forbidden,move booked start for live ending
+---
+[18]{role,claim}:
+  goal,release complete Glass Orchard museum tactile label set
+  source,"Audit sheet:panels=64"
+  source,"Embossing scan:insufficient separation flags=11 panels"
+  source,"Manual gauge records:genuine failures=8 & each adjacent tactile symbol gap<6 mm"
+  limit,required adjacent tactile symbol gap>=6 mm
+  fact,remaining 3 flags=decorative borders
+  fact,last season reviewers routinely waived border alerts
+  source,"Revised access protocol:exemption only if calibrated gauge clearance>=6 mm & 2nd reviewer countersigns image"
+  fact,all 3 images=7 mm & valid calibration marks
+  fact,countersigned images=2
+  source,"Translation register:independently identified untranslated captions=5 & flagged panel overlap=0"
+  tentative,Curator suspects 1 caption repeats approved passage
+  unknown,Language reviewer disputes equivalence
+  must,each untranslated entry outstanding until formal approval
+  order,close disputed scanner classifications>assign repairs / translation
+  if,measurements already qualify=>request missing review evidence first
+  order,correction>require dated tactile readings linked to individual panel IDs & independent language approval for all outstanding captions
+  forbidden,authorize release solely by clean scanner summary
+---
+[21]{role,claim}:
+  done,"night shift merged luggage from 2 delayed coaches into bins {Cedar,Flint}"
+  goal,restore defensible matches & preserve custody
+  source,"Intake ledger:physical bags=36 & claim records=37"
+  fact,"{C14,C19} reproduce same original ticket & count=1 claim"
+  must,"preserve both {C14,C19} records under earlier ID"
+  source,"Camera archive:disputed green trunk crescent repair before unloading"
+  source,"intake photograph:green trunk independently issued brass tag=824"
+  source,"C14:correct crescent repair & brass tag 824"
+  fact,another claimant describes crescent & supplies tag 842
+  source,"Desk policy:require 2 independent matching clues=1 documentary & 1 physical"
+  if,bins mixed=>bin location weight=0
+  source,"Transfer sheet:green trunk in Cedar at 21:10"
+  source,"current sealed inventory:green trunk in Flint at 21:45"
+  negative,"intervening signature 21:10-21:45"
+  source,"Porter notes:supervisor possibly witnessed movement"
+  unknown,supervisor disputes recollection
+  if,any custody gap=>immediately freeze affected item
+  order,custody gap item freeze>link duplicates / record matches
+  must,release requires reconstructed transfer countersigned by both handlers
+  forbidden,alter original timestamps
+  if,bag unaffected=>ordinary checks may continue
+---
+[20]{role,claim}:
+  fact,"Needleback coast low tide=09:40"
+  source,"Tide chart:exposed shore work permitted 09:00-10:10"
+  fact,"both survey teams ready at access gate 09:00"
+  order,recover erosion measurements from missing reference posts>routine checks
+  source,"yesterday's drone mosaic:confirmed missing posts on transects {North,East}"
+  tentative,South apparently intact & confidence=high
+  cause,spray=>West remains obscured
+  source,"Field notebook:last winter North post loss after dune excavation"
+  source,"current permit:forbids dune entry & driving replacement stakes"
+  must,optical reconstruction from permanent seawall marks
+  source,"Route sheet:North outbound=return=12 minutes & East outbound=return=8 minutes"
+  fact,each reconstruction on site=30 minutes
+  fact,battery endurance Team Amber=60 minutes & Team Blue=50 minutes
+  fact,instruments draw power continuously departure through return
+  limit,battery reserve per team>=4 minutes
+  if,safe pairing exists=>immediately dispatch both teams to confirmed losses
+  if,no safe pairing=>prioritize North
+  must,defer uncertain sites until confirmed losses covered
+  tentative,Ranger suspects West also lost 1 post
+  negative,ground confirmation of West post loss

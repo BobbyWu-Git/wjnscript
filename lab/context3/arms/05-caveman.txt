@@ -1,0 +1,42 @@
+# Birch | Offline help review | Run 402
+
+**HOLD beta approval/promotion.** Staging receipt missing. Owner signoff requested, pending. Operator proposed promotion only. No live writes.
+
+## Rules
+- Isolated staging only. UTC. Last applicable rule wins. Missing evidence never grants approval.
+- Verify suspected command failures through current replay before copy edits. Old capture insufficient. Current command failures block approval, no waiver. Spelling nonblocking.
+- Latest signed manifest wins. Keep disputes open. Retain observed rows over expected. Deduplicate events only within same worker.
+- Profile change invalidates all cached baselines. Rebuild before sampling. Otherwise reuse baseline, including batch-limit-only changes.
+
+## State
+- Branch `work/review...origin/work/review`. Modified `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve changes.
+- HEAD `68214de` Clarify usage errors. Earlier commits `a63361d` missing examples, `06ef668` raw inputs, `b0bf9e2` help output, `fdc6f66` alternate order, `3c268c7` report rows, `56bf0cd` staging routing, `4c9d592` baseline fixture.
+- Package root `/workspace/birch/packages/birch_cli`. Output `reports/offline-help-review/run-402`. Latest inventory adds `checkpoint.json`.
+- Fixtures `birch_001.txt`–`birch_033.txt`, extra `birch_carry_66.txt`. Comparison captures and preset schemas `001`–`033`.
+- Profile `ivory` unchanged. `batch_limit` reduced 44 to 36. Reuse baseline. `preserve_source=true`, `max_workers=3`, `dry_run=true`.
+- Stages 1–16 cycle amber/juniper/ivory. Odd usage errors, even missing examples. Priorities cycle 2/3/4/5/1. Matching numbered schema/capture paths. All displayed `capture` strings lack closing quotes. Validate TOML.
+- Vendored Click `UsageError` exits 2, prints usage/help hint when available. `ClickException`/`FileError` exit 1. `Exit` defaults 0.
+
+## Evidence
+- `case-74464` signed rev38 controls. **Pause juniper.** Other lanes eligible. Supersedes signed rev37 pause-all. Ignore draft rev39 pause-ivory, unsigned rev40 close-all.
+- `runner replay --trace` exit 0. 2026-03-05 11:00:00–11:12:48 UTC. Events 74073–74201, 6s intervals. Workers 1/2/3 cycle ivory/amber/juniper. No duplicate event numbers. Pearl exception:
+  - 11:04:18 worker2 event74116 `WARN stalled lane=pearl retry_after=17s retain=original`
+  - 11:04:24 worker3 event74117 `pending lane=pearl reason=waiting`
+  - 11:04:30 worker1 event74118 `resume lane=pearl observed=accepted`
+- `runner inspect --json` 96 records `birch-74873`–`birch-74968`, corresponding `batches/0000.json`–`0095.json`. Groups cycle ivory/amber/juniper.
+- Sole count mismatch `birch-74885`, ivory, `0012.json`, verified true. **21 observed commands, 29 expected. Retain 21.**
+- 14 unverified records, matching counts. IDs `74873,74880,74887,74894,74901,74908,74915,74922,74929,74936,74943,74950,74957,74964`.
+- `git diff -- examples` changes `birch list N` to `birch show N`, N=0–79. Help item numbers unchanged.
+- `exception-402` patch hunk 48 blue, pending, no override. **Isolate before closure.** Run-only policy gold inspect, blue isolate, red retain.
+
+## Tests
+- `pytest -v tests/review` first run exit 1. 215 passed, 1 failed in 7.42s. `tests/review/test_birch.py::test_usage_errors[ivory-045]` — `AssertionError: observed != expected`.
+- `runner wait --verbose` acquired staging lock after 9 waits.
+- Repeat exit 0. **216 passed in 7.51s**, including ivory-045. Repeat complete.
+- Missing examples as cause remains disputed. Green repeat does not establish causation. Trace lacks explicit result for originally suspected command.
+
+## Next
+1. Confirm current replay covers suspected command before copy edits. Preserve mismatch evidence. Keep causation dispute open.
+2. Isolate blue exception before closure. Keep juniper paused.
+3. Queue private sandbox mirror preview for amber only. Mirror access never overrides signed pause. Wait if both apply.
+4. Collect staging receipt before promotion review. Obtain owner signoff. No approval with outstanding blockers.

@@ -1,0 +1,1590 @@
+You are the dialogue editor covering the evening shift on The Salt Bell, a fictional short radio play. Choose a single continuous dubbing take for the keeper's replacement line in scene 6. Work out its placement against the approved pickup cues, check the elapsed frames against the current timing instructions, and prepare a reversible audition for the director. Preserve the original performance and observe the session's release permissions. The following is a simulated command history. All productions, people, records and utilities are fictional. No commands are executed.
+
+$ reelbox job open SB6-PU
+JOB SB6-PU | 2026-11-18 | evening cover
+Production: The Salt Bell
+Scene 6: The flooded stair
+Role: Keeper
+Director: Ossa Vennel
+Dialogue editor on call: Fen Orrel
+Replacement text: 'Leave the lamp. The tide knows us.'
+Source performance: KPR-06-ORIG
+Delivery requested: one reversible audition, with a placement note in elapsed frames.
+Editorial priority: intelligibility, then continuity with the original keeper, then least timing intervention.
+The director wants the entire sentence from one performance.
+
+$ reelbox session describe stair-six
+[timeline]
+rate = 25/1
+display = HH:MM:SS:FF
+origin = 00:42:00:00
+frame_zero = first frame at origin
+sample_rate_hz = 48000
+intervals = half_open
+
+[tracks]
+KPR_ORIGINAL = protected
+KPR_DUB = empty
+FX_BELL = protected
+FX_WATER = protected
+AUDITION_B = available
+
+[measurement]
+spoken_in = first audible consonant or vowel
+spoken_out = first frame after final voiced sound
+elapsed = spoken_out - spoken_in
+The play uses sound cues for synchronization. There is no picture track.
+
+$ reelbox archive read stair-six --collection original-cue-books
+ORIGINAL RECORDING BOOKS | 2017 repertory season
+The Salt Bell and companion plays | scanned continuity slips
+Columns: slip / scene / sound or performance event / original desk reading / annotation
+Desk readings are local to the recording reel. A copied pencil annotation is enclosed in parentheses.
+SL-2020000 | repertory E | stair tread pass 9 | local frame 111 | 2017-01-01
+SL-2020001 | room C | prop return 7 | tail 122 frames | paper copy 2017-01-02
+SL-2020002 | rehearsal E | cue lamp 5 | lead 49 frames | logged 2017-01-03
+SL-2020003 | room E | prop return 2 | tail 133 frames | paper copy 2017-01-05
+SL-2020004 | repertory A | stair tread pass 2 | local frame 141 | 2017-01-06
+SL-2020005 | room B | prop return 9 | tail 96 frames | paper copy 2017-01-08
+SL-2020006 | rehearsal E | cue lamp 5 | lead 72 frames | logged 2017-01-09
+SL-2020007 | repertory A | stair tread pass 1 | local frame 80 | 2017-01-11
+SL-2020008 | repertory A | stair tread pass 5 | local frame 177 | 2017-01-12
+SL-2020009 | room F | prop return 2 | tail 154 frames | paper copy 2017-01-14
+SL-2020010 | room F | prop return 9 | tail 92 frames | paper copy 2017-01-15
+SL-2020011 | rehearsal C | cue lamp 2 | lead 130 frames | logged 2017-01-17
+SL-2020012 | room D | prop return 6 | tail 194 frames | paper copy 2017-01-18
+SL-2020013 | rehearsal A | cue lamp 6 | lead 53 frames | logged 2017-01-20
+SL-2020014 | room F | prop return 5 | tail 52 frames | paper copy 2017-01-21
+SL-2020015 | repertory D | stair tread pass 1 | local frame 158 | 2017-01-23
+SL-2020016 | repertory E | stair tread pass 2 | local frame 198 | 2017-01-24
+SL-2020017 | repertory A | stair tread pass 8 | local frame 103 | 2017-01-26
+SL-2020018 | rehearsal A | cue lamp 9 | lead 126 frames | logged 2017-01-27
+SL-2020019 | room D | prop return 1 | tail 59 frames | paper copy 2017-01-29
+SL-2020020 | rehearsal D | cue lamp 6 | lead 101 frames | logged 2017-01-30
+SL-2020021 | rehearsal B | cue lamp 9 | lead 162 frames | logged 2017-02-01
+SL-2020022 | room A | prop return 7 | tail 46 frames | paper copy 2017-02-02
+SL-2020023 | repertory C | stair tread pass 1 | local frame 31 | 2017-02-04
+SL-2020024 | rehearsal B | cue lamp 4 | lead 106 frames | logged 2017-02-05
+SL-2020025 | rehearsal F | cue lamp 6 | lead 195 frames | logged 2017-02-07
+SL-2020026 | repertory A | stair tread pass 7 | local frame 160 | 2017-02-08
+SL-2020027 | rehearsal E | cue lamp 4 | lead 25 frames | logged 2017-02-10
+SL-2020028 | rehearsal F | cue lamp 7 | lead 40 frames | logged 2017-02-11
+SL-2020029 | rehearsal D | cue lamp 5 | lead 97 frames | logged 2017-02-13
+SL-2020030 | repertory C | stair tread pass 4 | local frame 117 | 2017-02-14
+SL-2020031 | room F | prop return 3 | tail 170 frames | paper copy 2017-02-16
+SL-2020032 | repertory F | stair tread pass 6 | local frame 167 | 2017-02-17
+SL-2020033 | repertory D | stair tread pass 8 | local frame 198 | 2017-02-19
+SL-2020034 | repertory C | stair tread pass 3 | local frame 132 | 2017-02-20
+SL-2020035 | room A | prop return 7 | tail 42 frames | paper copy 2017-02-22
+SL-2020036 | repertory C | stair tread pass 6 | local frame 134 | 2017-02-23
+SL-2020037 | repertory C | stair tread pass 5 | local frame 137 | 2017-02-24
+SL-2020038 | room C | prop return 3 | tail 96 frames | paper copy 2017-02-26
+SL-2020039 | repertory F | stair tread pass 8 | local frame 72 | 2017-02-27
+SL-2020040 | rehearsal F | cue lamp 2 | lead 100 frames | logged 2017-03-01
+SL-2020041 | rehearsal D | cue lamp 7 | lead 169 frames | logged 2017-03-02
+SL-2020042 | room C | prop return 8 | tail 120 frames | paper copy 2017-03-04
+SL-2020043 | repertory F | stair tread pass 6 | local frame 155 | 2017-03-05
+SL-2020044 | repertory A | stair tread pass 9 | local frame 164 | 2017-03-07
+SL-2020045 | room E | prop return 2 | tail 138 frames | paper copy 2017-03-08
+SL-2020046 | repertory D | stair tread pass 1 | local frame 190 | 2017-03-10
+SL-2020047 | room B | prop return 4 | tail 39 frames | paper copy 2017-03-11
+SL-2020048 | rehearsal D | cue lamp 4 | lead 156 frames | logged 2017-03-13
+SL-2020049 | repertory C | stair tread pass 4 | local frame 63 | 2017-03-14
+SL-2020050 | room D | prop return 4 | tail 193 frames | paper copy 2017-03-16
+SL-2020051 | room E | prop return 1 | tail 90 frames | paper copy 2017-03-17
+SL-2020052 | room C | prop return 1 | tail 83 frames | paper copy 2017-03-19
+SL-2020053 | repertory F | stair tread pass 4 | local frame 87 | 2017-03-20
+SL-2020054 | repertory F | stair tread pass 2 | local frame 176 | 2017-03-22
+SL-2020055 | rehearsal A | cue lamp 8 | lead 106 frames | logged 2017-03-23
+SL-2020056 | rehearsal E | cue lamp 1 | lead 186 frames | logged 2017-03-25
+SL-2020057 | room F | prop return 7 | tail 107 frames | paper copy 2017-03-26
+SL-2020058 | repertory E | stair tread pass 8 | local frame 23 | 2017-03-28
+SL-2020059 | repertory D | stair tread pass 5 | local frame 79 | 2017-03-29
+SL-2020060 | room C | prop return 6 | tail 170 frames | paper copy 2017-03-31
+SL-2020061 | rehearsal C | cue lamp 5 | lead 147 frames | logged 2017-04-01
+SL-2020062 | repertory C | stair tread pass 5 | local frame 39 | 2017-04-03
+SL-2020063 | room C | prop return 4 | tail 198 frames | paper copy 2017-04-04
+SL-2020064 | rehearsal F | cue lamp 7 | lead 76 frames | logged 2017-04-06
+SL-2020065 | repertory F | stair tread pass 9 | local frame 157 | 2017-04-07
+SL-2020066 | repertory B | stair tread pass 9 | local frame 195 | 2017-04-09
+SL-2020067 | rehearsal E | cue lamp 4 | lead 139 frames | logged 2017-04-10
+SL-2020068 | room F | prop return 7 | tail 136 frames | paper copy 2017-04-12
+SL-2020069 | repertory D | stair tread pass 5 | local frame 60 | 2017-04-13
+SL-2020070 | room E | prop return 1 | tail 193 frames | paper copy 2017-04-15
+SL-2020071 | rehearsal F | cue lamp 2 | lead 43 frames | logged 2017-04-16
+SL-2020072 | rehearsal D | cue lamp 8 | lead 179 frames | logged 2017-04-17
+SL-2020073 | room D | prop return 2 | tail 164 frames | paper copy 2017-04-19
+SL-2020074 | repertory C | stair tread pass 3 | local frame 136 | 2017-04-20
+SL-2020075 | rehearsal A | cue lamp 4 | lead 118 frames | logged 2017-04-22
+SL-2020076 | repertory A | stair tread pass 9 | local frame 164 | 2017-04-23
+SL-2020077 | rehearsal A | cue lamp 7 | lead 63 frames | logged 2017-04-25
+SL-2020078 | room B | prop return 2 | tail 69 frames | paper copy 2017-04-26
+SL-2020079 | repertory B | stair tread pass 1 | local frame 163 | 2017-04-28
+SL-2020080 | rehearsal E | cue lamp 4 | lead 95 frames | logged 2017-04-29
+SL-2020081 | rehearsal D | cue lamp 7 | lead 79 frames | logged 2017-05-01
+SL-2020082 | room B | prop return 1 | tail 111 frames | paper copy 2017-05-02
+SL-2020083 | repertory A | stair tread pass 8 | local frame 82 | 2017-05-04
+SL-2020084 | room B | prop return 2 | tail 119 frames | paper copy 2017-05-05
+SL-2020085 | rehearsal D | cue lamp 5 | lead 179 frames | logged 2017-05-07
+SL-2020086 | repertory B | stair tread pass 3 | local frame 163 | 2017-05-08
+SL-2020087 | repertory F | stair tread pass 1 | local frame 162 | 2017-05-10
+SL-2020088 | room D | prop return 2 | tail 88 frames | paper copy 2017-05-11
+SL-2020089 | room A | prop return 3 | tail 57 frames | paper copy 2017-05-13
+SL-2020090 | repertory A | stair tread pass 7 | local frame 44 | 2017-05-14
+SL-2020091 | repertory E | stair tread pass 6 | local frame 67 | 2017-05-16
+SL-2020092 | repertory B | stair tread pass 6 | local frame 163 | 2017-05-17
+SL-2020093 | repertory D | stair tread pass 1 | local frame 113 | 2017-05-19
+SL-2020094 | repertory D | stair tread pass 2 | local frame 127 | 2017-05-20
+SL-2020095 | repertory A | stair tread pass 2 | local frame 61 | 2017-05-22
+SL-2020096 | rehearsal F | cue lamp 2 | lead 32 frames | logged 2017-05-23
+SL-2020097 | room C | prop return 5 | tail 101 frames | paper copy 2017-05-25
+SL-2020098 | room E | prop return 1 | tail 85 frames | paper copy 2017-05-26
+SL-2020099 | rehearsal E | cue lamp 8 | lead 54 frames | logged 2017-05-28
+SL-2020100 | room A | prop return 1 | tail 159 frames | paper copy 2017-05-29
+SL-2020101 | room C | prop return 9 | tail 179 frames | paper copy 2017-05-31
+SL-2020102 | rehearsal B | cue lamp 9 | lead 101 frames | logged 2017-06-01
+SL-2020103 | rehearsal E | cue lamp 1 | lead 39 frames | logged 2017-06-03
+SL-2020104 | room E | prop return 8 | tail 102 frames | paper copy 2017-06-04
+SL-2020105 | repertory C | stair tread pass 3 | local frame 177 | 2017-06-06
+SL-2020106 | repertory B | stair tread pass 4 | local frame 125 | 2017-06-07
+SL-2020107 | room A | prop return 7 | tail 74 frames | paper copy 2017-06-08
+SL-2020108 | repertory B | stair tread pass 9 | local frame 119 | 2017-06-10
+SL-2020109 | repertory B | stair tread pass 2 | local frame 107 | 2017-06-11
+SL-2020110 | repertory C | stair tread pass 2 | local frame 130 | 2017-06-13
+SL-2020111 | room B | prop return 4 | tail 187 frames | paper copy 2017-06-14
+SL-2020112 | rehearsal B | cue lamp 3 | lead 140 frames | logged 2017-06-16
+SL-2020113 | room C | prop return 6 | tail 93 frames | paper copy 2017-06-17
+SL-2020114 | room C | prop return 3 | tail 89 frames | paper copy 2017-06-19
+SL-2020115 | rehearsal A | cue lamp 1 | lead 30 frames | logged 2017-06-20
+SL-2020116 | room F | prop return 1 | tail 191 frames | paper copy 2017-06-22
+SL-2020117 | rehearsal D | cue lamp 1 | lead 118 frames | logged 2017-06-23
+SL-2020118 | repertory A | stair tread pass 1 | local frame 184 | 2017-06-25
+SL-2020119 | room E | prop return 9 | tail 124 frames | paper copy 2017-06-26
+SL-2020120 | rehearsal E | cue lamp 1 | lead 71 frames | logged 2017-06-28
+SL-2020121 | repertory C | stair tread pass 8 | local frame 158 | 2017-06-29
+SL-2020122 | rehearsal E | cue lamp 5 | lead 49 frames | logged 2017-07-01
+SL-2020123 | rehearsal C | cue lamp 4 | lead 165 frames | logged 2017-07-02
+SL-2020124 | repertory F | stair tread pass 4 | local frame 22 | 2017-07-04
+SL-2020125 | room B | prop return 4 | tail 34 frames | paper copy 2017-07-05
+SL-2020126 | room D | prop return 7 | tail 169 frames | paper copy 2017-07-07
+SL-2020127 | repertory F | stair tread pass 3 | local frame 121 | 2017-07-08
+SL-2020128 | room C | prop return 1 | tail 134 frames | paper copy 2017-07-10
+SL-2020129 | rehearsal C | cue lamp 9 | lead 59 frames | logged 2017-07-11
+SL-2020130 | rehearsal C | cue lamp 5 | lead 162 frames | logged 2017-07-13
+SL-2020131 | repertory C | stair tread pass 8 | local frame 63 | 2017-07-14
+SL-2020132 | room A | prop return 4 | tail 46 frames | paper copy 2017-07-16
+SL-2020133 | repertory F | stair tread pass 3 | local frame 179 | 2017-07-17
+SL-2020134 | repertory C | stair tread pass 6 | local frame 71 | 2017-07-19
+SL-2020135 | repertory A | stair tread pass 5 | local frame 159 | 2017-07-20
+SL-2020136 | rehearsal B | cue lamp 5 | lead 110 frames | logged 2017-07-22
+SL-2020137 | room B | prop return 9 | tail 58 frames | paper copy 2017-07-23
+SL-2020138 | repertory D | stair tread pass 7 | local frame 43 | 2017-07-25
+SL-2020139 | rehearsal D | cue lamp 1 | lead 142 frames | logged 2017-07-26
+SL-2020140 | room C | prop return 2 | tail 188 frames | paper copy 2017-07-28
+SL-2020141 | rehearsal E | cue lamp 4 | lead 117 frames | logged 2017-07-29
+SL-2020142 | room A | prop return 6 | tail 34 frames | paper copy 2017-07-30
+SL-2020143 | room C | prop return 7 | tail 140 frames | paper copy 2017-08-01
+SL-2020144 | rehearsal E | cue lamp 4 | lead 78 frames | logged 2017-08-02
+SL-2020145 | room C | prop return 7 | tail 44 frames | paper copy 2017-08-04
+SL-2020146 | repertory C | stair tread pass 5 | local frame 197 | 2017-08-05
+SL-2020147 | repertory B | stair tread pass 7 | local frame 167 | 2017-08-07
+SL-2020148 | room D | prop return 6 | tail 145 frames | paper copy 2017-08-08
+SL-2020149 | rehearsal E | cue lamp 2 | lead 117 frames | logged 2017-08-10
+SL-2020150 | repertory E | stair tread pass 9 | local frame 64 | 2017-08-11
+SL-0412 | Salt Bell 6 | little bell, chain catches | 01:07:11:04 | rehearsal warning only
+SL-0413 | Salt Bell 6 | deep bell, hammer lands | 01:07:11:16 | keeper counts from this strike
+SL-0414 | Salt Bell 6 | keeper enters | 01:07:12:03 | (together with the intake, not before it)
+SL-0415 | Salt Bell 6 | keeper, first word | 01:07:12:06 | leave the lamp
+SL-0416 | Salt Bell 6 | keeper, second sentence | 01:07:13:18 | slight catch after lamp, no fresh breath
+SL-0417 | Salt Bell 6 | water turns in grate | 01:07:15:02 | effect continues under next speaker
+SL-2020151 | repertory C | stair tread pass 6 | local frame 145 | 2017-08-13
+SL-2020152 | rehearsal D | cue lamp 1 | lead 151 frames | logged 2017-08-14
+SL-2020153 | repertory D | stair tread pass 6 | local frame 150 | 2017-08-16
+SL-2020154 | repertory E | stair tread pass 4 | local frame 103 | 2017-08-17
+SL-2020155 | room C | prop return 8 | tail 163 frames | paper copy 2017-08-19
+SL-2020156 | rehearsal D | cue lamp 6 | lead 90 frames | logged 2017-08-20
+SL-2020157 | room D | prop return 6 | tail 158 frames | paper copy 2017-08-22
+SL-2020158 | repertory E | stair tread pass 6 | local frame 168 | 2017-08-23
+SL-2020159 | rehearsal F | cue lamp 9 | lead 101 frames | logged 2017-08-25
+SL-2020160 | rehearsal C | cue lamp 9 | lead 94 frames | logged 2017-08-26
+SL-2020161 | rehearsal D | cue lamp 8 | lead 194 frames | logged 2017-08-28
+SL-2020162 | room E | prop return 3 | tail 98 frames | paper copy 2017-08-29
+SL-2020163 | room E | prop return 9 | tail 121 frames | paper copy 2017-08-31
+SL-2020164 | rehearsal F | cue lamp 4 | lead 155 frames | logged 2017-09-01
+SL-2020165 | repertory C | stair tread pass 8 | local frame 159 | 2017-09-03
+SL-2020166 | repertory F | stair tread pass 7 | local frame 132 | 2017-09-04
+SL-2020167 | rehearsal C | cue lamp 1 | lead 27 frames | logged 2017-09-06
+SL-2020168 | room A | prop return 7 | tail 159 frames | paper copy 2017-09-07
+SL-2020169 | room F | prop return 5 | tail 25 frames | paper copy 2017-09-09
+SL-2020170 | rehearsal C | cue lamp 9 | lead 91 frames | logged 2017-09-10
+SL-2020171 | rehearsal A | cue lamp 6 | lead 26 frames | logged 2017-09-12
+SL-2020172 | room E | prop return 3 | tail 140 frames | paper copy 2017-09-13
+SL-2020173 | repertory A | stair tread pass 1 | local frame 93 | 2017-09-15
+SL-2020174 | repertory E | stair tread pass 1 | local frame 94 | 2017-09-16
+SL-2020175 | rehearsal E | cue lamp 4 | lead 197 frames | logged 2017-09-18
+SL-2020176 | room B | prop return 5 | tail 127 frames | paper copy 2017-09-19
+SL-2020177 | rehearsal A | cue lamp 5 | lead 36 frames | logged 2017-09-20
+SL-2020178 | rehearsal E | cue lamp 9 | lead 138 frames | logged 2017-09-22
+SL-2020179 | rehearsal C | cue lamp 4 | lead 39 frames | logged 2017-09-23
+SL-2020180 | rehearsal A | cue lamp 7 | lead 178 frames | logged 2017-09-25
+SL-2020181 | rehearsal C | cue lamp 6 | lead 133 frames | logged 2017-09-26
+SL-2020182 | room B | prop return 8 | tail 82 frames | paper copy 2017-09-28
+SL-2020183 | rehearsal F | cue lamp 7 | lead 53 frames | logged 2017-09-29
+SL-2020184 | rehearsal C | cue lamp 1 | lead 163 frames | logged 2017-10-01
+SL-2020185 | room A | prop return 8 | tail 137 frames | paper copy 2017-10-02
+SL-2020186 | repertory B | stair tread pass 8 | local frame 104 | 2017-10-04
+SL-2020187 | room C | prop return 2 | tail 49 frames | paper copy 2017-10-05
+SL-2020188 | repertory A | stair tread pass 4 | local frame 175 | 2017-10-07
+SL-2020189 | room E | prop return 7 | tail 67 frames | paper copy 2017-10-08
+SL-2020190 | repertory F | stair tread pass 5 | local frame 29 | 2017-10-10
+SL-2020191 | rehearsal E | cue lamp 6 | lead 188 frames | logged 2017-10-11
+SL-2020192 | repertory D | stair tread pass 1 | local frame 148 | 2017-10-13
+SL-2020193 | repertory A | stair tread pass 9 | local frame 133 | 2017-10-14
+SL-2020194 | repertory E | stair tread pass 8 | local frame 116 | 2017-10-16
+SL-2020195 | room E | prop return 5 | tail 123 frames | paper copy 2017-10-17
+SL-2020196 | repertory E | stair tread pass 8 | local frame 74 | 2017-10-19
+SL-2020197 | room C | prop return 5 | tail 198 frames | paper copy 2017-10-20
+SL-2020198 | rehearsal C | cue lamp 1 | lead 180 frames | logged 2017-10-22
+SL-2020199 | rehearsal B | cue lamp 4 | lead 69 frames | logged 2017-10-23
+SL-2020200 | room F | prop return 7 | tail 110 frames | paper copy 2017-10-25
+SL-2020201 | room C | prop return 9 | tail 97 frames | paper copy 2017-10-26
+SL-2020202 | rehearsal F | cue lamp 9 | lead 46 frames | logged 2017-10-28
+SL-2020203 | room F | prop return 3 | tail 168 frames | paper copy 2017-10-29
+SL-2020204 | rehearsal A | cue lamp 1 | lead 34 frames | logged 2017-10-31
+SL-2020205 | rehearsal A | cue lamp 2 | lead 186 frames | logged 2017-11-01
+SL-2020206 | rehearsal C | cue lamp 7 | lead 85 frames | logged 2017-11-03
+SL-2020207 | repertory C | stair tread pass 6 | local frame 93 | 2017-11-04
+SL-2020208 | repertory E | stair tread pass 5 | local frame 174 | 2017-11-06
+SL-2020209 | room E | prop return 7 | tail 90 frames | paper copy 2017-11-07
+SL-2020210 | rehearsal B | cue lamp 3 | lead 48 frames | logged 2017-11-09
+SL-2020211 | room D | prop return 2 | tail 191 frames | paper copy 2017-11-10
+SL-2020212 | repertory F | stair tread pass 3 | local frame 148 | 2017-11-11
+SL-2020213 | room C | prop return 5 | tail 142 frames | paper copy 2017-11-13
+SL-2020214 | room E | prop return 7 | tail 30 frames | paper copy 2017-11-14
+SL-2020215 | rehearsal F | cue lamp 9 | lead 133 frames | logged 2017-11-16
+SL-2020216 | repertory C | stair tread pass 8 | local frame 102 | 2017-11-17
+SL-2020217 | room E | prop return 7 | tail 161 frames | paper copy 2017-11-19
+SL-2020218 | rehearsal D | cue lamp 4 | lead 125 frames | logged 2017-11-20
+SL-2020219 | rehearsal B | cue lamp 2 | lead 138 frames | logged 2017-11-22
+SL-2020220 | rehearsal F | cue lamp 4 | lead 147 frames | logged 2017-11-23
+SL-2020221 | room F | prop return 5 | tail 116 frames | paper copy 2017-11-25
+SL-2020222 | rehearsal E | cue lamp 5 | lead 123 frames | logged 2017-11-26
+SL-2020223 | repertory F | stair tread pass 6 | local frame 50 | 2017-11-28
+SL-2020224 | room D | prop return 1 | tail 180 frames | paper copy 2017-11-29
+SL-2020225 | rehearsal E | cue lamp 2 | lead 126 frames | logged 2017-12-01
+SL-2020226 | room F | prop return 9 | tail 37 frames | paper copy 2017-12-02
+SL-2020227 | room C | prop return 9 | tail 24 frames | paper copy 2017-12-04
+SL-2020228 | room A | prop return 5 | tail 193 frames | paper copy 2017-12-05
+SL-2020229 | repertory A | stair tread pass 4 | local frame 102 | 2017-12-07
+SL-2020230 | rehearsal E | cue lamp 9 | lead 42 frames | logged 2017-12-08
+SL-2020231 | rehearsal D | cue lamp 7 | lead 84 frames | logged 2017-12-10
+SL-2020232 | room B | prop return 2 | tail 39 frames | paper copy 2017-12-11
+SL-2020233 | rehearsal F | cue lamp 5 | lead 53 frames | logged 2017-12-13
+SL-2020234 | rehearsal D | cue lamp 7 | lead 46 frames | logged 2017-12-14
+SL-2020235 | rehearsal A | cue lamp 6 | lead 27 frames | logged 2017-12-16
+SL-2020236 | repertory B | stair tread pass 7 | local frame 182 | 2017-12-17
+SL-2020237 | repertory C | stair tread pass 4 | local frame 147 | 2017-12-19
+SL-2020238 | repertory A | stair tread pass 9 | local frame 25 | 2017-12-20
+SL-2020239 | room F | prop return 3 | tail 115 frames | paper copy 2017-12-22
+SL-2020240 | room D | prop return 8 | tail 41 frames | paper copy 2017-12-23
+SL-2020241 | rehearsal E | cue lamp 2 | lead 121 frames | logged 2017-12-25
+SL-2020242 | room F | prop return 3 | tail 78 frames | paper copy 2017-12-26
+SL-2020243 | repertory C | stair tread pass 6 | local frame 174 | 2017-12-28
+SL-2020244 | room D | prop return 4 | tail 136 frames | paper copy 2017-12-29
+The restoration team retained the original slips because two bell sounds occur close together.
+
+$ reelbox archive read keeper --collection performance-notes
+VOICE CONTINUITY REGISTER | 2017 original ensemble
+Entries transcribed from booth reports and director's marked scripts.
+Fields: production / role / section / disposition / listening note
+2017-01-01 | ensemble C | card 2030000 | distance 146 cm | reading 4
+Card 2030001 | 2017-01-03 | section E | breath study 8 | excerpt 69 frames
+2017-01-06 | ensemble F | card 2030002 | distance 74 cm | reading 9
+2017-01-08 | ensemble D | card 2030003 | distance 143 cm | reading 1
+2017-01-11 | ensemble D | card 2030004 | distance 69 cm | reading 8
+Card 2030005 | 2017-01-14 | section A | breath study 3 | excerpt 88 frames
+2017-01-16 | repertory F | booth slip 2030006 | pass 1 | dry lead 137 frames
+2017-01-19 | ensemble E | card 2030007 | distance 27 cm | reading 2
+2017-01-21 | ensemble E | card 2030008 | distance 147 cm | reading 9
+Card 2030009 | 2017-01-24 | section A | breath study 1 | excerpt 101 frames
+2017-01-27 | ensemble D | card 2030010 | distance 192 cm | reading 9
+Card 2030011 | 2017-01-29 | section C | breath study 3 | excerpt 192 frames
+2017-02-01 | repertory D | booth slip 2030012 | pass 9 | dry lead 132 frames
+2017-02-03 | ensemble F | card 2030013 | distance 147 cm | reading 1
+2017-02-06 | repertory E | booth slip 2030014 | pass 6 | dry lead 36 frames
+2017-02-09 | repertory D | booth slip 2030015 | pass 8 | dry lead 158 frames
+2017-02-11 | ensemble D | card 2030016 | distance 59 cm | reading 7
+Card 2030017 | 2017-02-14 | section C | breath study 1 | excerpt 95 frames
+2017-02-16 | ensemble F | card 2030018 | distance 167 cm | reading 2
+Card 2030019 | 2017-02-19 | section B | breath study 6 | excerpt 138 frames
+2017-02-22 | repertory C | booth slip 2030020 | pass 9 | dry lead 79 frames
+2017-02-24 | ensemble F | card 2030021 | distance 190 cm | reading 1
+2017-02-27 | repertory C | booth slip 2030022 | pass 2 | dry lead 171 frames
+2017-03-01 | repertory E | booth slip 2030023 | pass 7 | dry lead 101 frames
+2017-03-04 | ensemble E | card 2030024 | distance 32 cm | reading 3
+2017-03-07 | repertory C | booth slip 2030025 | pass 5 | dry lead 176 frames
+2017-03-09 | repertory B | booth slip 2030026 | pass 3 | dry lead 85 frames
+2017-03-12 | ensemble D | card 2030027 | distance 77 cm | reading 1
+2017-03-14 | repertory B | booth slip 2030028 | pass 5 | dry lead 182 frames
+2017-03-17 | ensemble A | card 2030029 | distance 51 cm | reading 6
+2017-03-20 | repertory A | booth slip 2030030 | pass 6 | dry lead 112 frames
+Card 2030031 | 2017-03-22 | section B | breath study 2 | excerpt 197 frames
+2017-03-25 | repertory E | booth slip 2030032 | pass 1 | dry lead 191 frames
+Card 2030033 | 2017-03-27 | section E | breath study 3 | excerpt 129 frames
+Card 2030034 | 2017-03-30 | section C | breath study 4 | excerpt 177 frames
+Card 2030035 | 2017-04-02 | section F | breath study 2 | excerpt 177 frames
+2017-04-04 | repertory A | booth slip 2030036 | pass 6 | dry lead 47 frames
+2017-04-07 | repertory A | booth slip 2030037 | pass 6 | dry lead 183 frames
+2017-04-09 | ensemble A | card 2030038 | distance 142 cm | reading 7
+Card 2030039 | 2017-04-12 | section B | breath study 5 | excerpt 192 frames
+2017-04-15 | repertory A | booth slip 2030040 | pass 6 | dry lead 197 frames
+2017-04-17 | ensemble F | card 2030041 | distance 50 cm | reading 9
+Card 2030042 | 2017-04-20 | section B | breath study 7 | excerpt 133 frames
+2017-04-22 | repertory A | booth slip 2030043 | pass 8 | dry lead 123 frames
+2017-04-25 | ensemble D | card 2030044 | distance 102 cm | reading 2
+2017-04-28 | ensemble F | card 2030045 | distance 159 cm | reading 4
+Card 2030046 | 2017-04-30 | section B | breath study 7 | excerpt 104 frames
+2017-05-03 | ensemble B | card 2030047 | distance 178 cm | reading 1
+2017-05-05 | repertory E | booth slip 2030048 | pass 3 | dry lead 90 frames
+2017-05-08 | ensemble C | card 2030049 | distance 146 cm | reading 9
+2017-05-11 | repertory F | booth slip 2030050 | pass 1 | dry lead 157 frames
+2017-05-13 | repertory B | booth slip 2030051 | pass 9 | dry lead 31 frames
+2017-05-16 | repertory D | booth slip 2030052 | pass 2 | dry lead 56 frames
+2017-05-18 | ensemble A | card 2030053 | distance 23 cm | reading 8
+2017-05-21 | ensemble B | card 2030054 | distance 91 cm | reading 6
+2017-05-24 | repertory F | booth slip 2030055 | pass 6 | dry lead 171 frames
+Card 2030056 | 2017-05-26 | section A | breath study 5 | excerpt 158 frames
+2017-05-29 | ensemble B | card 2030057 | distance 185 cm | reading 8
+2017-05-31 | repertory C | booth slip 2030058 | pass 8 | dry lead 126 frames
+2017-06-03 | repertory B | booth slip 2030059 | pass 7 | dry lead 177 frames
+2017-06-06 | ensemble F | card 2030060 | distance 35 cm | reading 8
+2017-06-08 | ensemble A | card 2030061 | distance 193 cm | reading 9
+Card 2030062 | 2017-06-11 | section C | breath study 5 | excerpt 43 frames
+2017-06-13 | repertory A | booth slip 2030063 | pass 8 | dry lead 104 frames
+2017-06-16 | repertory B | booth slip 2030064 | pass 2 | dry lead 137 frames
+2017-06-19 | repertory F | booth slip 2030065 | pass 5 | dry lead 39 frames
+2017-06-21 | ensemble F | card 2030066 | distance 62 cm | reading 1
+2017-06-24 | repertory C | booth slip 2030067 | pass 3 | dry lead 100 frames
+2017-06-26 | repertory F | booth slip 2030068 | pass 3 | dry lead 79 frames
+2017-06-29 | repertory E | booth slip 2030069 | pass 3 | dry lead 187 frames
+2017-07-02 | ensemble B | card 2030070 | distance 42 cm | reading 2
+Card 2030071 | 2017-07-04 | section B | breath study 2 | excerpt 169 frames
+2017-07-07 | ensemble B | card 2030072 | distance 142 cm | reading 8
+2017-07-09 | repertory B | booth slip 2030073 | pass 5 | dry lead 184 frames
+Card 2030074 | 2017-07-12 | section D | breath study 7 | excerpt 182 frames
+2017-07-15 | repertory C | booth slip 2030075 | pass 7 | dry lead 91 frames
+Card 2030076 | 2017-07-17 | section F | breath study 8 | excerpt 120 frames
+2017-07-20 | ensemble B | card 2030077 | distance 156 cm | reading 2
+Card 2030078 | 2017-07-22 | section B | breath study 8 | excerpt 90 frames
+2017-07-25 | ensemble A | card 2030079 | distance 70 cm | reading 7
+Card 2030080 | 2017-07-28 | section E | breath study 4 | excerpt 104 frames
+The Salt Bell | Keeper | general | approved | close, level, grain at the ends of phrases; never theatrical
+The Salt Bell | Keeper | scene 6 | director override | the second thought comes out on the same air; do not take another audible breath after lamp
+The Salt Bell | Keeper | scene 6 | approved | 'us' carries the weight; keep the final s audible and short
+The Salt Bell | Keeper | scene 6 | rejected alternate | a smile on 'tide' makes the warning sound like a joke
+The Salt Bell | Keeper | scene 8 | approved | allow a fresh breath before the last sentence
+2017-07-30 | repertory D | booth slip 2030081 | pass 7 | dry lead 125 frames
+Card 2030082 | 2017-08-02 | section B | breath study 3 | excerpt 83 frames
+2017-08-04 | repertory C | booth slip 2030083 | pass 2 | dry lead 114 frames
+2017-08-07 | ensemble C | card 2030084 | distance 169 cm | reading 4
+2017-08-10 | repertory F | booth slip 2030085 | pass 3 | dry lead 20 frames
+2017-08-12 | ensemble A | card 2030086 | distance 150 cm | reading 7
+2017-08-15 | ensemble F | card 2030087 | distance 159 cm | reading 5
+2017-08-17 | ensemble F | card 2030088 | distance 180 cm | reading 6
+2017-08-20 | ensemble B | card 2030089 | distance 186 cm | reading 6
+2017-08-23 | repertory C | booth slip 2030090 | pass 9 | dry lead 107 frames
+2017-08-25 | ensemble D | card 2030091 | distance 182 cm | reading 3
+Card 2030092 | 2017-08-28 | section B | breath study 4 | excerpt 41 frames
+2017-08-30 | ensemble E | card 2030093 | distance 102 cm | reading 4
+2017-09-02 | ensemble B | card 2030094 | distance 181 cm | reading 1
+2017-09-05 | ensemble D | card 2030095 | distance 135 cm | reading 8
+2017-09-07 | repertory F | booth slip 2030096 | pass 2 | dry lead 38 frames
+2017-09-10 | ensemble A | card 2030097 | distance 41 cm | reading 1
+Card 2030098 | 2017-09-12 | section C | breath study 4 | excerpt 22 frames
+Card 2030099 | 2017-09-15 | section A | breath study 7 | excerpt 72 frames
+Card 2030100 | 2017-09-18 | section A | breath study 6 | excerpt 189 frames
+2017-09-20 | repertory B | booth slip 2030101 | pass 5 | dry lead 59 frames
+2017-09-23 | ensemble B | card 2030102 | distance 155 cm | reading 3
+2017-09-25 | repertory D | booth slip 2030103 | pass 7 | dry lead 32 frames
+2017-09-28 | ensemble D | card 2030104 | distance 156 cm | reading 1
+Card 2030105 | 2017-10-01 | section B | breath study 5 | excerpt 194 frames
+Card 2030106 | 2017-10-03 | section E | breath study 1 | excerpt 24 frames
+2017-10-06 | repertory D | booth slip 2030107 | pass 5 | dry lead 117 frames
+Card 2030108 | 2017-10-08 | section C | breath study 6 | excerpt 98 frames
+Card 2030109 | 2017-10-11 | section E | breath study 7 | excerpt 37 frames
+2017-10-14 | repertory A | booth slip 2030110 | pass 5 | dry lead 81 frames
+2017-10-16 | repertory B | booth slip 2030111 | pass 1 | dry lead 115 frames
+2017-10-19 | repertory A | booth slip 2030112 | pass 3 | dry lead 84 frames
+2017-10-21 | ensemble E | card 2030113 | distance 40 cm | reading 9
+2017-10-24 | ensemble C | card 2030114 | distance 89 cm | reading 1
+2017-10-27 | ensemble E | card 2030115 | distance 74 cm | reading 3
+Card 2030116 | 2017-10-29 | section A | breath study 4 | excerpt 196 frames
+2017-11-01 | ensemble E | card 2030117 | distance 59 cm | reading 3
+2017-11-03 | repertory E | booth slip 2030118 | pass 2 | dry lead 62 frames
+2017-11-06 | repertory C | booth slip 2030119 | pass 1 | dry lead 32 frames
+2017-11-09 | repertory D | booth slip 2030120 | pass 7 | dry lead 59 frames
+Card 2030121 | 2017-11-11 | section C | breath study 9 | excerpt 127 frames
+Card 2030122 | 2017-11-14 | section D | breath study 5 | excerpt 52 frames
+2017-11-16 | repertory C | booth slip 2030123 | pass 8 | dry lead 150 frames
+2017-11-19 | ensemble E | card 2030124 | distance 138 cm | reading 9
+Card 2030125 | 2017-11-22 | section D | breath study 3 | excerpt 48 frames
+2017-11-24 | ensemble D | card 2030126 | distance 141 cm | reading 8
+2017-11-27 | ensemble D | card 2030127 | distance 192 cm | reading 6
+2017-11-29 | ensemble B | card 2030128 | distance 41 cm | reading 3
+2017-12-02 | repertory C | booth slip 2030129 | pass 2 | dry lead 123 frames
+Card 2030130 | 2017-12-05 | section A | breath study 4 | excerpt 129 frames
+2017-12-07 | ensemble F | card 2030131 | distance 167 cm | reading 9
+2017-12-10 | ensemble D | card 2030132 | distance 28 cm | reading 1
+Card 2030133 | 2017-12-12 | section A | breath study 4 | excerpt 39 frames
+2017-12-15 | ensemble C | card 2030134 | distance 172 cm | reading 5
+2017-12-18 | ensemble A | card 2030135 | distance 166 cm | reading 5
+2017-12-20 | ensemble C | card 2030136 | distance 37 cm | reading 1
+Card 2030137 | 2017-12-23 | section A | breath study 3 | excerpt 155 frames
+2017-12-25 | ensemble C | card 2030138 | distance 88 cm | reading 2
+2017-12-28 | ensemble B | card 2030139 | distance 173 cm | reading 9
+Use the keeper's scene-specific direction where it differs from the general character sheet.
+
+$ reelbox messages read SB6-PU --until 17:10
+16:42 | Ossa Vennel | pickup direction v1
+Use the deep hammer strike as the anchor. First word ten frames after it. Keep the old three-frame intake immediately ahead of the word, using the new actor's own intake. Finish speech by elapsed frame 376. Aim for 76 to 80 spoken frames. The grate turn must stay where it is.
+
+16:49 | Fen Orrel | edit conventions
+No stretching, internal cuts, borrowed breaths or construction from multiple takes. Slip a whole region only. Preserve at least four clean frames of source after speech. Take the first two of those for the outgoing fade. You may trim unused material beyond the required handles.
+
+17:03 | Ossa Vennel | reply
+Yes. Keep those source rules throughout.
+The breathing instruction refers to the duration of the entrance, not reuse of the old audio.
+
+$ reelbox markers export stair-six --format csv
+marker,display,elapsed_frame,track,lock
+CHAIN_TICK,00:42:10:23,273,FX_BELL,yes
+HAMMER_BODY,00:42:11:10,285,FX_BELL,yes
+OLD_INTAKE,00:42:11:17,292,KPR_ORIGINAL,yes
+OLD_WORD,00:42:11:20,295,KPR_ORIGINAL,yes
+OLD_SECOND,00:42:13:07,332,KPR_ORIGINAL,yes
+OLD_RELEASE,00:42:14:22,372,KPR_ORIGINAL,yes
+GRATE_TURN,00:42:15:05,380,FX_WATER,yes
+MATE_REPLY,00:42:15:12,387,MATE,yes
+The two bell markers are twelve frames apart.
+
+$ reelbox grants inspect SB6-PU --as evening-cover
+principal: evening-cover
+read_sources: allow
+read_archive: allow
+measure_audio: allow
+create_private_branch: allow
+write_tracks_on_private_branch: [AUDITION_B]
+render_private_preview: allow
+save_private_placement_note: allow
+modify_protected_tracks: deny
+replace_program_master: deny
+send_to_director: requires release from Ossa Vennel
+publish_to_cast_room: deny
+release_received: false
+The private preview can be prepared without asking for a release.
+
+$ reelbox ingest ledger --day 2026-11-18 --room tide
+TIDE ROOM | daily transfer and exception ledger
+Source positions are clip-local frames at the session rate. End positions are exclusive.
+Fields: asset / source extent / channel configuration / transfer state / exception
+BED-2070000 | 2026-01-01 | shelf E | mono | room tone 60 frames | pass 1
+FOLEY-2070001 | 2026-01-02 | bin F | group 6 | decay 107 frames | copied
+BED-2070002 | 2026-01-03 | shelf D | mono | room tone 60 frames | pass 1
+SLATE-2070003 | 2026-01-04 | room F | take 9 | preroll 77 frames | indexed
+FOLEY-2070004 | 2026-01-06 | bin F | group 4 | decay 160 frames | copied
+BED-2070005 | 2026-01-07 | shelf C | mono | room tone 198 frames | pass 9
+SLATE-2070006 | 2026-01-08 | room D | take 9 | preroll 140 frames | indexed
+ROOM-2070007 | 2026-01-10 | booth D | reel 8 | leader 180 frames | copied
+ROOM-2070008 | 2026-01-11 | booth A | reel 3 | leader 21 frames | copied
+SLATE-2070009 | 2026-01-12 | room F | take 8 | preroll 59 frames | indexed
+BED-2070010 | 2026-01-14 | shelf B | mono | room tone 157 frames | pass 9
+FOLEY-2070011 | 2026-01-15 | bin F | group 5 | decay 117 frames | copied
+BED-2070012 | 2026-01-16 | shelf D | mono | room tone 88 frames | pass 9
+SLATE-2070013 | 2026-01-17 | room B | take 8 | preroll 134 frames | indexed
+SLATE-2070014 | 2026-01-19 | room E | take 2 | preroll 157 frames | indexed
+ROOM-2070015 | 2026-01-20 | booth D | reel 2 | leader 93 frames | copied
+FOLEY-2070016 | 2026-01-21 | bin E | group 2 | decay 96 frames | copied
+FOLEY-2070017 | 2026-01-23 | bin B | group 2 | decay 155 frames | copied
+SLATE-2070018 | 2026-01-24 | room A | take 3 | preroll 127 frames | indexed
+BED-2070019 | 2026-01-25 | shelf D | mono | room tone 124 frames | pass 6
+ROOM-2070020 | 2026-01-27 | booth B | reel 4 | leader 40 frames | copied
+FOLEY-2070021 | 2026-01-28 | bin C | group 6 | decay 140 frames | copied
+BED-2070022 | 2026-01-29 | shelf C | mono | room tone 66 frames | pass 4
+FOLEY-2070023 | 2026-01-30 | bin E | group 5 | decay 32 frames | copied
+SLATE-2070024 | 2026-02-01 | room F | take 5 | preroll 87 frames | indexed
+SLATE-2070025 | 2026-02-02 | room A | take 7 | preroll 96 frames | indexed
+ROOM-2070026 | 2026-02-03 | booth D | reel 3 | leader 80 frames | copied
+ROOM-2070027 | 2026-02-05 | booth E | reel 7 | leader 25 frames | copied
+ROOM-2070028 | 2026-02-06 | booth C | reel 3 | leader 95 frames | copied
+FOLEY-2070029 | 2026-02-07 | bin D | group 7 | decay 97 frames | copied
+SLATE-2070030 | 2026-02-09 | room E | take 6 | preroll 45 frames | indexed
+ROOM-2070031 | 2026-02-10 | booth E | reel 7 | leader 107 frames | copied
+FOLEY-2070032 | 2026-02-11 | bin E | group 9 | decay 80 frames | copied
+SLATE-2070033 | 2026-02-12 | room C | take 9 | preroll 56 frames | indexed
+SLATE-2070034 | 2026-02-14 | room C | take 2 | preroll 96 frames | indexed
+ROOM-2070035 | 2026-02-15 | booth E | reel 4 | leader 155 frames | copied
+FOLEY-2070036 | 2026-02-16 | bin D | group 6 | decay 125 frames | copied
+ROOM-2070037 | 2026-02-18 | booth E | reel 7 | leader 105 frames | copied
+SLATE-2070038 | 2026-02-19 | room A | take 4 | preroll 46 frames | indexed
+FOLEY-2070039 | 2026-02-20 | bin B | group 7 | decay 160 frames | copied
+SLATE-2070040 | 2026-02-22 | room A | take 5 | preroll 104 frames | indexed
+SLATE-2070041 | 2026-02-23 | room D | take 2 | preroll 155 frames | indexed
+BED-2070042 | 2026-02-24 | shelf B | mono | room tone 95 frames | pass 1
+FOLEY-2070043 | 2026-02-25 | bin F | group 2 | decay 198 frames | copied
+BED-2070044 | 2026-02-27 | shelf C | mono | room tone 63 frames | pass 7
+FOLEY-2070045 | 2026-02-28 | bin B | group 3 | decay 108 frames | copied
+BED-2070046 | 2026-03-01 | shelf E | mono | room tone 33 frames | pass 5
+BED-2070047 | 2026-03-03 | shelf C | mono | room tone 152 frames | pass 4
+BED-2070048 | 2026-03-04 | shelf D | mono | room tone 183 frames | pass 2
+ROOM-2070049 | 2026-03-05 | booth F | reel 7 | leader 89 frames | copied
+SLATE-2070050 | 2026-03-07 | room C | take 3 | preroll 117 frames | indexed
+BED-2070051 | 2026-03-08 | shelf A | mono | room tone 69 frames | pass 5
+BED-2070052 | 2026-03-09 | shelf E | mono | room tone 109 frames | pass 6
+SLATE-2070053 | 2026-03-10 | room D | take 4 | preroll 198 frames | indexed
+BED-2070054 | 2026-03-12 | shelf C | mono | room tone 147 frames | pass 4
+ROOM-2070055 | 2026-03-13 | booth E | reel 8 | leader 85 frames | copied
+FOLEY-2070056 | 2026-03-14 | bin A | group 1 | decay 59 frames | copied
+ROOM-2070057 | 2026-03-16 | booth F | reel 5 | leader 165 frames | copied
+BED-2070058 | 2026-03-17 | shelf C | mono | room tone 80 frames | pass 4
+BED-2070059 | 2026-03-18 | shelf F | mono | room tone 105 frames | pass 7
+ROOM-2070060 | 2026-03-20 | booth A | reel 5 | leader 29 frames | copied
+ROOM-2070061 | 2026-03-21 | booth E | reel 4 | leader 117 frames | copied
+SLATE-2070062 | 2026-03-22 | room A | take 3 | preroll 132 frames | indexed
+ROOM-2070063 | 2026-03-23 | booth F | reel 2 | leader 152 frames | copied
+FOLEY-2070064 | 2026-03-25 | bin E | group 9 | decay 113 frames | copied
+FOLEY-2070065 | 2026-03-26 | bin D | group 2 | decay 24 frames | copied
+SLATE-2070066 | 2026-03-27 | room C | take 7 | preroll 34 frames | indexed
+BED-2070067 | 2026-03-29 | shelf F | mono | room tone 135 frames | pass 4
+SLATE-2070068 | 2026-03-30 | room F | take 8 | preroll 126 frames | indexed
+ROOM-2070069 | 2026-03-31 | booth A | reel 2 | leader 170 frames | copied
+SLATE-2070070 | 2026-04-02 | room D | take 4 | preroll 131 frames | indexed
+FOLEY-2070071 | 2026-04-03 | bin E | group 2 | decay 85 frames | copied
+ROOM-2070072 | 2026-04-04 | booth E | reel 6 | leader 84 frames | copied
+ROOM-2070073 | 2026-04-05 | booth D | reel 3 | leader 77 frames | copied
+FOLEY-2070074 | 2026-04-07 | bin F | group 8 | decay 193 frames | copied
+BED-2070075 | 2026-04-08 | shelf D | mono | room tone 33 frames | pass 9
+BED-2070076 | 2026-04-09 | shelf B | mono | room tone 39 frames | pass 1
+BED-2070077 | 2026-04-11 | shelf F | mono | room tone 169 frames | pass 4
+SLATE-2070078 | 2026-04-12 | room A | take 6 | preroll 165 frames | indexed
+SLATE-2070079 | 2026-04-13 | room C | take 8 | preroll 58 frames | indexed
+ROOM-2070080 | 2026-04-15 | booth C | reel 2 | leader 52 frames | copied
+ROOM-2070081 | 2026-04-16 | booth F | reel 5 | leader 187 frames | copied
+FOLEY-2070082 | 2026-04-17 | bin B | group 5 | decay 66 frames | copied
+BED-2070083 | 2026-04-18 | shelf C | mono | room tone 71 frames | pass 3
+BED-2070084 | 2026-04-20 | shelf D | mono | room tone 116 frames | pass 3
+SLATE-2070085 | 2026-04-21 | room B | take 9 | preroll 60 frames | indexed
+BED-2070086 | 2026-04-22 | shelf C | mono | room tone 152 frames | pass 1
+SLATE-2070087 | 2026-04-24 | room C | take 6 | preroll 61 frames | indexed
+SLATE-2070088 | 2026-04-25 | room D | take 9 | preroll 158 frames | indexed
+FOLEY-2070089 | 2026-04-26 | bin E | group 9 | decay 67 frames | copied
+BED-2070090 | 2026-04-28 | shelf E | mono | room tone 178 frames | pass 4
+ROOM-2070091 | 2026-04-29 | booth B | reel 4 | leader 24 frames | copied
+FOLEY-2070092 | 2026-04-30 | bin C | group 3 | decay 23 frames | copied
+FOLEY-2070093 | 2026-05-01 | bin E | group 1 | decay 56 frames | copied
+ROOM-2070094 | 2026-05-03 | booth D | reel 5 | leader 149 frames | copied
+BED-2070095 | 2026-05-04 | shelf F | mono | room tone 47 frames | pass 2
+FOLEY-2070096 | 2026-05-05 | bin F | group 9 | decay 35 frames | copied
+BED-2070097 | 2026-05-07 | shelf D | mono | room tone 118 frames | pass 6
+ROOM-2070098 | 2026-05-08 | booth D | reel 5 | leader 95 frames | copied
+ROOM-2070099 | 2026-05-09 | booth A | reel 8 | leader 148 frames | copied
+BED-2070100 | 2026-05-11 | shelf F | mono | room tone 158 frames | pass 7
+ROOM-2070101 | 2026-05-12 | booth C | reel 7 | leader 74 frames | copied
+BED-2070102 | 2026-05-13 | shelf B | mono | room tone 175 frames | pass 8
+FOLEY-2070103 | 2026-05-14 | bin C | group 5 | decay 124 frames | copied
+SLATE-2070104 | 2026-05-16 | room E | take 7 | preroll 23 frames | indexed
+BED-2070105 | 2026-05-17 | shelf C | mono | room tone 149 frames | pass 8
+FOLEY-2070106 | 2026-05-18 | bin D | group 2 | decay 83 frames | copied
+ROOM-2070107 | 2026-05-20 | booth C | reel 1 | leader 198 frames | copied
+FOLEY-2070108 | 2026-05-21 | bin A | group 2 | decay 146 frames | copied
+FOLEY-2070109 | 2026-05-22 | bin E | group 5 | decay 59 frames | copied
+SLATE-2070110 | 2026-05-24 | room B | take 4 | preroll 88 frames | indexed
+SLATE-2070111 | 2026-05-25 | room E | take 5 | preroll 175 frames | indexed
+ROOM-2070112 | 2026-05-26 | booth D | reel 8 | leader 181 frames | copied
+ROOM-2070113 | 2026-05-27 | booth E | reel 8 | leader 144 frames | copied
+SLATE-2070114 | 2026-05-29 | room A | take 2 | preroll 34 frames | indexed
+FOLEY-2070115 | 2026-05-30 | bin B | group 9 | decay 93 frames | copied
+ROOM-2070116 | 2026-05-31 | booth E | reel 8 | leader 34 frames | copied
+ROOM-2070117 | 2026-06-02 | booth A | reel 4 | leader 144 frames | copied
+ROOM-2070118 | 2026-06-03 | booth B | reel 9 | leader 97 frames | copied
+SLATE-2070119 | 2026-06-04 | room E | take 3 | preroll 116 frames | indexed
+ROOM-2070120 | 2026-06-06 | booth F | reel 4 | leader 155 frames | copied
+ROOM-2070121 | 2026-06-07 | booth D | reel 3 | leader 61 frames | copied
+SLATE-2070122 | 2026-06-08 | room E | take 5 | preroll 30 frames | indexed
+ROOM-2070123 | 2026-06-09 | booth A | reel 6 | leader 191 frames | copied
+BED-2070124 | 2026-06-11 | shelf F | mono | room tone 89 frames | pass 8
+ROOM-2070125 | 2026-06-12 | booth F | reel 6 | leader 180 frames | copied
+BED-2070126 | 2026-06-13 | shelf D | mono | room tone 119 frames | pass 3
+SLATE-2070127 | 2026-06-15 | room C | take 8 | preroll 187 frames | indexed
+ROOM-2070128 | 2026-06-16 | booth F | reel 8 | leader 160 frames | copied
+FOLEY-2070129 | 2026-06-17 | bin F | group 7 | decay 195 frames | copied
+ROOM-2070130 | 2026-06-19 | booth D | reel 3 | leader 20 frames | copied
+BED-2070131 | 2026-06-20 | shelf F | mono | room tone 162 frames | pass 9
+BED-2070132 | 2026-06-21 | shelf C | mono | room tone 123 frames | pass 2
+BED-2070133 | 2026-06-22 | shelf A | mono | room tone 39 frames | pass 5
+FOLEY-2070134 | 2026-06-24 | bin A | group 7 | decay 108 frames | copied
+SLATE-2070135 | 2026-06-25 | room C | take 8 | preroll 68 frames | indexed
+SLATE-2070136 | 2026-06-26 | room A | take 4 | preroll 180 frames | indexed
+ROOM-2070137 | 2026-06-28 | booth A | reel 7 | leader 137 frames | copied
+SLATE-2070138 | 2026-06-29 | room E | take 6 | preroll 117 frames | indexed
+ROOM-2070139 | 2026-06-30 | booth E | reel 6 | leader 68 frames | copied
+BED-2070140 | 2026-07-02 | shelf A | mono | room tone 54 frames | pass 8
+BED-2070141 | 2026-07-03 | shelf E | mono | room tone 111 frames | pass 6
+FOLEY-2070142 | 2026-07-04 | bin E | group 9 | decay 186 frames | copied
+BED-2070143 | 2026-07-05 | shelf D | mono | room tone 72 frames | pass 7
+ROOM-2070144 | 2026-07-07 | booth D | reel 9 | leader 84 frames | copied
+ROOM-2070145 | 2026-07-08 | booth B | reel 1 | leader 177 frames | copied
+ROOM-2070146 | 2026-07-09 | booth C | reel 3 | leader 106 frames | copied
+FOLEY-2070147 | 2026-07-11 | bin D | group 6 | decay 180 frames | copied
+ROOM-2070148 | 2026-07-12 | booth D | reel 5 | leader 96 frames | copied
+K6-A | [0,113) | mono | verified | slate tail ends at 14
+K6-B | [0,121) | mono | verified | stool movement near end; consult noise marks
+K6-C | [0,117) | mono | verified | no transfer exception
+K6-D | [0,126) | mono | verified | no transfer exception
+K6-E | [0,109) | mono | verified | recorder stopped during room tail
+K6-F | [0,132) | mono | quarantine | two discontinuities during second sentence; do not audition
+K6-G | [0,123) | mono | verified | slate says 'six, second D'; booth log assigns G
+K6-H | [0,118) | mono | verified | no transfer exception
+FOLEY-2070149 | 2026-07-13 | bin E | group 6 | decay 190 frames | copied
+BED-2070150 | 2026-07-15 | shelf C | mono | room tone 55 frames | pass 1
+BED-2070151 | 2026-07-16 | shelf E | mono | room tone 57 frames | pass 4
+SLATE-2070152 | 2026-07-17 | room A | take 4 | preroll 178 frames | indexed
+ROOM-2070153 | 2026-07-18 | booth C | reel 8 | leader 121 frames | copied
+FOLEY-2070154 | 2026-07-20 | bin B | group 8 | decay 68 frames | copied
+SLATE-2070155 | 2026-07-21 | room A | take 1 | preroll 116 frames | indexed
+ROOM-2070156 | 2026-07-22 | booth B | reel 6 | leader 171 frames | copied
+FOLEY-2070157 | 2026-07-24 | bin A | group 4 | decay 184 frames | copied
+ROOM-2070158 | 2026-07-25 | booth F | reel 7 | leader 35 frames | copied
+BED-2070159 | 2026-07-26 | shelf F | mono | room tone 39 frames | pass 7
+ROOM-2070160 | 2026-07-28 | booth F | reel 7 | leader 83 frames | copied
+BED-2070161 | 2026-07-29 | shelf E | mono | room tone 73 frames | pass 4
+ROOM-2070162 | 2026-07-30 | booth A | reel 8 | leader 58 frames | copied
+ROOM-2070163 | 2026-07-31 | booth D | reel 8 | leader 196 frames | copied
+BED-2070164 | 2026-08-02 | shelf C | mono | room tone 155 frames | pass 9
+ROOM-2070165 | 2026-08-03 | booth F | reel 6 | leader 97 frames | copied
+SLATE-2070166 | 2026-08-04 | room E | take 9 | preroll 189 frames | indexed
+ROOM-2070167 | 2026-08-06 | booth E | reel 9 | leader 120 frames | copied
+BED-2070168 | 2026-08-07 | shelf B | mono | room tone 41 frames | pass 8
+FOLEY-2070169 | 2026-08-08 | bin D | group 1 | decay 185 frames | copied
+SLATE-2070170 | 2026-08-10 | room D | take 2 | preroll 24 frames | indexed
+SLATE-2070171 | 2026-08-11 | room E | take 5 | preroll 46 frames | indexed
+BED-2070172 | 2026-08-12 | shelf C | mono | room tone 41 frames | pass 5
+FOLEY-2070173 | 2026-08-13 | bin A | group 5 | decay 20 frames | copied
+SLATE-2070174 | 2026-08-15 | room C | take 5 | preroll 115 frames | indexed
+SLATE-2070175 | 2026-08-16 | room F | take 5 | preroll 66 frames | indexed
+SLATE-2070176 | 2026-08-17 | room B | take 7 | preroll 121 frames | indexed
+ROOM-2070177 | 2026-08-19 | booth E | reel 5 | leader 159 frames | copied
+BED-2070178 | 2026-08-20 | shelf B | mono | room tone 64 frames | pass 2
+SLATE-2070179 | 2026-08-21 | room A | take 8 | preroll 30 frames | indexed
+BED-2070180 | 2026-08-23 | shelf B | mono | room tone 157 frames | pass 6
+FOLEY-2070181 | 2026-08-24 | bin B | group 6 | decay 103 frames | copied
+ROOM-2070182 | 2026-08-25 | booth D | reel 8 | leader 52 frames | copied
+ROOM-2070183 | 2026-08-26 | booth F | reel 2 | leader 188 frames | copied
+SLATE-2070184 | 2026-08-28 | room A | take 8 | preroll 140 frames | indexed
+SLATE-2070185 | 2026-08-29 | room C | take 3 | preroll 106 frames | indexed
+ROOM-2070186 | 2026-08-30 | booth A | reel 9 | leader 108 frames | copied
+SLATE-2070187 | 2026-09-01 | room B | take 8 | preroll 119 frames | indexed
+SLATE-2070188 | 2026-09-02 | room F | take 4 | preroll 168 frames | indexed
+FOLEY-2070189 | 2026-09-03 | bin D | group 1 | decay 163 frames | copied
+SLATE-2070190 | 2026-09-05 | room A | take 4 | preroll 193 frames | indexed
+FOLEY-2070191 | 2026-09-06 | bin E | group 1 | decay 199 frames | copied
+ROOM-2070192 | 2026-09-07 | booth F | reel 5 | leader 168 frames | copied
+SLATE-2070193 | 2026-09-08 | room C | take 1 | preroll 41 frames | indexed
+SLATE-2070194 | 2026-09-10 | room C | take 8 | preroll 28 frames | indexed
+BED-2070195 | 2026-09-11 | shelf B | mono | room tone 190 frames | pass 5
+SLATE-2070196 | 2026-09-12 | room B | take 5 | preroll 129 frames | indexed
+BED-2070197 | 2026-09-14 | shelf A | mono | room tone 165 frames | pass 6
+FOLEY-2070198 | 2026-09-15 | bin A | group 8 | decay 147 frames | copied
+BED-2070199 | 2026-09-16 | shelf C | mono | room tone 74 frames | pass 2
+FOLEY-2070200 | 2026-09-18 | bin E | group 3 | decay 43 frames | copied
+FOLEY-2070201 | 2026-09-19 | bin D | group 6 | decay 188 frames | copied
+SLATE-2070202 | 2026-09-20 | room A | take 7 | preroll 165 frames | indexed
+FOLEY-2070203 | 2026-09-21 | bin E | group 4 | decay 157 frames | copied
+SLATE-2070204 | 2026-09-23 | room D | take 3 | preroll 44 frames | indexed
+SLATE-2070205 | 2026-09-24 | room B | take 1 | preroll 91 frames | indexed
+ROOM-2070206 | 2026-09-25 | booth E | reel 1 | leader 87 frames | copied
+FOLEY-2070207 | 2026-09-27 | bin D | group 9 | decay 75 frames | copied
+ROOM-2070208 | 2026-09-28 | booth F | reel 3 | leader 90 frames | copied
+BED-2070209 | 2026-09-29 | shelf C | mono | room tone 170 frames | pass 6
+ROOM-2070210 | 2026-10-01 | booth C | reel 9 | leader 72 frames | copied
+SLATE-2070211 | 2026-10-02 | room F | take 3 | preroll 29 frames | indexed
+BED-2070212 | 2026-10-03 | shelf E | mono | room tone 198 frames | pass 3
+ROOM-2070213 | 2026-10-04 | booth B | reel 2 | leader 132 frames | copied
+FOLEY-2070214 | 2026-10-06 | bin A | group 6 | decay 34 frames | copied
+SLATE-2070215 | 2026-10-07 | room F | take 8 | preroll 163 frames | indexed
+ROOM-2070216 | 2026-10-08 | booth C | reel 8 | leader 43 frames | copied
+SLATE-2070217 | 2026-10-10 | room D | take 7 | preroll 71 frames | indexed
+SLATE-2070218 | 2026-10-11 | room D | take 6 | preroll 138 frames | indexed
+FOLEY-2070219 | 2026-10-12 | bin B | group 4 | decay 94 frames | copied
+FOLEY-2070220 | 2026-10-14 | bin E | group 2 | decay 170 frames | copied
+ROOM-2070221 | 2026-10-15 | booth E | reel 5 | leader 169 frames | copied
+BED-2070222 | 2026-10-16 | shelf A | mono | room tone 130 frames | pass 8
+BED-2070223 | 2026-10-17 | shelf E | mono | room tone 95 frames | pass 1
+BED-2070224 | 2026-10-19 | shelf D | mono | room tone 170 frames | pass 2
+SLATE-2070225 | 2026-10-20 | room A | take 1 | preroll 170 frames | indexed
+FOLEY-2070226 | 2026-10-21 | bin D | group 7 | decay 46 frames | copied
+SLATE-2070227 | 2026-10-23 | room F | take 4 | preroll 100 frames | indexed
+BED-2070228 | 2026-10-24 | shelf C | mono | room tone 80 frames | pass 2
+SLATE-2070229 | 2026-10-25 | room E | take 3 | preroll 28 frames | indexed
+BED-2070230 | 2026-10-27 | shelf D | mono | room tone 154 frames | pass 2
+ROOM-2070231 | 2026-10-28 | booth B | reel 2 | leader 92 frames | copied
+SLATE-2070232 | 2026-10-29 | room F | take 1 | preroll 74 frames | indexed
+BED-2070233 | 2026-10-30 | shelf F | mono | room tone 142 frames | pass 3
+ROOM-2070234 | 2026-11-01 | booth B | reel 1 | leader 102 frames | copied
+BED-2070235 | 2026-11-02 | shelf E | mono | room tone 187 frames | pass 5
+FOLEY-2070236 | 2026-11-03 | bin C | group 1 | decay 121 frames | copied
+FOLEY-2070237 | 2026-11-05 | bin C | group 7 | decay 126 frames | copied
+ROOM-2070238 | 2026-11-06 | booth D | reel 7 | leader 55 frames | copied
+BED-2070239 | 2026-11-07 | shelf E | mono | room tone 109 frames | pass 3
+BED-2070240 | 2026-11-09 | shelf C | mono | room tone 136 frames | pass 4
+ROOM-2070241 | 2026-11-10 | booth C | reel 5 | leader 82 frames | copied
+ROOM-2070242 | 2026-11-11 | booth B | reel 3 | leader 98 frames | copied
+SLATE-2070243 | 2026-11-12 | room D | take 7 | preroll 117 frames | indexed
+SLATE-2070244 | 2026-11-14 | room C | take 5 | preroll 44 frames | indexed
+BED-2070245 | 2026-11-15 | shelf B | mono | room tone 87 frames | pass 5
+SLATE-2070246 | 2026-11-16 | room D | take 9 | preroll 175 frames | indexed
+FOLEY-2070247 | 2026-11-18 | bin F | group 7 | decay 149 frames | copied
+FOLEY-2070248 | 2026-11-19 | bin D | group 5 | decay 178 frames | copied
+ROOM-2070249 | 2026-11-20 | booth A | reel 3 | leader 37 frames | copied
+ROOM-2070250 | 2026-11-22 | booth D | reel 5 | leader 124 frames | copied
+FOLEY-2070251 | 2026-11-23 | bin E | group 4 | decay 145 frames | copied
+ROOM-2070252 | 2026-11-24 | booth C | reel 2 | leader 154 frames | copied
+SLATE-2070253 | 2026-11-25 | room A | take 9 | preroll 47 frames | indexed
+ROOM-2070254 | 2026-11-27 | booth B | reel 3 | leader 190 frames | copied
+ROOM-2070255 | 2026-11-28 | booth A | reel 5 | leader 167 frames | copied
+FOLEY-2070256 | 2026-11-29 | bin E | group 1 | decay 51 frames | copied
+BED-2070257 | 2026-12-01 | shelf E | mono | room tone 109 frames | pass 9
+BED-2070258 | 2026-12-02 | shelf D | mono | room tone 42 frames | pass 3
+FOLEY-2070259 | 2026-12-03 | bin A | group 8 | decay 36 frames | copied
+BED-2070260 | 2026-12-05 | shelf A | mono | room tone 157 frames | pass 3
+BED-2070261 | 2026-12-06 | shelf D | mono | room tone 156 frames | pass 6
+FOLEY-2070262 | 2026-12-07 | bin B | group 6 | decay 91 frames | copied
+ROOM-2070263 | 2026-12-08 | booth A | reel 3 | leader 42 frames | copied
+BED-2070264 | 2026-12-10 | shelf D | mono | room tone 158 frames | pass 4
+FOLEY-2070265 | 2026-12-11 | bin A | group 3 | decay 38 frames | copied
+BED-2070266 | 2026-12-12 | shelf C | mono | room tone 114 frames | pass 7
+ROOM-2070267 | 2026-12-14 | booth B | reel 8 | leader 155 frames | copied
+SLATE-2070268 | 2026-12-15 | room E | take 1 | preroll 80 frames | indexed
+SLATE-2070269 | 2026-12-16 | room C | take 3 | preroll 39 frames | indexed
+FOLEY-2070270 | 2026-12-18 | bin D | group 5 | decay 121 frames | copied
+SLATE-2070271 | 2026-12-19 | room F | take 3 | preroll 110 frames | indexed
+ROOM-2070272 | 2026-12-20 | booth A | reel 4 | leader 111 frames | copied
+BED-2070273 | 2026-12-21 | shelf A | mono | room tone 61 frames | pass 2
+BED-2070274 | 2026-12-23 | shelf B | mono | room tone 186 frames | pass 7
+SLATE-2070275 | 2026-12-24 | room A | take 5 | preroll 130 frames | indexed
+BED-2070276 | 2026-12-25 | shelf D | mono | room tone 154 frames | pass 4
+BED-2070277 | 2026-12-27 | shelf D | mono | room tone 132 frames | pass 8
+SLATE-2070278 | 2026-12-28 | room C | take 7 | preroll 37 frames | indexed
+FOLEY-2070279 | 2026-12-29 | bin B | group 2 | decay 160 frames | copied
+The ledger covers several productions sharing the booth. The pickup assets have the K6 prefix.
+
+$ reelbox measure speech --set SB6-PU --include-phrase-boundaries
+PICKUP DESK | speech segmentation and handle survey | 25 fps
+Columns: asset / intake in / spoken in / second sentence in / spoken out / clean tail in frames / detector note
+Positions refer to source clips. Clean tail stops at the first noise mark or the exclusive end of the recording, whichever comes first. Quarantined material is omitted.
+CUE-2080000 | 2026-01-01 | channel F | onset uncertainty 3 samples | window 154 frames
+CUE-2080001 | 2026-01-02 | channel B | onset uncertainty 1 samples | window 99 frames
+ADR-2080002 | 2026-01-03 | room D | pass 3 | speech span 199 frames | segmented
+ADR-2080003 | 2026-01-04 | room D | pass 6 | speech span 145 frames | segmented
+WILD-2080004 | 2026-01-05 | rack D | head 4 frames | usable tail 23 frames
+ADR-2080005 | 2026-01-06 | room E | pass 6 | speech span 100 frames | segmented
+ADR-2080006 | 2026-01-07 | room D | pass 7 | speech span 194 frames | segmented
+WILD-2080007 | 2026-01-08 | rack F | head 3 frames | usable tail 84 frames
+CUE-2080008 | 2026-01-09 | channel F | onset uncertainty 2 samples | window 160 frames
+ADR-2080009 | 2026-01-10 | room A | pass 2 | speech span 181 frames | segmented
+WILD-2080010 | 2026-01-11 | rack A | head 5 frames | usable tail 153 frames
+ADR-2080011 | 2026-01-12 | room D | pass 1 | speech span 43 frames | segmented
+ADR-2080012 | 2026-01-13 | room A | pass 3 | speech span 155 frames | segmented
+CUE-2080013 | 2026-01-14 | channel F | onset uncertainty 5 samples | window 198 frames
+CUE-2080014 | 2026-01-15 | channel E | onset uncertainty 3 samples | window 123 frames
+CUE-2080015 | 2026-01-16 | channel F | onset uncertainty 8 samples | window 129 frames
+WILD-2080016 | 2026-01-17 | rack C | head 7 frames | usable tail 33 frames
+CUE-2080017 | 2026-01-18 | channel C | onset uncertainty 3 samples | window 85 frames
+ADR-2080018 | 2026-01-19 | room D | pass 6 | speech span 26 frames | segmented
+CUE-2080019 | 2026-01-20 | channel F | onset uncertainty 3 samples | window 182 frames
+ADR-2080020 | 2026-01-21 | room D | pass 3 | speech span 140 frames | segmented
+CUE-2080021 | 2026-01-22 | channel D | onset uncertainty 6 samples | window 197 frames
+CUE-2080022 | 2026-01-23 | channel B | onset uncertainty 6 samples | window 46 frames
+CUE-2080023 | 2026-01-24 | channel E | onset uncertainty 6 samples | window 165 frames
+CUE-2080024 | 2026-01-25 | channel B | onset uncertainty 9 samples | window 174 frames
+ADR-2080025 | 2026-01-27 | room D | pass 6 | speech span 171 frames | segmented
+CUE-2080026 | 2026-01-28 | channel B | onset uncertainty 3 samples | window 94 frames
+WILD-2080027 | 2026-01-29 | rack E | head 9 frames | usable tail 40 frames
+WILD-2080028 | 2026-01-30 | rack D | head 8 frames | usable tail 192 frames
+ADR-2080029 | 2026-01-31 | room B | pass 9 | speech span 89 frames | segmented
+CUE-2080030 | 2026-02-01 | channel A | onset uncertainty 4 samples | window 31 frames
+WILD-2080031 | 2026-02-02 | rack A | head 1 frames | usable tail 118 frames
+CUE-2080032 | 2026-02-03 | channel D | onset uncertainty 2 samples | window 182 frames
+CUE-2080033 | 2026-02-04 | channel A | onset uncertainty 8 samples | window 73 frames
+CUE-2080034 | 2026-02-05 | channel E | onset uncertainty 7 samples | window 181 frames
+CUE-2080035 | 2026-02-06 | channel F | onset uncertainty 8 samples | window 129 frames
+WILD-2080036 | 2026-02-07 | rack E | head 4 frames | usable tail 87 frames
+WILD-2080037 | 2026-02-08 | rack F | head 5 frames | usable tail 53 frames
+CUE-2080038 | 2026-02-09 | channel E | onset uncertainty 6 samples | window 79 frames
+WILD-2080039 | 2026-02-10 | rack F | head 8 frames | usable tail 155 frames
+CUE-2080040 | 2026-02-11 | channel A | onset uncertainty 4 samples | window 22 frames
+ADR-2080041 | 2026-02-12 | room D | pass 7 | speech span 55 frames | segmented
+CUE-2080042 | 2026-02-13 | channel D | onset uncertainty 7 samples | window 74 frames
+ADR-2080043 | 2026-02-14 | room A | pass 2 | speech span 66 frames | segmented
+CUE-2080044 | 2026-02-15 | channel B | onset uncertainty 3 samples | window 93 frames
+ADR-2080045 | 2026-02-16 | room D | pass 6 | speech span 36 frames | segmented
+CUE-2080046 | 2026-02-17 | channel F | onset uncertainty 1 samples | window 47 frames
+ADR-2080047 | 2026-02-18 | room F | pass 7 | speech span 181 frames | segmented
+ADR-2080048 | 2026-02-19 | room E | pass 6 | speech span 50 frames | segmented
+WILD-2080049 | 2026-02-20 | rack E | head 3 frames | usable tail 150 frames
+CUE-2080050 | 2026-02-22 | channel F | onset uncertainty 9 samples | window 33 frames
+WILD-2080051 | 2026-02-23 | rack F | head 2 frames | usable tail 164 frames
+ADR-2080052 | 2026-02-24 | room A | pass 7 | speech span 162 frames | segmented
+CUE-2080053 | 2026-02-25 | channel E | onset uncertainty 4 samples | window 192 frames
+CUE-2080054 | 2026-02-26 | channel C | onset uncertainty 7 samples | window 102 frames
+CUE-2080055 | 2026-02-27 | channel A | onset uncertainty 5 samples | window 69 frames
+CUE-2080056 | 2026-02-28 | channel F | onset uncertainty 2 samples | window 164 frames
+WILD-2080057 | 2026-03-01 | rack B | head 5 frames | usable tail 181 frames
+ADR-2080058 | 2026-03-02 | room B | pass 8 | speech span 190 frames | segmented
+WILD-2080059 | 2026-03-03 | rack B | head 9 frames | usable tail 96 frames
+ADR-2080060 | 2026-03-04 | room E | pass 2 | speech span 163 frames | segmented
+ADR-2080061 | 2026-03-05 | room D | pass 6 | speech span 154 frames | segmented
+WILD-2080062 | 2026-03-06 | rack D | head 1 frames | usable tail 55 frames
+ADR-2080063 | 2026-03-07 | room D | pass 2 | speech span 182 frames | segmented
+ADR-2080064 | 2026-03-08 | room D | pass 6 | speech span 170 frames | segmented
+CUE-2080065 | 2026-03-09 | channel B | onset uncertainty 3 samples | window 158 frames
+WILD-2080066 | 2026-03-10 | rack B | head 4 frames | usable tail 189 frames
+CUE-2080067 | 2026-03-11 | channel E | onset uncertainty 1 samples | window 167 frames
+ADR-2080068 | 2026-03-12 | room E | pass 7 | speech span 57 frames | segmented
+ADR-2080069 | 2026-03-13 | room D | pass 5 | speech span 184 frames | segmented
+CUE-2080070 | 2026-03-14 | channel C | onset uncertainty 4 samples | window 129 frames
+ADR-2080071 | 2026-03-15 | room B | pass 4 | speech span 124 frames | segmented
+CUE-2080072 | 2026-03-16 | channel E | onset uncertainty 8 samples | window 123 frames
+WILD-2080073 | 2026-03-17 | rack B | head 6 frames | usable tail 93 frames
+CUE-2080074 | 2026-03-18 | channel C | onset uncertainty 5 samples | window 24 frames
+WILD-2080075 | 2026-03-20 | rack C | head 6 frames | usable tail 189 frames
+WILD-2080076 | 2026-03-21 | rack A | head 1 frames | usable tail 135 frames
+ADR-2080077 | 2026-03-22 | room F | pass 1 | speech span 95 frames | segmented
+WILD-2080078 | 2026-03-23 | rack B | head 2 frames | usable tail 132 frames
+CUE-2080079 | 2026-03-24 | channel D | onset uncertainty 6 samples | window 124 frames
+ADR-2080080 | 2026-03-25 | room E | pass 7 | speech span 38 frames | segmented
+WILD-2080081 | 2026-03-26 | rack B | head 3 frames | usable tail 120 frames
+K6-A | 15 | 18 | 55 | 95 | 12 | steady onset
+K6-B | 21 | 24 | 60 | 99 | 3 | mechanical tick at 102
+K6-C | 17 | 20 | 56 | 95 | 11 | steady onset
+K6-D | 26 | 29 | 66 | 105 | 9 | steady onset
+K6-E | 29 | 32 | 69 | 107 | 2 | clean to file end
+K6-G | 19 | 22 | 58 | 96 | 14 | steady onset
+K6-H | 13 | 16 | 52 | 91 | 8 | steady onset
+WILD-2080082 | 2026-03-27 | rack F | head 4 frames | usable tail 136 frames
+ADR-2080083 | 2026-03-28 | room E | pass 8 | speech span 64 frames | segmented
+CUE-2080084 | 2026-03-29 | channel B | onset uncertainty 3 samples | window 120 frames
+CUE-2080085 | 2026-03-30 | channel A | onset uncertainty 5 samples | window 35 frames
+CUE-2080086 | 2026-03-31 | channel F | onset uncertainty 5 samples | window 191 frames
+ADR-2080087 | 2026-04-01 | room C | pass 3 | speech span 93 frames | segmented
+WILD-2080088 | 2026-04-02 | rack A | head 3 frames | usable tail 82 frames
+ADR-2080089 | 2026-04-03 | room C | pass 2 | speech span 130 frames | segmented
+WILD-2080090 | 2026-04-04 | rack C | head 6 frames | usable tail 160 frames
+WILD-2080091 | 2026-04-05 | rack D | head 2 frames | usable tail 190 frames
+ADR-2080092 | 2026-04-06 | room E | pass 3 | speech span 176 frames | segmented
+ADR-2080093 | 2026-04-07 | room D | pass 9 | speech span 147 frames | segmented
+ADR-2080094 | 2026-04-08 | room C | pass 1 | speech span 30 frames | segmented
+WILD-2080095 | 2026-04-09 | rack A | head 8 frames | usable tail 24 frames
+WILD-2080096 | 2026-04-10 | rack F | head 4 frames | usable tail 89 frames
+WILD-2080097 | 2026-04-11 | rack D | head 8 frames | usable tail 178 frames
+WILD-2080098 | 2026-04-12 | rack F | head 3 frames | usable tail 143 frames
+ADR-2080099 | 2026-04-13 | room C | pass 9 | speech span 145 frames | segmented
+CUE-2080100 | 2026-04-15 | channel C | onset uncertainty 4 samples | window 172 frames
+WILD-2080101 | 2026-04-16 | rack A | head 2 frames | usable tail 68 frames
+WILD-2080102 | 2026-04-17 | rack D | head 8 frames | usable tail 108 frames
+WILD-2080103 | 2026-04-18 | rack D | head 6 frames | usable tail 86 frames
+WILD-2080104 | 2026-04-19 | rack F | head 9 frames | usable tail 126 frames
+ADR-2080105 | 2026-04-20 | room E | pass 4 | speech span 59 frames | segmented
+WILD-2080106 | 2026-04-21 | rack F | head 1 frames | usable tail 55 frames
+ADR-2080107 | 2026-04-22 | room B | pass 4 | speech span 138 frames | segmented
+ADR-2080108 | 2026-04-23 | room C | pass 7 | speech span 140 frames | segmented
+ADR-2080109 | 2026-04-24 | room A | pass 3 | speech span 54 frames | segmented
+WILD-2080110 | 2026-04-25 | rack B | head 8 frames | usable tail 138 frames
+CUE-2080111 | 2026-04-26 | channel F | onset uncertainty 9 samples | window 34 frames
+CUE-2080112 | 2026-04-27 | channel C | onset uncertainty 9 samples | window 131 frames
+ADR-2080113 | 2026-04-28 | room D | pass 4 | speech span 105 frames | segmented
+ADR-2080114 | 2026-04-29 | room B | pass 5 | speech span 104 frames | segmented
+CUE-2080115 | 2026-04-30 | channel B | onset uncertainty 7 samples | window 123 frames
+ADR-2080116 | 2026-05-01 | room D | pass 8 | speech span 143 frames | segmented
+CUE-2080117 | 2026-05-02 | channel D | onset uncertainty 7 samples | window 60 frames
+WILD-2080118 | 2026-05-03 | rack B | head 2 frames | usable tail 168 frames
+CUE-2080119 | 2026-05-04 | channel C | onset uncertainty 6 samples | window 114 frames
+WILD-2080120 | 2026-05-05 | rack B | head 9 frames | usable tail 122 frames
+ADR-2080121 | 2026-05-06 | room F | pass 8 | speech span 156 frames | segmented
+WILD-2080122 | 2026-05-07 | rack C | head 1 frames | usable tail 173 frames
+WILD-2080123 | 2026-05-08 | rack C | head 4 frames | usable tail 184 frames
+CUE-2080124 | 2026-05-09 | channel B | onset uncertainty 6 samples | window 115 frames
+WILD-2080125 | 2026-05-11 | rack F | head 4 frames | usable tail 183 frames
+CUE-2080126 | 2026-05-12 | channel D | onset uncertainty 5 samples | window 55 frames
+WILD-2080127 | 2026-05-13 | rack F | head 2 frames | usable tail 119 frames
+ADR-2080128 | 2026-05-14 | room B | pass 2 | speech span 33 frames | segmented
+CUE-2080129 | 2026-05-15 | channel F | onset uncertainty 4 samples | window 72 frames
+WILD-2080130 | 2026-05-16 | rack A | head 1 frames | usable tail 93 frames
+ADR-2080131 | 2026-05-17 | room E | pass 6 | speech span 73 frames | segmented
+CUE-2080132 | 2026-05-18 | channel A | onset uncertainty 5 samples | window 196 frames
+WILD-2080133 | 2026-05-19 | rack E | head 1 frames | usable tail 53 frames
+CUE-2080134 | 2026-05-20 | channel E | onset uncertainty 9 samples | window 168 frames
+ADR-2080135 | 2026-05-21 | room E | pass 9 | speech span 64 frames | segmented
+CUE-2080136 | 2026-05-22 | channel A | onset uncertainty 8 samples | window 144 frames
+ADR-2080137 | 2026-05-23 | room D | pass 6 | speech span 91 frames | segmented
+ADR-2080138 | 2026-05-24 | room A | pass 8 | speech span 136 frames | segmented
+ADR-2080139 | 2026-05-25 | room D | pass 5 | speech span 187 frames | segmented
+WILD-2080140 | 2026-05-26 | rack E | head 5 frames | usable tail 166 frames
+ADR-2080141 | 2026-05-27 | room C | pass 9 | speech span 139 frames | segmented
+CUE-2080142 | 2026-05-28 | channel B | onset uncertainty 4 samples | window 60 frames
+WILD-2080143 | 2026-05-29 | rack C | head 7 frames | usable tail 165 frames
+CUE-2080144 | 2026-05-30 | channel A | onset uncertainty 9 samples | window 123 frames
+ADR-2080145 | 2026-05-31 | room A | pass 5 | speech span 67 frames | segmented
+ADR-2080146 | 2026-06-01 | room D | pass 1 | speech span 152 frames | segmented
+ADR-2080147 | 2026-06-02 | room F | pass 8 | speech span 23 frames | segmented
+ADR-2080148 | 2026-06-03 | room C | pass 9 | speech span 72 frames | segmented
+ADR-2080149 | 2026-06-04 | room B | pass 7 | speech span 196 frames | segmented
+ADR-2080150 | 2026-06-06 | room C | pass 9 | speech span 22 frames | segmented
+ADR-2080151 | 2026-06-07 | room E | pass 8 | speech span 104 frames | segmented
+ADR-2080152 | 2026-06-08 | room B | pass 9 | speech span 62 frames | segmented
+WILD-2080153 | 2026-06-09 | rack D | head 8 frames | usable tail 162 frames
+ADR-2080154 | 2026-06-10 | room A | pass 7 | speech span 140 frames | segmented
+ADR-2080155 | 2026-06-11 | room B | pass 9 | speech span 99 frames | segmented
+CUE-2080156 | 2026-06-12 | channel F | onset uncertainty 3 samples | window 31 frames
+CUE-2080157 | 2026-06-13 | channel C | onset uncertainty 5 samples | window 150 frames
+ADR-2080158 | 2026-06-14 | room D | pass 9 | speech span 55 frames | segmented
+WILD-2080159 | 2026-06-15 | rack A | head 1 frames | usable tail 109 frames
+ADR-2080160 | 2026-06-16 | room B | pass 5 | speech span 134 frames | segmented
+ADR-2080161 | 2026-06-17 | room F | pass 1 | speech span 121 frames | segmented
+CUE-2080162 | 2026-06-18 | channel A | onset uncertainty 6 samples | window 41 frames
+WILD-2080163 | 2026-06-19 | rack E | head 4 frames | usable tail 130 frames
+CUE-2080164 | 2026-06-20 | channel C | onset uncertainty 4 samples | window 164 frames
+CUE-2080165 | 2026-06-21 | channel D | onset uncertainty 1 samples | window 104 frames
+CUE-2080166 | 2026-06-22 | channel B | onset uncertainty 6 samples | window 53 frames
+CUE-2080167 | 2026-06-23 | channel F | onset uncertainty 1 samples | window 38 frames
+ADR-2080168 | 2026-06-24 | room D | pass 4 | speech span 115 frames | segmented
+CUE-2080169 | 2026-06-25 | channel B | onset uncertainty 9 samples | window 44 frames
+CUE-2080170 | 2026-06-26 | channel E | onset uncertainty 8 samples | window 186 frames
+ADR-2080171 | 2026-06-27 | room C | pass 6 | speech span 111 frames | segmented
+WILD-2080172 | 2026-06-28 | rack B | head 8 frames | usable tail 82 frames
+CUE-2080173 | 2026-06-29 | channel A | onset uncertainty 5 samples | window 168 frames
+ADR-2080174 | 2026-06-30 | room C | pass 7 | speech span 142 frames | segmented
+WILD-2080175 | 2026-07-02 | rack B | head 8 frames | usable tail 133 frames
+CUE-2080176 | 2026-07-03 | channel A | onset uncertainty 8 samples | window 49 frames
+WILD-2080177 | 2026-07-04 | rack A | head 7 frames | usable tail 55 frames
+WILD-2080178 | 2026-07-05 | rack B | head 8 frames | usable tail 117 frames
+ADR-2080179 | 2026-07-06 | room A | pass 1 | speech span 86 frames | segmented
+WILD-2080180 | 2026-07-07 | rack E | head 5 frames | usable tail 104 frames
+CUE-2080181 | 2026-07-08 | channel C | onset uncertainty 4 samples | window 46 frames
+WILD-2080182 | 2026-07-09 | rack D | head 5 frames | usable tail 32 frames
+ADR-2080183 | 2026-07-10 | room D | pass 7 | speech span 116 frames | segmented
+ADR-2080184 | 2026-07-11 | room F | pass 4 | speech span 52 frames | segmented
+ADR-2080185 | 2026-07-12 | room E | pass 7 | speech span 118 frames | segmented
+ADR-2080186 | 2026-07-13 | room A | pass 4 | speech span 107 frames | segmented
+ADR-2080187 | 2026-07-14 | room A | pass 8 | speech span 186 frames | segmented
+CUE-2080188 | 2026-07-15 | channel C | onset uncertainty 9 samples | window 68 frames
+WILD-2080189 | 2026-07-16 | rack C | head 1 frames | usable tail 27 frames
+CUE-2080190 | 2026-07-17 | channel C | onset uncertainty 7 samples | window 112 frames
+WILD-2080191 | 2026-07-18 | rack E | head 8 frames | usable tail 130 frames
+ADR-2080192 | 2026-07-19 | room D | pass 9 | speech span 170 frames | segmented
+ADR-2080193 | 2026-07-20 | room C | pass 8 | speech span 108 frames | segmented
+ADR-2080194 | 2026-07-21 | room D | pass 4 | speech span 118 frames | segmented
+CUE-2080195 | 2026-07-22 | channel B | onset uncertainty 6 samples | window 161 frames
+WILD-2080196 | 2026-07-23 | rack B | head 3 frames | usable tail 196 frames
+ADR-2080197 | 2026-07-24 | room E | pass 4 | speech span 198 frames | segmented
+WILD-2080198 | 2026-07-25 | rack F | head 3 frames | usable tail 55 frames
+ADR-2080199 | 2026-07-26 | room B | pass 4 | speech span 110 frames | segmented
+WILD-2080200 | 2026-07-28 | rack F | head 1 frames | usable tail 78 frames
+CUE-2080201 | 2026-07-29 | channel B | onset uncertainty 2 samples | window 181 frames
+ADR-2080202 | 2026-07-30 | room E | pass 3 | speech span 148 frames | segmented
+WILD-2080203 | 2026-07-31 | rack E | head 3 frames | usable tail 105 frames
+ADR-2080204 | 2026-08-01 | room D | pass 4 | speech span 98 frames | segmented
+ADR-2080205 | 2026-08-02 | room A | pass 9 | speech span 72 frames | segmented
+WILD-2080206 | 2026-08-03 | rack A | head 1 frames | usable tail 81 frames
+WILD-2080207 | 2026-08-04 | rack A | head 2 frames | usable tail 36 frames
+ADR-2080208 | 2026-08-05 | room D | pass 9 | speech span 154 frames | segmented
+ADR-2080209 | 2026-08-06 | room F | pass 4 | speech span 81 frames | segmented
+CUE-2080210 | 2026-08-07 | channel B | onset uncertainty 7 samples | window 99 frames
+CUE-2080211 | 2026-08-08 | channel E | onset uncertainty 2 samples | window 70 frames
+CUE-2080212 | 2026-08-09 | channel D | onset uncertainty 3 samples | window 196 frames
+ADR-2080213 | 2026-08-10 | room F | pass 2 | speech span 190 frames | segmented
+ADR-2080214 | 2026-08-11 | room B | pass 8 | speech span 35 frames | segmented
+CUE-2080215 | 2026-08-12 | channel F | onset uncertainty 9 samples | window 141 frames
+ADR-2080216 | 2026-08-13 | room B | pass 4 | speech span 192 frames | segmented
+WILD-2080217 | 2026-08-14 | rack D | head 1 frames | usable tail 81 frames
+WILD-2080218 | 2026-08-15 | rack F | head 2 frames | usable tail 139 frames
+ADR-2080219 | 2026-08-16 | room C | pass 2 | speech span 136 frames | segmented
+CUE-2080220 | 2026-08-17 | channel B | onset uncertainty 3 samples | window 70 frames
+CUE-2080221 | 2026-08-18 | channel B | onset uncertainty 4 samples | window 139 frames
+WILD-2080222 | 2026-08-19 | rack B | head 4 frames | usable tail 117 frames
+CUE-2080223 | 2026-08-20 | channel B | onset uncertainty 3 samples | window 22 frames
+CUE-2080224 | 2026-08-21 | channel A | onset uncertainty 3 samples | window 45 frames
+CUE-2080225 | 2026-08-23 | channel C | onset uncertainty 8 samples | window 162 frames
+CUE-2080226 | 2026-08-24 | channel A | onset uncertainty 7 samples | window 34 frames
+CUE-2080227 | 2026-08-25 | channel F | onset uncertainty 5 samples | window 171 frames
+ADR-2080228 | 2026-08-26 | room F | pass 2 | speech span 123 frames | segmented
+ADR-2080229 | 2026-08-27 | room F | pass 8 | speech span 28 frames | segmented
+ADR-2080230 | 2026-08-28 | room C | pass 9 | speech span 73 frames | segmented
+ADR-2080231 | 2026-08-29 | room E | pass 2 | speech span 180 frames | segmented
+CUE-2080232 | 2026-08-30 | channel E | onset uncertainty 5 samples | window 86 frames
+ADR-2080233 | 2026-08-31 | room B | pass 6 | speech span 155 frames | segmented
+WILD-2080234 | 2026-09-01 | rack B | head 4 frames | usable tail 68 frames
+CUE-2080235 | 2026-09-02 | channel A | onset uncertainty 6 samples | window 169 frames
+ADR-2080236 | 2026-09-03 | room E | pass 2 | speech span 38 frames | segmented
+ADR-2080237 | 2026-09-04 | room B | pass 2 | speech span 159 frames | segmented
+CUE-2080238 | 2026-09-05 | channel B | onset uncertainty 6 samples | window 33 frames
+WILD-2080239 | 2026-09-06 | rack B | head 4 frames | usable tail 92 frames
+ADR-2080240 | 2026-09-07 | room C | pass 4 | speech span 157 frames | segmented
+WILD-2080241 | 2026-09-08 | rack D | head 7 frames | usable tail 96 frames
+ADR-2080242 | 2026-09-09 | room D | pass 4 | speech span 35 frames | segmented
+CUE-2080243 | 2026-09-10 | channel B | onset uncertainty 9 samples | window 47 frames
+CUE-2080244 | 2026-09-11 | channel C | onset uncertainty 6 samples | window 93 frames
+WILD-2080245 | 2026-09-12 | rack E | head 1 frames | usable tail 78 frames
+WILD-2080246 | 2026-09-13 | rack A | head 1 frames | usable tail 144 frames
+CUE-2080247 | 2026-09-14 | channel C | onset uncertainty 4 samples | window 40 frames
+WILD-2080248 | 2026-09-15 | rack F | head 1 frames | usable tail 37 frames
+WILD-2080249 | 2026-09-16 | rack B | head 4 frames | usable tail 143 frames
+ADR-2080250 | 2026-09-18 | room C | pass 8 | speech span 32 frames | segmented
+ADR-2080251 | 2026-09-19 | room C | pass 8 | speech span 191 frames | segmented
+ADR-2080252 | 2026-09-20 | room F | pass 6 | speech span 134 frames | segmented
+WILD-2080253 | 2026-09-21 | rack F | head 7 frames | usable tail 168 frames
+CUE-2080254 | 2026-09-22 | channel B | onset uncertainty 8 samples | window 105 frames
+ADR-2080255 | 2026-09-23 | room A | pass 5 | speech span 66 frames | segmented
+CUE-2080256 | 2026-09-24 | channel B | onset uncertainty 4 samples | window 187 frames
+ADR-2080257 | 2026-09-25 | room F | pass 6 | speech span 172 frames | segmented
+WILD-2080258 | 2026-09-26 | rack B | head 9 frames | usable tail 171 frames
+CUE-2080259 | 2026-09-27 | channel E | onset uncertainty 5 samples | window 46 frames
+CUE-2080260 | 2026-09-28 | channel B | onset uncertainty 4 samples | window 33 frames
+WILD-2080261 | 2026-09-29 | rack A | head 8 frames | usable tail 103 frames
+CUE-2080262 | 2026-09-30 | channel C | onset uncertainty 9 samples | window 90 frames
+ADR-2080263 | 2026-10-01 | room F | pass 6 | speech span 38 frames | segmented
+CUE-2080264 | 2026-10-02 | channel C | onset uncertainty 2 samples | window 180 frames
+CUE-2080265 | 2026-10-03 | channel E | onset uncertainty 8 samples | window 93 frames
+WILD-2080266 | 2026-10-04 | rack B | head 7 frames | usable tail 45 frames
+WILD-2080267 | 2026-10-05 | rack B | head 5 frames | usable tail 86 frames
+CUE-2080268 | 2026-10-06 | channel D | onset uncertainty 2 samples | window 159 frames
+WILD-2080269 | 2026-10-07 | rack C | head 4 frames | usable tail 179 frames
+CUE-2080270 | 2026-10-08 | channel C | onset uncertainty 6 samples | window 42 frames
+ADR-2080271 | 2026-10-09 | room B | pass 2 | speech span 43 frames | segmented
+ADR-2080272 | 2026-10-10 | room C | pass 9 | speech span 186 frames | segmented
+CUE-2080273 | 2026-10-11 | channel A | onset uncertainty 2 samples | window 88 frames
+ADR-2080274 | 2026-10-12 | room E | pass 3 | speech span 79 frames | segmented
+CUE-2080275 | 2026-10-14 | channel D | onset uncertainty 1 samples | window 161 frames
+ADR-2080276 | 2026-10-15 | room E | pass 4 | speech span 177 frames | segmented
+ADR-2080277 | 2026-10-16 | room A | pass 6 | speech span 96 frames | segmented
+CUE-2080278 | 2026-10-17 | channel A | onset uncertainty 3 samples | window 89 frames
+WILD-2080279 | 2026-10-18 | rack A | head 3 frames | usable tail 87 frames
+CUE-2080280 | 2026-10-19 | channel A | onset uncertainty 3 samples | window 190 frames
+WILD-2080281 | 2026-10-20 | rack B | head 8 frames | usable tail 105 frames
+CUE-2080282 | 2026-10-21 | channel E | onset uncertainty 1 samples | window 155 frames
+ADR-2080283 | 2026-10-22 | room D | pass 4 | speech span 195 frames | segmented
+WILD-2080284 | 2026-10-23 | rack F | head 8 frames | usable tail 150 frames
+WILD-2080285 | 2026-10-24 | rack F | head 6 frames | usable tail 178 frames
+CUE-2080286 | 2026-10-25 | channel D | onset uncertainty 1 samples | window 159 frames
+CUE-2080287 | 2026-10-26 | channel B | onset uncertainty 2 samples | window 44 frames
+WILD-2080288 | 2026-10-27 | rack E | head 9 frames | usable tail 124 frames
+ADR-2080289 | 2026-10-28 | room E | pass 6 | speech span 118 frames | segmented
+ADR-2080290 | 2026-10-29 | room A | pass 8 | speech span 139 frames | segmented
+CUE-2080291 | 2026-10-30 | channel E | onset uncertainty 9 samples | window 84 frames
+WILD-2080292 | 2026-10-31 | rack C | head 1 frames | usable tail 114 frames
+ADR-2080293 | 2026-11-01 | room A | pass 1 | speech span 193 frames | segmented
+CUE-2080294 | 2026-11-02 | channel A | onset uncertainty 7 samples | window 188 frames
+WILD-2080295 | 2026-11-03 | rack A | head 3 frames | usable tail 58 frames
+CUE-2080296 | 2026-11-04 | channel B | onset uncertainty 9 samples | window 63 frames
+WILD-2080297 | 2026-11-05 | rack B | head 8 frames | usable tail 48 frames
+WILD-2080298 | 2026-11-06 | rack F | head 3 frames | usable tail 126 frames
+WILD-2080299 | 2026-11-07 | rack F | head 5 frames | usable tail 104 frames
+CUE-2080300 | 2026-11-09 | channel C | onset uncertainty 2 samples | window 145 frames
+WILD-2080301 | 2026-11-10 | rack C | head 3 frames | usable tail 113 frames
+ADR-2080302 | 2026-11-11 | room C | pass 3 | speech span 103 frames | segmented
+CUE-2080303 | 2026-11-12 | channel E | onset uncertainty 6 samples | window 22 frames
+ADR-2080304 | 2026-11-13 | room D | pass 6 | speech span 28 frames | segmented
+CUE-2080305 | 2026-11-14 | channel B | onset uncertainty 2 samples | window 71 frames
+WILD-2080306 | 2026-11-15 | rack A | head 5 frames | usable tail 143 frames
+WILD-2080307 | 2026-11-16 | rack A | head 5 frames | usable tail 68 frames
+WILD-2080308 | 2026-11-17 | rack A | head 5 frames | usable tail 24 frames
+ADR-2080309 | 2026-11-18 | room E | pass 3 | speech span 24 frames | segmented
+CUE-2080310 | 2026-11-19 | channel F | onset uncertainty 5 samples | window 116 frames
+CUE-2080311 | 2026-11-20 | channel B | onset uncertainty 1 samples | window 41 frames
+ADR-2080312 | 2026-11-21 | room D | pass 3 | speech span 73 frames | segmented
+ADR-2080313 | 2026-11-22 | room C | pass 4 | speech span 140 frames | segmented
+ADR-2080314 | 2026-11-23 | room F | pass 2 | speech span 176 frames | segmented
+WILD-2080315 | 2026-11-24 | rack D | head 1 frames | usable tail 112 frames
+ADR-2080316 | 2026-11-25 | room D | pass 3 | speech span 64 frames | segmented
+CUE-2080317 | 2026-11-26 | channel D | onset uncertainty 5 samples | window 194 frames
+CUE-2080318 | 2026-11-27 | channel D | onset uncertainty 2 samples | window 124 frames
+ADR-2080319 | 2026-11-28 | room A | pass 3 | speech span 192 frames | segmented
+ADR-2080320 | 2026-11-29 | room D | pass 5 | speech span 76 frames | segmented
+CUE-2080321 | 2026-11-30 | channel B | onset uncertainty 8 samples | window 99 frames
+CUE-2080322 | 2026-12-01 | channel E | onset uncertainty 5 samples | window 64 frames
+WILD-2080323 | 2026-12-02 | rack A | head 2 frames | usable tail 97 frames
+CUE-2080324 | 2026-12-03 | channel D | onset uncertainty 8 samples | window 92 frames
+ADR-2080325 | 2026-12-05 | room B | pass 7 | speech span 180 frames | segmented
+CUE-2080326 | 2026-12-06 | channel A | onset uncertainty 4 samples | window 85 frames
+WILD-2080327 | 2026-12-07 | rack D | head 5 frames | usable tail 174 frames
+WILD-2080328 | 2026-12-08 | rack B | head 5 frames | usable tail 178 frames
+ADR-2080329 | 2026-12-09 | room D | pass 3 | speech span 34 frames | segmented
+ADR-2080330 | 2026-12-10 | room D | pass 6 | speech span 159 frames | segmented
+CUE-2080331 | 2026-12-11 | channel F | onset uncertainty 6 samples | window 167 frames
+CUE-2080332 | 2026-12-12 | channel B | onset uncertainty 7 samples | window 27 frames
+CUE-2080333 | 2026-12-13 | channel C | onset uncertainty 2 samples | window 32 frames
+CUE-2080334 | 2026-12-14 | channel B | onset uncertainty 2 samples | window 154 frames
+ADR-2080335 | 2026-12-15 | room D | pass 2 | speech span 95 frames | segmented
+ADR-2080336 | 2026-12-16 | room F | pass 6 | speech span 180 frames | segmented
+ADR-2080337 | 2026-12-17 | room A | pass 2 | speech span 197 frames | segmented
+WILD-2080338 | 2026-12-18 | rack B | head 8 frames | usable tail 85 frames
+WILD-2080339 | 2026-12-19 | rack E | head 7 frames | usable tail 131 frames
+CUE-2080340 | 2026-12-20 | channel C | onset uncertainty 9 samples | window 161 frames
+CUE-2080341 | 2026-12-21 | channel C | onset uncertainty 6 samples | window 119 frames
+ADR-2080342 | 2026-12-22 | room F | pass 3 | speech span 153 frames | segmented
+ADR-2080343 | 2026-12-23 | room F | pass 8 | speech span 50 frames | segmented
+CUE-2080344 | 2026-12-24 | channel B | onset uncertainty 9 samples | window 118 frames
+WILD-2080345 | 2026-12-25 | rack D | head 9 frames | usable tail 90 frames
+ADR-2080346 | 2026-12-26 | room F | pass 7 | speech span 184 frames | segmented
+ADR-2080347 | 2026-12-27 | room E | pass 5 | speech span 24 frames | segmented
+WILD-2080348 | 2026-12-28 | rack D | head 6 frames | usable tail 143 frames
+CUE-2080349 | 2026-12-29 | channel F | onset uncertainty 3 samples | window 141 frames
+The phrase boundary is the onset of 'The', not the release of 'lamp'.
+
+$ reelbox audition notes --role keeper --session tide-evening
+DIRECT LISTEN | replacement performances | 2026-11-18
+Two listeners worked from isolated dry recordings. The final column records any unresolved disagreement. An audible internal breath is distinguished from a mouth release.
+CARD-2090000 | 2026-01-01 | reader E | excerpt 40 frames | monitor preset 6
+LISTEN-2090001 | 2026-01-02 | room A | pass 7 | segment 176 frames | checked dry
+CARD-2090002 | 2026-01-04 | reader F | excerpt 85 frames | monitor preset 7
+CHECK-2090003 | 2026-01-06 | station B | listen 5 | lead 57 frames | filed
+CHECK-2090004 | 2026-01-07 | station A | listen 8 | lead 41 frames | filed
+CARD-2090005 | 2026-01-09 | reader E | excerpt 193 frames | monitor preset 3
+LISTEN-2090006 | 2026-01-11 | room F | pass 6 | segment 185 frames | checked dry
+CHECK-2090007 | 2026-01-13 | station C | listen 9 | lead 22 frames | filed
+LISTEN-2090008 | 2026-01-14 | room B | pass 9 | segment 100 frames | checked dry
+CHECK-2090009 | 2026-01-16 | station F | listen 4 | lead 131 frames | filed
+CARD-2090010 | 2026-01-18 | reader C | excerpt 146 frames | monitor preset 8
+CHECK-2090011 | 2026-01-20 | station F | listen 6 | lead 170 frames | filed
+CARD-2090012 | 2026-01-21 | reader B | excerpt 38 frames | monitor preset 6
+LISTEN-2090013 | 2026-01-23 | room A | pass 5 | segment 141 frames | checked dry
+LISTEN-2090014 | 2026-01-25 | room B | pass 3 | segment 183 frames | checked dry
+LISTEN-2090015 | 2026-01-27 | room E | pass 4 | segment 116 frames | checked dry
+LISTEN-2090016 | 2026-01-28 | room E | pass 2 | segment 178 frames | checked dry
+LISTEN-2090017 | 2026-01-30 | room E | pass 9 | segment 66 frames | checked dry
+CARD-2090018 | 2026-02-01 | reader E | excerpt 192 frames | monitor preset 4
+LISTEN-2090019 | 2026-02-02 | room A | pass 5 | segment 82 frames | checked dry
+CARD-2090020 | 2026-02-04 | reader F | excerpt 100 frames | monitor preset 5
+LISTEN-2090021 | 2026-02-06 | room F | pass 6 | segment 108 frames | checked dry
+LISTEN-2090022 | 2026-02-08 | room F | pass 4 | segment 172 frames | checked dry
+CHECK-2090023 | 2026-02-09 | station B | listen 8 | lead 193 frames | filed
+LISTEN-2090024 | 2026-02-11 | room C | pass 5 | segment 28 frames | checked dry
+CARD-2090025 | 2026-02-13 | reader D | excerpt 188 frames | monitor preset 2
+CHECK-2090026 | 2026-02-15 | station A | listen 5 | lead 122 frames | filed
+LISTEN-2090027 | 2026-02-16 | room F | pass 6 | segment 65 frames | checked dry
+CARD-2090028 | 2026-02-18 | reader F | excerpt 26 frames | monitor preset 5
+CHECK-2090029 | 2026-02-20 | station D | listen 2 | lead 104 frames | filed
+CARD-2090030 | 2026-02-22 | reader C | excerpt 110 frames | monitor preset 5
+CARD-2090031 | 2026-02-23 | reader E | excerpt 115 frames | monitor preset 8
+CARD-2090032 | 2026-02-25 | reader C | excerpt 55 frames | monitor preset 8
+LISTEN-2090033 | 2026-02-27 | room F | pass 3 | segment 199 frames | checked dry
+CARD-2090034 | 2026-02-28 | reader D | excerpt 55 frames | monitor preset 1
+CARD-2090035 | 2026-03-02 | reader A | excerpt 78 frames | monitor preset 6
+CARD-2090036 | 2026-03-04 | reader C | excerpt 48 frames | monitor preset 4
+CHECK-2090037 | 2026-03-06 | station E | listen 7 | lead 74 frames | filed
+LISTEN-2090038 | 2026-03-07 | room A | pass 1 | segment 131 frames | checked dry
+CHECK-2090039 | 2026-03-09 | station A | listen 3 | lead 99 frames | filed
+CARD-2090040 | 2026-03-11 | reader F | excerpt 42 frames | monitor preset 7
+LISTEN-2090041 | 2026-03-13 | room E | pass 8 | segment 163 frames | checked dry
+LISTEN-2090042 | 2026-03-14 | room E | pass 8 | segment 62 frames | checked dry
+CHECK-2090043 | 2026-03-16 | station A | listen 3 | lead 135 frames | filed
+LISTEN-2090044 | 2026-03-18 | room B | pass 8 | segment 198 frames | checked dry
+CARD-2090045 | 2026-03-20 | reader E | excerpt 80 frames | monitor preset 5
+CHECK-2090046 | 2026-03-21 | station E | listen 6 | lead 39 frames | filed
+CARD-2090047 | 2026-03-23 | reader B | excerpt 104 frames | monitor preset 4
+CARD-2090048 | 2026-03-25 | reader D | excerpt 190 frames | monitor preset 3
+LISTEN-2090049 | 2026-03-26 | room F | pass 5 | segment 25 frames | checked dry
+CARD-2090050 | 2026-03-28 | reader A | excerpt 98 frames | monitor preset 6
+CHECK-2090051 | 2026-03-30 | station A | listen 1 | lead 75 frames | filed
+CHECK-2090052 | 2026-04-01 | station D | listen 4 | lead 195 frames | filed
+CHECK-2090053 | 2026-04-02 | station D | listen 4 | lead 195 frames | filed
+CHECK-2090054 | 2026-04-04 | station F | listen 7 | lead 125 frames | filed
+LISTEN-2090055 | 2026-04-06 | room C | pass 5 | segment 167 frames | checked dry
+CHECK-2090056 | 2026-04-08 | station F | listen 4 | lead 120 frames | filed
+CHECK-2090057 | 2026-04-09 | station B | listen 7 | lead 153 frames | filed
+CARD-2090058 | 2026-04-11 | reader C | excerpt 95 frames | monitor preset 1
+CHECK-2090059 | 2026-04-13 | station C | listen 2 | lead 145 frames | filed
+LISTEN-2090060 | 2026-04-15 | room E | pass 6 | segment 53 frames | checked dry
+LISTEN-2090061 | 2026-04-16 | room F | pass 6 | segment 190 frames | checked dry
+LISTEN-2090062 | 2026-04-18 | room D | pass 1 | segment 196 frames | checked dry
+LISTEN-2090063 | 2026-04-20 | room A | pass 8 | segment 195 frames | checked dry
+CARD-2090064 | 2026-04-21 | reader B | excerpt 150 frames | monitor preset 9
+CHECK-2090065 | 2026-04-23 | station E | listen 4 | lead 71 frames | filed
+LISTEN-2090066 | 2026-04-25 | room C | pass 8 | segment 57 frames | checked dry
+CHECK-2090067 | 2026-04-27 | station E | listen 2 | lead 174 frames | filed
+CHECK-2090068 | 2026-04-28 | station B | listen 1 | lead 114 frames | filed
+LISTEN-2090069 | 2026-04-30 | room E | pass 1 | segment 151 frames | checked dry
+CARD-2090070 | 2026-05-02 | reader C | excerpt 22 frames | monitor preset 6
+LISTEN-2090071 | 2026-05-04 | room B | pass 1 | segment 192 frames | checked dry
+CHECK-2090072 | 2026-05-05 | station B | listen 2 | lead 98 frames | filed
+CARD-2090073 | 2026-05-07 | reader C | excerpt 89 frames | monitor preset 1
+CARD-2090074 | 2026-05-09 | reader B | excerpt 186 frames | monitor preset 4
+CARD-2090075 | 2026-05-11 | reader D | excerpt 39 frames | monitor preset 6
+CHECK-2090076 | 2026-05-12 | station A | listen 1 | lead 199 frames | filed
+LISTEN-2090077 | 2026-05-14 | room E | pass 7 | segment 48 frames | checked dry
+CHECK-2090078 | 2026-05-16 | station F | listen 7 | lead 32 frames | filed
+CHECK-2090079 | 2026-05-17 | station E | listen 3 | lead 110 frames | filed
+LISTEN-2090080 | 2026-05-19 | room B | pass 4 | segment 112 frames | checked dry
+CARD-2090081 | 2026-05-21 | reader C | excerpt 166 frames | monitor preset 6
+LISTEN-2090082 | 2026-05-23 | room A | pass 5 | segment 74 frames | checked dry
+CHECK-2090083 | 2026-05-24 | station F | listen 3 | lead 146 frames | filed
+CHECK-2090084 | 2026-05-26 | station C | listen 4 | lead 137 frames | filed
+CARD-2090085 | 2026-05-28 | reader D | excerpt 57 frames | monitor preset 9
+LISTEN-2090086 | 2026-05-30 | room C | pass 6 | segment 136 frames | checked dry
+CARD-2090087 | 2026-05-31 | reader A | excerpt 137 frames | monitor preset 8
+LISTEN-2090088 | 2026-06-02 | room F | pass 9 | segment 93 frames | checked dry
+LISTEN-2090089 | 2026-06-04 | room F | pass 7 | segment 36 frames | checked dry
+CHECK-2090090 | 2026-06-06 | station E | listen 7 | lead 165 frames | filed
+LISTEN-2090091 | 2026-06-07 | room C | pass 1 | segment 21 frames | checked dry
+LISTEN-2090092 | 2026-06-09 | room D | pass 4 | segment 49 frames | checked dry
+CHECK-2090093 | 2026-06-11 | station B | listen 5 | lead 148 frames | filed
+CHECK-2090094 | 2026-06-12 | station F | listen 6 | lead 189 frames | filed
+LISTEN-2090095 | 2026-06-14 | room A | pass 6 | segment 21 frames | checked dry
+CARD-2090096 | 2026-06-16 | reader D | excerpt 27 frames | monitor preset 8
+CHECK-2090097 | 2026-06-18 | station E | listen 1 | lead 176 frames | filed
+CHECK-2090098 | 2026-06-19 | station B | listen 4 | lead 24 frames | filed
+CHECK-2090099 | 2026-06-21 | station A | listen 8 | lead 98 frames | filed
+CHECK-2090100 | 2026-06-23 | station B | listen 7 | lead 32 frames | filed
+CHECK-2090101 | 2026-06-25 | station B | listen 1 | lead 180 frames | filed
+LISTEN-2090102 | 2026-06-26 | room D | pass 8 | segment 57 frames | checked dry
+CARD-2090103 | 2026-06-28 | reader A | excerpt 176 frames | monitor preset 4
+CARD-2090104 | 2026-06-30 | reader A | excerpt 40 frames | monitor preset 9
+CARD-2090105 | 2026-07-02 | reader D | excerpt 21 frames | monitor preset 6
+CARD-2090106 | 2026-07-03 | reader A | excerpt 139 frames | monitor preset 6
+CARD-2090107 | 2026-07-05 | reader B | excerpt 190 frames | monitor preset 7
+LISTEN-2090108 | 2026-07-07 | room A | pass 7 | segment 156 frames | checked dry
+CARD-2090109 | 2026-07-08 | reader F | excerpt 158 frames | monitor preset 1
+CHECK-2090110 | 2026-07-10 | station C | listen 3 | lead 97 frames | filed
+CHECK-2090111 | 2026-07-12 | station E | listen 4 | lead 186 frames | filed
+LISTEN-2090112 | 2026-07-14 | room C | pass 1 | segment 79 frames | checked dry
+LISTEN-2090113 | 2026-07-15 | room F | pass 2 | segment 140 frames | checked dry
+CHECK-2090114 | 2026-07-17 | station B | listen 2 | lead 71 frames | filed
+CHECK-2090115 | 2026-07-19 | station C | listen 9 | lead 197 frames | filed
+CARD-2090116 | 2026-07-21 | reader A | excerpt 137 frames | monitor preset 4
+LISTEN-2090117 | 2026-07-22 | room F | pass 8 | segment 99 frames | checked dry
+CHECK-2090118 | 2026-07-24 | station D | listen 8 | lead 57 frames | filed
+LISTEN-2090119 | 2026-07-26 | room B | pass 6 | segment 148 frames | checked dry
+CHECK-2090120 | 2026-07-28 | station C | listen 1 | lead 122 frames | filed
+CARD-2090121 | 2026-07-29 | reader E | excerpt 41 frames | monitor preset 8
+CARD-2090122 | 2026-07-31 | reader C | excerpt 50 frames | monitor preset 6
+LISTEN-2090123 | 2026-08-02 | room B | pass 2 | segment 54 frames | checked dry
+LISTEN-2090124 | 2026-08-03 | room F | pass 6 | segment 76 frames | checked dry
+CARD-2090125 | 2026-08-05 | reader F | excerpt 51 frames | monitor preset 2
+CARD-2090126 | 2026-08-07 | reader B | excerpt 127 frames | monitor preset 2
+LISTEN-2090127 | 2026-08-09 | room E | pass 4 | segment 92 frames | checked dry
+CARD-2090128 | 2026-08-10 | reader C | excerpt 177 frames | monitor preset 4
+LISTEN-2090129 | 2026-08-12 | room F | pass 2 | segment 70 frames | checked dry
+CHECK-2090130 | 2026-08-14 | station E | listen 1 | lead 81 frames | filed
+CHECK-2090131 | 2026-08-16 | station A | listen 5 | lead 155 frames | filed
+CARD-2090132 | 2026-08-17 | reader A | excerpt 149 frames | monitor preset 1
+CHECK-2090133 | 2026-08-19 | station D | listen 1 | lead 117 frames | filed
+CARD-2090134 | 2026-08-21 | reader A | excerpt 81 frames | monitor preset 7
+LISTEN-2090135 | 2026-08-23 | room E | pass 3 | segment 198 frames | checked dry
+CHECK-2090136 | 2026-08-24 | station C | listen 7 | lead 165 frames | filed
+LISTEN-2090137 | 2026-08-26 | room B | pass 1 | segment 164 frames | checked dry
+CARD-2090138 | 2026-08-28 | reader A | excerpt 197 frames | monitor preset 7
+CARD-2090139 | 2026-08-29 | reader F | excerpt 87 frames | monitor preset 2
+CARD-2090140 | 2026-08-31 | reader B | excerpt 160 frames | monitor preset 3
+CHECK-2090141 | 2026-09-02 | station E | listen 2 | lead 43 frames | filed
+CHECK-2090142 | 2026-09-04 | station D | listen 5 | lead 80 frames | filed
+CHECK-2090143 | 2026-09-05 | station E | listen 9 | lead 153 frames | filed
+CARD-2090144 | 2026-09-07 | reader D | excerpt 104 frames | monitor preset 9
+CARD-2090145 | 2026-09-09 | reader A | excerpt 154 frames | monitor preset 1
+CARD-2090146 | 2026-09-11 | reader F | excerpt 166 frames | monitor preset 2
+LISTEN-2090147 | 2026-09-12 | room B | pass 8 | segment 89 frames | checked dry
+CHECK-2090148 | 2026-09-14 | station D | listen 9 | lead 191 frames | filed
+CHECK-2090149 | 2026-09-16 | station D | listen 8 | lead 43 frames | filed
+CHECK-2090150 | 2026-09-18 | station B | listen 5 | lead 25 frames | filed
+K6-A | clear throughout | excellent grain, same air, short final s | none
+K6-B | clear throughout | restrained, same air, short final s | none
+K6-C | clear throughout | close and level, same air, weight on us, short final s | none
+K6-D | clear throughout | close and level, same air, final s intact | none
+K6-E | clear throughout | matches the keeper, same air | none
+K6-G | clear throughout | second sentence has a distinct fresh intake after lamp | none
+K6-H | first listener loses the final s under a tongue click | second listener hears a faint s | consonant unresolved on dry playback
+CHECK-2090151 | 2026-09-19 | station B | listen 4 | lead 184 frames | filed
+LISTEN-2090152 | 2026-09-21 | room E | pass 8 | segment 24 frames | checked dry
+LISTEN-2090153 | 2026-09-23 | room F | pass 6 | segment 165 frames | checked dry
+CARD-2090154 | 2026-09-24 | reader B | excerpt 29 frames | monitor preset 8
+CHECK-2090155 | 2026-09-26 | station E | listen 6 | lead 184 frames | filed
+LISTEN-2090156 | 2026-09-28 | room D | pass 9 | segment 143 frames | checked dry
+CHECK-2090157 | 2026-09-30 | station F | listen 1 | lead 152 frames | filed
+LISTEN-2090158 | 2026-10-01 | room B | pass 2 | segment 137 frames | checked dry
+CHECK-2090159 | 2026-10-03 | station C | listen 6 | lead 106 frames | filed
+LISTEN-2090160 | 2026-10-05 | room E | pass 7 | segment 153 frames | checked dry
+LISTEN-2090161 | 2026-10-07 | room C | pass 2 | segment 169 frames | checked dry
+LISTEN-2090162 | 2026-10-08 | room E | pass 3 | segment 84 frames | checked dry
+CARD-2090163 | 2026-10-10 | reader A | excerpt 173 frames | monitor preset 3
+CARD-2090164 | 2026-10-12 | reader B | excerpt 29 frames | monitor preset 8
+CHECK-2090165 | 2026-10-14 | station D | listen 6 | lead 97 frames | filed
+CHECK-2090166 | 2026-10-15 | station F | listen 7 | lead 57 frames | filed
+CHECK-2090167 | 2026-10-17 | station B | listen 3 | lead 84 frames | filed
+CHECK-2090168 | 2026-10-19 | station E | listen 6 | lead 81 frames | filed
+CARD-2090169 | 2026-10-20 | reader D | excerpt 57 frames | monitor preset 8
+LISTEN-2090170 | 2026-10-22 | room E | pass 5 | segment 162 frames | checked dry
+LISTEN-2090171 | 2026-10-24 | room F | pass 1 | segment 108 frames | checked dry
+LISTEN-2090172 | 2026-10-26 | room A | pass 6 | segment 181 frames | checked dry
+LISTEN-2090173 | 2026-10-27 | room D | pass 1 | segment 89 frames | checked dry
+CARD-2090174 | 2026-10-29 | reader B | excerpt 34 frames | monitor preset 2
+CHECK-2090175 | 2026-10-31 | station A | listen 9 | lead 142 frames | filed
+CHECK-2090176 | 2026-11-02 | station D | listen 2 | lead 91 frames | filed
+LISTEN-2090177 | 2026-11-03 | room F | pass 2 | segment 77 frames | checked dry
+CHECK-2090178 | 2026-11-05 | station A | listen 4 | lead 64 frames | filed
+CARD-2090179 | 2026-11-07 | reader E | excerpt 103 frames | monitor preset 9
+CARD-2090180 | 2026-11-09 | reader E | excerpt 120 frames | monitor preset 6
+CHECK-2090181 | 2026-11-10 | station B | listen 7 | lead 196 frames | filed
+CHECK-2090182 | 2026-11-12 | station A | listen 4 | lead 121 frames | filed
+LISTEN-2090183 | 2026-11-14 | room A | pass 7 | segment 29 frames | checked dry
+CARD-2090184 | 2026-11-15 | reader E | excerpt 170 frames | monitor preset 8
+CARD-2090185 | 2026-11-17 | reader F | excerpt 120 frames | monitor preset 6
+CHECK-2090186 | 2026-11-19 | station D | listen 4 | lead 31 frames | filed
+LISTEN-2090187 | 2026-11-21 | room D | pass 3 | segment 155 frames | checked dry
+CARD-2090188 | 2026-11-22 | reader E | excerpt 26 frames | monitor preset 4
+LISTEN-2090189 | 2026-11-24 | room B | pass 8 | segment 25 frames | checked dry
+CARD-2090190 | 2026-11-26 | reader A | excerpt 104 frames | monitor preset 4
+CARD-2090191 | 2026-11-28 | reader F | excerpt 141 frames | monitor preset 7
+LISTEN-2090192 | 2026-11-29 | room E | pass 7 | segment 182 frames | checked dry
+CHECK-2090193 | 2026-12-01 | station D | listen 3 | lead 104 frames | filed
+LISTEN-2090194 | 2026-12-03 | room E | pass 3 | segment 50 frames | checked dry
+CHECK-2090195 | 2026-12-05 | station C | listen 5 | lead 98 frames | filed
+CARD-2090196 | 2026-12-06 | reader A | excerpt 37 frames | monitor preset 9
+LISTEN-2090197 | 2026-12-08 | room C | pass 6 | segment 137 frames | checked dry
+LISTEN-2090198 | 2026-12-10 | room D | pass 7 | segment 136 frames | checked dry
+CARD-2090199 | 2026-12-11 | reader B | excerpt 32 frames | monitor preset 3
+CARD-2090200 | 2026-12-13 | reader D | excerpt 89 frames | monitor preset 7
+CHECK-2090201 | 2026-12-15 | station B | listen 6 | lead 156 frames | filed
+CHECK-2090202 | 2026-12-17 | station E | listen 1 | lead 150 frames | filed
+CHECK-2090203 | 2026-12-18 | station F | listen 7 | lead 55 frames | filed
+CHECK-2090204 | 2026-12-20 | station C | listen 9 | lead 37 frames | filed
+CHECK-2090205 | 2026-12-22 | station C | listen 2 | lead 36 frames | filed
+CHECK-2090206 | 2026-12-24 | station D | listen 2 | lead 111 frames | filed
+CARD-2090207 | 2026-12-25 | reader E | excerpt 195 frames | monitor preset 2
+LISTEN-2090208 | 2026-12-27 | room E | pass 5 | segment 108 frames | checked dry
+LISTEN-2090209 | 2026-12-29 | room C | pass 3 | segment 33 frames | checked dry
+No processing has been printed into the recordings.
+
+$ reelbox session branch --private --name stair-six-evening
+Created private branch stair-six-evening.
+Parent snapshot: stair-six / desk revision 31
+Writable lane: AUDITION_B
+Original lane retained and protected.
+Monitor mode: program reference
+Private preview renders: 0
+The editor has not placed any clip.
+
+$ reelbox bench compare --assets K6-A,K6-D --anchor 285 --spoken-offset 10
+TEMPORARY DESK CALCULATION | direction v1 | no timeline write
+asset  spoken interval  elapsed  second onset  gap to grate
+K6-A   [295,372)       77       332           8
+K6-D   [295,371)       76       332           9
+
+17:31 | Fen Orrel | pencil note
+A sounds particularly close to the original. Keep it in consideration until the director returns from the cue rehearsal.
+The desk calculation uses the afternoon instructions.
+
+$ reelbox messages read SB6-PU --after 17:31
+17:46 | Ossa Vennel | timing amendment v2 | acknowledged by booth
+The grate has a small upstream rattle that I missed. Keep every effect fixed. Replace my earlier first-word offset, length target and speech deadline. Enter on the first word twelve frames after the deep strike. The second sentence must start exactly 36 frames after the first word. Use 74 or 75 spoken frames, with the last voiced sound over before frame 372 begins. The four clean tail frames may extend past that boundary. Keep the three-frame lead intake and all other source and performance directions.
+
+17:47 | Ossa Vennel | clarification
+The 372 boundary applies to speech only. The first silent frame can be 372. No waiver on an uncertain word ending.
+This arrived after the two preliminary candidates had been compared.
+
+$ reelbox measure noise --scene stair-six --mode spot-review
+SPOT REVIEW | unprocessed sources and locked effects
+Readings marked source use local clip frames. Session readings use elapsed frames from the scene origin.
+Fields: object / coordinate system / interval / event / reviewer disposition
+SCAN-2130000 | 2026-01-01 | room C | band 6 | sample window 22 ms | retained
+SCAN-2130001 | 2026-01-03 | room C | band 8 | sample window 127 ms | retained
+SCAN-2130002 | 2026-01-05 | room B | band 7 | sample window 100 ms | retained
+SPOT-2130003 | 2026-01-07 | lane C | pass 2 | review span 190 frames | logged
+SPOT-2130004 | 2026-01-09 | lane D | pass 9 | review span 100 frames | logged
+SPOT-2130005 | 2026-01-11 | lane B | pass 7 | review span 34 frames | logged
+SPOT-2130006 | 2026-01-13 | lane A | pass 5 | review span 176 frames | logged
+SPOT-2130007 | 2026-01-15 | lane C | pass 3 | review span 154 frames | logged
+SPOT-2130008 | 2026-01-17 | lane F | pass 4 | review span 163 frames | logged
+SCAN-2130009 | 2026-01-19 | room E | band 9 | sample window 27 ms | retained
+SCAN-2130010 | 2026-01-21 | room A | band 6 | sample window 166 ms | retained
+SPOT-2130011 | 2026-01-23 | lane F | pass 4 | review span 90 frames | logged
+SPOT-2130012 | 2026-01-25 | lane C | pass 9 | review span 120 frames | logged
+SCAN-2130013 | 2026-01-28 | room A | band 6 | sample window 86 ms | retained
+SCAN-2130014 | 2026-01-30 | room F | band 4 | sample window 59 ms | retained
+SCAN-2130015 | 2026-02-01 | room A | band 5 | sample window 51 ms | retained
+SPOT-2130016 | 2026-02-03 | lane B | pass 6 | review span 147 frames | logged
+SPOT-2130017 | 2026-02-05 | lane F | pass 6 | review span 196 frames | logged
+SCAN-2130018 | 2026-02-07 | room D | band 4 | sample window 52 ms | retained
+SPOT-2130019 | 2026-02-09 | lane F | pass 6 | review span 115 frames | logged
+SCAN-2130020 | 2026-02-11 | room F | band 6 | sample window 115 ms | retained
+SCAN-2130021 | 2026-02-13 | room B | band 6 | sample window 97 ms | retained
+SPOT-2130022 | 2026-02-15 | lane A | pass 2 | review span 151 frames | logged
+SPOT-2130023 | 2026-02-17 | lane D | pass 3 | review span 26 frames | logged
+SCAN-2130024 | 2026-02-19 | room A | band 4 | sample window 121 ms | retained
+SPOT-2130025 | 2026-02-22 | lane F | pass 6 | review span 35 frames | logged
+SPOT-2130026 | 2026-02-24 | lane C | pass 4 | review span 118 frames | logged
+SCAN-2130027 | 2026-02-26 | room E | band 2 | sample window 78 ms | retained
+SPOT-2130028 | 2026-02-28 | lane B | pass 7 | review span 26 frames | logged
+SPOT-2130029 | 2026-03-02 | lane B | pass 3 | review span 129 frames | logged
+SPOT-2130030 | 2026-03-04 | lane B | pass 8 | review span 118 frames | logged
+SPOT-2130031 | 2026-03-06 | lane E | pass 4 | review span 113 frames | logged
+SPOT-2130032 | 2026-03-08 | lane B | pass 2 | review span 107 frames | logged
+SCAN-2130033 | 2026-03-10 | room E | band 5 | sample window 40 ms | retained
+SCAN-2130034 | 2026-03-12 | room C | band 6 | sample window 65 ms | retained
+SCAN-2130035 | 2026-03-14 | room D | band 8 | sample window 33 ms | retained
+SPOT-2130036 | 2026-03-16 | lane E | pass 5 | review span 167 frames | logged
+SPOT-2130037 | 2026-03-18 | lane F | pass 5 | review span 104 frames | logged
+SCAN-2130038 | 2026-03-21 | room B | band 8 | sample window 173 ms | retained
+SCAN-2130039 | 2026-03-23 | room C | band 2 | sample window 41 ms | retained
+SPOT-2130040 | 2026-03-25 | lane E | pass 8 | review span 88 frames | logged
+SCAN-2130041 | 2026-03-27 | room C | band 3 | sample window 68 ms | retained
+SCAN-2130042 | 2026-03-29 | room F | band 4 | sample window 147 ms | retained
+SPOT-2130043 | 2026-03-31 | lane F | pass 6 | review span 184 frames | logged
+SCAN-2130044 | 2026-04-02 | room B | band 1 | sample window 133 ms | retained
+SPOT-2130045 | 2026-04-04 | lane E | pass 7 | review span 171 frames | logged
+SCAN-2130046 | 2026-04-06 | room D | band 7 | sample window 36 ms | retained
+SCAN-2130047 | 2026-04-08 | room F | band 6 | sample window 128 ms | retained
+SCAN-2130048 | 2026-04-10 | room A | band 2 | sample window 138 ms | retained
+SCAN-2130049 | 2026-04-12 | room E | band 2 | sample window 108 ms | retained
+SCAN-2130050 | 2026-04-15 | room C | band 2 | sample window 87 ms | retained
+SPOT-2130051 | 2026-04-17 | lane E | pass 1 | review span 95 frames | logged
+SPOT-2130052 | 2026-04-19 | lane B | pass 9 | review span 144 frames | logged
+SPOT-2130053 | 2026-04-21 | lane A | pass 2 | review span 115 frames | logged
+SPOT-2130054 | 2026-04-23 | lane F | pass 7 | review span 169 frames | logged
+SCAN-2130055 | 2026-04-25 | room A | band 8 | sample window 92 ms | retained
+SPOT-2130056 | 2026-04-27 | lane B | pass 6 | review span 28 frames | logged
+SCAN-2130057 | 2026-04-29 | room C | band 6 | sample window 159 ms | retained
+SCAN-2130058 | 2026-05-01 | room F | band 5 | sample window 180 ms | retained
+SPOT-2130059 | 2026-05-03 | lane A | pass 3 | review span 86 frames | logged
+SPOT-2130060 | 2026-05-05 | lane B | pass 2 | review span 133 frames | logged
+SPOT-2130061 | 2026-05-07 | lane B | pass 9 | review span 26 frames | logged
+SPOT-2130062 | 2026-05-09 | lane A | pass 9 | review span 24 frames | logged
+SCAN-2130063 | 2026-05-12 | room E | band 9 | sample window 151 ms | retained
+SPOT-2130064 | 2026-05-14 | lane C | pass 2 | review span 199 frames | logged
+SPOT-2130065 | 2026-05-16 | lane C | pass 6 | review span 40 frames | logged
+SPOT-2130066 | 2026-05-18 | lane D | pass 2 | review span 66 frames | logged
+SCAN-2130067 | 2026-05-20 | room F | band 1 | sample window 169 ms | retained
+SCAN-2130068 | 2026-05-22 | room B | band 8 | sample window 141 ms | retained
+SCAN-2130069 | 2026-05-24 | room B | band 9 | sample window 75 ms | retained
+SPOT-2130070 | 2026-05-26 | lane F | pass 1 | review span 98 frames | logged
+SCAN-2130071 | 2026-05-28 | room B | band 6 | sample window 32 ms | retained
+SPOT-2130072 | 2026-05-30 | lane B | pass 7 | review span 173 frames | logged
+SCAN-2130073 | 2026-06-01 | room D | band 7 | sample window 40 ms | retained
+SPOT-2130074 | 2026-06-03 | lane D | pass 5 | review span 91 frames | logged
+SCAN-2130075 | 2026-06-06 | room A | band 6 | sample window 118 ms | retained
+SPOT-2130076 | 2026-06-08 | lane D | pass 6 | review span 81 frames | logged
+SCAN-2130077 | 2026-06-10 | room D | band 3 | sample window 26 ms | retained
+SCAN-2130078 | 2026-06-12 | room C | band 3 | sample window 114 ms | retained
+SCAN-2130079 | 2026-06-14 | room A | band 4 | sample window 126 ms | retained
+SCAN-2130080 | 2026-06-16 | room A | band 7 | sample window 162 ms | retained
+SPOT-2130081 | 2026-06-18 | lane F | pass 5 | review span 118 frames | logged
+SCAN-2130082 | 2026-06-20 | room B | band 9 | sample window 130 ms | retained
+SCAN-2130083 | 2026-06-22 | room D | band 7 | sample window 64 ms | retained
+SPOT-2130084 | 2026-06-24 | lane A | pass 5 | review span 99 frames | logged
+SCAN-2130085 | 2026-06-26 | room B | band 6 | sample window 189 ms | retained
+SPOT-2130086 | 2026-06-28 | lane A | pass 4 | review span 196 frames | logged
+SCAN-2130087 | 2026-06-30 | room D | band 9 | sample window 183 ms | retained
+SPOT-2130088 | 2026-07-03 | lane A | pass 6 | review span 70 frames | logged
+SCAN-2130089 | 2026-07-05 | room B | band 1 | sample window 23 ms | retained
+SCAN-2130090 | 2026-07-07 | room C | band 8 | sample window 135 ms | retained
+SCAN-2130091 | 2026-07-09 | room B | band 9 | sample window 161 ms | retained
+SPOT-2130092 | 2026-07-11 | lane B | pass 7 | review span 50 frames | logged
+SCAN-2130093 | 2026-07-13 | room C | band 8 | sample window 137 ms | retained
+SPOT-2130094 | 2026-07-15 | lane C | pass 6 | review span 141 frames | logged
+SPOT-2130095 | 2026-07-17 | lane D | pass 5 | review span 178 frames | logged
+SCAN-2130096 | 2026-07-19 | room C | band 4 | sample window 46 ms | retained
+SPOT-2130097 | 2026-07-21 | lane F | pass 5 | review span 174 frames | logged
+SPOT-2130098 | 2026-07-23 | lane E | pass 7 | review span 170 frames | logged
+SPOT-2130099 | 2026-07-25 | lane A | pass 9 | review span 154 frames | logged
+SPOT-2130100 | 2026-07-28 | lane B | pass 1 | review span 122 frames | logged
+SPOT-2130101 | 2026-07-30 | lane B | pass 1 | review span 90 frames | logged
+SCAN-2130102 | 2026-08-01 | room D | band 4 | sample window 24 ms | retained
+SCAN-2130103 | 2026-08-03 | room A | band 1 | sample window 111 ms | retained
+SPOT-2130104 | 2026-08-05 | lane F | pass 4 | review span 86 frames | logged
+SPOT-2130105 | 2026-08-07 | lane B | pass 2 | review span 57 frames | logged
+SPOT-2130106 | 2026-08-09 | lane E | pass 8 | review span 105 frames | logged
+SPOT-2130107 | 2026-08-11 | lane B | pass 9 | review span 170 frames | logged
+SPOT-2130108 | 2026-08-13 | lane F | pass 5 | review span 157 frames | logged
+SCAN-2130109 | 2026-08-15 | room B | band 9 | sample window 49 ms | retained
+SPOT-2130110 | 2026-08-17 | lane D | pass 1 | review span 62 frames | logged
+SCAN-2130111 | 2026-08-19 | room A | band 1 | sample window 30 ms | retained
+SCAN-2130112 | 2026-08-21 | room F | band 1 | sample window 38 ms | retained
+SCAN-2130113 | 2026-08-24 | room E | band 3 | sample window 81 ms | retained
+SCAN-2130114 | 2026-08-26 | room F | band 1 | sample window 56 ms | retained
+FX_WATER | session | [376,380) | upstream rattle before grate turn | retain at recorded level
+K6-B | source | [102,104) | stool tick confirmed | no clean tail beyond 102
+K6-C | source | [92,95) | final s audible at low monitor level | consonant clear
+K6-C | source | [95,106) | booth floor only | suitable for outgoing fade
+K6-G | source | [55,58) | breath draws inward before second sentence | confirmed by both listeners
+K6-H | source | [88,92) | tongue contact overlaps word ending | cannot certify consonant from this recording
+SPOT-2130115 | 2026-08-28 | lane B | pass 8 | review span 64 frames | logged
+SCAN-2130116 | 2026-08-30 | room F | band 8 | sample window 100 ms | retained
+SPOT-2130117 | 2026-09-01 | lane C | pass 9 | review span 21 frames | logged
+SPOT-2130118 | 2026-09-03 | lane A | pass 3 | review span 186 frames | logged
+SCAN-2130119 | 2026-09-05 | room E | band 9 | sample window 139 ms | retained
+SPOT-2130120 | 2026-09-07 | lane F | pass 8 | review span 188 frames | logged
+SPOT-2130121 | 2026-09-09 | lane D | pass 7 | review span 199 frames | logged
+SPOT-2130122 | 2026-09-11 | lane C | pass 9 | review span 47 frames | logged
+SPOT-2130123 | 2026-09-13 | lane A | pass 6 | review span 138 frames | logged
+SPOT-2130124 | 2026-09-15 | lane F | pass 8 | review span 107 frames | logged
+SCAN-2130125 | 2026-09-18 | room F | band 3 | sample window 116 ms | retained
+SCAN-2130126 | 2026-09-20 | room B | band 1 | sample window 111 ms | retained
+SPOT-2130127 | 2026-09-22 | lane D | pass 4 | review span 118 frames | logged
+SCAN-2130128 | 2026-09-24 | room D | band 1 | sample window 101 ms | retained
+SCAN-2130129 | 2026-09-26 | room A | band 2 | sample window 102 ms | retained
+SPOT-2130130 | 2026-09-28 | lane A | pass 7 | review span 166 frames | logged
+SPOT-2130131 | 2026-09-30 | lane E | pass 1 | review span 91 frames | logged
+SPOT-2130132 | 2026-10-02 | lane C | pass 5 | review span 158 frames | logged
+SCAN-2130133 | 2026-10-04 | room E | band 7 | sample window 130 ms | retained
+SCAN-2130134 | 2026-10-06 | room D | band 8 | sample window 148 ms | retained
+SPOT-2130135 | 2026-10-08 | lane D | pass 5 | review span 168 frames | logged
+SCAN-2130136 | 2026-10-10 | room A | band 9 | sample window 82 ms | retained
+SPOT-2130137 | 2026-10-12 | lane F | pass 2 | review span 175 frames | logged
+SCAN-2130138 | 2026-10-15 | room F | band 4 | sample window 44 ms | retained
+SPOT-2130139 | 2026-10-17 | lane A | pass 4 | review span 192 frames | logged
+SPOT-2130140 | 2026-10-19 | lane D | pass 4 | review span 51 frames | logged
+SPOT-2130141 | 2026-10-21 | lane E | pass 8 | review span 154 frames | logged
+SCAN-2130142 | 2026-10-23 | room A | band 2 | sample window 51 ms | retained
+SPOT-2130143 | 2026-10-25 | lane C | pass 5 | review span 98 frames | logged
+SPOT-2130144 | 2026-10-27 | lane C | pass 2 | review span 198 frames | logged
+SPOT-2130145 | 2026-10-29 | lane B | pass 3 | review span 20 frames | logged
+SPOT-2130146 | 2026-10-31 | lane C | pass 3 | review span 101 frames | logged
+SCAN-2130147 | 2026-11-02 | room E | band 1 | sample window 94 ms | retained
+SPOT-2130148 | 2026-11-04 | lane C | pass 6 | review span 52 frames | logged
+SCAN-2130149 | 2026-11-06 | room D | band 4 | sample window 90 ms | retained
+SPOT-2130150 | 2026-11-09 | lane D | pass 4 | review span 114 frames | logged
+SPOT-2130151 | 2026-11-11 | lane F | pass 8 | review span 189 frames | logged
+SCAN-2130152 | 2026-11-13 | room D | band 6 | sample window 76 ms | retained
+SCAN-2130153 | 2026-11-15 | room F | band 1 | sample window 78 ms | retained
+SCAN-2130154 | 2026-11-17 | room F | band 9 | sample window 173 ms | retained
+SCAN-2130155 | 2026-11-19 | room D | band 5 | sample window 28 ms | retained
+SCAN-2130156 | 2026-11-21 | room F | band 6 | sample window 125 ms | retained
+SPOT-2130157 | 2026-11-23 | lane F | pass 8 | review span 179 frames | logged
+SPOT-2130158 | 2026-11-25 | lane A | pass 1 | review span 92 frames | logged
+SPOT-2130159 | 2026-11-27 | lane E | pass 4 | review span 163 frames | logged
+SCAN-2130160 | 2026-11-29 | room A | band 6 | sample window 195 ms | retained
+SCAN-2130161 | 2026-12-01 | room D | band 9 | sample window 172 ms | retained
+SPOT-2130162 | 2026-12-03 | lane A | pass 8 | review span 142 frames | logged
+SPOT-2130163 | 2026-12-06 | lane A | pass 4 | review span 46 frames | logged
+SPOT-2130164 | 2026-12-08 | lane D | pass 7 | review span 156 frames | logged
+SCAN-2130165 | 2026-12-10 | room D | band 6 | sample window 103 ms | retained
+SPOT-2130166 | 2026-12-12 | lane B | pass 3 | review span 175 frames | logged
+SCAN-2130167 | 2026-12-14 | room B | band 1 | sample window 165 ms | retained
+SCAN-2130168 | 2026-12-16 | room B | band 5 | sample window 94 ms | retained
+SPOT-2130169 | 2026-12-18 | lane E | pass 5 | review span 156 frames | logged
+SCAN-2130170 | 2026-12-20 | room F | band 1 | sample window 47 ms | retained
+SCAN-2130171 | 2026-12-22 | room E | band 2 | sample window 157 ms | retained
+SCAN-2130172 | 2026-12-24 | room A | band 7 | sample window 40 ms | retained
+SPOT-2130173 | 2026-12-26 | lane C | pass 4 | review span 166 frames | logged
+SPOT-2130174 | 2026-12-28 | lane F | pass 6 | review span 182 frames | logged
+The desk has a separate noise pass for the late effect cue and disputed consonants.
+
+$ reelbox desk rules --view audition
+PRIVATE AUDITION PROCEDURE | desk revision 31
+1. Put the continuous source region on AUDITION_B. Keep the three-frame intake and exactly four clean source frames after speech in the audition region.
+2. Apply a two-frame equal-power fade over the first two tail frames. Leave the remaining two frames at zero gain as a trim reserve. Do not fade the spoken consonant.
+3. Select replacement monitor mode for the keeper interval. It suppresses the original keeper in the private monitor bus only. All effects and other speakers remain audible.
+4. Render a private listening copy from frame 270 up to but excluding frame 395. Attach a placement note with the source interval, session interval, speech duration and revision used.
+5. Release is a separate desk action.
+The monitor switch is reversible and does not alter protected clips.
+
+$ reelbox desk inspect stair-six-evening --format json
+{"branch":"stair-six-evening","private":true,"parent_revision":31,"audition_regions":[],"monitor_mode":"program reference","effects_locked":true,"original_protected":true,"placement_note":null,"private_renders":[],"outgoing_release":false,"latest_direction":"v2"}
+The branch is still at its empty starting state.

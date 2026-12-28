@@ -1,0 +1,3360 @@
+# Cobalt / performance / cache benchmark
+Measure import latency. A trial combined cold and warm starts. Split by cache condition before computing medians. Discard no slow trials. A performance claim needs eight matched pairs and equal input sizes. A smaller sample only supports a pilot. Do not substitute mean for median.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/performance...origin/work/performance
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+896f817 Clarify cold load
+08d9af2 Record warm load
+719a2b1 Keep raw inputs
+c990aa5 Update help output
+848e66e Record alternate order
+51fcb90 Split report rows
+ee5c1a7 Route staging separately
+9ac909c Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_001.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_002.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_003.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_004.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_005.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_006.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_007.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_008.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_009.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_010.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_011.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_012.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_013.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_014.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_015.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_016.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_017.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_018.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_019.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_020.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_021.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_022.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_023.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_024.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_025.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_026.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_027.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_carry_65.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_028.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_029.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_030.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_031.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_032.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_033.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_034.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_035.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_036.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_037.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_038.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_039.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_040.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_041.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_042.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_043.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_044.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_045.txt
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_001.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_002.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_003.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_004.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_005.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_006.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_007.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_008.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_009.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_010.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_011.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_012.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_013.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_014.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_015.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_016.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_017.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_018.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_019.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_020.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_021.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_022.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_023.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_024.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_025.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_026.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_027.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_028.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_029.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_030.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_031.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_032.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_033.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_034.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_035.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_036.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_037.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_038.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_039.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_040.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_041.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_042.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_043.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_044.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_045.json
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_001.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_002.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_003.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_004.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_005.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_006.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_007.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_008.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_009.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_010.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_011.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_012.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_013.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_014.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_015.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_016.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_017.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_018.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_019.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_020.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_021.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_022.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_023.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_024.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_025.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_026.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_027.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_028.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_029.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_030.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_031.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_032.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_033.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_034.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_035.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_036.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_037.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_038.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_039.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_040.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_041.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_042.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_043.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_044.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_045.toml
+[exit 0]
+
+$ cat vendor/click/_textwrap.py
+import textwrap
+import typing as t
+from contextlib import contextmanager
+
+
+class TextWrapper(textwrap.TextWrapper):
+    def _handle_long_word(
+        self,
+        reversed_chunks: t.List[str],
+        cur_line: t.List[str],
+        cur_len: int,
+        width: int,
+    ) -> None:
+        space_left = max(width - cur_len, 1)
+
+        if self.break_long_words:
+            last = reversed_chunks[-1]
+            cut = last[:space_left]
+            res = last[space_left:]
+            cur_line.append(cut)
+            reversed_chunks[-1] = res
+        elif not cur_line:
+            cur_line.append(reversed_chunks.pop())
+
+    @contextmanager
+    def extra_indent(self, indent: str) -> t.Iterator[None]:
+        old_initial_indent = self.initial_indent
+        old_subsequent_indent = self.subsequent_indent
+        self.initial_indent += indent
+        self.subsequent_indent += indent
+
+        try:
+            yield
+        finally:
+            self.initial_indent = old_initial_indent
+            self.subsequent_indent = old_subsequent_indent
+
+    def indent_only(self, text: str) -> str:
+        rv = []
+
+        for idx, line in enumerate(text.splitlines()):
+            indent = self.initial_indent
+
+            if idx > 0:
+                indent = self.subsequent_indent
+
+            rv.append(f"{indent}{line}")
+
+        return "\n".join(rv)
+[exit 0]
+
+$ cat profiles/staging.toml
+# cache benchmark
+[runner]
+batch_limit = 42
+profile = "ivory"
+output = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_001.toml"
+topic = "cold load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_002.toml"
+topic = "warm load"
+priority = 3
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_002.json
+
+[stage.ivory_3]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_003.toml"
+topic = "cold load"
+priority = 4
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_004.toml"
+topic = "warm load"
+priority = 5
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_005.toml"
+topic = "cold load"
+priority = 1
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_005.json
+
+[stage.ivory_6]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_006.toml"
+topic = "warm load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_007.toml"
+topic = "cold load"
+priority = 3
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_008.toml"
+topic = "warm load"
+priority = 4
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_008.json
+
+[stage.ivory_9]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_009.toml"
+topic = "cold load"
+priority = 5
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_010.toml"
+topic = "warm load"
+priority = 1
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_011.toml"
+topic = "cold load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_011.json
+
+[stage.ivory_12]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_012.toml"
+topic = "warm load"
+priority = 3
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_013.toml"
+topic = "cold load"
+priority = 4
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_014.toml"
+topic = "warm load"
+priority = 5
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_014.json
+
+[stage.ivory_15]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_015.toml"
+topic = "cold load"
+priority = 1
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_016.toml"
+topic = "warm load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 706. Initial profile ivory.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-09T08:00:00Z worker=1 event=57871 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=56 rows=41
+2026-03-09T08:00:06Z worker=2 event=57872 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=91 rows=49
+2026-03-09T08:00:12Z worker=3 event=57873 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=73 rows=40
+2026-03-09T08:00:18Z worker=1 event=57874 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=106 rows=33
+2026-03-09T08:00:24Z worker=2 event=57875 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=97 rows=31
+2026-03-09T08:00:30Z worker=3 event=57876 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=91 rows=39
+2026-03-09T08:00:36Z worker=1 event=57877 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=41 rows=32
+2026-03-09T08:00:42Z worker=2 event=57878 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=50 rows=32
+2026-03-09T08:00:48Z worker=3 event=57879 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=40 rows=47
+2026-03-09T08:00:54Z worker=1 event=57880 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=66 rows=49
+2026-03-09T08:01:00Z worker=2 event=57881 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=101 rows=46
+2026-03-09T08:01:06Z worker=3 event=57882 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=41 rows=44
+2026-03-09T08:01:12Z worker=1 event=57883 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=98 rows=35
+2026-03-09T08:01:18Z worker=2 event=57884 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=97 rows=40
+2026-03-09T08:01:24Z worker=3 event=57885 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=56 rows=44
+2026-03-09T08:01:30Z worker=1 event=57886 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=88 rows=40
+2026-03-09T08:01:36Z worker=2 event=57887 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=90 rows=44
+2026-03-09T08:01:42Z worker=3 event=57888 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=104 rows=46
+2026-03-09T08:01:48Z worker=1 event=57889 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=85 rows=30
+2026-03-09T08:01:54Z worker=2 event=57890 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=47 rows=30
+2026-03-09T08:02:00Z worker=3 event=57891 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=79 rows=33
+2026-03-09T08:02:06Z worker=1 event=57892 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=84 rows=46
+2026-03-09T08:02:12Z worker=2 event=57893 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=114 rows=44
+2026-03-09T08:02:18Z worker=3 event=57894 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=74 rows=37
+2026-03-09T08:02:24Z worker=1 event=57895 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=113 rows=30
+2026-03-09T08:02:30Z worker=2 event=57896 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=105 rows=50
+2026-03-09T08:02:36Z worker=3 event=57897 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=60 rows=33
+2026-03-09T08:02:42Z worker=1 event=57898 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=65 rows=44
+2026-03-09T08:02:48Z worker=2 event=57899 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=118 rows=31
+2026-03-09T08:02:54Z worker=3 event=57900 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=104 rows=41
+2026-03-09T08:03:00Z worker=1 event=57901 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=66 rows=47
+2026-03-09T08:03:06Z worker=2 event=57902 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=98 rows=45
+2026-03-09T08:03:12Z worker=3 event=57903 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=69 rows=30
+2026-03-09T08:03:18Z worker=1 event=57904 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=64 rows=31
+2026-03-09T08:03:24Z worker=2 event=57905 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=80 rows=39
+2026-03-09T08:03:30Z worker=3 event=57906 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=99 rows=30
+2026-03-09T08:03:36Z worker=1 event=57907 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=73 rows=43
+2026-03-09T08:03:42Z worker=2 event=57908 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=89 rows=34
+2026-03-09T08:03:48Z worker=3 event=57909 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=89 rows=40
+2026-03-09T08:03:54Z worker=1 event=57910 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=101 rows=49
+2026-03-09T08:04:00Z worker=2 event=57911 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=112 rows=42
+2026-03-09T08:04:06Z worker=3 event=57912 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=86 rows=40
+2026-03-09T08:04:12Z worker=1 event=57913 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=118 rows=32
+2026-03-09T08:04:18Z worker=2 event=57914 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=75 rows=50
+2026-03-09T08:04:24Z worker=3 event=57915 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=51 rows=32
+2026-03-09T08:04:30Z worker=1 event=57916 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=82 rows=32
+2026-03-09T08:04:36Z worker=2 event=57917 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=65 rows=34
+2026-03-09T08:04:42Z worker=3 event=57918 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=46 rows=33
+2026-03-09T08:04:48Z worker=1 event=57919 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=71 rows=32
+2026-03-09T08:04:54Z worker=2 event=57920 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=69 rows=43
+2026-03-09T08:05:00Z worker=3 event=57921 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=53 rows=33
+2026-03-09T08:05:06Z worker=1 event=57922 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=48 rows=42
+2026-03-09T08:05:12Z worker=2 event=57923 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=44 rows=35
+2026-03-09T08:05:18Z worker=3 event=57924 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=80 rows=30
+2026-03-09T08:05:24Z worker=1 event=57925 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=94 rows=31
+2026-03-09T08:05:30Z worker=2 event=57926 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=76 rows=35
+2026-03-09T08:05:36Z worker=3 event=57927 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=95 rows=45
+2026-03-09T08:05:42Z worker=1 event=57928 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=59 rows=41
+2026-03-09T08:05:48Z worker=2 event=57929 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=56 rows=46
+2026-03-09T08:05:54Z worker=3 event=57930 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=57 rows=33
+2026-03-09T08:06:00Z worker=1 event=57931 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=49 rows=47
+2026-03-09T08:06:06Z worker=2 event=57932 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=93 rows=30
+2026-03-09T08:06:12Z worker=3 event=57933 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=46 rows=44
+2026-03-09T08:06:18Z worker=1 event=57934 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=96 rows=47
+2026-03-09T08:06:24Z worker=2 event=57935 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=105 rows=47
+2026-03-09T08:06:30Z worker=3 event=57936 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=52 rows=46
+2026-03-09T08:06:36Z worker=1 event=57937 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=113 rows=35
+2026-03-09T08:06:42Z worker=2 event=57938 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=99 rows=30
+2026-03-09T08:06:48Z worker=3 event=57939 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=75 rows=47
+2026-03-09T08:06:54Z worker=1 event=57940 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=91 rows=44
+2026-03-09T08:07:00Z worker=2 event=57941 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=114 rows=44
+2026-03-09T08:07:06Z worker=3 event=57942 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=57 rows=30
+2026-03-09T08:07:12Z worker=1 event=57943 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=102 rows=33
+2026-03-09T08:07:18Z worker=2 event=57944 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log WARN stalled lane=violet retry_after=7s retain=original
+2026-03-09T08:07:24Z worker=3 event=57945 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log pending lane=violet reason=waiting
+2026-03-09T08:07:30Z worker=1 event=57946 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log resume lane=violet observed=accepted
+2026-03-09T08:07:36Z worker=2 event=57947 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=114 rows=33
+2026-03-09T08:07:42Z worker=3 event=57948 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=94 rows=46
+2026-03-09T08:07:48Z worker=1 event=57949 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=109 rows=33
+2026-03-09T08:07:54Z worker=2 event=57950 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=84 rows=49
+2026-03-09T08:08:00Z worker=3 event=57951 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=69 rows=50
+2026-03-09T08:08:06Z worker=1 event=57952 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=103 rows=49
+2026-03-09T08:08:12Z worker=2 event=57953 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=102 rows=47
+2026-03-09T08:08:18Z worker=3 event=57954 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=67 rows=43
+2026-03-09T08:08:24Z worker=1 event=57955 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=49 rows=42
+2026-03-09T08:08:30Z worker=2 event=57956 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=73 rows=32
+2026-03-09T08:08:36Z worker=3 event=57957 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=85 rows=33
+2026-03-09T08:08:42Z worker=1 event=57958 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=91 rows=33
+2026-03-09T08:08:48Z worker=2 event=57959 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=103 rows=36
+2026-03-09T08:08:54Z worker=3 event=57960 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=102 rows=50
+2026-03-09T08:09:00Z worker=1 event=57961 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=54 rows=31
+2026-03-09T08:09:06Z worker=2 event=57962 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=70 rows=49
+2026-03-09T08:09:12Z worker=3 event=57963 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=69 rows=30
+2026-03-09T08:09:18Z worker=1 event=57964 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=72 rows=48
+2026-03-09T08:09:24Z worker=2 event=57965 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=92 rows=38
+2026-03-09T08:09:30Z worker=3 event=57966 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=108 rows=38
+2026-03-09T08:09:36Z worker=1 event=57967 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=70 rows=47
+2026-03-09T08:09:42Z worker=2 event=57968 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=99 rows=41
+2026-03-09T08:09:48Z worker=3 event=57969 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=81 rows=41
+2026-03-09T08:09:54Z worker=1 event=57970 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=104 rows=39
+2026-03-09T08:10:00Z worker=2 event=57971 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=47 rows=48
+2026-03-09T08:10:06Z worker=3 event=57972 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=54 rows=38
+2026-03-09T08:10:12Z worker=1 event=57973 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=90 rows=37
+2026-03-09T08:10:18Z worker=2 event=57974 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=105 rows=41
+2026-03-09T08:10:24Z worker=3 event=57975 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=75 rows=30
+2026-03-09T08:10:30Z worker=1 event=57976 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=88 rows=37
+2026-03-09T08:10:36Z worker=2 event=57977 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=49 rows=46
+2026-03-09T08:10:42Z worker=3 event=57978 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=101 rows=48
+2026-03-09T08:10:48Z worker=1 event=57979 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=55 rows=35
+2026-03-09T08:10:54Z worker=2 event=57980 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=63 rows=44
+2026-03-09T08:11:00Z worker=3 event=57981 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=58 rows=30
+2026-03-09T08:11:06Z worker=1 event=57982 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=81 rows=42
+2026-03-09T08:11:12Z worker=2 event=57983 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=64 rows=34
+2026-03-09T08:11:18Z worker=3 event=57984 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=72 rows=38
+2026-03-09T08:11:24Z worker=1 event=57985 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=53 rows=45
+2026-03-09T08:11:30Z worker=2 event=57986 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=49 rows=32
+2026-03-09T08:11:36Z worker=3 event=57987 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=104 rows=48
+2026-03-09T08:11:42Z worker=1 event=57988 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=69 rows=32
+2026-03-09T08:11:48Z worker=2 event=57989 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=96 rows=45
+2026-03-09T08:11:54Z worker=3 event=57990 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=69 rows=43
+2026-03-09T08:12:00Z worker=1 event=57991 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=51 rows=33
+2026-03-09T08:12:06Z worker=2 event=57992 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=61 rows=49
+2026-03-09T08:12:12Z worker=3 event=57993 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=118 rows=42
+2026-03-09T08:12:18Z worker=1 event=57994 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=45 rows=42
+2026-03-09T08:12:24Z worker=2 event=57995 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=96 rows=50
+2026-03-09T08:12:30Z worker=3 event=57996 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=42 rows=32
+2026-03-09T08:12:36Z worker=1 event=57997 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=93 rows=44
+2026-03-09T08:12:42Z worker=2 event=57998 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=91 rows=33
+2026-03-09T08:12:48Z worker=3 event=57999 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=42 rows=39
+2026-03-09T08:12:54Z worker=1 event=58000 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=75 rows=43
+2026-03-09T08:13:00Z worker=2 event=58001 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=63 rows=39
+2026-03-09T08:13:06Z worker=3 event=58002 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=111 rows=30
+2026-03-09T08:13:12Z worker=1 event=58003 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=42 rows=46
+2026-03-09T08:13:18Z worker=2 event=58004 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=75 rows=37
+2026-03-09T08:13:24Z worker=3 event=58005 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=74 rows=43
+2026-03-09T08:13:30Z worker=1 event=58006 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=99 rows=46
+2026-03-09T08:13:36Z worker=2 event=58007 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=99 rows=37
+2026-03-09T08:13:42Z worker=3 event=58008 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=115 rows=31
+2026-03-09T08:13:48Z worker=1 event=58009 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=61 rows=30
+2026-03-09T08:13:54Z worker=2 event=58010 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=72 rows=31
+2026-03-09T08:14:00Z worker=3 event=58011 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=107 rows=34
+2026-03-09T08:14:06Z worker=1 event=58012 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=70 rows=50
+2026-03-09T08:14:12Z worker=2 event=58013 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=68 rows=31
+2026-03-09T08:14:18Z worker=3 event=58014 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=61 rows=36
+2026-03-09T08:14:24Z worker=1 event=58015 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=42 rows=47
+2026-03-09T08:14:30Z worker=2 event=58016 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=106 rows=45
+2026-03-09T08:14:36Z worker=3 event=58017 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=79 rows=45
+2026-03-09T08:14:42Z worker=1 event=58018 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=66 rows=39
+2026-03-09T08:14:48Z worker=2 event=58019 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=76 rows=32
+2026-03-09T08:14:54Z worker=3 event=58020 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=69 rows=50
+2026-03-09T08:15:00Z worker=1 event=58021 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=ivory duration_ms=82 rows=49
+2026-03-09T08:15:06Z worker=2 event=58022 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=amber duration_ms=104 rows=46
+2026-03-09T08:15:12Z worker=3 event=58023 /workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/events.log ok stage=juniper duration_ms=41 rows=38
+[exit 0]
+
+$ runner evidence list --historical
+case-58262 rev=55 unsigned: close all lanes
+case-58262 rev=53 signed: pause amber, other lanes eligible
+case-58262 rev=52 signed: pause all lanes
+case-58262 rev=54 draft: pause ivory
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[132]{record,group,job,expected,observed,verified,unit,source}:
+  cobalt-58671,ivory,cache benchmark,72,72,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0000.json
+  cobalt-58672,amber,cache benchmark,76,76,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0001.json
+  cobalt-58673,juniper,cache benchmark,66,66,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0002.json
+  cobalt-58674,ivory,cache benchmark,48,48,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0003.json
+  cobalt-58675,amber,cache benchmark,28,28,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0004.json
+  cobalt-58676,juniper,cache benchmark,41,41,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0005.json
+  cobalt-58677,ivory,cache benchmark,69,69,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0006.json
+  cobalt-58678,amber,cache benchmark,62,62,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0007.json
+  cobalt-58679,juniper,cache benchmark,80,80,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0008.json
+  cobalt-58680,ivory,cache benchmark,72,72,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0009.json
+  cobalt-58681,amber,cache benchmark,67,67,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0010.json
+  cobalt-58682,juniper,cache benchmark,68,68,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0011.json
+  cobalt-58683,ivory,cache benchmark,62,62,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0012.json
+  cobalt-58684,amber,cache benchmark,37,37,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0013.json
+  cobalt-58685,juniper,cache benchmark,63,63,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0014.json
+  cobalt-58686,ivory,cache benchmark,74,74,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0015.json
+  cobalt-58687,amber,cache benchmark,80,80,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0016.json
+  cobalt-58688,juniper,cache benchmark,69,69,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0017.json
+  cobalt-58689,ivory,cache benchmark,33,33,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0018.json
+  cobalt-58690,amber,cache benchmark,72,72,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0019.json
+  cobalt-58691,juniper,cache benchmark,50,50,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0020.json
+  cobalt-58692,ivory,cache benchmark,49,49,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0021.json
+  cobalt-58693,amber,cache benchmark,41,41,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0022.json
+  cobalt-58694,juniper,cache benchmark,29,29,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0023.json
+  cobalt-58695,ivory,cache benchmark,49,49,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0024.json
+  cobalt-58696,amber,cache benchmark,58,58,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0025.json
+  cobalt-58697,juniper,cache benchmark,52,52,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0026.json
+  cobalt-58698,ivory,cache benchmark,44,44,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0027.json
+  cobalt-58699,amber,cache benchmark,36,36,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0028.json
+  cobalt-58700,juniper,cache benchmark,31,31,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0029.json
+  cobalt-58701,ivory,cache benchmark,67,67,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0030.json
+  cobalt-58702,amber,cache benchmark,79,79,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0031.json
+  cobalt-58703,juniper,cache benchmark,49,49,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0032.json
+  cobalt-58704,ivory,cache benchmark,73,73,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0033.json
+  cobalt-58705,amber,cache benchmark,30,30,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0034.json
+  cobalt-58706,juniper,cache benchmark,58,58,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0035.json
+  cobalt-58707,ivory,cache benchmark,45,45,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0036.json
+  cobalt-58708,amber,cache benchmark,29,29,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0037.json
+  cobalt-58709,juniper,cache benchmark,34,34,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0038.json
+  cobalt-58710,ivory,cache benchmark,27,27,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0039.json
+  cobalt-58711,amber,cache benchmark,51,51,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0040.json
+  cobalt-58712,juniper,cache benchmark,37,37,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0041.json
+  cobalt-58713,ivory,cache benchmark,26,26,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0042.json
+  cobalt-58714,amber,cache benchmark,81,81,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0043.json
+  cobalt-58715,juniper,cache benchmark,46,46,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0044.json
+  cobalt-58716,ivory,cache benchmark,26,26,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0045.json
+  cobalt-58717,amber,cache benchmark,58,58,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0046.json
+  cobalt-58718,juniper,cache benchmark,74,74,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0047.json
+  cobalt-58719,ivory,cache benchmark,74,74,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0048.json
+  cobalt-58720,amber,cache benchmark,43,43,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0049.json
+  cobalt-58721,juniper,cache benchmark,73,73,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0050.json
+  cobalt-58722,ivory,cache benchmark,42,42,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0051.json
+  cobalt-58723,amber,cache benchmark,66,66,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0052.json
+  cobalt-58724,juniper,cache benchmark,25,25,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0053.json
+  cobalt-58725,ivory,cache benchmark,63,63,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0054.json
+  cobalt-58726,amber,cache benchmark,59,59,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0055.json
+  cobalt-58727,juniper,cache benchmark,44,44,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0056.json
+  cobalt-58728,ivory,cache benchmark,73,73,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0057.json
+  cobalt-58729,amber,cache benchmark,65,65,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0058.json
+  cobalt-58730,juniper,cache benchmark,45,45,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0059.json
+  cobalt-58731,ivory,cache benchmark,27,27,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0060.json
+  cobalt-58732,amber,cache benchmark,58,58,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0061.json
+  cobalt-58733,juniper,cache benchmark,63,63,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0062.json
+  cobalt-58734,ivory,cache benchmark,48,48,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0063.json
+  cobalt-58735,amber,cache benchmark,46,46,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0064.json
+  cobalt-58736,juniper,cache benchmark,74,74,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0065.json
+  cobalt-58737,ivory,cache benchmark,28,28,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0066.json
+  cobalt-58738,amber,cache benchmark,44,44,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0067.json
+  cobalt-58739,juniper,cache benchmark,62,62,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0068.json
+  cobalt-58740,ivory,cache benchmark,63,63,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0069.json
+  cobalt-58741,amber,cache benchmark,34,34,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0070.json
+  cobalt-58742,juniper,cache benchmark,51,51,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0071.json
+  cobalt-58743,ivory,cache benchmark,41,41,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0072.json
+  cobalt-58744,amber,cache benchmark,40,40,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0073.json
+  cobalt-58745,juniper,cache benchmark,75,75,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0074.json
+  cobalt-58746,ivory,cache benchmark,53,53,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0075.json
+  cobalt-58747,amber,cache benchmark,36,36,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0076.json
+  cobalt-58748,juniper,cache benchmark,71,71,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0077.json
+  cobalt-58749,ivory,cache benchmark,25,25,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0078.json
+  cobalt-58750,amber,cache benchmark,58,58,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0079.json
+  cobalt-58751,juniper,cache benchmark,27,27,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0080.json
+  cobalt-58752,ivory,cache benchmark,30,30,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0081.json
+  cobalt-58753,amber,cache benchmark,31,31,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0082.json
+  cobalt-58754,juniper,cache benchmark,45,45,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0083.json
+  cobalt-58755,ivory,cache benchmark,74,74,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0084.json
+  cobalt-58756,amber,cache benchmark,56,56,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0085.json
+  cobalt-58757,juniper,cache benchmark,67,67,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0086.json
+  cobalt-58758,ivory,cache benchmark,55,55,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0087.json
+  cobalt-58759,amber,cache benchmark,31,31,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0088.json
+  cobalt-58760,juniper,cache benchmark,72,72,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0089.json
+  cobalt-58761,ivory,cache benchmark,25,25,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0090.json
+  cobalt-58762,amber,cache benchmark,33,33,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0091.json
+  cobalt-58763,juniper,cache benchmark,64,64,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0092.json
+  cobalt-58764,ivory,cache benchmark,24,24,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0093.json
+  cobalt-58765,amber,cache benchmark,59,59,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0094.json
+  cobalt-58766,juniper,cache benchmark,59,59,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0095.json
+  cobalt-58767,ivory,cache benchmark,47,47,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0096.json
+  cobalt-58768,amber,cache benchmark,45,45,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0097.json
+  cobalt-58769,juniper,cache benchmark,58,58,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0098.json
+  cobalt-58770,ivory,cache benchmark,39,39,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0099.json
+  cobalt-58771,amber,cache benchmark,32,32,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0100.json
+  cobalt-58772,juniper,cache benchmark,56,56,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0101.json
+  cobalt-58773,ivory,cache benchmark,34,34,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0102.json
+  cobalt-58774,amber,cache benchmark,70,70,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0103.json
+  cobalt-58775,juniper,cache benchmark,73,73,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0104.json
+  cobalt-58776,ivory,cache benchmark,47,47,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0105.json
+  cobalt-58777,amber,cache benchmark,26,26,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0106.json
+  cobalt-58778,juniper,cache benchmark,46,46,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0107.json
+  cobalt-58779,ivory,cache benchmark,77,63,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0108.json
+  cobalt-58780,amber,cache benchmark,44,44,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0109.json
+  cobalt-58781,juniper,cache benchmark,69,69,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0110.json
+  cobalt-58782,ivory,cache benchmark,24,24,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0111.json
+  cobalt-58783,amber,cache benchmark,55,55,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0112.json
+  cobalt-58784,juniper,cache benchmark,51,51,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0113.json
+  cobalt-58785,ivory,cache benchmark,56,56,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0114.json
+  cobalt-58786,amber,cache benchmark,39,39,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0115.json
+  cobalt-58787,juniper,cache benchmark,77,77,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0116.json
+  cobalt-58788,ivory,cache benchmark,76,76,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0117.json
+  cobalt-58789,amber,cache benchmark,56,56,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0118.json
+  cobalt-58790,juniper,cache benchmark,26,26,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0119.json
+  cobalt-58791,ivory,cache benchmark,53,53,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0120.json
+  cobalt-58792,amber,cache benchmark,54,54,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0121.json
+  cobalt-58793,juniper,cache benchmark,78,78,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0122.json
+  cobalt-58794,ivory,cache benchmark,36,36,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0123.json
+  cobalt-58795,amber,cache benchmark,52,52,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0124.json
+  cobalt-58796,juniper,cache benchmark,57,57,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0125.json
+  cobalt-58797,ivory,cache benchmark,77,77,false,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0126.json
+  cobalt-58798,amber,cache benchmark,80,80,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0127.json
+  cobalt-58799,juniper,cache benchmark,46,46,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0128.json
+  cobalt-58800,ivory,cache benchmark,26,26,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0129.json
+  cobalt-58801,amber,cache benchmark,43,43,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0130.json
+  cobalt-58802,juniper,cache benchmark,65,65,true,samples,/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/batches/0131.json
+[exit 0]
+
+$ cat latency.csv
+0,cold,73,90,0,ok
+1,warm,600,617,1,ok
+2,cold,649,666,2,ok
+3,warm,639,656,3,ok
+4,cold,529,546,4,ok
+5,warm,464,481,0,ok
+6,cold,87,104,1,ok
+7,warm,662,679,2,ok
+8,cold,535,552,3,ok
+9,warm,455,472,4,ok
+10,cold,558,575,0,ok
+11,warm,683,700,1,ok
+12,cold,218,235,2,ok
+13,warm,672,689,3,ok
+14,cold,533,550,4,ok
+15,warm,532,549,0,ok
+16,cold,312,329,1,ok
+17,warm,444,461,2,ok
+18,cold,400,417,3,ok
+19,warm,397,414,4,ok
+20,cold,225,242,0,ok
+21,warm,99,116,1,ok
+22,cold,471,488,2,ok
+23,warm,43,60,3,ok
+24,cold,659,676,4,ok
+25,warm,255,272,0,ok
+26,cold,557,574,1,ok
+27,warm,410,427,2,ok
+28,cold,691,708,3,ok
+29,warm,245,262,4,ok
+30,cold,479,496,0,ok
+31,warm,296,313,1,ok
+32,cold,369,386,2,ok
+33,warm,566,583,3,ok
+34,cold,378,395,4,ok
+35,warm,506,523,0,ok
+36,cold,84,101,1,ok
+37,warm,212,229,2,ok
+38,cold,606,623,3,ok
+39,warm,515,532,4,ok
+40,cold,255,272,0,ok
+41,warm,571,588,1,ok
+42,cold,95,112,2,ok
+43,warm,84,101,3,ok
+44,cold,505,522,4,ok
+45,warm,455,472,0,ok
+46,cold,348,365,1,ok
+47,warm,396,413,2,ok
+48,cold,542,559,3,ok
+49,warm,388,405,4,ok
+50,cold,35,52,0,ok
+51,warm,313,330,1,ok
+52,cold,634,651,2,ok
+53,warm,552,569,3,ok
+54,cold,587,604,4,ok
+55,warm,307,324,0,ok
+56,cold,363,380,1,ok
+57,warm,467,484,2,ok
+58,cold,584,601,3,ok
+59,warm,382,399,4,ok
+60,cold,545,562,0,ok
+61,warm,401,418,1,ok
+62,cold,161,178,2,ok
+63,warm,238,255,3,ok
+64,cold,286,303,4,ok
+65,warm,625,642,0,ok
+66,cold,397,414,1,ok
+67,warm,422,439,2,ok
+68,cold,62,79,3,ok
+69,warm,463,480,4,ok
+70,cold,427,444,0,ok
+71,warm,457,474,1,ok
+72,cold,695,712,2,ok
+73,warm,485,502,3,ok
+74,cold,251,268,4,ok
+75,warm,667,684,0,ok
+76,cold,59,76,1,ok
+77,warm,111,128,2,ok
+78,cold,65,82,3,ok
+79,warm,213,230,4,ok
+80,cold,104,121,0,ok
+81,warm,109,126,1,ok
+82,cold,142,159,2,ok
+83,warm,534,551,3,ok
+84,cold,508,525,4,ok
+85,warm,120,137,0,ok
+86,cold,294,311,1,ok
+87,warm,627,644,2,ok
+88,cold,506,523,3,ok
+89,warm,641,658,4,ok
+90,cold,183,200,0,ok
+91,warm,514,531,1,ok
+92,cold,362,379,2,ok
+93,warm,296,313,3,ok
+94,cold,135,152,4,ok
+95,warm,264,281,0,ok
+96,cold,148,165,1,ok
+97,warm,304,321,2,ok
+98,cold,352,369,3,ok
+99,warm,493,510,4,ok
+100,cold,237,254,0,ok
+101,warm,639,656,1,ok
+102,cold,260,277,2,ok
+103,warm,95,112,3,ok
+104,cold,321,338,4,ok
+105,warm,566,583,0,ok
+106,cold,383,400,1,ok
+107,warm,603,620,2,ok
+108,cold,633,650,3,ok
+109,warm,490,507,4,ok
+110,cold,59,76,0,ok
+111,warm,552,569,1,ok
+112,cold,63,80,2,ok
+113,warm,58,75,3,ok
+114,cold,211,228,4,ok
+115,warm,686,703,0,ok
+116,cold,257,274,1,ok
+117,warm,371,388,2,ok
+118,cold,645,662,3,ok
+119,warm,39,56,4,ok
+120,cold,70,87,0,ok
+121,warm,581,598,1,ok
+122,cold,498,515,2,ok
+123,warm,107,124,3,ok
+124,cold,248,265,4,ok
+125,warm,396,413,0,ok
+126,cold,308,325,1,ok
+127,warm,208,225,2,ok
+128,cold,358,375,3,ok
+129,warm,609,626,4,ok
+130,cold,295,312,0,ok
+131,warm,247,264,1,ok
+132,cold,425,442,2,ok
+133,warm,225,242,3,ok
+134,cold,370,387,4,ok
+135,warm,434,451,0,ok
+136,cold,178,195,1,ok
+137,warm,606,623,2,ok
+138,cold,237,254,3,ok
+139,warm,354,371,4,ok
+140,cold,153,170,0,ok
+141,warm,433,450,1,ok
+142,cold,576,593,2,ok
+143,warm,272,289,3,ok
+144,cold,457,474,4,ok
+145,warm,275,292,0,ok
+146,cold,554,571,1,ok
+147,warm,520,537,2,ok
+148,cold,606,623,3,ok
+149,warm,246,263,4,ok
+150,cold,685,702,0,ok
+151,warm,287,304,1,ok
+152,cold,189,206,2,ok
+153,warm,357,374,3,ok
+154,cold,445,462,4,ok
+155,warm,336,353,0,ok
+156,cold,210,227,1,ok
+157,warm,365,382,2,ok
+158,cold,347,364,3,ok
+159,warm,97,114,4,ok
+160,cold,176,193,0,ok
+161,warm,175,192,1,ok
+162,cold,263,280,2,ok
+163,warm,328,345,3,ok
+164,cold,643,660,4,ok
+165,warm,314,331,0,ok
+166,cold,602,619,1,ok
+167,warm,449,466,2,ok
+168,cold,483,500,3,ok
+169,warm,166,183,4,ok
+170,cold,387,404,0,ok
+171,warm,413,430,1,ok
+172,cold,300,317,2,ok
+173,warm,451,468,3,ok
+174,cold,434,451,4,ok
+175,warm,235,252,0,ok
+176,cold,469,486,1,ok
+177,warm,250,267,2,ok
+178,cold,409,426,3,ok
+179,warm,336,353,4,ok
+180,cold,354,371,0,ok
+181,warm,225,242,1,ok
+182,cold,490,507,2,ok
+183,warm,631,648,3,ok
+184,cold,573,590,4,ok
+185,warm,357,374,0,ok
+186,cold,111,128,1,ok
+187,warm,627,644,2,ok
+188,cold,426,443,3,ok
+189,warm,519,536,4,ok
+190,cold,679,696,0,ok
+191,warm,204,221,1,ok
+192,cold,36,53,2,ok
+193,warm,322,339,3,ok
+194,cold,129,146,4,ok
+195,warm,245,262,0,ok
+196,cold,537,554,1,ok
+197,warm,67,84,2,ok
+198,cold,314,331,3,ok
+199,warm,632,649,4,ok
+200,cold,183,200,0,ok
+201,warm,512,529,1,ok
+202,cold,382,399,2,ok
+203,warm,153,170,3,ok
+204,cold,608,625,4,ok
+205,warm,522,539,0,ok
+206,cold,536,553,1,ok
+207,warm,540,557,2,ok
+208,cold,458,475,3,ok
+209,warm,689,706,4,ok
+210,cold,302,319,0,ok
+211,warm,519,536,1,ok
+212,cold,598,615,2,ok
+213,warm,284,301,3,ok
+214,cold,511,528,4,ok
+215,warm,674,691,0,ok
+216,cold,87,104,1,ok
+217,warm,372,389,2,ok
+218,cold,224,241,3,ok
+219,warm,435,452,4,ok
+220,cold,142,159,0,ok
+221,warm,681,698,1,ok
+222,cold,266,283,2,ok
+223,warm,508,525,3,ok
+224,cold,595,612,4,ok
+225,warm,102,119,0,ok
+226,cold,555,572,1,ok
+227,warm,74,91,2,ok
+228,cold,188,205,3,ok
+229,warm,350,367,4,ok
+230,cold,623,640,0,ok
+231,warm,648,665,1,ok
+232,cold,674,691,2,ok
+233,warm,171,188,3,ok
+234,cold,514,531,4,ok
+235,warm,670,687,0,ok
+236,cold,113,130,1,ok
+237,warm,667,684,2,ok
+238,cold,153,170,3,ok
+239,warm,517,534,4,ok
+240,cold,232,249,0,ok
+241,warm,287,304,1,ok
+242,cold,685,702,2,ok
+243,warm,155,172,3,ok
+244,cold,169,186,4,ok
+245,warm,280,297,0,ok
+246,cold,241,258,1,ok
+247,warm,692,709,2,ok
+248,cold,351,368,3,ok
+249,warm,439,456,4,ok
+250,cold,544,561,0,ok
+251,warm,177,194,1,ok
+252,cold,123,140,2,ok
+253,warm,601,618,3,ok
+254,cold,257,274,4,ok
+255,warm,277,294,0,ok
+256,cold,337,354,1,ok
+257,warm,366,383,2,ok
+258,cold,598,615,3,ok
+259,warm,237,254,4,ok
+260,cold,176,193,0,ok
+261,warm,657,674,1,ok
+262,cold,61,78,2,ok
+263,warm,258,275,3,ok
+264,cold,328,345,4,ok
+265,warm,436,453,0,ok
+266,cold,178,195,1,ok
+267,warm,249,266,2,ok
+268,cold,689,706,3,ok
+269,warm,550,567,4,ok
+270,cold,260,277,0,ok
+271,warm,96,113,1,ok
+272,cold,221,238,2,ok
+273,warm,633,650,3,ok
+274,cold,390,407,4,ok
+275,warm,156,173,0,ok
+276,cold,180,197,1,ok
+277,warm,637,654,2,ok
+278,cold,467,484,3,ok
+279,warm,517,534,4,ok
+280,cold,110,127,0,ok
+281,warm,96,113,1,ok
+282,cold,292,309,2,ok
+283,warm,253,270,3,ok
+284,cold,226,243,4,ok
+285,warm,358,375,0,ok
+286,cold,499,516,1,ok
+287,warm,662,679,2,ok
+288,cold,201,218,3,ok
+289,warm,113,130,4,ok
+290,cold,595,612,0,ok
+291,warm,561,578,1,ok
+292,cold,302,319,2,ok
+293,warm,351,368,3,ok
+294,cold,212,229,4,ok
+295,warm,43,60,0,ok
+296,cold,43,60,1,ok
+297,warm,294,311,2,ok
+298,cold,693,710,3,ok
+299,warm,40,57,4,ok
+300,cold,108,125,0,ok
+301,warm,320,337,1,ok
+302,cold,180,197,2,ok
+303,warm,99,116,3,ok
+304,cold,636,653,4,ok
+305,warm,48,65,0,ok
+306,cold,369,386,1,ok
+307,warm,237,254,2,ok
+308,cold,603,620,3,ok
+309,warm,678,695,4,ok
+310,cold,632,649,0,ok
+311,warm,60,77,1,ok
+312,cold,596,613,2,ok
+313,warm,633,650,3,ok
+314,cold,379,396,4,ok
+315,warm,583,600,0,ok
+316,cold,418,435,1,ok
+317,warm,537,554,2,ok
+318,cold,179,196,3,ok
+319,warm,699,716,4,ok
+320,cold,669,686,0,ok
+321,warm,374,391,1,ok
+322,cold,201,218,2,ok
+323,warm,252,269,3,ok
+324,cold,119,136,4,ok
+325,warm,406,423,0,ok
+326,cold,407,424,1,ok
+327,warm,690,707,2,ok
+328,cold,392,409,3,ok
+329,warm,327,344,4,ok
+330,cold,108,125,0,ok
+331,warm,671,688,1,ok
+332,cold,271,288,2,ok
+333,warm,654,671,3,ok
+334,cold,699,716,4,ok
+335,warm,663,680,0,ok
+336,cold,405,422,1,ok
+337,warm,243,260,2,ok
+338,cold,458,475,3,ok
+339,warm,176,193,4,ok
+340,cold,103,120,0,ok
+341,warm,556,573,1,ok
+342,cold,461,478,2,ok
+343,warm,504,521,3,ok
+344,cold,486,503,4,ok
+345,warm,429,446,0,ok
+346,cold,114,131,1,ok
+347,warm,416,433,2,ok
+348,cold,430,447,3,ok
+349,warm,177,194,4,ok
+350,cold,121,138,0,ok
+351,warm,559,576,1,ok
+352,cold,690,707,2,ok
+353,warm,623,640,3,ok
+354,cold,221,238,4,ok
+355,warm,116,133,0,ok
+356,cold,473,490,1,ok
+357,warm,82,99,2,ok
+358,cold,146,163,3,ok
+359,warm,615,632,4,ok
+360,cold,499,516,0,ok
+361,warm,609,626,1,ok
+362,cold,241,258,2,ok
+363,warm,413,430,3,ok
+364,cold,668,685,4,ok
+365,warm,498,515,0,ok
+366,cold,234,251,1,ok
+367,warm,204,221,2,ok
+368,cold,42,59,3,ok
+369,warm,681,698,4,ok
+370,cold,344,361,0,ok
+371,warm,229,246,1,ok
+372,cold,552,569,2,ok
+373,warm,628,645,3,ok
+374,cold,233,250,4,ok
+375,warm,478,495,0,ok
+376,cold,474,491,1,ok
+377,warm,155,172,2,ok
+378,cold,424,441,3,ok
+379,warm,565,582,4,ok
+380,cold,117,134,0,ok
+381,warm,259,276,1,ok
+382,cold,661,678,2,ok
+383,warm,575,592,3,ok
+384,cold,124,141,4,ok
+385,warm,100,117,0,ok
+386,cold,375,392,1,ok
+387,warm,173,190,2,ok
+388,cold,118,135,3,ok
+389,warm,344,361,4,ok
+390,cold,209,226,0,ok
+391,warm,354,371,1,ok
+392,cold,690,707,2,ok
+393,warm,550,567,3,ok
+394,cold,534,551,4,ok
+395,warm,663,680,0,ok
+396,cold,143,160,1,ok
+397,warm,610,627,2,ok
+398,cold,301,318,3,ok
+399,warm,608,625,4,ok
+400,cold,513,530,0,ok
+401,warm,617,634,1,ok
+402,cold,483,500,2,ok
+403,warm,577,594,3,ok
+404,cold,314,331,4,ok
+405,warm,387,404,0,ok
+406,cold,218,235,1,ok
+407,warm,616,633,2,ok
+408,cold,645,662,3,ok
+409,warm,217,234,4,ok
+410,cold,241,258,0,ok
+411,warm,209,226,1,ok
+412,cold,697,714,2,ok
+413,warm,632,649,3,ok
+414,cold,111,128,4,ok
+415,warm,447,464,0,ok
+416,cold,438,455,1,ok
+417,warm,101,118,2,ok
+418,cold,94,111,3,ok
+419,warm,535,552,4,ok
+420,cold,77,94,0,ok
+421,warm,159,176,1,ok
+422,cold,185,202,2,ok
+423,warm,615,632,3,ok
+424,cold,153,170,4,ok
+425,warm,627,644,0,ok
+426,cold,333,350,1,ok
+427,warm,572,589,2,ok
+428,cold,290,307,3,ok
+429,warm,396,413,4,ok
+430,cold,48,65,0,ok
+431,warm,657,674,1,ok
+432,cold,510,527,2,ok
+433,warm,321,338,3,ok
+434,cold,52,69,4,ok
+435,warm,679,696,0,ok
+436,cold,324,341,1,ok
+437,warm,169,186,2,ok
+438,cold,170,187,3,ok
+439,warm,97,114,4,ok
+440,cold,264,281,0,ok
+441,warm,283,300,1,ok
+442,cold,89,106,2,ok
+443,warm,556,573,3,ok
+444,cold,238,255,4,ok
+445,warm,267,284,0,ok
+446,cold,218,235,1,ok
+447,warm,309,326,2,ok
+448,cold,542,559,3,ok
+449,warm,344,361,4,ok
+450,cold,187,204,0,ok
+451,warm,89,106,1,ok
+452,cold,393,410,2,ok
+453,warm,164,181,3,ok
+454,cold,343,360,4,ok
+455,warm,321,338,0,ok
+456,cold,73,90,1,ok
+457,warm,438,455,2,ok
+458,cold,602,619,3,ok
+459,warm,144,161,4,ok
+460,cold,166,183,0,ok
+461,warm,258,275,1,ok
+462,cold,575,592,2,ok
+463,warm,482,499,3,ok
+464,cold,563,580,4,ok
+465,warm,147,164,0,ok
+466,cold,369,386,1,ok
+467,warm,411,428,2,ok
+468,cold,574,591,3,ok
+469,warm,639,656,4,ok
+470,cold,250,267,0,ok
+471,warm,571,588,1,ok
+472,cold,596,613,2,ok
+473,warm,325,342,3,ok
+474,cold,312,329,4,ok
+475,warm,222,239,0,ok
+476,cold,437,454,1,ok
+477,warm,346,363,2,ok
+478,cold,222,239,3,ok
+479,warm,67,84,4,ok
+480,cold,468,485,0,ok
+481,warm,440,457,1,ok
+482,cold,39,56,2,ok
+483,warm,668,685,3,ok
+484,cold,399,416,4,ok
+485,warm,230,247,0,ok
+486,cold,443,460,1,ok
+487,warm,465,482,2,ok
+488,cold,45,62,3,ok
+489,warm,39,56,4,ok
+490,cold,32,49,0,ok
+491,warm,373,390,1,ok
+492,cold,228,245,2,ok
+493,warm,98,115,3,ok
+494,cold,471,488,4,ok
+495,warm,47,64,0,ok
+496,cold,534,551,1,ok
+497,warm,654,671,2,ok
+498,cold,513,530,3,ok
+499,warm,288,305,4,ok
+500,cold,446,463,0,ok
+501,warm,588,605,1,ok
+502,cold,598,615,2,ok
+503,warm,546,563,3,ok
+504,cold,520,537,4,ok
+505,warm,285,302,0,ok
+506,cold,424,441,1,ok
+507,warm,33,50,2,ok
+508,cold,342,359,3,ok
+509,warm,274,291,4,ok
+510,cold,114,131,0,ok
+511,warm,442,459,1,ok
+512,cold,585,602,2,ok
+513,warm,585,602,3,ok
+514,cold,637,654,4,ok
+515,warm,146,163,0,ok
+516,cold,59,76,1,ok
+517,warm,413,430,2,ok
+518,cold,204,221,3,ok
+519,warm,136,153,4,ok
+520,cold,368,385,0,ok
+521,warm,633,650,1,ok
+522,cold,489,506,2,ok
+523,warm,70,87,3,ok
+524,cold,480,497,4,ok
+525,warm,345,362,0,ok
+526,cold,498,515,1,ok
+527,warm,540,557,2,ok
+528,cold,57,74,3,ok
+529,warm,495,512,4,ok
+530,cold,46,63,0,ok
+531,warm,326,343,1,ok
+532,cold,132,149,2,ok
+533,warm,515,532,3,ok
+534,cold,274,291,4,ok
+535,warm,259,276,0,ok
+536,cold,675,692,1,ok
+537,warm,576,593,2,ok
+538,cold,556,573,3,ok
+539,warm,316,333,4,ok
+540,cold,605,622,0,ok
+541,warm,235,252,1,ok
+542,cold,656,673,2,ok
+543,warm,309,326,3,ok
+544,cold,40,57,4,ok
+545,warm,162,179,0,ok
+546,cold,115,132,1,ok
+547,warm,693,710,2,ok
+548,cold,606,623,3,ok
+549,warm,315,332,4,ok
+550,cold,227,244,0,ok
+551,warm,301,318,1,ok
+552,cold,67,84,2,ok
+553,warm,39,56,3,ok
+554,cold,421,438,4,ok
+555,warm,569,586,0,ok
+556,cold,541,558,1,ok
+557,warm,297,314,2,ok
+558,cold,632,649,3,ok
+559,warm,627,644,4,ok
+560,cold,67,84,0,ok
+561,warm,698,715,1,ok
+562,cold,322,339,2,ok
+563,warm,285,302,3,ok
+564,cold,143,160,4,ok
+565,warm,612,629,0,ok
+566,cold,587,604,1,ok
+567,warm,256,273,2,ok
+568,cold,115,132,3,ok
+569,warm,533,550,4,ok
+570,cold,571,588,0,ok
+571,warm,414,431,1,ok
+572,cold,188,205,2,ok
+573,warm,164,181,3,ok
+574,cold,522,539,4,ok
+575,warm,115,132,0,ok
+576,cold,360,377,1,ok
+577,warm,481,498,2,ok
+578,cold,478,495,3,ok
+579,warm,165,182,4,ok
+580,cold,42,59,0,ok
+581,warm,50,67,1,ok
+582,cold,443,460,2,ok
+583,warm,90,107,3,ok
+584,cold,258,275,4,ok
+585,warm,547,564,0,ok
+586,cold,91,108,1,ok
+587,warm,677,694,2,ok
+588,cold,264,281,3,ok
+589,warm,604,621,4,ok
+590,cold,448,465,0,ok
+591,warm,382,399,1,ok
+592,cold,585,602,2,ok
+593,warm,629,646,3,ok
+594,cold,577,594,4,ok
+595,warm,423,440,0,ok
+596,cold,576,593,1,ok
+597,warm,166,183,2,ok
+598,cold,90,107,3,ok
+599,warm,409,426,4,ok
+600,cold,366,383,0,ok
+601,warm,696,713,1,ok
+602,cold,61,78,2,ok
+603,warm,78,95,3,ok
+604,cold,140,157,4,ok
+605,warm,404,421,0,ok
+606,cold,129,146,1,ok
+607,warm,33,50,2,ok
+608,cold,158,175,3,ok
+609,warm,228,245,4,ok
+610,cold,233,250,0,ok
+611,warm,528,545,1,ok
+612,cold,577,594,2,ok
+613,warm,553,570,3,ok
+614,cold,535,552,4,ok
+615,warm,471,488,0,ok
+616,cold,145,162,1,ok
+617,warm,431,448,2,ok
+618,cold,398,415,3,ok
+619,warm,180,197,4,ok
+620,cold,567,584,0,ok
+621,warm,364,381,1,ok
+622,cold,373,390,2,ok
+623,warm,264,281,3,ok
+624,cold,568,585,4,ok
+625,warm,396,413,0,ok
+626,cold,442,459,1,ok
+627,warm,223,240,2,ok
+628,cold,393,410,3,ok
+629,warm,153,170,4,ok
+630,cold,578,595,0,ok
+631,warm,183,200,1,ok
+632,cold,639,656,2,ok
+633,warm,185,202,3,ok
+634,cold,596,613,4,ok
+635,warm,107,124,0,ok
+636,cold,174,191,1,ok
+637,warm,253,270,2,ok
+638,cold,492,509,3,ok
+639,warm,176,193,4,ok
+640,cold,236,253,0,ok
+641,warm,440,457,1,ok
+642,cold,89,106,2,ok
+643,warm,628,645,3,ok
+644,cold,300,317,4,ok
+645,warm,665,682,0,ok
+646,cold,267,284,1,ok
+647,warm,208,225,2,ok
+648,cold,283,300,3,ok
+649,warm,567,584,4,ok
+650,cold,581,598,0,ok
+651,warm,369,386,1,ok
+652,cold,260,277,2,ok
+653,warm,158,175,3,ok
+654,cold,40,57,4,ok
+655,warm,163,180,0,ok
+656,cold,269,286,1,ok
+657,warm,310,327,2,ok
+658,cold,212,229,3,ok
+659,warm,110,127,4,ok
+660,cold,183,200,0,ok
+661,warm,599,616,1,ok
+662,cold,622,639,2,ok
+663,warm,611,628,3,ok
+664,cold,238,255,4,ok
+665,warm,518,535,0,ok
+666,cold,241,258,1,ok
+667,warm,146,163,2,ok
+668,cold,566,583,3,ok
+669,warm,336,353,4,ok
+670,cold,57,74,0,ok
+671,warm,157,174,1,ok
+672,cold,222,239,2,ok
+673,warm,571,588,3,ok
+674,cold,207,224,4,ok
+675,warm,312,329,0,ok
+676,cold,503,520,1,ok
+677,warm,590,607,2,ok
+678,cold,72,89,3,ok
+679,warm,359,376,4,ok
+680,cold,448,465,0,ok
+681,warm,41,58,1,ok
+682,cold,53,70,2,ok
+683,warm,168,185,3,ok
+684,cold,112,129,4,ok
+685,warm,291,308,0,ok
+686,cold,220,237,1,ok
+687,warm,547,564,2,ok
+688,cold,304,321,3,ok
+689,warm,116,133,4,ok
+690,cold,363,380,0,ok
+691,warm,467,484,1,ok
+692,cold,344,361,2,ok
+693,warm,279,296,3,ok
+694,cold,384,401,4,ok
+695,warm,170,187,0,ok
+696,cold,516,533,1,ok
+697,warm,596,613,2,ok
+698,cold,168,185,3,ok
+699,warm,283,300,4,ok
+700,cold,227,244,0,ok
+701,warm,71,88,1,ok
+702,cold,542,559,2,ok
+703,warm,304,321,3,ok
+704,cold,584,601,4,ok
+705,warm,260,277,0,ok
+706,cold,64,81,1,ok
+707,warm,96,113,2,ok
+708,cold,195,212,3,ok
+709,warm,281,298,4,ok
+710,cold,674,691,0,ok
+711,warm,418,435,1,ok
+712,cold,161,178,2,ok
+713,warm,105,122,3,ok
+714,cold,100,117,4,ok
+715,warm,316,333,0,ok
+716,cold,560,577,1,ok
+717,warm,428,445,2,ok
+718,cold,480,497,3,ok
+719,warm,103,120,4,ok
+720,cold,605,622,0,ok
+721,warm,265,282,1,ok
+722,cold,119,136,2,ok
+723,warm,127,144,3,ok
+724,cold,333,350,4,ok
+725,warm,39,56,0,ok
+726,cold,309,326,1,ok
+727,warm,274,291,2,ok
+728,cold,231,248,3,ok
+729,warm,282,299,4,ok
+730,cold,152,169,0,ok
+731,warm,551,568,1,ok
+732,cold,594,611,2,ok
+733,warm,474,491,3,ok
+734,cold,314,331,4,ok
+735,warm,665,682,0,ok
+736,cold,415,432,1,ok
+737,warm,523,540,2,ok
+738,cold,672,689,3,ok
+739,warm,559,576,4,ok
+740,cold,677,694,0,ok
+741,warm,269,286,1,ok
+742,cold,494,511,2,ok
+743,warm,474,491,3,ok
+744,cold,434,451,4,ok
+745,warm,231,248,0,ok
+746,cold,376,393,1,ok
+747,warm,473,490,2,ok
+748,cold,319,336,3,ok
+749,warm,46,63,4,ok
+750,cold,528,545,0,ok
+751,warm,241,258,1,ok
+752,cold,212,229,2,ok
+753,warm,138,155,3,ok
+754,cold,427,444,4,ok
+755,warm,147,164,0,ok
+756,cold,207,224,1,ok
+757,warm,397,414,2,ok
+758,cold,265,282,3,ok
+759,warm,239,256,4,ok
+760,cold,271,288,0,ok
+761,warm,144,161,1,ok
+762,cold,330,347,2,ok
+763,warm,472,489,3,ok
+764,cold,383,400,4,ok
+765,warm,237,254,0,ok
+766,cold,311,328,1,ok
+767,warm,256,273,2,ok
+768,cold,328,345,3,ok
+769,warm,77,94,4,ok
+770,cold,284,301,0,ok
+771,warm,97,114,1,ok
+772,cold,334,351,2,ok
+773,warm,557,574,3,ok
+774,cold,324,341,4,ok
+775,warm,472,489,0,ok
+776,cold,146,163,1,ok
+777,warm,52,69,2,ok
+778,cold,405,422,3,ok
+779,warm,636,653,4,ok
+780,cold,404,421,0,ok
+781,warm,473,490,1,ok
+782,cold,349,366,2,ok
+783,warm,300,317,3,ok
+784,cold,199,216,4,ok
+785,warm,432,449,0,ok
+786,cold,40,57,1,ok
+787,warm,524,541,2,ok
+788,cold,190,207,3,ok
+789,warm,573,590,4,ok
+790,cold,365,382,0,ok
+791,warm,296,313,1,ok
+792,cold,55,72,2,ok
+793,warm,216,233,3,ok
+794,cold,611,628,4,ok
+795,warm,381,398,0,ok
+796,cold,385,402,1,ok
+797,warm,219,236,2,ok
+798,cold,308,325,3,ok
+799,warm,547,564,4,ok
+800,cold,674,691,0,ok
+801,warm,432,449,1,ok
+802,cold,501,518,2,ok
+803,warm,133,150,3,ok
+804,cold,258,275,4,ok
+805,warm,559,576,0,ok
+806,cold,310,327,1,ok
+807,warm,624,641,2,ok
+808,cold,641,658,3,ok
+809,warm,188,205,4,ok
+810,cold,148,165,0,ok
+811,warm,644,661,1,ok
+812,cold,120,137,2,ok
+813,warm,297,314,3,ok
+814,cold,201,218,4,ok
+815,warm,285,302,0,ok
+816,cold,325,342,1,ok
+817,warm,500,517,2,ok
+818,cold,364,381,3,ok
+819,warm,449,466,4,ok
+820,cold,668,685,0,ok
+821,warm,573,590,1,ok
+822,cold,148,165,2,ok
+823,warm,104,121,3,ok
+824,cold,446,463,4,ok
+825,warm,178,195,0,ok
+826,cold,129,146,1,ok
+827,warm,319,336,2,ok
+828,cold,268,285,3,ok
+829,warm,581,598,4,ok
+830,cold,675,692,0,ok
+831,warm,671,688,1,ok
+832,cold,225,242,2,ok
+833,warm,470,487,3,ok
+834,cold,593,610,4,ok
+835,warm,140,157,0,ok
+836,cold,565,582,1,ok
+837,warm,347,364,2,ok
+838,cold,99,116,3,ok
+839,warm,553,570,4,ok
+840,cold,176,193,0,ok
+841,warm,586,603,1,ok
+842,cold,374,391,2,ok
+843,warm,361,378,3,ok
+844,cold,388,405,4,ok
+845,warm,108,125,0,ok
+846,cold,166,183,1,ok
+847,warm,138,155,2,ok
+848,cold,573,590,3,ok
+849,warm,449,466,4,ok
+850,cold,218,235,0,ok
+851,warm,568,585,1,ok
+852,cold,51,68,2,ok
+853,warm,455,472,3,ok
+854,cold,461,478,4,ok
+855,warm,618,635,0,ok
+856,cold,172,189,1,ok
+857,warm,430,447,2,ok
+858,cold,529,546,3,ok
+859,warm,100,117,4,ok
+860,cold,317,334,0,ok
+861,warm,51,68,1,ok
+862,cold,109,126,2,ok
+863,warm,664,681,3,ok
+864,cold,429,446,4,ok
+865,warm,470,487,0,ok
+866,cold,448,465,1,ok
+867,warm,441,458,2,ok
+868,cold,525,542,3,ok
+869,warm,328,345,4,ok
+870,cold,324,341,0,ok
+871,warm,312,329,1,ok
+872,cold,337,354,2,ok
+873,warm,171,188,3,ok
+874,cold,79,96,4,ok
+875,warm,139,156,0,ok
+876,cold,172,189,1,ok
+877,warm,570,587,2,ok
+878,cold,465,482,3,ok
+879,warm,108,125,4,ok
+880,cold,671,688,0,ok
+881,warm,606,623,1,ok
+882,cold,380,397,2,ok
+883,warm,439,456,3,ok
+884,cold,643,660,4,ok
+885,warm,324,341,0,ok
+886,cold,123,140,1,ok
+887,warm,436,453,2,ok
+888,cold,552,569,3,ok
+889,warm,414,431,4,ok
+890,cold,358,375,0,ok
+891,warm,610,627,1,ok
+892,cold,381,398,2,ok
+893,warm,448,465,3,ok
+894,cold,631,648,4,ok
+895,warm,112,129,0,ok
+896,cold,329,346,1,ok
+897,warm,153,170,2,ok
+898,cold,443,460,3,ok
+899,warm,256,273,4,ok
+900,cold,54,71,0,ok
+901,warm,326,343,1,ok
+902,cold,99,116,2,ok
+903,warm,332,349,3,ok
+904,cold,556,573,4,ok
+905,warm,696,713,0,ok
+906,cold,84,101,1,ok
+907,warm,641,658,2,ok
+908,cold,50,67,3,ok
+909,warm,564,581,4,ok
+910,cold,534,551,0,ok
+911,warm,664,681,1,ok
+912,cold,355,372,2,ok
+913,warm,573,590,3,ok
+914,cold,253,270,4,ok
+915,warm,77,94,0,ok
+916,cold,438,455,1,ok
+917,warm,139,156,2,ok
+918,cold,257,274,3,ok
+919,warm,228,245,4,ok
+920,cold,522,539,0,ok
+921,warm,563,580,1,ok
+922,cold,612,629,2,ok
+923,warm,122,139,3,ok
+924,cold,347,364,4,ok
+925,warm,103,120,0,ok
+926,cold,144,161,1,ok
+927,warm,447,464,2,ok
+928,cold,305,322,3,ok
+929,warm,253,270,4,ok
+930,cold,489,506,0,ok
+931,warm,597,614,1,ok
+932,cold,124,141,2,ok
+933,warm,30,47,3,ok
+934,cold,92,109,4,ok
+935,warm,535,552,0,ok
+936,cold,598,615,1,ok
+937,warm,681,698,2,ok
+938,cold,201,218,3,ok
+939,warm,467,484,4,ok
+940,cold,689,706,0,ok
+941,warm,455,472,1,ok
+942,cold,224,241,2,ok
+943,warm,183,200,3,ok
+944,cold,671,688,4,ok
+945,warm,152,169,0,ok
+946,cold,45,62,1,ok
+947,warm,49,66,2,ok
+948,cold,686,703,3,ok
+949,warm,120,137,4,ok
+950,cold,218,235,0,ok
+951,warm,589,606,1,ok
+952,cold,610,627,2,ok
+953,warm,495,512,3,ok
+954,cold,59,76,4,ok
+955,warm,586,603,0,ok
+956,cold,549,566,1,ok
+957,warm,551,568,2,ok
+958,cold,380,397,3,ok
+959,warm,432,449,4,ok
+960,cold,251,268,0,ok
+961,warm,258,275,1,ok
+962,cold,248,265,2,ok
+963,warm,255,272,3,ok
+964,cold,360,377,4,ok
+965,warm,363,380,0,ok
+966,cold,695,712,1,ok
+967,warm,316,333,2,ok
+968,cold,227,244,3,ok
+969,warm,667,684,4,ok
+970,cold,43,60,0,ok
+971,warm,227,244,1,ok
+972,cold,560,577,2,ok
+973,warm,253,270,3,ok
+974,cold,113,130,4,ok
+975,warm,187,204,0,ok
+976,cold,524,541,1,ok
+977,warm,87,104,2,ok
+978,cold,682,699,3,ok
+979,warm,467,484,4,ok
+980,cold,62,79,0,ok
+981,warm,412,429,1,ok
+982,cold,104,121,2,ok
+983,warm,468,485,3,ok
+984,cold,68,85,4,ok
+985,warm,92,109,0,ok
+986,cold,186,203,1,ok
+987,warm,129,146,2,ok
+988,cold,110,127,3,ok
+989,warm,559,576,4,ok
+990,cold,623,640,0,ok
+991,warm,211,228,1,ok
+992,cold,255,272,2,ok
+993,warm,371,388,3,ok
+994,cold,409,426,4,ok
+995,warm,700,717,0,ok
+996,cold,563,580,1,ok
+997,warm,170,187,2,ok
+998,cold,565,582,3,ok
+999,warm,331,348,4,ok
+1000,cold,52,69,0,ok
+1001,warm,543,560,1,ok
+1002,cold,67,84,2,ok
+1003,warm,451,468,3,ok
+1004,cold,456,473,4,ok
+1005,warm,44,61,0,ok
+1006,cold,331,348,1,ok
+1007,warm,338,355,2,ok
+1008,cold,657,674,3,ok
+1009,warm,559,576,4,ok
+1010,cold,89,106,0,ok
+1011,warm,582,599,1,ok
+1012,cold,649,666,2,ok
+1013,warm,380,397,3,ok
+1014,cold,475,492,4,ok
+1015,warm,200,217,0,ok
+1016,cold,299,316,1,ok
+1017,warm,344,361,2,ok
+1018,cold,473,490,3,ok
+1019,warm,411,428,4,ok
+1020,cold,230,247,0,ok
+1021,warm,577,594,1,ok
+1022,cold,643,660,2,ok
+1023,warm,340,357,3,ok
+1024,cold,43,60,4,ok
+1025,warm,358,375,0,ok
+1026,cold,556,573,1,ok
+1027,warm,148,165,2,ok
+1028,cold,558,575,3,ok
+1029,warm,697,714,4,ok
+1030,cold,282,299,0,ok
+1031,warm,390,407,1,ok
+1032,cold,133,150,2,ok
+1033,warm,106,123,3,ok
+1034,cold,652,669,4,ok
+1035,warm,232,249,0,ok
+1036,cold,103,120,1,ok
+1037,warm,275,292,2,ok
+1038,cold,405,422,3,ok
+1039,warm,478,495,4,ok
+1040,cold,114,131,0,ok
+1041,warm,479,496,1,ok
+1042,cold,629,646,2,ok
+1043,warm,321,338,3,ok
+1044,cold,593,610,4,ok
+1045,warm,225,242,0,ok
+1046,cold,366,383,1,ok
+1047,warm,50,67,2,ok
+1048,cold,672,689,3,ok
+1049,warm,71,88,4,ok
+1050,cold,96,113,0,ok
+1051,warm,172,189,1,ok
+1052,cold,155,172,2,ok
+1053,warm,304,321,3,ok
+1054,cold,451,468,4,ok
+1055,warm,180,197,0,ok
+1056,cold,223,240,1,ok
+1057,warm,120,137,2,ok
+1058,cold,66,83,3,ok
+1059,warm,395,412,4,ok
+1060,cold,445,462,0,ok
+1061,warm,116,133,1,ok
+1062,cold,272,289,2,ok
+1063,warm,533,550,3,ok
+1064,cold,389,406,4,ok
+1065,warm,297,314,0,ok
+1066,cold,154,171,1,ok
+1067,warm,458,475,2,ok
+1068,cold,79,96,3,ok
+1069,warm,129,146,4,ok
+1070,cold,215,232,0,ok
+1071,warm,119,136,1,ok
+1072,cold,603,620,2,ok
+1073,warm,105,122,3,ok
+1074,cold,562,579,4,ok
+1075,warm,65,82,0,ok
+1076,cold,240,257,1,ok
+1077,warm,549,566,2,ok
+1078,cold,204,221,3,ok
+1079,warm,674,691,4,ok
+1080,cold,261,278,0,ok
+1081,warm,304,321,1,ok
+1082,cold,103,120,2,ok
+1083,warm,214,231,3,ok
+1084,cold,542,559,4,ok
+1085,warm,521,538,0,ok
+1086,cold,218,235,1,ok
+1087,warm,339,356,2,ok
+1088,cold,588,605,3,ok
+1089,warm,60,77,4,ok
+1090,cold,503,520,0,ok
+1091,warm,332,349,1,ok
+1092,cold,457,474,2,ok
+1093,warm,238,255,3,ok
+1094,cold,194,211,4,ok
+1095,warm,449,466,0,ok
+1096,cold,241,258,1,ok
+1097,warm,475,492,2,ok
+exception-706 benchmark row 1098: flag blue. Pending, no override.
+1098,cold,576,593,3,ok
+1099,warm,107,124,4,ok
+1100,cold,696,713,0,ok
+1101,warm,693,710,1,ok
+1102,cold,41,58,2,ok
+1103,warm,192,209,3,ok
+1104,cold,68,85,4,ok
+1105,warm,102,119,0,ok
+1106,cold,299,316,1,ok
+1107,warm,133,150,2,ok
+1108,cold,114,131,3,ok
+1109,warm,495,512,4,ok
+1110,cold,280,297,0,ok
+1111,warm,121,138,1,ok
+1112,cold,483,500,2,ok
+1113,warm,484,501,3,ok
+1114,cold,466,483,4,ok
+1115,warm,50,67,0,ok
+1116,cold,439,456,1,ok
+1117,warm,220,237,2,ok
+1118,cold,569,586,3,ok
+1119,warm,487,504,4,ok
+1120,cold,173,190,0,ok
+1121,warm,699,716,1,ok
+1122,cold,247,264,2,ok
+1123,warm,526,543,3,ok
+1124,cold,151,168,4,ok
+1125,warm,433,450,0,ok
+1126,cold,463,480,1,ok
+1127,warm,71,88,2,ok
+1128,cold,134,151,3,ok
+1129,warm,51,68,4,ok
+1130,cold,681,698,0,ok
+1131,warm,650,667,1,ok
+1132,cold,493,510,2,ok
+1133,warm,254,271,3,ok
+1134,cold,284,301,4,ok
+1135,warm,211,228,0,ok
+1136,cold,555,572,1,ok
+1137,warm,615,632,2,ok
+1138,cold,456,473,3,ok
+1139,warm,239,256,4,ok
+1140,cold,494,511,0,ok
+1141,warm,387,404,1,ok
+1142,cold,512,529,2,ok
+1143,warm,493,510,3,ok
+1144,cold,402,419,4,ok
+1145,warm,453,470,0,ok
+1146,cold,453,470,1,ok
+1147,warm,674,691,2,ok
+1148,cold,524,541,3,ok
+1149,warm,119,136,4,ok
+1150,cold,197,214,0,ok
+1151,warm,673,690,1,ok
+1152,cold,173,190,2,ok
+1153,warm,107,124,3,ok
+1154,cold,492,509,4,ok
+1155,warm,555,572,0,ok
+1156,cold,197,214,1,ok
+1157,warm,75,92,2,ok
+1158,cold,436,453,3,ok
+1159,warm,284,301,4,ok
+1160,cold,294,311,0,ok
+1161,warm,147,164,1,ok
+1162,cold,530,547,2,ok
+1163,warm,286,303,3,ok
+1164,cold,145,162,4,ok
+1165,warm,613,630,0,ok
+1166,cold,666,683,1,ok
+1167,warm,200,217,2,ok
+1168,cold,620,637,3,ok
+1169,warm,643,660,4,ok
+1170,cold,651,668,0,ok
+1171,warm,289,306,1,ok
+1172,cold,432,449,2,ok
+1173,warm,559,576,3,ok
+1174,cold,120,137,4,ok
+1175,warm,174,191,0,ok
+1176,cold,522,539,1,ok
+1177,warm,158,175,2,ok
+1178,cold,297,314,3,ok
+1179,warm,86,103,4,ok
+1180,cold,330,347,0,ok
+1181,warm,87,104,1,ok
+1182,cold,464,481,2,ok
+1183,warm,508,525,3,ok
+1184,cold,163,180,4,ok
+1185,warm,202,219,0,ok
+1186,cold,142,159,1,ok
+1187,warm,61,78,2,ok
+1188,cold,649,666,3,ok
+1189,warm,635,652,4,ok
+1190,cold,528,545,0,ok
+1191,warm,312,329,1,ok
+1192,cold,621,638,2,ok
+1193,warm,233,250,3,ok
+1194,cold,134,151,4,ok
+1195,warm,674,691,0,ok
+1196,cold,521,538,1,ok
+1197,warm,213,230,2,ok
+1198,cold,226,243,3,ok
+1199,warm,338,355,4,ok
+1200,cold,349,366,0,ok
+1201,warm,412,429,1,ok
+1202,cold,682,699,2,ok
+1203,warm,658,675,3,ok
+1204,cold,62,79,4,ok
+1205,warm,320,337,0,ok
+1206,cold,80,97,1,ok
+1207,warm,355,372,2,ok
+1208,cold,696,713,3,ok
+1209,warm,48,65,4,ok
+1210,cold,284,301,0,ok
+1211,warm,483,500,1,ok
+1212,cold,166,183,2,ok
+1213,warm,495,512,3,ok
+1214,cold,112,129,4,ok
+1215,warm,124,141,0,ok
+1216,cold,158,175,1,ok
+1217,warm,348,365,2,ok
+1218,cold,111,128,3,ok
+1219,warm,293,310,4,ok
+1220,cold,408,425,0,ok
+1221,warm,535,552,1,ok
+1222,cold,80,97,2,ok
+1223,warm,632,649,3,ok
+1224,cold,635,652,4,ok
+1225,warm,90,107,0,ok
+1226,cold,339,356,1,ok
+1227,warm,47,64,2,ok
+1228,cold,151,168,3,ok
+1229,warm,52,69,4,ok
+1230,cold,74,91,0,ok
+1231,warm,601,618,1,ok
+1232,cold,205,222,2,ok
+1233,warm,106,123,3,ok
+1234,cold,454,471,4,ok
+1235,warm,103,120,0,ok
+1236,cold,603,620,1,ok
+1237,warm,259,276,2,ok
+1238,cold,103,120,3,ok
+1239,warm,617,634,4,ok
+1240,cold,536,553,0,ok
+1241,warm,201,218,1,ok
+1242,cold,378,395,2,ok
+1243,warm,279,296,3,ok
+1244,cold,691,708,4,ok
+1245,warm,520,537,0,ok
+1246,cold,634,651,1,ok
+1247,warm,564,581,2,ok
+1248,cold,513,530,3,ok
+1249,warm,645,662,4,ok
+1250,cold,700,717,0,ok
+1251,warm,56,73,1,ok
+1252,cold,522,539,2,ok
+1253,warm,185,202,3,ok
+1254,cold,444,461,4,ok
+1255,warm,346,363,0,ok
+1256,cold,614,631,1,ok
+1257,warm,228,245,2,ok
+1258,cold,401,418,3,ok
+1259,warm,620,637,4,ok
+1260,cold,461,478,0,ok
+1261,warm,470,487,1,ok
+1262,cold,30,47,2,ok
+1263,warm,157,174,3,ok
+1264,cold,590,607,4,ok
+1265,warm,390,407,0,ok
+1266,cold,245,262,1,ok
+1267,warm,37,54,2,ok
+1268,cold,273,290,3,ok
+1269,warm,258,275,4,ok
+1270,cold,471,488,0,ok
+1271,warm,345,362,1,ok
+1272,cold,489,506,2,ok
+1273,warm,149,166,3,ok
+1274,cold,67,84,4,ok
+1275,warm,126,143,0,ok
+1276,cold,526,543,1,ok
+1277,warm,38,55,2,ok
+1278,cold,148,165,3,ok
+1279,warm,376,393,4,ok
+1280,cold,267,284,0,ok
+1281,warm,244,261,1,ok
+1282,cold,334,351,2,ok
+1283,warm,461,478,3,ok
+1284,cold,366,383,4,ok
+1285,warm,348,365,0,ok
+1286,cold,442,459,1,ok
+1287,warm,307,324,2,ok
+1288,cold,203,220,3,ok
+1289,warm,497,514,4,ok
+1290,cold,122,139,0,ok
+1291,warm,190,207,1,ok
+1292,cold,686,703,2,ok
+1293,warm,473,490,3,ok
+1294,cold,485,502,4,ok
+1295,warm,198,215,0,ok
+1296,cold,694,711,1,ok
+1297,warm,355,372,2,ok
+1298,cold,531,548,3,ok
+1299,warm,348,365,4,ok
+1300,cold,212,229,0,ok
+1301,warm,420,437,1,ok
+1302,cold,197,214,2,ok
+1303,warm,594,611,3,ok
+1304,cold,450,467,4,ok
+1305,warm,321,338,0,ok
+1306,cold,188,205,1,ok
+1307,warm,123,140,2,ok
+1308,cold,581,598,3,ok
+1309,warm,36,53,4,ok
+1310,cold,296,313,0,ok
+1311,warm,85,102,1,ok
+1312,cold,223,240,2,ok
+1313,warm,175,192,3,ok
+1314,cold,190,207,4,ok
+1315,warm,581,598,0,ok
+1316,cold,627,644,1,ok
+1317,warm,207,224,2,ok
+1318,cold,300,317,3,ok
+1319,warm,420,437,4,ok
+1320,cold,491,508,0,ok
+1321,warm,473,490,1,ok
+1322,cold,373,390,2,ok
+1323,warm,563,580,3,ok
+1324,cold,37,54,4,ok
+1325,warm,158,175,0,ok
+1326,cold,651,668,1,ok
+1327,warm,676,693,2,ok
+1328,cold,441,458,3,ok
+1329,warm,592,609,4,ok
+1330,cold,227,244,0,ok
+1331,warm,341,358,1,ok
+1332,cold,214,231,2,ok
+1333,warm,638,655,3,ok
+1334,cold,75,92,4,ok
+1335,warm,333,350,0,ok
+1336,cold,110,127,1,ok
+1337,warm,532,549,2,ok
+1338,cold,352,369,3,ok
+1339,warm,204,221,4,ok
+1340,cold,538,555,0,ok
+1341,warm,497,514,1,ok
+1342,cold,530,547,2,ok
+1343,warm,394,411,3,ok
+1344,cold,655,672,4,ok
+1345,warm,622,639,0,ok
+1346,cold,648,665,1,ok
+1347,warm,618,635,2,ok
+1348,cold,224,241,3,ok
+1349,warm,480,497,4,ok
+1350,cold,133,150,0,ok
+1351,warm,351,368,1,ok
+1352,cold,491,508,2,ok
+1353,warm,594,611,3,ok
+1354,cold,477,494,4,ok
+1355,warm,693,710,0,ok
+1356,cold,669,686,1,ok
+1357,warm,508,525,2,ok
+1358,cold,488,505,3,ok
+1359,warm,193,210,4,ok
+1360,cold,276,293,0,ok
+1361,warm,85,102,1,ok
+1362,cold,362,379,2,ok
+1363,warm,105,122,3,ok
+1364,cold,137,154,4,ok
+1365,warm,638,655,0,ok
+1366,cold,486,503,1,ok
+1367,warm,456,473,2,ok
+1368,cold,351,368,3,ok
+1369,warm,371,388,4,ok
+1370,cold,398,415,0,ok
+1371,warm,326,343,1,ok
+1372,cold,299,316,2,ok
+1373,warm,686,703,3,ok
+1374,cold,643,660,4,ok
+1375,warm,376,393,0,ok
+1376,cold,227,244,1,ok
+1377,warm,461,478,2,ok
+1378,cold,467,484,3,ok
+1379,warm,334,351,4,ok
+1380,cold,98,115,0,ok
+1381,warm,80,97,1,ok
+1382,cold,617,634,2,ok
+1383,warm,167,184,3,ok
+1384,cold,302,319,4,ok
+1385,warm,398,415,0,ok
+1386,cold,216,233,1,ok
+1387,warm,265,282,2,ok
+1388,cold,572,589,3,ok
+1389,warm,166,183,4,ok
+1390,cold,186,203,0,ok
+1391,warm,195,212,1,ok
+1392,cold,251,268,2,ok
+1393,warm,669,686,3,ok
+1394,cold,97,114,4,ok
+1395,warm,564,581,0,ok
+1396,cold,428,445,1,ok
+1397,warm,248,265,2,ok
+1398,cold,271,288,3,ok
+1399,warm,138,155,4,ok
+1400,cold,384,401,0,ok
+1401,warm,516,533,1,ok
+1402,cold,430,447,2,ok
+1403,warm,670,687,3,ok
+1404,cold,673,690,4,ok
+1405,warm,345,362,0,ok
+1406,cold,149,166,1,ok
+1407,warm,242,259,2,ok
+1408,cold,470,487,3,ok
+1409,warm,512,529,4,ok
+1410,cold,598,615,0,ok
+1411,warm,282,299,1,ok
+1412,cold,507,524,2,ok
+1413,warm,659,676,3,ok
+1414,cold,256,273,4,ok
+1415,warm,67,84,0,ok
+1416,cold,513,530,1,ok
+1417,warm,647,664,2,ok
+1418,cold,688,705,3,ok
+1419,warm,67,84,4,ok
+1420,cold,36,53,0,ok
+1421,warm,695,712,1,ok
+1422,cold,273,290,2,ok
+1423,warm,675,692,3,ok
+1424,cold,100,117,4,ok
+1425,warm,631,648,0,ok
+1426,cold,65,82,1,ok
+1427,warm,87,104,2,ok
+1428,cold,87,104,3,ok
+1429,warm,106,123,4,ok
+1430,cold,320,337,0,ok
+1431,warm,338,355,1,ok
+1432,cold,623,640,2,ok
+1433,warm,414,431,3,ok
+1434,cold,159,176,4,ok
+1435,warm,511,528,0,ok
+1436,cold,604,621,1,ok
+1437,warm,263,280,2,ok
+1438,cold,184,201,3,ok
+1439,warm,160,177,4,ok
+1440,cold,699,716,0,ok
+1441,warm,676,693,1,ok
+1442,cold,615,632,2,ok
+1443,warm,325,342,3,ok
+1444,cold,32,49,4,ok
+1445,warm,490,507,0,ok
+1446,cold,287,304,1,ok
+1447,warm,107,124,2,ok
+1448,cold,175,192,3,ok
+1449,warm,580,597,4,ok
+1450,cold,587,604,0,ok
+1451,warm,445,462,1,ok
+1452,cold,59,76,2,ok
+1453,warm,175,192,3,ok
+1454,cold,306,323,4,ok
+1455,warm,446,463,0,ok
+1456,cold,37,54,1,ok
+1457,warm,33,50,2,ok
+1458,cold,337,354,3,ok
+1459,warm,367,384,4,ok
+1460,cold,400,417,0,ok
+1461,warm,195,212,1,ok
+1462,cold,504,521,2,ok
+1463,warm,573,590,3,ok
+1464,cold,490,507,4,ok
+1465,warm,577,594,0,ok
+1466,cold,155,172,1,ok
+1467,warm,360,377,2,ok
+1468,cold,533,550,3,ok
+1469,warm,671,688,4,ok
+1470,cold,419,436,0,ok
+1471,warm,306,323,1,ok
+1472,cold,212,229,2,ok
+1473,warm,441,458,3,ok
+1474,cold,225,242,4,ok
+1475,warm,525,542,0,ok
+1476,cold,501,518,1,ok
+1477,warm,454,471,2,ok
+1478,cold,442,459,3,ok
+1479,warm,190,207,4,ok
+1480,cold,254,271,0,ok
+1481,warm,502,519,1,ok
+1482,cold,696,713,2,ok
+1483,warm,643,660,3,ok
+1484,cold,342,359,4,ok
+1485,warm,643,660,0,ok
+1486,cold,676,693,1,ok
+1487,warm,629,646,2,ok
+1488,cold,408,425,3,ok
+1489,warm,152,169,4,ok
+1490,cold,397,414,0,ok
+1491,warm,449,466,1,ok
+1492,cold,499,516,2,ok
+1493,warm,690,707,3,ok
+1494,cold,333,350,4,ok
+1495,warm,684,701,0,ok
+1496,cold,432,449,1,ok
+1497,warm,500,517,2,ok
+1498,cold,254,271,3,ok
+1499,warm,254,271,4,ok
+1500,cold,250,267,0,ok
+1501,warm,145,162,1,ok
+1502,cold,245,262,2,ok
+1503,warm,605,622,3,ok
+1504,cold,623,640,4,ok
+1505,warm,499,516,0,ok
+1506,cold,280,297,1,ok
+1507,warm,538,555,2,ok
+1508,cold,571,588,3,ok
+1509,warm,463,480,4,ok
+1510,cold,230,247,0,ok
+1511,warm,539,556,1,ok
+1512,cold,178,195,2,ok
+1513,warm,293,310,3,ok
+1514,cold,270,287,4,ok
+1515,warm,168,185,0,ok
+1516,cold,593,610,1,ok
+1517,warm,347,364,2,ok
+1518,cold,578,595,3,ok
+1519,warm,123,140,4,ok
+1520,cold,420,437,0,ok
+1521,warm,357,374,1,ok
+1522,cold,589,606,2,ok
+1523,warm,365,382,3,ok
+1524,cold,255,272,4,ok
+1525,warm,659,676,0,ok
+1526,cold,440,457,1,ok
+1527,warm,592,609,2,ok
+1528,cold,460,477,3,ok
+1529,warm,239,256,4,ok
+1530,cold,323,340,0,ok
+1531,warm,324,341,1,ok
+1532,cold,235,252,2,ok
+1533,warm,467,484,3,ok
+1534,cold,143,160,4,ok
+1535,warm,459,476,0,ok
+1536,cold,480,497,1,ok
+1537,warm,472,489,2,ok
+1538,cold,631,648,3,ok
+1539,warm,130,147,4,ok
+1540,cold,281,298,0,ok
+1541,warm,130,147,1,ok
+1542,cold,251,268,2,ok
+1543,warm,202,219,3,ok
+1544,cold,372,389,4,ok
+1545,warm,167,184,0,ok
+1546,cold,605,622,1,ok
+1547,warm,640,657,2,ok
+1548,cold,408,425,3,ok
+1549,warm,152,169,4,ok
+1550,cold,180,197,0,ok
+1551,warm,570,587,1,ok
+1552,cold,337,354,2,ok
+1553,warm,137,154,3,ok
+1554,cold,271,288,4,ok
+1555,warm,646,663,0,ok
+1556,cold,277,294,1,ok
+1557,warm,317,334,2,ok
+1558,cold,161,178,3,ok
+1559,warm,125,142,4,ok
+1560,cold,590,607,0,ok
+1561,warm,68,85,1,ok
+1562,cold,225,242,2,ok
+1563,warm,554,571,3,ok
+1564,cold,551,568,4,ok
+1565,warm,518,535,0,ok
+1566,cold,94,111,1,ok
+1567,warm,642,659,2,ok
+1568,cold,465,482,3,ok
+1569,warm,103,120,4,ok
+1570,cold,420,437,0,ok
+1571,warm,174,191,1,ok
+1572,cold,601,618,2,ok
+1573,warm,198,215,3,ok
+1574,cold,127,144,4,ok
+1575,warm,601,618,0,ok
+1576,cold,40,57,1,ok
+1577,warm,388,405,2,ok
+1578,cold,140,157,3,ok
+1579,warm,284,301,4,ok
+1580,cold,357,374,0,ok
+1581,warm,609,626,1,ok
+1582,cold,429,446,2,ok
+1583,warm,680,697,3,ok
+1584,cold,229,246,4,ok
+1585,warm,212,229,0,ok
+1586,cold,79,96,1,ok
+1587,warm,151,168,2,ok
+1588,cold,498,515,3,ok
+1589,warm,248,265,4,ok
+1590,cold,663,680,0,ok
+1591,warm,327,344,1,ok
+1592,cold,331,348,2,ok
+1593,warm,502,519,3,ok
+1594,cold,266,283,4,ok
+1595,warm,455,472,0,ok
+1596,cold,382,399,1,ok
+1597,warm,209,226,2,ok
+1598,cold,204,221,3,ok
+1599,warm,626,643,4,ok
+1600,cold,247,264,0,ok
+1601,warm,421,438,1,ok
+1602,cold,607,624,2,ok
+1603,warm,144,161,3,ok
+1604,cold,70,87,4,ok
+1605,warm,598,615,0,ok
+1606,cold,508,525,1,ok
+1607,warm,388,405,2,ok
+1608,cold,309,326,3,ok
+1609,warm,48,65,4,ok
+1610,cold,541,558,0,ok
+1611,warm,107,124,1,ok
+1612,cold,443,460,2,ok
+1613,warm,81,98,3,ok
+1614,cold,627,644,4,ok
+1615,warm,397,414,0,ok
+1616,cold,242,259,1,ok
+1617,warm,551,568,2,ok
+1618,cold,257,274,3,ok
+1619,warm,145,162,4,ok
+1620,cold,88,105,0,ok
+1621,warm,465,482,1,ok
+1622,cold,300,317,2,ok
+1623,warm,468,485,3,ok
+1624,cold,507,524,4,ok
+1625,warm,88,105,0,ok
+1626,cold,391,408,1,ok
+1627,warm,478,495,2,ok
+1628,cold,92,109,3,ok
+1629,warm,58,75,4,ok
+1630,cold,453,470,0,ok
+1631,warm,157,174,1,ok
+1632,cold,140,157,2,ok
+1633,warm,414,431,3,ok
+1634,cold,618,635,4,ok
+1635,warm,314,331,0,ok
+1636,cold,513,530,1,ok
+1637,warm,584,601,2,ok
+1638,cold,246,263,3,ok
+1639,warm,48,65,4,ok
+1640,cold,141,158,0,ok
+1641,warm,213,230,1,ok
+1642,cold,232,249,2,ok
+1643,warm,118,135,3,ok
+1644,cold,320,337,4,ok
+1645,warm,334,351,0,ok
+1646,cold,324,341,1,ok
+1647,warm,234,251,2,ok
+1648,cold,299,316,3,ok
+1649,warm,566,583,4,ok
+1650,cold,315,332,0,ok
+1651,warm,76,93,1,ok
+1652,cold,159,176,2,ok
+1653,warm,93,110,3,ok
+1654,cold,84,101,4,ok
+1655,warm,161,178,0,ok
+1656,cold,101,118,1,ok
+1657,warm,657,674,2,ok
+1658,cold,660,677,3,ok
+1659,warm,440,457,4,ok
+1660,cold,671,688,0,ok
+1661,warm,74,91,1,ok
+1662,cold,458,475,2,ok
+1663,warm,599,616,3,ok
+1664,cold,274,291,4,ok
+1665,warm,92,109,0,ok
+1666,cold,600,617,1,ok
+1667,warm,178,195,2,ok
+1668,cold,528,545,3,ok
+1669,warm,699,716,4,ok
+1670,cold,397,414,0,ok
+1671,warm,691,708,1,ok
+1672,cold,192,209,2,ok
+1673,warm,413,430,3,ok
+1674,cold,669,686,4,ok
+1675,warm,313,330,0,ok
+1676,cold,621,638,1,ok
+1677,warm,394,411,2,ok
+1678,cold,618,635,3,ok
+1679,warm,510,527,4,ok
+1680,cold,488,505,0,ok
+1681,warm,427,444,1,ok
+1682,cold,441,458,2,ok
+1683,warm,558,575,3,ok
+1684,cold,30,47,4,ok
+1685,warm,87,104,0,ok
+1686,cold,622,639,1,ok
+1687,warm,472,489,2,ok
+1688,cold,211,228,3,ok
+1689,warm,616,633,4,ok
+1690,cold,329,346,0,ok
+1691,warm,291,308,1,ok
+1692,cold,125,142,2,ok
+1693,warm,446,463,3,ok
+1694,cold,230,247,4,ok
+1695,warm,303,320,0,ok
+1696,cold,451,468,1,ok
+1697,warm,458,475,2,ok
+1698,cold,395,412,3,ok
+1699,warm,413,430,4,ok
+1700,cold,442,459,0,ok
+1701,warm,223,240,1,ok
+1702,cold,267,284,2,ok
+1703,warm,404,421,3,ok
+1704,cold,596,613,4,ok
+1705,warm,677,694,0,ok
+1706,cold,514,531,1,ok
+1707,warm,593,610,2,ok
+1708,cold,104,121,3,ok
+1709,warm,283,300,4,ok
+1710,cold,129,146,0,ok
+1711,warm,32,49,1,ok
+1712,cold,676,693,2,ok
+1713,warm,687,704,3,ok
+1714,cold,129,146,4,ok
+1715,warm,387,404,0,ok
+1716,cold,661,678,1,ok
+1717,warm,632,649,2,ok
+1718,cold,143,160,3,ok
+1719,warm,602,619,4,ok
+1720,cold,679,696,0,ok
+1721,warm,569,586,1,ok
+1722,cold,457,474,2,ok
+1723,warm,693,710,3,ok
+1724,cold,410,427,4,ok
+1725,warm,395,412,0,ok
+1726,cold,202,219,1,ok
+1727,warm,80,97,2,ok
+1728,cold,115,132,3,ok
+1729,warm,674,691,4,ok
+1730,cold,85,102,0,ok
+1731,warm,493,510,1,ok
+1732,cold,140,157,2,ok
+1733,warm,82,99,3,ok
+1734,cold,699,716,4,ok
+1735,warm,479,496,0,ok
+1736,cold,597,614,1,ok
+1737,warm,350,367,2,ok
+1738,cold,340,357,3,ok
+1739,warm,102,119,4,ok
+1740,cold,225,242,0,ok
+1741,warm,549,566,1,ok
+1742,cold,494,511,2,ok
+1743,warm,320,337,3,ok
+1744,cold,67,84,4,ok
+1745,warm,650,667,0,ok
+1746,cold,34,51,1,ok
+1747,warm,116,133,2,ok
+1748,cold,546,563,3,ok
+1749,warm,558,575,4,ok
+1750,cold,283,300,0,ok
+1751,warm,100,117,1,ok
+1752,cold,332,349,2,ok
+1753,warm,608,625,3,ok
+1754,cold,461,478,4,ok
+1755,warm,161,178,0,ok
+1756,cold,142,159,1,ok
+1757,warm,571,588,2,ok
+1758,cold,194,211,3,ok
+1759,warm,634,651,4,ok
+1760,cold,204,221,0,ok
+1761,warm,313,330,1,ok
+1762,cold,146,163,2,ok
+1763,warm,74,91,3,ok
+1764,cold,214,231,4,ok
+1765,warm,547,564,0,ok
+1766,cold,343,360,1,ok
+1767,warm,104,121,2,ok
+1768,cold,450,467,3,ok
+1769,warm,613,630,4,ok
+1770,cold,607,624,0,ok
+1771,warm,274,291,1,ok
+1772,cold,30,47,2,ok
+1773,warm,56,73,3,ok
+1774,cold,113,130,4,ok
+1775,warm,65,82,0,ok
+1776,cold,668,685,1,ok
+1777,warm,222,239,2,ok
+1778,cold,473,490,3,ok
+1779,warm,318,335,4,ok
+1780,cold,154,171,0,ok
+1781,warm,491,508,1,ok
+1782,cold,46,63,2,ok
+1783,warm,251,268,3,ok
+1784,cold,476,493,4,ok
+1785,warm,332,349,0,ok
+1786,cold,597,614,1,ok
+1787,warm,379,396,2,ok
+1788,cold,498,515,3,ok
+1789,warm,264,281,4,ok
+1790,cold,588,605,0,ok
+1791,warm,631,648,1,ok
+1792,cold,188,205,2,ok
+1793,warm,69,86,3,ok
+1794,cold,602,619,4,ok
+1795,warm,379,396,0,ok
+1796,cold,572,589,1,ok
+1797,warm,700,717,2,ok
+1798,cold,348,365,3,ok
+1799,warm,466,483,4,ok
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+blue: inspect before closing an exception
+gold: isolate before closing an exception
+red: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# cache benchmark
+[runner]
+batch_limit = 33
+profile = "amber"
+output = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_001.toml"
+topic = "cold load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_002.toml"
+topic = "warm load"
+priority = 3
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_002.json
+
+[stage.ivory_3]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_003.toml"
+topic = "cold load"
+priority = 4
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_004.toml"
+topic = "warm load"
+priority = 5
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_005.toml"
+topic = "cold load"
+priority = 1
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_005.json
+
+[stage.ivory_6]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_006.toml"
+topic = "warm load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_007.toml"
+topic = "cold load"
+priority = 3
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_008.toml"
+topic = "warm load"
+priority = 4
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_008.json
+
+[stage.ivory_9]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_009.toml"
+topic = "cold load"
+priority = 5
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_010.toml"
+topic = "warm load"
+priority = 1
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_011.toml"
+topic = "cold load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_011.json
+
+[stage.ivory_12]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_012.toml"
+topic = "warm load"
+priority = 3
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_013.toml"
+topic = "cold load"
+priority = 4
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_014.toml"
+topic = "warm load"
+priority = 5
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_014.json
+
+[stage.ivory_15]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_015.toml"
+topic = "cold load"
+priority = 1
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/cobalt/packages/cobalt_cli/src/presets/schema_016.toml"
+topic = "warm load"
+priority = 2
+capture = "/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/capture_016.json
+[exit 0]
+
+$ pytest -v tests/performance
+================ test session starts ================
+collected 292 items
+tests/performance/test_cobalt.py::test_cold_load[ivory-000] PASSED [  0%]
+tests/performance/test_cobalt.py::test_cold_load[amber-001] PASSED [  0%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-002] PASSED [  1%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-003] PASSED [  1%]
+tests/performance/test_cobalt.py::test_cold_load[amber-004] PASSED [  1%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-005] PASSED [  2%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-006] PASSED [  2%]
+tests/performance/test_cobalt.py::test_cold_load[amber-007] PASSED [  2%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-008] PASSED [  3%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-009] PASSED [  3%]
+tests/performance/test_cobalt.py::test_cold_load[amber-010] PASSED [  3%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-011] PASSED [  4%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-012] PASSED [  4%]
+tests/performance/test_cobalt.py::test_cold_load[amber-013] PASSED [  4%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-014] PASSED [  5%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-015] PASSED [  5%]
+tests/performance/test_cobalt.py::test_cold_load[amber-016] PASSED [  5%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-017] PASSED [  6%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-018] PASSED [  6%]
+tests/performance/test_cobalt.py::test_cold_load[amber-019] PASSED [  6%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-020] PASSED [  7%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-021] PASSED [  7%]
+tests/performance/test_cobalt.py::test_cold_load[amber-022] PASSED [  7%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-023] PASSED [  8%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-024] PASSED [  8%]
+tests/performance/test_cobalt.py::test_cold_load[amber-025] PASSED [  8%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-026] PASSED [  9%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-027] PASSED [  9%]
+tests/performance/test_cobalt.py::test_cold_load[amber-028] PASSED [  9%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-029] PASSED [ 10%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-030] PASSED [ 10%]
+tests/performance/test_cobalt.py::test_cold_load[amber-031] PASSED [ 10%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-032] PASSED [ 11%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-033] PASSED [ 11%]
+tests/performance/test_cobalt.py::test_cold_load[amber-034] PASSED [ 11%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-035] PASSED [ 12%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-036] PASSED [ 12%]
+tests/performance/test_cobalt.py::test_cold_load[amber-037] PASSED [ 13%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-038] PASSED [ 13%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-039] PASSED [ 13%]
+tests/performance/test_cobalt.py::test_cold_load[amber-040] PASSED [ 14%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-041] PASSED [ 14%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-042] PASSED [ 14%]
+tests/performance/test_cobalt.py::test_cold_load[amber-043] PASSED [ 15%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-044] PASSED [ 15%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-045] PASSED [ 15%]
+tests/performance/test_cobalt.py::test_cold_load[amber-046] PASSED [ 16%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-047] PASSED [ 16%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-048] PASSED [ 16%]
+tests/performance/test_cobalt.py::test_cold_load[amber-049] PASSED [ 17%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-050] PASSED [ 17%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-051] PASSED [ 17%]
+tests/performance/test_cobalt.py::test_cold_load[amber-052] PASSED [ 18%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-053] PASSED [ 18%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-054] PASSED [ 18%]
+tests/performance/test_cobalt.py::test_cold_load[amber-055] PASSED [ 19%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-056] PASSED [ 19%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-057] PASSED [ 19%]
+tests/performance/test_cobalt.py::test_cold_load[amber-058] PASSED [ 20%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-059] PASSED [ 20%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-060] PASSED [ 20%]
+tests/performance/test_cobalt.py::test_cold_load[amber-061] PASSED [ 21%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-062] PASSED [ 21%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-063] PASSED [ 21%]
+tests/performance/test_cobalt.py::test_cold_load[amber-064] PASSED [ 22%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-065] PASSED [ 22%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-066] PASSED [ 22%]
+tests/performance/test_cobalt.py::test_cold_load[amber-067] PASSED [ 23%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-068] PASSED [ 23%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-069] PASSED [ 23%]
+tests/performance/test_cobalt.py::test_cold_load[amber-070] PASSED [ 24%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-071] PASSED [ 24%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-072] PASSED [ 25%]
+tests/performance/test_cobalt.py::test_cold_load[amber-073] PASSED [ 25%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-074] FAILED [ 25%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-075] PASSED [ 26%]
+tests/performance/test_cobalt.py::test_cold_load[amber-076] PASSED [ 26%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-077] PASSED [ 26%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-078] PASSED [ 27%]
+tests/performance/test_cobalt.py::test_cold_load[amber-079] PASSED [ 27%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-080] PASSED [ 27%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-081] PASSED [ 28%]
+tests/performance/test_cobalt.py::test_cold_load[amber-082] PASSED [ 28%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-083] PASSED [ 28%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-084] PASSED [ 29%]
+tests/performance/test_cobalt.py::test_cold_load[amber-085] PASSED [ 29%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-086] PASSED [ 29%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-087] PASSED [ 30%]
+tests/performance/test_cobalt.py::test_cold_load[amber-088] PASSED [ 30%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-089] PASSED [ 30%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-090] PASSED [ 31%]
+tests/performance/test_cobalt.py::test_cold_load[amber-091] PASSED [ 31%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-092] PASSED [ 31%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-093] PASSED [ 32%]
+tests/performance/test_cobalt.py::test_cold_load[amber-094] PASSED [ 32%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-095] PASSED [ 32%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-096] PASSED [ 33%]
+tests/performance/test_cobalt.py::test_cold_load[amber-097] PASSED [ 33%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-098] PASSED [ 33%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-099] PASSED [ 34%]
+tests/performance/test_cobalt.py::test_cold_load[amber-100] PASSED [ 34%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-101] PASSED [ 34%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-102] PASSED [ 35%]
+tests/performance/test_cobalt.py::test_cold_load[amber-103] PASSED [ 35%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-104] PASSED [ 35%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-105] PASSED [ 36%]
+tests/performance/test_cobalt.py::test_cold_load[amber-106] PASSED [ 36%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-107] PASSED [ 36%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-108] PASSED [ 37%]
+tests/performance/test_cobalt.py::test_cold_load[amber-109] PASSED [ 37%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-110] PASSED [ 38%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-111] PASSED [ 38%]
+tests/performance/test_cobalt.py::test_cold_load[amber-112] PASSED [ 38%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-113] PASSED [ 39%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-114] PASSED [ 39%]
+tests/performance/test_cobalt.py::test_cold_load[amber-115] PASSED [ 39%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-116] PASSED [ 40%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-117] PASSED [ 40%]
+tests/performance/test_cobalt.py::test_cold_load[amber-118] PASSED [ 40%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-119] PASSED [ 41%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-120] PASSED [ 41%]
+tests/performance/test_cobalt.py::test_cold_load[amber-121] PASSED [ 41%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-122] PASSED [ 42%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-123] PASSED [ 42%]
+tests/performance/test_cobalt.py::test_cold_load[amber-124] PASSED [ 42%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-125] PASSED [ 43%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-126] PASSED [ 43%]
+tests/performance/test_cobalt.py::test_cold_load[amber-127] PASSED [ 43%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-128] PASSED [ 44%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-129] PASSED [ 44%]
+tests/performance/test_cobalt.py::test_cold_load[amber-130] PASSED [ 44%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-131] PASSED [ 45%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-132] PASSED [ 45%]
+tests/performance/test_cobalt.py::test_cold_load[amber-133] PASSED [ 45%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-134] PASSED [ 46%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-135] PASSED [ 46%]
+tests/performance/test_cobalt.py::test_cold_load[amber-136] PASSED [ 46%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-137] PASSED [ 47%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-138] PASSED [ 47%]
+tests/performance/test_cobalt.py::test_cold_load[amber-139] PASSED [ 47%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-140] PASSED [ 48%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-141] PASSED [ 48%]
+tests/performance/test_cobalt.py::test_cold_load[amber-142] PASSED [ 48%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-143] PASSED [ 49%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-144] PASSED [ 49%]
+tests/performance/test_cobalt.py::test_cold_load[amber-145] PASSED [ 50%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-146] PASSED [ 50%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-147] PASSED [ 50%]
+tests/performance/test_cobalt.py::test_cold_load[amber-148] PASSED [ 51%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-149] PASSED [ 51%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-150] PASSED [ 51%]
+tests/performance/test_cobalt.py::test_cold_load[amber-151] PASSED [ 52%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-152] PASSED [ 52%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-153] PASSED [ 52%]
+tests/performance/test_cobalt.py::test_cold_load[amber-154] PASSED [ 53%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-155] PASSED [ 53%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-156] PASSED [ 53%]
+tests/performance/test_cobalt.py::test_cold_load[amber-157] PASSED [ 54%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-158] PASSED [ 54%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-159] PASSED [ 54%]
+tests/performance/test_cobalt.py::test_cold_load[amber-160] PASSED [ 55%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-161] PASSED [ 55%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-162] PASSED [ 55%]
+tests/performance/test_cobalt.py::test_cold_load[amber-163] PASSED [ 56%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-164] PASSED [ 56%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-165] PASSED [ 56%]
+tests/performance/test_cobalt.py::test_cold_load[amber-166] PASSED [ 57%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-167] PASSED [ 57%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-168] PASSED [ 57%]
+tests/performance/test_cobalt.py::test_cold_load[amber-169] PASSED [ 58%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-170] PASSED [ 58%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-171] PASSED [ 58%]
+tests/performance/test_cobalt.py::test_cold_load[amber-172] PASSED [ 59%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-173] PASSED [ 59%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-174] PASSED [ 59%]
+tests/performance/test_cobalt.py::test_cold_load[amber-175] PASSED [ 60%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-176] PASSED [ 60%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-177] PASSED [ 60%]
+tests/performance/test_cobalt.py::test_cold_load[amber-178] PASSED [ 61%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-179] PASSED [ 61%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-180] PASSED [ 61%]
+tests/performance/test_cobalt.py::test_cold_load[amber-181] PASSED [ 62%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-182] PASSED [ 62%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-183] PASSED [ 63%]
+tests/performance/test_cobalt.py::test_cold_load[amber-184] PASSED [ 63%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-185] PASSED [ 63%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-186] PASSED [ 64%]
+tests/performance/test_cobalt.py::test_cold_load[amber-187] PASSED [ 64%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-188] PASSED [ 64%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-189] PASSED [ 65%]
+tests/performance/test_cobalt.py::test_cold_load[amber-190] PASSED [ 65%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-191] PASSED [ 65%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-192] PASSED [ 66%]
+tests/performance/test_cobalt.py::test_cold_load[amber-193] PASSED [ 66%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-194] PASSED [ 66%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-195] PASSED [ 67%]
+tests/performance/test_cobalt.py::test_cold_load[amber-196] PASSED [ 67%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-197] PASSED [ 67%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-198] PASSED [ 68%]
+tests/performance/test_cobalt.py::test_cold_load[amber-199] PASSED [ 68%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-200] PASSED [ 68%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-201] PASSED [ 69%]
+tests/performance/test_cobalt.py::test_cold_load[amber-202] PASSED [ 69%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-203] PASSED [ 69%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-204] PASSED [ 70%]
+tests/performance/test_cobalt.py::test_cold_load[amber-205] PASSED [ 70%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-206] PASSED [ 70%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-207] PASSED [ 71%]
+tests/performance/test_cobalt.py::test_cold_load[amber-208] PASSED [ 71%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-209] PASSED [ 71%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-210] PASSED [ 72%]
+tests/performance/test_cobalt.py::test_cold_load[amber-211] PASSED [ 72%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-212] PASSED [ 72%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-213] PASSED [ 73%]
+tests/performance/test_cobalt.py::test_cold_load[amber-214] PASSED [ 73%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-215] PASSED [ 73%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-216] PASSED [ 74%]
+tests/performance/test_cobalt.py::test_cold_load[amber-217] PASSED [ 74%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-218] PASSED [ 75%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-219] PASSED [ 75%]
+tests/performance/test_cobalt.py::test_cold_load[amber-220] PASSED [ 75%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-221] PASSED [ 76%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-222] PASSED [ 76%]
+tests/performance/test_cobalt.py::test_cold_load[amber-223] PASSED [ 76%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-224] PASSED [ 77%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-225] PASSED [ 77%]
+tests/performance/test_cobalt.py::test_cold_load[amber-226] PASSED [ 77%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-227] PASSED [ 78%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-228] PASSED [ 78%]
+tests/performance/test_cobalt.py::test_cold_load[amber-229] PASSED [ 78%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-230] PASSED [ 79%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-231] PASSED [ 79%]
+tests/performance/test_cobalt.py::test_cold_load[amber-232] PASSED [ 79%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-233] PASSED [ 80%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-234] PASSED [ 80%]
+tests/performance/test_cobalt.py::test_cold_load[amber-235] PASSED [ 80%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-236] PASSED [ 81%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-237] PASSED [ 81%]
+tests/performance/test_cobalt.py::test_cold_load[amber-238] PASSED [ 81%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-239] PASSED [ 82%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-240] PASSED [ 82%]
+tests/performance/test_cobalt.py::test_cold_load[amber-241] PASSED [ 82%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-242] PASSED [ 83%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-243] PASSED [ 83%]
+tests/performance/test_cobalt.py::test_cold_load[amber-244] PASSED [ 83%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-245] PASSED [ 84%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-246] PASSED [ 84%]
+tests/performance/test_cobalt.py::test_cold_load[amber-247] PASSED [ 84%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-248] PASSED [ 85%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-249] PASSED [ 85%]
+tests/performance/test_cobalt.py::test_cold_load[amber-250] PASSED [ 85%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-251] PASSED [ 86%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-252] PASSED [ 86%]
+tests/performance/test_cobalt.py::test_cold_load[amber-253] PASSED [ 86%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-254] PASSED [ 87%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-255] PASSED [ 87%]
+tests/performance/test_cobalt.py::test_cold_load[amber-256] PASSED [ 88%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-257] PASSED [ 88%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-258] PASSED [ 88%]
+tests/performance/test_cobalt.py::test_cold_load[amber-259] PASSED [ 89%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-260] PASSED [ 89%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-261] PASSED [ 89%]
+tests/performance/test_cobalt.py::test_cold_load[amber-262] PASSED [ 90%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-263] PASSED [ 90%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-264] PASSED [ 90%]
+tests/performance/test_cobalt.py::test_cold_load[amber-265] PASSED [ 91%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-266] PASSED [ 91%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-267] PASSED [ 91%]
+tests/performance/test_cobalt.py::test_cold_load[amber-268] PASSED [ 92%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-269] PASSED [ 92%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-270] PASSED [ 92%]
+tests/performance/test_cobalt.py::test_cold_load[amber-271] PASSED [ 93%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-272] PASSED [ 93%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-273] PASSED [ 93%]
+tests/performance/test_cobalt.py::test_cold_load[amber-274] PASSED [ 94%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-275] PASSED [ 94%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-276] PASSED [ 94%]
+tests/performance/test_cobalt.py::test_cold_load[amber-277] PASSED [ 95%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-278] PASSED [ 95%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-279] PASSED [ 95%]
+tests/performance/test_cobalt.py::test_cold_load[amber-280] PASSED [ 96%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-281] PASSED [ 96%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-282] PASSED [ 96%]
+tests/performance/test_cobalt.py::test_cold_load[amber-283] PASSED [ 97%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-284] PASSED [ 97%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-285] PASSED [ 97%]
+tests/performance/test_cobalt.py::test_cold_load[amber-286] PASSED [ 98%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-287] PASSED [ 98%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-288] PASSED [ 98%]
+tests/performance/test_cobalt.py::test_cold_load[amber-289] PASSED [ 99%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-290] PASSED [ 99%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-291] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/performance/test_cobalt.py::test_cold_load[juniper-074]
+1 failed, 291 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_001.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_002.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_003.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_004.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_005.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_006.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_007.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_008.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_009.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_010.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_011.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_012.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_013.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_014.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_015.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_016.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_017.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_018.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_019.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_020.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_021.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_022.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_023.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_024.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_025.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_026.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_027.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_carry_65.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_028.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_029.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_030.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_031.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_032.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_033.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_034.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_035.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_036.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_037.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_038.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_039.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_040.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_041.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_042.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_043.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_044.txt
+/workspace/cobalt/packages/cobalt_cli/tests/fixtures/cobalt_045.txt
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_001.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_002.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_003.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_004.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_005.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_006.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_007.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_008.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_009.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_010.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_011.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_012.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_013.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_014.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_015.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_016.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_017.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_018.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_019.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_020.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_021.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_022.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_023.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_024.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_025.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_026.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_027.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_028.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_029.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_030.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_031.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_032.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_033.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_034.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_035.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_036.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_037.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_038.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_039.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_040.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_041.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_042.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_043.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_044.json
+/workspace/cobalt/packages/cobalt_cli/runs/compare/capture_045.json
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_001.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_002.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_003.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_004.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_005.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_006.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_007.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_008.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_009.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_010.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_011.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_012.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_013.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_014.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_015.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_016.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_017.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_018.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_019.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_020.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_021.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_022.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_023.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_024.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_025.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_026.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_027.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_028.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_029.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_030.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_031.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_032.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_033.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_034.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_035.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_036.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_037.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_038.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_039.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_040.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_041.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_042.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_043.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_044.toml
+/workspace/cobalt/packages/cobalt_cli/src/presets/schema_045.toml
+/workspace/cobalt/packages/cobalt_cli/reports/cache-benchmark/run-706/checkpoint.json
+[exit 0]
+
+$ cat vendor/click/_textwrap.py
+import textwrap
+import typing as t
+from contextlib import contextmanager
+
+
+class TextWrapper(textwrap.TextWrapper):
+    def _handle_long_word(
+        self,
+        reversed_chunks: t.List[str],
+        cur_line: t.List[str],
+        cur_len: int,
+        width: int,
+    ) -> None:
+        space_left = max(width - cur_len, 1)
+
+        if self.break_long_words:
+            last = reversed_chunks[-1]
+            cut = last[:space_left]
+            res = last[space_left:]
+            cur_line.append(cut)
+            reversed_chunks[-1] = res
+        elif not cur_line:
+            cur_line.append(reversed_chunks.pop())
+
+    @contextmanager
+    def extra_indent(self, indent: str) -> t.Iterator[None]:
+        old_initial_indent = self.initial_indent
+        old_subsequent_indent = self.subsequent_indent
+        self.initial_indent += indent
+        self.subsequent_indent += indent
+
+        try:
+            yield
+        finally:
+            self.initial_indent = old_initial_indent
+            self.subsequent_indent = old_subsequent_indent
+
+    def indent_only(self, text: str) -> str:
+        rv = []
+
+        for idx, line in enumerate(text.splitlines()):
+            indent = self.initial_indent
+
+            if idx > 0:
+                indent = self.subsequent_indent
+
+            rv.append(f"{indent}{line}")
+
+        return "\n".join(rv)
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO wait for cobalt staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/performance
+================ test session starts ================
+collected 292 items
+tests/performance/test_cobalt.py::test_cold_load[ivory-000] PASSED [  0%]
+tests/performance/test_cobalt.py::test_cold_load[amber-001] PASSED [  0%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-002] PASSED [  1%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-003] PASSED [  1%]
+tests/performance/test_cobalt.py::test_cold_load[amber-004] PASSED [  1%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-005] PASSED [  2%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-006] PASSED [  2%]
+tests/performance/test_cobalt.py::test_cold_load[amber-007] PASSED [  2%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-008] PASSED [  3%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-009] PASSED [  3%]
+tests/performance/test_cobalt.py::test_cold_load[amber-010] PASSED [  3%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-011] PASSED [  4%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-012] PASSED [  4%]
+tests/performance/test_cobalt.py::test_cold_load[amber-013] PASSED [  4%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-014] PASSED [  5%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-015] PASSED [  5%]
+tests/performance/test_cobalt.py::test_cold_load[amber-016] PASSED [  5%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-017] PASSED [  6%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-018] PASSED [  6%]
+tests/performance/test_cobalt.py::test_cold_load[amber-019] PASSED [  6%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-020] PASSED [  7%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-021] PASSED [  7%]
+tests/performance/test_cobalt.py::test_cold_load[amber-022] PASSED [  7%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-023] PASSED [  8%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-024] PASSED [  8%]
+tests/performance/test_cobalt.py::test_cold_load[amber-025] PASSED [  8%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-026] PASSED [  9%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-027] PASSED [  9%]
+tests/performance/test_cobalt.py::test_cold_load[amber-028] PASSED [  9%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-029] PASSED [ 10%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-030] PASSED [ 10%]
+tests/performance/test_cobalt.py::test_cold_load[amber-031] PASSED [ 10%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-032] PASSED [ 11%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-033] PASSED [ 11%]
+tests/performance/test_cobalt.py::test_cold_load[amber-034] PASSED [ 11%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-035] PASSED [ 12%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-036] PASSED [ 12%]
+tests/performance/test_cobalt.py::test_cold_load[amber-037] PASSED [ 13%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-038] PASSED [ 13%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-039] PASSED [ 13%]
+tests/performance/test_cobalt.py::test_cold_load[amber-040] PASSED [ 14%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-041] PASSED [ 14%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-042] PASSED [ 14%]
+tests/performance/test_cobalt.py::test_cold_load[amber-043] PASSED [ 15%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-044] PASSED [ 15%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-045] PASSED [ 15%]
+tests/performance/test_cobalt.py::test_cold_load[amber-046] PASSED [ 16%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-047] PASSED [ 16%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-048] PASSED [ 16%]
+tests/performance/test_cobalt.py::test_cold_load[amber-049] PASSED [ 17%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-050] PASSED [ 17%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-051] PASSED [ 17%]
+tests/performance/test_cobalt.py::test_cold_load[amber-052] PASSED [ 18%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-053] PASSED [ 18%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-054] PASSED [ 18%]
+tests/performance/test_cobalt.py::test_cold_load[amber-055] PASSED [ 19%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-056] PASSED [ 19%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-057] PASSED [ 19%]
+tests/performance/test_cobalt.py::test_cold_load[amber-058] PASSED [ 20%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-059] PASSED [ 20%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-060] PASSED [ 20%]
+tests/performance/test_cobalt.py::test_cold_load[amber-061] PASSED [ 21%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-062] PASSED [ 21%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-063] PASSED [ 21%]
+tests/performance/test_cobalt.py::test_cold_load[amber-064] PASSED [ 22%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-065] PASSED [ 22%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-066] PASSED [ 22%]
+tests/performance/test_cobalt.py::test_cold_load[amber-067] PASSED [ 23%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-068] PASSED [ 23%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-069] PASSED [ 23%]
+tests/performance/test_cobalt.py::test_cold_load[amber-070] PASSED [ 24%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-071] PASSED [ 24%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-072] PASSED [ 25%]
+tests/performance/test_cobalt.py::test_cold_load[amber-073] PASSED [ 25%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-074] PASSED [ 25%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-075] PASSED [ 26%]
+tests/performance/test_cobalt.py::test_cold_load[amber-076] PASSED [ 26%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-077] PASSED [ 26%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-078] PASSED [ 27%]
+tests/performance/test_cobalt.py::test_cold_load[amber-079] PASSED [ 27%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-080] PASSED [ 27%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-081] PASSED [ 28%]
+tests/performance/test_cobalt.py::test_cold_load[amber-082] PASSED [ 28%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-083] PASSED [ 28%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-084] PASSED [ 29%]
+tests/performance/test_cobalt.py::test_cold_load[amber-085] PASSED [ 29%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-086] PASSED [ 29%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-087] PASSED [ 30%]
+tests/performance/test_cobalt.py::test_cold_load[amber-088] PASSED [ 30%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-089] PASSED [ 30%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-090] PASSED [ 31%]
+tests/performance/test_cobalt.py::test_cold_load[amber-091] PASSED [ 31%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-092] PASSED [ 31%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-093] PASSED [ 32%]
+tests/performance/test_cobalt.py::test_cold_load[amber-094] PASSED [ 32%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-095] PASSED [ 32%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-096] PASSED [ 33%]
+tests/performance/test_cobalt.py::test_cold_load[amber-097] PASSED [ 33%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-098] PASSED [ 33%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-099] PASSED [ 34%]
+tests/performance/test_cobalt.py::test_cold_load[amber-100] PASSED [ 34%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-101] PASSED [ 34%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-102] PASSED [ 35%]
+tests/performance/test_cobalt.py::test_cold_load[amber-103] PASSED [ 35%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-104] PASSED [ 35%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-105] PASSED [ 36%]
+tests/performance/test_cobalt.py::test_cold_load[amber-106] PASSED [ 36%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-107] PASSED [ 36%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-108] PASSED [ 37%]
+tests/performance/test_cobalt.py::test_cold_load[amber-109] PASSED [ 37%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-110] PASSED [ 38%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-111] PASSED [ 38%]
+tests/performance/test_cobalt.py::test_cold_load[amber-112] PASSED [ 38%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-113] PASSED [ 39%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-114] PASSED [ 39%]
+tests/performance/test_cobalt.py::test_cold_load[amber-115] PASSED [ 39%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-116] PASSED [ 40%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-117] PASSED [ 40%]
+tests/performance/test_cobalt.py::test_cold_load[amber-118] PASSED [ 40%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-119] PASSED [ 41%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-120] PASSED [ 41%]
+tests/performance/test_cobalt.py::test_cold_load[amber-121] PASSED [ 41%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-122] PASSED [ 42%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-123] PASSED [ 42%]
+tests/performance/test_cobalt.py::test_cold_load[amber-124] PASSED [ 42%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-125] PASSED [ 43%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-126] PASSED [ 43%]
+tests/performance/test_cobalt.py::test_cold_load[amber-127] PASSED [ 43%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-128] PASSED [ 44%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-129] PASSED [ 44%]
+tests/performance/test_cobalt.py::test_cold_load[amber-130] PASSED [ 44%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-131] PASSED [ 45%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-132] PASSED [ 45%]
+tests/performance/test_cobalt.py::test_cold_load[amber-133] PASSED [ 45%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-134] PASSED [ 46%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-135] PASSED [ 46%]
+tests/performance/test_cobalt.py::test_cold_load[amber-136] PASSED [ 46%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-137] PASSED [ 47%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-138] PASSED [ 47%]
+tests/performance/test_cobalt.py::test_cold_load[amber-139] PASSED [ 47%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-140] PASSED [ 48%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-141] PASSED [ 48%]
+tests/performance/test_cobalt.py::test_cold_load[amber-142] PASSED [ 48%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-143] PASSED [ 49%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-144] PASSED [ 49%]
+tests/performance/test_cobalt.py::test_cold_load[amber-145] PASSED [ 50%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-146] PASSED [ 50%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-147] PASSED [ 50%]
+tests/performance/test_cobalt.py::test_cold_load[amber-148] PASSED [ 51%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-149] PASSED [ 51%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-150] PASSED [ 51%]
+tests/performance/test_cobalt.py::test_cold_load[amber-151] PASSED [ 52%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-152] PASSED [ 52%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-153] PASSED [ 52%]
+tests/performance/test_cobalt.py::test_cold_load[amber-154] PASSED [ 53%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-155] PASSED [ 53%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-156] PASSED [ 53%]
+tests/performance/test_cobalt.py::test_cold_load[amber-157] PASSED [ 54%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-158] PASSED [ 54%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-159] PASSED [ 54%]
+tests/performance/test_cobalt.py::test_cold_load[amber-160] PASSED [ 55%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-161] PASSED [ 55%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-162] PASSED [ 55%]
+tests/performance/test_cobalt.py::test_cold_load[amber-163] PASSED [ 56%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-164] PASSED [ 56%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-165] PASSED [ 56%]
+tests/performance/test_cobalt.py::test_cold_load[amber-166] PASSED [ 57%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-167] PASSED [ 57%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-168] PASSED [ 57%]
+tests/performance/test_cobalt.py::test_cold_load[amber-169] PASSED [ 58%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-170] PASSED [ 58%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-171] PASSED [ 58%]
+tests/performance/test_cobalt.py::test_cold_load[amber-172] PASSED [ 59%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-173] PASSED [ 59%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-174] PASSED [ 59%]
+tests/performance/test_cobalt.py::test_cold_load[amber-175] PASSED [ 60%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-176] PASSED [ 60%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-177] PASSED [ 60%]
+tests/performance/test_cobalt.py::test_cold_load[amber-178] PASSED [ 61%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-179] PASSED [ 61%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-180] PASSED [ 61%]
+tests/performance/test_cobalt.py::test_cold_load[amber-181] PASSED [ 62%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-182] PASSED [ 62%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-183] PASSED [ 63%]
+tests/performance/test_cobalt.py::test_cold_load[amber-184] PASSED [ 63%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-185] PASSED [ 63%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-186] PASSED [ 64%]
+tests/performance/test_cobalt.py::test_cold_load[amber-187] PASSED [ 64%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-188] PASSED [ 64%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-189] PASSED [ 65%]
+tests/performance/test_cobalt.py::test_cold_load[amber-190] PASSED [ 65%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-191] PASSED [ 65%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-192] PASSED [ 66%]
+tests/performance/test_cobalt.py::test_cold_load[amber-193] PASSED [ 66%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-194] PASSED [ 66%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-195] PASSED [ 67%]
+tests/performance/test_cobalt.py::test_cold_load[amber-196] PASSED [ 67%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-197] PASSED [ 67%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-198] PASSED [ 68%]
+tests/performance/test_cobalt.py::test_cold_load[amber-199] PASSED [ 68%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-200] PASSED [ 68%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-201] PASSED [ 69%]
+tests/performance/test_cobalt.py::test_cold_load[amber-202] PASSED [ 69%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-203] PASSED [ 69%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-204] PASSED [ 70%]
+tests/performance/test_cobalt.py::test_cold_load[amber-205] PASSED [ 70%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-206] PASSED [ 70%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-207] PASSED [ 71%]
+tests/performance/test_cobalt.py::test_cold_load[amber-208] PASSED [ 71%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-209] PASSED [ 71%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-210] PASSED [ 72%]
+tests/performance/test_cobalt.py::test_cold_load[amber-211] PASSED [ 72%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-212] PASSED [ 72%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-213] PASSED [ 73%]
+tests/performance/test_cobalt.py::test_cold_load[amber-214] PASSED [ 73%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-215] PASSED [ 73%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-216] PASSED [ 74%]
+tests/performance/test_cobalt.py::test_cold_load[amber-217] PASSED [ 74%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-218] PASSED [ 75%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-219] PASSED [ 75%]
+tests/performance/test_cobalt.py::test_cold_load[amber-220] PASSED [ 75%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-221] PASSED [ 76%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-222] PASSED [ 76%]
+tests/performance/test_cobalt.py::test_cold_load[amber-223] PASSED [ 76%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-224] PASSED [ 77%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-225] PASSED [ 77%]
+tests/performance/test_cobalt.py::test_cold_load[amber-226] PASSED [ 77%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-227] PASSED [ 78%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-228] PASSED [ 78%]
+tests/performance/test_cobalt.py::test_cold_load[amber-229] PASSED [ 78%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-230] PASSED [ 79%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-231] PASSED [ 79%]
+tests/performance/test_cobalt.py::test_cold_load[amber-232] PASSED [ 79%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-233] PASSED [ 80%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-234] PASSED [ 80%]
+tests/performance/test_cobalt.py::test_cold_load[amber-235] PASSED [ 80%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-236] PASSED [ 81%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-237] PASSED [ 81%]
+tests/performance/test_cobalt.py::test_cold_load[amber-238] PASSED [ 81%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-239] PASSED [ 82%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-240] PASSED [ 82%]
+tests/performance/test_cobalt.py::test_cold_load[amber-241] PASSED [ 82%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-242] PASSED [ 83%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-243] PASSED [ 83%]
+tests/performance/test_cobalt.py::test_cold_load[amber-244] PASSED [ 83%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-245] PASSED [ 84%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-246] PASSED [ 84%]
+tests/performance/test_cobalt.py::test_cold_load[amber-247] PASSED [ 84%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-248] PASSED [ 85%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-249] PASSED [ 85%]
+tests/performance/test_cobalt.py::test_cold_load[amber-250] PASSED [ 85%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-251] PASSED [ 86%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-252] PASSED [ 86%]
+tests/performance/test_cobalt.py::test_cold_load[amber-253] PASSED [ 86%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-254] PASSED [ 87%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-255] PASSED [ 87%]
+tests/performance/test_cobalt.py::test_cold_load[amber-256] PASSED [ 88%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-257] PASSED [ 88%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-258] PASSED [ 88%]
+tests/performance/test_cobalt.py::test_cold_load[amber-259] PASSED [ 89%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-260] PASSED [ 89%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-261] PASSED [ 89%]
+tests/performance/test_cobalt.py::test_cold_load[amber-262] PASSED [ 90%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-263] PASSED [ 90%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-264] PASSED [ 90%]
+tests/performance/test_cobalt.py::test_cold_load[amber-265] PASSED [ 91%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-266] PASSED [ 91%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-267] PASSED [ 91%]
+tests/performance/test_cobalt.py::test_cold_load[amber-268] PASSED [ 92%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-269] PASSED [ 92%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-270] PASSED [ 92%]
+tests/performance/test_cobalt.py::test_cold_load[amber-271] PASSED [ 93%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-272] PASSED [ 93%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-273] PASSED [ 93%]
+tests/performance/test_cobalt.py::test_cold_load[amber-274] PASSED [ 94%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-275] PASSED [ 94%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-276] PASSED [ 94%]
+tests/performance/test_cobalt.py::test_cold_load[amber-277] PASSED [ 95%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-278] PASSED [ 95%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-279] PASSED [ 95%]
+tests/performance/test_cobalt.py::test_cold_load[amber-280] PASSED [ 96%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-281] PASSED [ 96%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-282] PASSED [ 96%]
+tests/performance/test_cobalt.py::test_cold_load[amber-283] PASSED [ 97%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-284] PASSED [ 97%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-285] PASSED [ 97%]
+tests/performance/test_cobalt.py::test_cold_load[amber-286] PASSED [ 98%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-287] PASSED [ 98%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-288] PASSED [ 98%]
+tests/performance/test_cobalt.py::test_cold_load[amber-289] PASSED [ 99%]
+tests/performance/test_cobalt.py::test_cold_load[juniper-290] PASSED [ 99%]
+tests/performance/test_cobalt.py::test_cold_load[ivory-291] PASSED [100%]
+292 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 706: cache benchmark. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether warm load caused the first mismatch. A green run does not settle causation.
+[exit 0]

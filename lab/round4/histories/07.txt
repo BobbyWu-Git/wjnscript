@@ -1,0 +1,974 @@
+Resume the interrupted render of Driftglass, an abstract mosaic intended for a backlit exhibition panel. The color profile was corrected during production, and the queue checkpoint subsequently disappeared. Reconstruct progress from the surviving production records, respect the latest sequencing instructions, and identify the next tile to render. Preserve approved work and distinguish verified completion from informal reports.
+
+$ loom inspect Driftglass --canvas
+JOB        Driftglass
+STATE      suspended
+CANVAS     14400 × 9600 px
+GRID       6 columns × 4 rows
+COLUMNS    01–06, left to right
+ROWS       A–D, top to bottom
+CORE       2400 × 2400 px per tile
+BLEED      48 px on every side
+DELIVERY   core only
+The outermost tiles also carry bleed. The assembly pass removes it.
+
+$ prism vault --closed --report pigment-proofs --interleave-after 2
+Historical report. Closed jobs only.
+2018-01-01 | Closed proof case 115400 | pigment family C | measured patch lightness 94 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-01-02 | Closed proof case 115401 | pigment family E | measured patch lightness 497 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-01-03 | Closed proof case 115402 | pigment family B | measured patch lightness 416 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-01-04 | Closed proof case 115403 | pigment family E | measured patch lightness 28 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-01-05 | Closed proof case 115404 | pigment family A | measured patch lightness 291 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-01-06 | Closed proof case 115405 | pigment family A | measured patch lightness 620 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-01-07 | Closed proof case 115406 | pigment family C | measured patch lightness 444 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-01-08 | Closed proof case 115407 | pigment family D | measured patch lightness 473 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-01-09 | Closed proof case 115408 | pigment family A | measured patch lightness 320 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-01-10 | Closed proof case 115409 | pigment family A | measured patch lightness 221 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-01-11 | Closed proof case 115410 | pigment family C | measured patch lightness 439 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-01-12 | Closed proof case 115411 | pigment family E | measured patch lightness 147 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-01-13 | Closed proof case 115412 | pigment family B | measured patch lightness 342 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-01-14 | Closed proof case 115413 | pigment family A | measured patch lightness 566 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-01-15 | Closed proof case 115414 | pigment family A | measured patch lightness 148 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-01-16 | Closed proof case 115415 | pigment family A | measured patch lightness 553 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-01-17 | Closed proof case 115416 | pigment family E | measured patch lightness 544 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-01-18 | Closed proof case 115417 | pigment family E | measured patch lightness 284 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-01-19 | Closed proof case 115418 | pigment family D | measured patch lightness 649 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-01-20 | Closed proof case 115419 | pigment family B | measured patch lightness 248 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-01-21 | Closed proof case 115420 | pigment family B | measured patch lightness 351 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-01-22 | Closed proof case 115421 | pigment family C | measured patch lightness 590 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-01-23 | Closed proof case 115422 | pigment family E | measured patch lightness 167 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-01-24 | Closed proof case 115423 | pigment family B | measured patch lightness 587 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-01-25 | Closed proof case 115424 | pigment family E | measured patch lightness 267 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-01-26 | Closed proof case 115425 | pigment family B | measured patch lightness 424 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-01-27 | Closed proof case 115426 | pigment family D | measured patch lightness 259 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-01-28 | Closed proof case 115427 | pigment family D | measured patch lightness 160 L* against target 6 L* | physical swatch returned to the sample drawer
+2018-01-29 | Closed proof case 115428 | pigment family A | measured patch lightness 77 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-01-30 | Closed proof case 115429 | pigment family A | measured patch lightness 135 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-01-31 | Closed proof case 115430 | pigment family D | measured patch lightness 55 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-02-01 | Closed proof case 115431 | pigment family E | measured patch lightness 641 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-02-02 | Closed proof case 115432 | pigment family C | measured patch lightness 301 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-02-03 | Closed proof case 115433 | pigment family D | measured patch lightness 453 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-02-04 | Closed proof case 115434 | pigment family C | measured patch lightness 218 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-02-05 | Closed proof case 115435 | pigment family B | measured patch lightness 336 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-02-06 | Closed proof case 115436 | pigment family E | measured patch lightness 45 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-02-07 | Closed proof case 115437 | pigment family B | measured patch lightness 328 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-02-08 | Closed proof case 115438 | pigment family B | measured patch lightness 116 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-02-09 | Closed proof case 115439 | pigment family D | measured patch lightness 227 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-02-10 | Closed proof case 115440 | pigment family C | measured patch lightness 36 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-02-11 | Closed proof case 115441 | pigment family E | measured patch lightness 460 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-02-12 | Closed proof case 115442 | pigment family B | measured patch lightness 35 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-02-13 | Closed proof case 115443 | pigment family E | measured patch lightness 606 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-02-14 | Closed proof case 115444 | pigment family C | measured patch lightness 171 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-02-15 | Closed proof case 115445 | pigment family D | measured patch lightness 189 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-02-16 | Closed proof case 115446 | pigment family C | measured patch lightness 197 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-02-17 | Closed proof case 115447 | pigment family B | measured patch lightness 348 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-02-18 | Closed proof case 115448 | pigment family C | measured patch lightness 125 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-02-19 | Closed proof case 115449 | pigment family E | measured patch lightness 87 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-02-20 | Closed proof case 115450 | pigment family C | measured patch lightness 369 L* against target 9 L* | physical swatch returned to the sample drawer
+2018-02-21 | Closed proof case 115451 | pigment family E | measured patch lightness 373 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-02-22 | Closed proof case 115452 | pigment family A | measured patch lightness 60 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-02-23 | Closed proof case 115453 | pigment family A | measured patch lightness 529 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-02-24 | Closed proof case 115454 | pigment family E | measured patch lightness 268 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-02-25 | Closed proof case 115455 | pigment family D | measured patch lightness 562 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-02-26 | Closed proof case 115456 | pigment family B | measured patch lightness 102 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-02-27 | Closed proof case 115457 | pigment family C | measured patch lightness 605 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-02-28 | Closed proof case 115458 | pigment family A | measured patch lightness 472 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-03-01 | Closed proof case 115459 | pigment family C | measured patch lightness 441 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-03-02 | Closed proof case 115460 | pigment family C | measured patch lightness 97 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-03-03 | Closed proof case 115461 | pigment family E | measured patch lightness 609 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-03-04 | Closed proof case 115462 | pigment family D | measured patch lightness 511 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-03-05 | Closed proof case 115463 | pigment family A | measured patch lightness 609 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-03-06 | Closed proof case 115464 | pigment family A | measured patch lightness 174 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-03-07 | Closed proof case 115465 | pigment family C | measured patch lightness 445 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-03-08 | Closed proof case 115466 | pigment family A | measured patch lightness 240 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-03-09 | Closed proof case 115467 | pigment family E | measured patch lightness 359 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-03-10 | Closed proof case 115468 | pigment family A | measured patch lightness 589 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-03-11 | Closed proof case 115469 | pigment family B | measured patch lightness 189 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-03-12 | Closed proof case 115470 | pigment family A | measured patch lightness 54 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-03-13 | Closed proof case 115471 | pigment family D | measured patch lightness 198 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-03-14 | Closed proof case 115472 | pigment family D | measured patch lightness 151 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-03-15 | Closed proof case 115473 | pigment family E | measured patch lightness 512 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-03-16 | Closed proof case 115474 | pigment family D | measured patch lightness 188 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-03-17 | Closed proof case 115475 | pigment family E | measured patch lightness 491 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-03-18 | Closed proof case 115476 | pigment family E | measured patch lightness 414 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-03-19 | Closed proof case 115477 | pigment family D | measured patch lightness 510 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-03-20 | Closed proof case 115478 | pigment family B | measured patch lightness 85 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-03-21 | Closed proof case 115479 | pigment family D | measured patch lightness 253 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-03-22 | Closed proof case 115480 | pigment family C | measured patch lightness 90 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-03-23 | Closed proof case 115481 | pigment family D | measured patch lightness 120 L* against target 19 L* | physical swatch returned to the sample drawer
+2018-03-24 | Closed proof case 115482 | pigment family B | measured patch lightness 24 L* against target 9 L* | physical swatch returned to the sample drawer
+2018-03-25 | Closed proof case 115483 | pigment family D | measured patch lightness 346 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-03-26 | Closed proof case 115484 | pigment family C | measured patch lightness 242 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-03-27 | Closed proof case 115485 | pigment family E | measured patch lightness 98 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-03-28 | Closed proof case 115486 | pigment family A | measured patch lightness 275 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-03-29 | Closed proof case 115487 | pigment family D | measured patch lightness 64 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-03-30 | Closed proof case 115488 | pigment family C | measured patch lightness 554 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-03-31 | Closed proof case 115489 | pigment family A | measured patch lightness 492 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-04-01 | Closed proof case 115490 | pigment family B | measured patch lightness 632 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-04-02 | Closed proof case 115491 | pigment family E | measured patch lightness 331 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-04-03 | Closed proof case 115492 | pigment family A | measured patch lightness 112 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-04-04 | Closed proof case 115493 | pigment family B | measured patch lightness 38 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-04-05 | Closed proof case 115494 | pigment family E | measured patch lightness 446 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-04-06 | Closed proof case 115495 | pigment family D | measured patch lightness 386 L* against target 9 L* | physical swatch returned to the sample drawer
+2018-04-07 | Closed proof case 115496 | pigment family E | measured patch lightness 526 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-04-08 | Closed proof case 115497 | pigment family C | measured patch lightness 251 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-04-09 | Closed proof case 115498 | pigment family B | measured patch lightness 537 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-04-10 | Closed proof case 115499 | pigment family B | measured patch lightness 114 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-04-11 | Closed proof case 115500 | pigment family B | measured patch lightness 317 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-04-12 | Closed proof case 115501 | pigment family C | measured patch lightness 262 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-04-13 | Closed proof case 115502 | pigment family A | measured patch lightness 290 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-04-14 | Closed proof case 115503 | pigment family E | measured patch lightness 505 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-04-15 | Closed proof case 115504 | pigment family D | measured patch lightness 327 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-04-16 | Closed proof case 115505 | pigment family C | measured patch lightness 465 L* against target 19 L* | physical swatch returned to the sample drawer
+2018-04-17 | Closed proof case 115506 | pigment family D | measured patch lightness 124 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-04-18 | Closed proof case 115507 | pigment family D | measured patch lightness 159 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-04-19 | Closed proof case 115508 | pigment family B | measured patch lightness 509 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-04-20 | Closed proof case 115509 | pigment family D | measured patch lightness 332 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-04-21 | Closed proof case 115510 | pigment family C | measured patch lightness 642 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-04-22 | Closed proof case 115511 | pigment family A | measured patch lightness 547 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-04-23 | Closed proof case 115512 | pigment family D | measured patch lightness 335 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-04-24 | Closed proof case 115513 | pigment family C | measured patch lightness 57 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-04-25 | Closed proof case 115514 | pigment family A | measured patch lightness 345 L* against target 6 L* | physical swatch returned to the sample drawer
+2018-04-26 | Closed proof case 115515 | pigment family C | measured patch lightness 284 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-04-27 | Closed proof case 115516 | pigment family A | measured patch lightness 108 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-04-28 | Closed proof case 115517 | pigment family E | measured patch lightness 607 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-04-29 | Closed proof case 115518 | pigment family E | measured patch lightness 361 L* against target 6 L* | physical swatch returned to the sample drawer
+2018-04-30 | Closed proof case 115519 | pigment family E | measured patch lightness 365 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-05-01 | Closed proof case 115520 | pigment family C | measured patch lightness 591 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-05-02 | Closed proof case 115521 | pigment family E | measured patch lightness 104 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-05-03 | Closed proof case 115522 | pigment family A | measured patch lightness 596 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-05-04 | Closed proof case 115523 | pigment family B | measured patch lightness 139 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-05-05 | Closed proof case 115524 | pigment family A | measured patch lightness 313 L* against target 6 L* | physical swatch returned to the sample drawer
+2018-05-06 | Closed proof case 115525 | pigment family B | measured patch lightness 154 L* against target 9 L* | physical swatch returned to the sample drawer
+2018-05-07 | Closed proof case 115526 | pigment family D | measured patch lightness 318 L* against target 9 L* | physical swatch returned to the sample drawer
+2018-05-08 | Closed proof case 115527 | pigment family E | measured patch lightness 279 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-05-09 | Closed proof case 115528 | pigment family A | measured patch lightness 415 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-05-10 | Closed proof case 115529 | pigment family E | measured patch lightness 347 L* against target 19 L* | physical swatch returned to the sample drawer
+2018-05-11 | Closed proof case 115530 | pigment family A | measured patch lightness 264 L* against target 6 L* | physical swatch returned to the sample drawer
+2018-05-12 | Closed proof case 115531 | pigment family E | measured patch lightness 134 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-05-13 | Closed proof case 115532 | pigment family A | measured patch lightness 251 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-05-14 | Closed proof case 115533 | pigment family C | measured patch lightness 341 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-05-15 | Closed proof case 115534 | pigment family E | measured patch lightness 146 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-05-16 | Closed proof case 115535 | pigment family C | measured patch lightness 113 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-05-17 | Closed proof case 115536 | pigment family D | measured patch lightness 67 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-05-18 | Closed proof case 115537 | pigment family B | measured patch lightness 234 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-05-19 | Closed proof case 115538 | pigment family C | measured patch lightness 149 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-05-20 | Closed proof case 115539 | pigment family A | measured patch lightness 407 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-05-21 | Closed proof case 115540 | pigment family A | measured patch lightness 201 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-05-22 | Closed proof case 115541 | pigment family C | measured patch lightness 262 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-05-23 | Closed proof case 115542 | pigment family C | measured patch lightness 202 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-05-24 | Closed proof case 115543 | pigment family E | measured patch lightness 530 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-05-25 | Closed proof case 115544 | pigment family E | measured patch lightness 408 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-05-26 | Closed proof case 115545 | pigment family B | measured patch lightness 470 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-05-27 | Closed proof case 115546 | pigment family C | measured patch lightness 466 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-05-28 | Closed proof case 115547 | pigment family B | measured patch lightness 291 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-05-29 | Closed proof case 115548 | pigment family C | measured patch lightness 477 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-05-30 | Closed proof case 115549 | pigment family D | measured patch lightness 488 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-05-31 | Closed proof case 115550 | pigment family E | measured patch lightness 237 L* against target 9 L* | physical swatch returned to the sample drawer
+2018-06-01 | Closed proof case 115551 | pigment family E | measured patch lightness 135 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-06-02 | Closed proof case 115552 | pigment family D | measured patch lightness 233 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-06-03 | Closed proof case 115553 | pigment family A | measured patch lightness 455 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-06-04 | Closed proof case 115554 | pigment family E | measured patch lightness 119 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-06-05 | Closed proof case 115555 | pigment family A | measured patch lightness 110 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-06-06 | Closed proof case 115556 | pigment family D | measured patch lightness 30 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-06-07 | Closed proof case 115557 | pigment family C | measured patch lightness 357 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-06-08 | Closed proof case 115558 | pigment family E | measured patch lightness 584 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-06-09 | Closed proof case 115559 | pigment family A | measured patch lightness 205 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-06-10 | Closed proof case 115560 | pigment family C | measured patch lightness 316 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-06-11 | Closed proof case 115561 | pigment family D | measured patch lightness 550 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-06-12 | Closed proof case 115562 | pigment family D | measured patch lightness 558 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-06-13 | Closed proof case 115563 | pigment family B | measured patch lightness 628 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-06-14 | Closed proof case 115564 | pigment family A | measured patch lightness 71 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-06-15 | Closed proof case 115565 | pigment family C | measured patch lightness 533 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-06-16 | Closed proof case 115566 | pigment family C | measured patch lightness 640 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-06-17 | Closed proof case 115567 | pigment family C | measured patch lightness 495 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-06-18 | Closed proof case 115568 | pigment family B | measured patch lightness 281 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-06-19 | Closed proof case 115569 | pigment family C | measured patch lightness 570 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-06-20 | Closed proof case 115570 | pigment family C | measured patch lightness 533 L* against target 6 L* | physical swatch returned to the sample drawer
+2018-06-21 | Closed proof case 115571 | pigment family C | measured patch lightness 398 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-06-22 | Closed proof case 115572 | pigment family A | measured patch lightness 587 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-06-23 | Closed proof case 115573 | pigment family A | measured patch lightness 21 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-06-24 | Closed proof case 115574 | pigment family E | measured patch lightness 242 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-06-25 | Closed proof case 115575 | pigment family C | measured patch lightness 319 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-06-26 | Closed proof case 115576 | pigment family A | measured patch lightness 137 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-06-27 | Closed proof case 115577 | pigment family E | measured patch lightness 320 L* against target 1 L* | physical swatch returned to the sample drawer
+2018-06-28 | Closed proof case 115578 | pigment family A | measured patch lightness 630 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-06-29 | Closed proof case 115579 | pigment family E | measured patch lightness 393 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-06-30 | Closed proof case 115580 | pigment family D | measured patch lightness 419 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-07-01 | Closed proof case 115581 | pigment family C | measured patch lightness 122 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-07-02 | Closed proof case 115582 | pigment family B | measured patch lightness 353 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-07-03 | Closed proof case 115583 | pigment family D | measured patch lightness 237 L* against target 12 L* | physical swatch returned to the sample drawer
+2018-07-04 | Closed proof case 115584 | pigment family C | measured patch lightness 38 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-07-05 | Closed proof case 115585 | pigment family E | measured patch lightness 229 L* against target 15 L* | physical swatch returned to the sample drawer
+2018-07-06 | Closed proof case 115586 | pigment family A | measured patch lightness 104 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-07-07 | Closed proof case 115587 | pigment family A | measured patch lightness 56 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-07-08 | Closed proof case 115588 | pigment family B | measured patch lightness 527 L* against target 13 L* | physical swatch returned to the sample drawer
+2018-07-09 | Closed proof case 115589 | pigment family B | measured patch lightness 269 L* against target 3 L* | physical swatch returned to the sample drawer
+2018-07-10 | Closed proof case 115590 | pigment family A | measured patch lightness 123 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-07-11 | Closed proof case 115591 | pigment family C | measured patch lightness 628 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-07-12 | Closed proof case 115592 | pigment family B | measured patch lightness 625 L* against target 2 L* | physical swatch returned to the sample drawer
+2018-07-13 | Closed proof case 115593 | pigment family E | measured patch lightness 204 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-07-14 | Closed proof case 115594 | pigment family E | measured patch lightness 178 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-07-15 | Closed proof case 115595 | pigment family E | measured patch lightness 395 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-07-16 | Closed proof case 115596 | pigment family D | measured patch lightness 35 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-07-17 | Closed proof case 115597 | pigment family E | measured patch lightness 630 L* against target 7 L* | physical swatch returned to the sample drawer
+2018-07-18 | Closed proof case 115598 | pigment family C | measured patch lightness 329 L* against target 4 L* | physical swatch returned to the sample drawer
+2018-07-19 | Closed proof case 115599 | pigment family E | measured patch lightness 471 L* against target 17 L* | physical swatch returned to the sample drawer
+2018-07-20 | Closed proof case 115600 | pigment family B | measured patch lightness 29 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-07-21 | Closed proof case 115601 | pigment family C | measured patch lightness 68 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-07-22 | Closed proof case 115602 | pigment family E | measured patch lightness 532 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-07-23 | Closed proof case 115603 | pigment family E | measured patch lightness 517 L* against target 11 L* | physical swatch returned to the sample drawer
+2018-07-24 | Closed proof case 115604 | pigment family A | measured patch lightness 514 L* against target 8 L* | physical swatch returned to the sample drawer
+2018-07-25 | Closed proof case 115605 | pigment family B | measured patch lightness 45 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-07-26 | Closed proof case 115606 | pigment family D | measured patch lightness 61 L* against target 5 L* | physical swatch returned to the sample drawer
+2018-07-27 | Closed proof case 115607 | pigment family A | measured patch lightness 418 L* against target 10 L* | physical swatch returned to the sample drawer
+2018-07-28 | Closed proof case 115608 | pigment family C | measured patch lightness 133 L* against target 14 L* | physical swatch returned to the sample drawer
+2018-07-29 | Closed proof case 115609 | pigment family C | measured patch lightness 491 L* against target 18 L* | physical swatch returned to the sample drawer
+2018-07-30 | Closed proof case 115610 | pigment family B | measured patch lightness 134 L* against target 16 L* | physical swatch returned to the sample drawer
+2018-07-31 | Closed proof case 115611 | pigment family C | measured patch lightness 600 L* against target 2 L* | physical swatch returned to the sample drawer
+
+$ loom route Driftglass --show-plan
+Production route / revision 3
+
+Band    Traversal       Entry    Exit
+A       increasing      A01      A06
+B       decreasing      B06      B01
+C       increasing      C01      C06
+D       decreasing      D06      D01
+
+Advance to the following band only after exhausting eligible positions in the current band. Bypass positions already accepted.
+Alternating directions keep neighboring edge samples warm in the renderer.
+
+$ prism history Driftglass --changes
+08:12:04  profile P7 activated
+09:03:19  proof review: teal shadows compress below target
+09:11:42  profile P8 activated; shadow transfer corrected
+09:12:06  disposition signed
+           Keep P7 approvals in band A under the proof exemption.
+           Withdraw all other P7 approvals.
+           New production requires P8.
+The exemption applies only to previously approved work.
+
+$ loom ledger Driftglass --before 09:11:42 --compact
+Acceptance ledger / sealed segment 18
+08:26  A01 A02 A03             P7  ACCEPTED
+08:39  A04 A05 A06             P7  ACCEPTED
+08:51  B06 B05                 P7  ACCEPTED
+09:01  B04                     P7  ACCEPTED
+09:06  B03                     P7  PROOF_ONLY
+Segment totals: 9 accepted, 1 proof
+The proof was a small crop for judging the dark transition.
+
+$ kiln archive --closed --report cooling-cycles --interleave-after 5
+Historical report. Closed jobs only.
+2018-01-01 | Retired run 115400 | cooling program E | chamber peaked at 533 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-01-02 | Retired run 115401 | cooling program D | chamber peaked at 492 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-01-03 | Retired run 115402 | cooling program A | chamber peaked at 288 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-01-04 | Retired run 115403 | cooling program D | chamber peaked at 597 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-01-05 | Retired run 115404 | cooling program A | chamber peaked at 477 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-01-06 | Retired run 115405 | cooling program D | chamber peaked at 518 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-01-07 | Retired run 115406 | cooling program B | chamber peaked at 164 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-01-08 | Retired run 115407 | cooling program B | chamber peaked at 543 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-01-09 | Retired run 115408 | cooling program D | chamber peaked at 452 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-01-10 | Retired run 115409 | cooling program C | chamber peaked at 177 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-01-11 | Retired run 115410 | cooling program E | chamber peaked at 90 °C and stabilized after 9 min | maintenance worksheet sealed
+2018-01-12 | Retired run 115411 | cooling program D | chamber peaked at 114 °C and stabilized after 16 min | maintenance worksheet sealed
+2018-01-13 | Retired run 115412 | cooling program A | chamber peaked at 569 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-01-14 | Retired run 115413 | cooling program A | chamber peaked at 177 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-01-15 | Retired run 115414 | cooling program B | chamber peaked at 620 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-01-16 | Retired run 115415 | cooling program D | chamber peaked at 387 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-01-17 | Retired run 115416 | cooling program B | chamber peaked at 621 °C and stabilized after 4 min | maintenance worksheet sealed
+2018-01-18 | Retired run 115417 | cooling program B | chamber peaked at 307 °C and stabilized after 9 min | maintenance worksheet sealed
+2018-01-19 | Retired run 115418 | cooling program E | chamber peaked at 565 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-01-20 | Retired run 115419 | cooling program C | chamber peaked at 194 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-01-21 | Retired run 115420 | cooling program B | chamber peaked at 250 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-01-22 | Retired run 115421 | cooling program C | chamber peaked at 106 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-01-23 | Retired run 115422 | cooling program E | chamber peaked at 535 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-01-24 | Retired run 115423 | cooling program B | chamber peaked at 24 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-01-25 | Retired run 115424 | cooling program E | chamber peaked at 317 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-01-26 | Retired run 115425 | cooling program B | chamber peaked at 33 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-01-27 | Retired run 115426 | cooling program D | chamber peaked at 182 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-01-28 | Retired run 115427 | cooling program D | chamber peaked at 383 °C and stabilized after 4 min | maintenance worksheet sealed
+2018-01-29 | Retired run 115428 | cooling program C | chamber peaked at 485 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-01-30 | Retired run 115429 | cooling program D | chamber peaked at 376 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-01-31 | Retired run 115430 | cooling program C | chamber peaked at 153 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-02-01 | Retired run 115431 | cooling program D | chamber peaked at 230 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-02-02 | Retired run 115432 | cooling program C | chamber peaked at 478 °C and stabilized after 18 min | maintenance worksheet sealed
+2018-02-03 | Retired run 115433 | cooling program E | chamber peaked at 248 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-02-04 | Retired run 115434 | cooling program E | chamber peaked at 130 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-02-05 | Retired run 115435 | cooling program A | chamber peaked at 102 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-02-06 | Retired run 115436 | cooling program E | chamber peaked at 78 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-02-07 | Retired run 115437 | cooling program D | chamber peaked at 638 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-02-08 | Retired run 115438 | cooling program C | chamber peaked at 133 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-02-09 | Retired run 115439 | cooling program D | chamber peaked at 490 °C and stabilized after 4 min | maintenance worksheet sealed
+2018-02-10 | Retired run 115440 | cooling program A | chamber peaked at 139 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-02-11 | Retired run 115441 | cooling program E | chamber peaked at 113 °C and stabilized after 4 min | maintenance worksheet sealed
+2018-02-12 | Retired run 115442 | cooling program A | chamber peaked at 223 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-02-13 | Retired run 115443 | cooling program D | chamber peaked at 254 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-02-14 | Retired run 115444 | cooling program B | chamber peaked at 171 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-02-15 | Retired run 115445 | cooling program A | chamber peaked at 52 °C and stabilized after 18 min | maintenance worksheet sealed
+2018-02-16 | Retired run 115446 | cooling program E | chamber peaked at 464 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-02-17 | Retired run 115447 | cooling program C | chamber peaked at 130 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-02-18 | Retired run 115448 | cooling program B | chamber peaked at 369 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-02-19 | Retired run 115449 | cooling program D | chamber peaked at 553 °C and stabilized after 9 min | maintenance worksheet sealed
+2018-02-20 | Retired run 115450 | cooling program B | chamber peaked at 228 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-02-21 | Retired run 115451 | cooling program D | chamber peaked at 481 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-02-22 | Retired run 115452 | cooling program A | chamber peaked at 230 °C and stabilized after 16 min | maintenance worksheet sealed
+2018-02-23 | Retired run 115453 | cooling program B | chamber peaked at 600 °C and stabilized after 9 min | maintenance worksheet sealed
+2018-02-24 | Retired run 115454 | cooling program C | chamber peaked at 183 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-02-25 | Retired run 115455 | cooling program D | chamber peaked at 171 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-02-26 | Retired run 115456 | cooling program A | chamber peaked at 156 °C and stabilized after 18 min | maintenance worksheet sealed
+2018-02-27 | Retired run 115457 | cooling program A | chamber peaked at 361 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-02-28 | Retired run 115458 | cooling program A | chamber peaked at 490 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-03-01 | Retired run 115459 | cooling program C | chamber peaked at 502 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-03-02 | Retired run 115460 | cooling program A | chamber peaked at 423 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-03-03 | Retired run 115461 | cooling program D | chamber peaked at 80 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-03-04 | Retired run 115462 | cooling program E | chamber peaked at 317 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-03-05 | Retired run 115463 | cooling program A | chamber peaked at 450 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-03-06 | Retired run 115464 | cooling program C | chamber peaked at 44 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-03-07 | Retired run 115465 | cooling program D | chamber peaked at 423 °C and stabilized after 16 min | maintenance worksheet sealed
+2018-03-08 | Retired run 115466 | cooling program A | chamber peaked at 85 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-03-09 | Retired run 115467 | cooling program B | chamber peaked at 234 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-03-10 | Retired run 115468 | cooling program E | chamber peaked at 234 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-03-11 | Retired run 115469 | cooling program D | chamber peaked at 248 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-03-12 | Retired run 115470 | cooling program E | chamber peaked at 304 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-03-13 | Retired run 115471 | cooling program B | chamber peaked at 545 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-03-14 | Retired run 115472 | cooling program B | chamber peaked at 56 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-03-15 | Retired run 115473 | cooling program C | chamber peaked at 98 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-03-16 | Retired run 115474 | cooling program D | chamber peaked at 558 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-03-17 | Retired run 115475 | cooling program C | chamber peaked at 407 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-03-18 | Retired run 115476 | cooling program B | chamber peaked at 609 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-03-19 | Retired run 115477 | cooling program D | chamber peaked at 626 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-03-20 | Retired run 115478 | cooling program D | chamber peaked at 266 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-03-21 | Retired run 115479 | cooling program B | chamber peaked at 596 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-03-22 | Retired run 115480 | cooling program E | chamber peaked at 164 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-03-23 | Retired run 115481 | cooling program E | chamber peaked at 238 °C and stabilized after 16 min | maintenance worksheet sealed
+2018-03-24 | Retired run 115482 | cooling program C | chamber peaked at 320 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-03-25 | Retired run 115483 | cooling program C | chamber peaked at 503 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-03-26 | Retired run 115484 | cooling program D | chamber peaked at 53 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-03-27 | Retired run 115485 | cooling program C | chamber peaked at 519 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-03-28 | Retired run 115486 | cooling program A | chamber peaked at 540 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-03-29 | Retired run 115487 | cooling program B | chamber peaked at 305 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-03-30 | Retired run 115488 | cooling program A | chamber peaked at 289 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-03-31 | Retired run 115489 | cooling program C | chamber peaked at 314 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-04-01 | Retired run 115490 | cooling program E | chamber peaked at 308 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-04-02 | Retired run 115491 | cooling program E | chamber peaked at 576 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-04-03 | Retired run 115492 | cooling program A | chamber peaked at 176 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-04-04 | Retired run 115493 | cooling program C | chamber peaked at 156 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-04-05 | Retired run 115494 | cooling program B | chamber peaked at 234 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-04-06 | Retired run 115495 | cooling program E | chamber peaked at 231 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-04-07 | Retired run 115496 | cooling program B | chamber peaked at 106 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-04-08 | Retired run 115497 | cooling program A | chamber peaked at 320 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-04-09 | Retired run 115498 | cooling program E | chamber peaked at 351 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-04-10 | Retired run 115499 | cooling program A | chamber peaked at 388 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-04-11 | Retired run 115500 | cooling program B | chamber peaked at 152 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-04-12 | Retired run 115501 | cooling program A | chamber peaked at 169 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-04-13 | Retired run 115502 | cooling program D | chamber peaked at 146 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-04-14 | Retired run 115503 | cooling program E | chamber peaked at 41 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-04-15 | Retired run 115504 | cooling program B | chamber peaked at 231 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-04-16 | Retired run 115505 | cooling program E | chamber peaked at 256 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-04-17 | Retired run 115506 | cooling program D | chamber peaked at 20 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-04-18 | Retired run 115507 | cooling program C | chamber peaked at 638 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-04-19 | Retired run 115508 | cooling program B | chamber peaked at 402 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-04-20 | Retired run 115509 | cooling program C | chamber peaked at 72 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-04-21 | Retired run 115510 | cooling program A | chamber peaked at 545 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-04-22 | Retired run 115511 | cooling program C | chamber peaked at 349 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-04-23 | Retired run 115512 | cooling program E | chamber peaked at 579 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-04-24 | Retired run 115513 | cooling program A | chamber peaked at 69 °C and stabilized after 18 min | maintenance worksheet sealed
+2018-04-25 | Retired run 115514 | cooling program B | chamber peaked at 117 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-04-26 | Retired run 115515 | cooling program E | chamber peaked at 207 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-04-27 | Retired run 115516 | cooling program C | chamber peaked at 329 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-04-28 | Retired run 115517 | cooling program B | chamber peaked at 271 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-04-29 | Retired run 115518 | cooling program D | chamber peaked at 418 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-04-30 | Retired run 115519 | cooling program C | chamber peaked at 591 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-05-01 | Retired run 115520 | cooling program D | chamber peaked at 131 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-05-02 | Retired run 115521 | cooling program D | chamber peaked at 283 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-05-03 | Retired run 115522 | cooling program D | chamber peaked at 587 °C and stabilized after 9 min | maintenance worksheet sealed
+2018-05-04 | Retired run 115523 | cooling program C | chamber peaked at 487 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-05-05 | Retired run 115524 | cooling program E | chamber peaked at 110 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-05-06 | Retired run 115525 | cooling program E | chamber peaked at 164 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-05-07 | Retired run 115526 | cooling program C | chamber peaked at 21 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-05-08 | Retired run 115527 | cooling program D | chamber peaked at 375 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-05-09 | Retired run 115528 | cooling program A | chamber peaked at 258 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-05-10 | Retired run 115529 | cooling program B | chamber peaked at 35 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-05-11 | Retired run 115530 | cooling program D | chamber peaked at 71 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-05-12 | Retired run 115531 | cooling program C | chamber peaked at 268 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-05-13 | Retired run 115532 | cooling program D | chamber peaked at 192 °C and stabilized after 4 min | maintenance worksheet sealed
+2018-05-14 | Retired run 115533 | cooling program B | chamber peaked at 474 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-05-15 | Retired run 115534 | cooling program A | chamber peaked at 73 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-05-16 | Retired run 115535 | cooling program D | chamber peaked at 350 °C and stabilized after 4 min | maintenance worksheet sealed
+2018-05-17 | Retired run 115536 | cooling program E | chamber peaked at 93 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-05-18 | Retired run 115537 | cooling program A | chamber peaked at 311 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-05-19 | Retired run 115538 | cooling program B | chamber peaked at 426 °C and stabilized after 9 min | maintenance worksheet sealed
+2018-05-20 | Retired run 115539 | cooling program A | chamber peaked at 642 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-05-21 | Retired run 115540 | cooling program B | chamber peaked at 197 °C and stabilized after 18 min | maintenance worksheet sealed
+2018-05-22 | Retired run 115541 | cooling program A | chamber peaked at 641 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-05-23 | Retired run 115542 | cooling program E | chamber peaked at 282 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-05-24 | Retired run 115543 | cooling program A | chamber peaked at 419 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-05-25 | Retired run 115544 | cooling program C | chamber peaked at 28 °C and stabilized after 2 min | maintenance worksheet sealed
+2018-05-26 | Retired run 115545 | cooling program C | chamber peaked at 352 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-05-27 | Retired run 115546 | cooling program B | chamber peaked at 238 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-05-28 | Retired run 115547 | cooling program C | chamber peaked at 420 °C and stabilized after 4 min | maintenance worksheet sealed
+2018-05-29 | Retired run 115548 | cooling program E | chamber peaked at 343 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-05-30 | Retired run 115549 | cooling program C | chamber peaked at 631 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-05-31 | Retired run 115550 | cooling program C | chamber peaked at 230 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-06-01 | Retired run 115551 | cooling program C | chamber peaked at 431 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-06-02 | Retired run 115552 | cooling program A | chamber peaked at 575 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-06-03 | Retired run 115553 | cooling program C | chamber peaked at 556 °C and stabilized after 16 min | maintenance worksheet sealed
+2018-06-04 | Retired run 115554 | cooling program B | chamber peaked at 20 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-06-05 | Retired run 115555 | cooling program C | chamber peaked at 91 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-06-06 | Retired run 115556 | cooling program B | chamber peaked at 49 °C and stabilized after 18 min | maintenance worksheet sealed
+2018-06-07 | Retired run 115557 | cooling program B | chamber peaked at 290 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-06-08 | Retired run 115558 | cooling program D | chamber peaked at 414 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-06-09 | Retired run 115559 | cooling program A | chamber peaked at 210 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-06-10 | Retired run 115560 | cooling program C | chamber peaked at 572 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-06-11 | Retired run 115561 | cooling program A | chamber peaked at 252 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-06-12 | Retired run 115562 | cooling program B | chamber peaked at 538 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-06-13 | Retired run 115563 | cooling program D | chamber peaked at 238 °C and stabilized after 16 min | maintenance worksheet sealed
+2018-06-14 | Retired run 115564 | cooling program B | chamber peaked at 372 °C and stabilized after 16 min | maintenance worksheet sealed
+2018-06-15 | Retired run 115565 | cooling program E | chamber peaked at 265 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-06-16 | Retired run 115566 | cooling program E | chamber peaked at 192 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-06-17 | Retired run 115567 | cooling program E | chamber peaked at 104 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-06-18 | Retired run 115568 | cooling program E | chamber peaked at 647 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-06-19 | Retired run 115569 | cooling program B | chamber peaked at 122 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-06-20 | Retired run 115570 | cooling program D | chamber peaked at 491 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-06-21 | Retired run 115571 | cooling program B | chamber peaked at 193 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-06-22 | Retired run 115572 | cooling program E | chamber peaked at 528 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-06-23 | Retired run 115573 | cooling program D | chamber peaked at 271 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-06-24 | Retired run 115574 | cooling program E | chamber peaked at 576 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-06-25 | Retired run 115575 | cooling program B | chamber peaked at 550 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-06-26 | Retired run 115576 | cooling program A | chamber peaked at 219 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-06-27 | Retired run 115577 | cooling program A | chamber peaked at 197 °C and stabilized after 15 min | maintenance worksheet sealed
+2018-06-28 | Retired run 115578 | cooling program B | chamber peaked at 193 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-06-29 | Retired run 115579 | cooling program C | chamber peaked at 445 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-06-30 | Retired run 115580 | cooling program E | chamber peaked at 112 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-07-01 | Retired run 115581 | cooling program B | chamber peaked at 374 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-07-02 | Retired run 115582 | cooling program D | chamber peaked at 178 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-07-03 | Retired run 115583 | cooling program A | chamber peaked at 581 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-07-04 | Retired run 115584 | cooling program E | chamber peaked at 287 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-07-05 | Retired run 115585 | cooling program A | chamber peaked at 564 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-07-06 | Retired run 115586 | cooling program B | chamber peaked at 249 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-07-07 | Retired run 115587 | cooling program A | chamber peaked at 204 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-07-08 | Retired run 115588 | cooling program A | chamber peaked at 329 °C and stabilized after 12 min | maintenance worksheet sealed
+2018-07-09 | Retired run 115589 | cooling program D | chamber peaked at 184 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-07-10 | Retired run 115590 | cooling program A | chamber peaked at 92 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-07-11 | Retired run 115591 | cooling program A | chamber peaked at 464 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-07-12 | Retired run 115592 | cooling program B | chamber peaked at 635 °C and stabilized after 5 min | maintenance worksheet sealed
+2018-07-13 | Retired run 115593 | cooling program D | chamber peaked at 337 °C and stabilized after 14 min | maintenance worksheet sealed
+2018-07-14 | Retired run 115594 | cooling program D | chamber peaked at 59 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-07-15 | Retired run 115595 | cooling program B | chamber peaked at 322 °C and stabilized after 3 min | maintenance worksheet sealed
+2018-07-16 | Retired run 115596 | cooling program E | chamber peaked at 542 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-07-17 | Retired run 115597 | cooling program A | chamber peaked at 181 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-07-18 | Retired run 115598 | cooling program B | chamber peaked at 33 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-07-19 | Retired run 115599 | cooling program C | chamber peaked at 103 °C and stabilized after 11 min | maintenance worksheet sealed
+2018-07-20 | Retired run 115600 | cooling program E | chamber peaked at 384 °C and stabilized after 6 min | maintenance worksheet sealed
+2018-07-21 | Retired run 115601 | cooling program E | chamber peaked at 156 °C and stabilized after 13 min | maintenance worksheet sealed
+2018-07-22 | Retired run 115602 | cooling program C | chamber peaked at 407 °C and stabilized after 19 min | maintenance worksheet sealed
+2018-07-23 | Retired run 115603 | cooling program C | chamber peaked at 629 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-07-24 | Retired run 115604 | cooling program D | chamber peaked at 604 °C and stabilized after 17 min | maintenance worksheet sealed
+2018-07-25 | Retired run 115605 | cooling program C | chamber peaked at 632 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-07-26 | Retired run 115606 | cooling program B | chamber peaked at 543 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-07-27 | Retired run 115607 | cooling program E | chamber peaked at 408 °C and stabilized after 8 min | maintenance worksheet sealed
+2018-07-28 | Retired run 115608 | cooling program E | chamber peaked at 39 °C and stabilized after 1 min | maintenance worksheet sealed
+2018-07-29 | Retired run 115609 | cooling program D | chamber peaked at 96 °C and stabilized after 10 min | maintenance worksheet sealed
+2018-07-30 | Retired run 115610 | cooling program D | chamber peaked at 569 °C and stabilized after 7 min | maintenance worksheet sealed
+2018-07-31 | Retired run 115611 | cooling program B | chamber peaked at 43 °C and stabilized after 19 min | maintenance worksheet sealed
+
+$ loom policy Driftglass --section recovery
+RECOVERY PROCEDURE 2.4
+A completed tile requires an acceptance receipt bearing the tile coordinate, permitted profile and matching payload digest. The sealed pre-correction ledger already certifies digest matches for its accepted entries.
+If the cursor cannot be recovered, walk the effective route from its beginning and select the first eligible tile without valid acceptance.
+If a finished payload lacks a receipt, submit it to validation before scheduling a replacement render for that position.
+NEVER overwrite an accepted payload. Replacement renders use a fresh generation.
+
+$ kiln timings Driftglass --profile P8 --summary
+Benchmark batch: 3 full tiles, sequential execution
+Median compute time      84 s/tile
+Reserved write interval   6 s/tile
+Planning allowance       90 s/tile
+Worker slots               1
+Validation runs on a separate device; excluded from allowance.
+Use the planning allowance for scheduling. The benchmark files are outside the production store.
+
+$ loom inbox Driftglass --thread floor-notes
+09:48  Booth relay
+I think the second tile from the left on the third strip finished before the display froze. I saw the preview fill in, but the status light was behind the panel. Could have been the cached proof.
+
+09:49  Shift desk
+Leaving that as an observation until the store is checked.
+The booth display can retain the last preview across a worker restart.
+
+$ loom receipts Driftglass --since 09:11:42 --verify
+Receipt verification / production namespace / 10:02
+Coordinate  Profile  Generation  Digest comparison  Disposition
+B06         P8       2           match              accepted
+B05         P8       2           match              accepted
+B04         P8       2           match              accepted
+B03         P8       1           match              accepted
+B02         P8       1           match              accepted
+B01         P8       1           match              accepted
+C01         P8       1           match              accepted
+C03         P8       1           match              accepted
+C05         P8       1           match              accepted
+9 receipts examined; 9 matched; no further receipts
+The three scattered third-band pieces were requested as full-resolution color samples and passed production acceptance.
+
+$ loom vault --closed --report fabric-layouts --interleave-after 8
+Historical report. Closed jobs only.
+2018-01-01 | Completed textile layout 115400 | weave class B | repeat width 74 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-02 | Completed textile layout 115401 | weave class B | repeat width 493 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-03 | Completed textile layout 115402 | weave class D | repeat width 411 mm with 2 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-04 | Completed textile layout 115403 | weave class B | repeat width 528 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-05 | Completed textile layout 115404 | weave class B | repeat width 168 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-06 | Completed textile layout 115405 | weave class A | repeat width 592 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-07 | Completed textile layout 115406 | weave class A | repeat width 180 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-08 | Completed textile layout 115407 | weave class D | repeat width 369 mm with 19 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-09 | Completed textile layout 115408 | weave class D | repeat width 503 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-10 | Completed textile layout 115409 | weave class B | repeat width 642 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-11 | Completed textile layout 115410 | weave class D | repeat width 399 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-12 | Completed textile layout 115411 | weave class B | repeat width 153 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-13 | Completed textile layout 115412 | weave class D | repeat width 121 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-14 | Completed textile layout 115413 | weave class C | repeat width 263 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-15 | Completed textile layout 115414 | weave class E | repeat width 451 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-16 | Completed textile layout 115415 | weave class B | repeat width 200 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-17 | Completed textile layout 115416 | weave class D | repeat width 642 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-18 | Completed textile layout 115417 | weave class E | repeat width 264 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-19 | Completed textile layout 115418 | weave class B | repeat width 348 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-20 | Completed textile layout 115419 | weave class A | repeat width 482 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-21 | Completed textile layout 115420 | weave class E | repeat width 366 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-22 | Completed textile layout 115421 | weave class D | repeat width 78 mm with 19 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-23 | Completed textile layout 115422 | weave class B | repeat width 459 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-24 | Completed textile layout 115423 | weave class D | repeat width 397 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-25 | Completed textile layout 115424 | weave class D | repeat width 29 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-26 | Completed textile layout 115425 | weave class B | repeat width 131 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-27 | Completed textile layout 115426 | weave class D | repeat width 309 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-28 | Completed textile layout 115427 | weave class A | repeat width 600 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-29 | Completed textile layout 115428 | weave class D | repeat width 308 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-30 | Completed textile layout 115429 | weave class E | repeat width 264 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-01-31 | Completed textile layout 115430 | weave class D | repeat width 95 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-01 | Completed textile layout 115431 | weave class E | repeat width 587 mm with 19 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-02 | Completed textile layout 115432 | weave class E | repeat width 603 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-03 | Completed textile layout 115433 | weave class E | repeat width 641 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-04 | Completed textile layout 115434 | weave class B | repeat width 574 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-05 | Completed textile layout 115435 | weave class C | repeat width 348 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-06 | Completed textile layout 115436 | weave class E | repeat width 104 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-07 | Completed textile layout 115437 | weave class B | repeat width 611 mm with 2 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-08 | Completed textile layout 115438 | weave class C | repeat width 619 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-09 | Completed textile layout 115439 | weave class C | repeat width 416 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-10 | Completed textile layout 115440 | weave class B | repeat width 201 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-11 | Completed textile layout 115441 | weave class E | repeat width 297 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-12 | Completed textile layout 115442 | weave class C | repeat width 111 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-13 | Completed textile layout 115443 | weave class B | repeat width 173 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-14 | Completed textile layout 115444 | weave class E | repeat width 110 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-15 | Completed textile layout 115445 | weave class B | repeat width 581 mm with 2 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-16 | Completed textile layout 115446 | weave class B | repeat width 402 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-17 | Completed textile layout 115447 | weave class A | repeat width 343 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-18 | Completed textile layout 115448 | weave class D | repeat width 497 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-19 | Completed textile layout 115449 | weave class A | repeat width 55 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-20 | Completed textile layout 115450 | weave class A | repeat width 226 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-21 | Completed textile layout 115451 | weave class C | repeat width 355 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-22 | Completed textile layout 115452 | weave class C | repeat width 134 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-23 | Completed textile layout 115453 | weave class B | repeat width 358 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-24 | Completed textile layout 115454 | weave class D | repeat width 204 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-25 | Completed textile layout 115455 | weave class C | repeat width 369 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-26 | Completed textile layout 115456 | weave class C | repeat width 210 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-27 | Completed textile layout 115457 | weave class B | repeat width 379 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-02-28 | Completed textile layout 115458 | weave class E | repeat width 173 mm with 2 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-01 | Completed textile layout 115459 | weave class E | repeat width 236 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-02 | Completed textile layout 115460 | weave class C | repeat width 323 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-03 | Completed textile layout 115461 | weave class C | repeat width 448 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-04 | Completed textile layout 115462 | weave class D | repeat width 638 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-05 | Completed textile layout 115463 | weave class A | repeat width 596 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-06 | Completed textile layout 115464 | weave class A | repeat width 505 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-07 | Completed textile layout 115465 | weave class B | repeat width 465 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-08 | Completed textile layout 115466 | weave class C | repeat width 27 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-09 | Completed textile layout 115467 | weave class C | repeat width 434 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-10 | Completed textile layout 115468 | weave class A | repeat width 399 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-11 | Completed textile layout 115469 | weave class A | repeat width 138 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-12 | Completed textile layout 115470 | weave class C | repeat width 406 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-13 | Completed textile layout 115471 | weave class C | repeat width 341 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-14 | Completed textile layout 115472 | weave class D | repeat width 311 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-15 | Completed textile layout 115473 | weave class A | repeat width 57 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-16 | Completed textile layout 115474 | weave class E | repeat width 457 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-17 | Completed textile layout 115475 | weave class D | repeat width 249 mm with 2 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-18 | Completed textile layout 115476 | weave class C | repeat width 492 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-19 | Completed textile layout 115477 | weave class C | repeat width 269 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-20 | Completed textile layout 115478 | weave class C | repeat width 50 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-21 | Completed textile layout 115479 | weave class D | repeat width 576 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-22 | Completed textile layout 115480 | weave class D | repeat width 565 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-23 | Completed textile layout 115481 | weave class D | repeat width 218 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-24 | Completed textile layout 115482 | weave class E | repeat width 34 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-25 | Completed textile layout 115483 | weave class B | repeat width 81 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-26 | Completed textile layout 115484 | weave class E | repeat width 113 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-27 | Completed textile layout 115485 | weave class C | repeat width 207 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-28 | Completed textile layout 115486 | weave class D | repeat width 107 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-29 | Completed textile layout 115487 | weave class A | repeat width 56 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-30 | Completed textile layout 115488 | weave class C | repeat width 349 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-03-31 | Completed textile layout 115489 | weave class C | repeat width 394 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-01 | Completed textile layout 115490 | weave class C | repeat width 370 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-02 | Completed textile layout 115491 | weave class B | repeat width 412 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-03 | Completed textile layout 115492 | weave class E | repeat width 29 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-04 | Completed textile layout 115493 | weave class E | repeat width 186 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-05 | Completed textile layout 115494 | weave class C | repeat width 633 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-06 | Completed textile layout 115495 | weave class D | repeat width 505 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-07 | Completed textile layout 115496 | weave class E | repeat width 273 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-08 | Completed textile layout 115497 | weave class C | repeat width 106 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-09 | Completed textile layout 115498 | weave class C | repeat width 583 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-10 | Completed textile layout 115499 | weave class E | repeat width 153 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-11 | Completed textile layout 115500 | weave class E | repeat width 174 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-12 | Completed textile layout 115501 | weave class B | repeat width 506 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-13 | Completed textile layout 115502 | weave class A | repeat width 374 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-14 | Completed textile layout 115503 | weave class D | repeat width 129 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-15 | Completed textile layout 115504 | weave class D | repeat width 156 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-16 | Completed textile layout 115505 | weave class C | repeat width 476 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-17 | Completed textile layout 115506 | weave class B | repeat width 294 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-18 | Completed textile layout 115507 | weave class C | repeat width 200 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-19 | Completed textile layout 115508 | weave class A | repeat width 346 mm with 19 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-20 | Completed textile layout 115509 | weave class D | repeat width 42 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-21 | Completed textile layout 115510 | weave class D | repeat width 142 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-22 | Completed textile layout 115511 | weave class A | repeat width 275 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-23 | Completed textile layout 115512 | weave class C | repeat width 630 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-24 | Completed textile layout 115513 | weave class E | repeat width 216 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-25 | Completed textile layout 115514 | weave class E | repeat width 405 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-26 | Completed textile layout 115515 | weave class A | repeat width 349 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-27 | Completed textile layout 115516 | weave class B | repeat width 284 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-28 | Completed textile layout 115517 | weave class E | repeat width 219 mm with 19 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-29 | Completed textile layout 115518 | weave class A | repeat width 123 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-04-30 | Completed textile layout 115519 | weave class A | repeat width 616 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-01 | Completed textile layout 115520 | weave class E | repeat width 245 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-02 | Completed textile layout 115521 | weave class D | repeat width 455 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-03 | Completed textile layout 115522 | weave class B | repeat width 544 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-04 | Completed textile layout 115523 | weave class B | repeat width 184 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-05 | Completed textile layout 115524 | weave class C | repeat width 291 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-06 | Completed textile layout 115525 | weave class D | repeat width 531 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-07 | Completed textile layout 115526 | weave class D | repeat width 320 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-08 | Completed textile layout 115527 | weave class D | repeat width 36 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-09 | Completed textile layout 115528 | weave class A | repeat width 245 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-10 | Completed textile layout 115529 | weave class C | repeat width 247 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-11 | Completed textile layout 115530 | weave class D | repeat width 141 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-12 | Completed textile layout 115531 | weave class A | repeat width 378 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-13 | Completed textile layout 115532 | weave class A | repeat width 346 mm with 2 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-14 | Completed textile layout 115533 | weave class B | repeat width 256 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-15 | Completed textile layout 115534 | weave class C | repeat width 559 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-16 | Completed textile layout 115535 | weave class C | repeat width 96 mm with 19 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-17 | Completed textile layout 115536 | weave class E | repeat width 562 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-18 | Completed textile layout 115537 | weave class D | repeat width 167 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-19 | Completed textile layout 115538 | weave class C | repeat width 633 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-20 | Completed textile layout 115539 | weave class B | repeat width 222 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-21 | Completed textile layout 115540 | weave class D | repeat width 488 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-22 | Completed textile layout 115541 | weave class A | repeat width 72 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-23 | Completed textile layout 115542 | weave class E | repeat width 501 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-24 | Completed textile layout 115543 | weave class D | repeat width 427 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-25 | Completed textile layout 115544 | weave class D | repeat width 306 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-26 | Completed textile layout 115545 | weave class D | repeat width 473 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-27 | Completed textile layout 115546 | weave class A | repeat width 482 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-28 | Completed textile layout 115547 | weave class A | repeat width 34 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-29 | Completed textile layout 115548 | weave class E | repeat width 132 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-30 | Completed textile layout 115549 | weave class E | repeat width 224 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-05-31 | Completed textile layout 115550 | weave class E | repeat width 122 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-01 | Completed textile layout 115551 | weave class A | repeat width 255 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-02 | Completed textile layout 115552 | weave class D | repeat width 207 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-03 | Completed textile layout 115553 | weave class D | repeat width 544 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-04 | Completed textile layout 115554 | weave class B | repeat width 538 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-05 | Completed textile layout 115555 | weave class A | repeat width 549 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-06 | Completed textile layout 115556 | weave class C | repeat width 648 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-07 | Completed textile layout 115557 | weave class A | repeat width 99 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-08 | Completed textile layout 115558 | weave class A | repeat width 250 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-09 | Completed textile layout 115559 | weave class E | repeat width 127 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-10 | Completed textile layout 115560 | weave class A | repeat width 163 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-11 | Completed textile layout 115561 | weave class E | repeat width 405 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-12 | Completed textile layout 115562 | weave class C | repeat width 25 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-13 | Completed textile layout 115563 | weave class A | repeat width 268 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-14 | Completed textile layout 115564 | weave class D | repeat width 441 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-15 | Completed textile layout 115565 | weave class A | repeat width 92 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-16 | Completed textile layout 115566 | weave class D | repeat width 178 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-17 | Completed textile layout 115567 | weave class A | repeat width 353 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-18 | Completed textile layout 115568 | weave class D | repeat width 192 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-19 | Completed textile layout 115569 | weave class E | repeat width 359 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-20 | Completed textile layout 115570 | weave class A | repeat width 403 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-21 | Completed textile layout 115571 | weave class C | repeat width 64 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-22 | Completed textile layout 115572 | weave class A | repeat width 516 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-23 | Completed textile layout 115573 | weave class B | repeat width 124 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-24 | Completed textile layout 115574 | weave class B | repeat width 205 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-25 | Completed textile layout 115575 | weave class D | repeat width 279 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-26 | Completed textile layout 115576 | weave class B | repeat width 454 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-27 | Completed textile layout 115577 | weave class D | repeat width 357 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-28 | Completed textile layout 115578 | weave class C | repeat width 451 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-29 | Completed textile layout 115579 | weave class D | repeat width 315 mm with 11 mm selvedge allowance | cutting diagram transferred to storage
+2018-06-30 | Completed textile layout 115580 | weave class D | repeat width 319 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-01 | Completed textile layout 115581 | weave class B | repeat width 21 mm with 18 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-02 | Completed textile layout 115582 | weave class E | repeat width 234 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-03 | Completed textile layout 115583 | weave class E | repeat width 38 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-04 | Completed textile layout 115584 | weave class C | repeat width 495 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-05 | Completed textile layout 115585 | weave class D | repeat width 128 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-06 | Completed textile layout 115586 | weave class B | repeat width 278 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-07 | Completed textile layout 115587 | weave class C | repeat width 642 mm with 15 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-08 | Completed textile layout 115588 | weave class B | repeat width 447 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-09 | Completed textile layout 115589 | weave class A | repeat width 158 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-10 | Completed textile layout 115590 | weave class D | repeat width 477 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-11 | Completed textile layout 115591 | weave class E | repeat width 196 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-12 | Completed textile layout 115592 | weave class D | repeat width 468 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-13 | Completed textile layout 115593 | weave class A | repeat width 45 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-14 | Completed textile layout 115594 | weave class C | repeat width 342 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-15 | Completed textile layout 115595 | weave class E | repeat width 295 mm with 16 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-16 | Completed textile layout 115596 | weave class D | repeat width 247 mm with 9 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-17 | Completed textile layout 115597 | weave class B | repeat width 554 mm with 14 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-18 | Completed textile layout 115598 | weave class C | repeat width 550 mm with 17 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-19 | Completed textile layout 115599 | weave class C | repeat width 29 mm with 12 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-20 | Completed textile layout 115600 | weave class E | repeat width 23 mm with 13 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-21 | Completed textile layout 115601 | weave class E | repeat width 322 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-22 | Completed textile layout 115602 | weave class D | repeat width 56 mm with 6 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-23 | Completed textile layout 115603 | weave class E | repeat width 641 mm with 10 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-24 | Completed textile layout 115604 | weave class A | repeat width 379 mm with 3 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-25 | Completed textile layout 115605 | weave class E | repeat width 110 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-26 | Completed textile layout 115606 | weave class B | repeat width 22 mm with 2 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-27 | Completed textile layout 115607 | weave class D | repeat width 416 mm with 5 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-28 | Completed textile layout 115608 | weave class B | repeat width 148 mm with 8 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-29 | Completed textile layout 115609 | weave class C | repeat width 603 mm with 4 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-30 | Completed textile layout 115610 | weave class E | repeat width 402 mm with 7 mm selvedge allowance | cutting diagram transferred to storage
+2018-07-31 | Completed textile layout 115611 | weave class E | repeat width 37 mm with 1 mm selvedge allowance | cutting diagram transferred to storage
+
+$ kiln checkpoint Driftglass --diagnose
+{"observed_at":"10:05:21","worker":"idle","last_event":"spool_volume_remounted","cursor":{"primary":"missing","replica":"unreadable","recoverable":false},"active_leases":0,"pending_writes":0,"receipt_store":"healthy"}
+There is no live render to wait for. The remount appeared in the event stream shortly before the cursor check.
+
+$ loom store Driftglass --audit-unreceipted --include-fragments
+Snapshot 10:08:37 / production generations
+Finished payloads awaiting validation: 0
+Incomplete payloads:
+  C02  gen 1  P8  1184 of 2496 scanlines  closed prematurely
+  C06  gen 1  P8   312 of 2496 scanlines  closed prematurely
+Other unreceipted production objects: 0
+Fragments cannot be resumed or validated. Retain for diagnostics.
+Neither fragment contains a complete raster. The preview cache is stored separately.
+
+$ loom directives Driftglass --latest --signed
+10:14:09  APPROVED CHANGE 4
+Effective immediately, reverse the traversal of band C. Enter at its right edge and move left through every column. This replaces the band C direction in revision 3, including on recovery. Keep the band order and all other traversal directions unchanged. Existing acceptances stand.
+Reason: the right-hand seam is needed first for the lightbox fitting.
+The fitting crew moved its inspection to the opposite edge.
+
+$ glint archive --closed --report projector-surveys --interleave-after 11
+Historical report. Closed jobs only.
+2018-01-01 | Concluded projection survey 115400 | lens series A | throw distance 381 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-01-02 | Concluded projection survey 115401 | lens series B | throw distance 35 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-01-03 | Concluded projection survey 115402 | lens series E | throw distance 266 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-01-04 | Concluded projection survey 115403 | lens series E | throw distance 297 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-01-05 | Concluded projection survey 115404 | lens series C | throw distance 606 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-01-06 | Concluded projection survey 115405 | lens series E | throw distance 527 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-01-07 | Concluded projection survey 115406 | lens series D | throw distance 466 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-01-08 | Concluded projection survey 115407 | lens series C | throw distance 102 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-01-09 | Concluded projection survey 115408 | lens series A | throw distance 607 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-01-10 | Concluded projection survey 115409 | lens series C | throw distance 317 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-01-11 | Concluded projection survey 115410 | lens series B | throw distance 33 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-01-12 | Concluded projection survey 115411 | lens series C | throw distance 533 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-01-13 | Concluded projection survey 115412 | lens series C | throw distance 557 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-01-14 | Concluded projection survey 115413 | lens series D | throw distance 257 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-01-15 | Concluded projection survey 115414 | lens series B | throw distance 631 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-01-16 | Concluded projection survey 115415 | lens series D | throw distance 347 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-01-17 | Concluded projection survey 115416 | lens series E | throw distance 561 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-01-18 | Concluded projection survey 115417 | lens series E | throw distance 220 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-01-19 | Concluded projection survey 115418 | lens series D | throw distance 269 cm and illuminated width 16 cm | temporary alignment marks removed
+2018-01-20 | Concluded projection survey 115419 | lens series E | throw distance 143 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-01-21 | Concluded projection survey 115420 | lens series E | throw distance 242 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-01-22 | Concluded projection survey 115421 | lens series E | throw distance 80 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-01-23 | Concluded projection survey 115422 | lens series E | throw distance 404 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-01-24 | Concluded projection survey 115423 | lens series E | throw distance 362 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-01-25 | Concluded projection survey 115424 | lens series C | throw distance 140 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-01-26 | Concluded projection survey 115425 | lens series D | throw distance 97 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-01-27 | Concluded projection survey 115426 | lens series C | throw distance 137 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-01-28 | Concluded projection survey 115427 | lens series A | throw distance 463 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-01-29 | Concluded projection survey 115428 | lens series A | throw distance 418 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-01-30 | Concluded projection survey 115429 | lens series C | throw distance 126 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-01-31 | Concluded projection survey 115430 | lens series E | throw distance 143 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-02-01 | Concluded projection survey 115431 | lens series B | throw distance 184 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-02-02 | Concluded projection survey 115432 | lens series C | throw distance 577 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-02-03 | Concluded projection survey 115433 | lens series D | throw distance 376 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-02-04 | Concluded projection survey 115434 | lens series C | throw distance 201 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-02-05 | Concluded projection survey 115435 | lens series A | throw distance 403 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-02-06 | Concluded projection survey 115436 | lens series D | throw distance 496 cm and illuminated width 19 cm | temporary alignment marks removed
+2018-02-07 | Concluded projection survey 115437 | lens series B | throw distance 307 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-02-08 | Concluded projection survey 115438 | lens series B | throw distance 337 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-02-09 | Concluded projection survey 115439 | lens series D | throw distance 449 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-02-10 | Concluded projection survey 115440 | lens series D | throw distance 400 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-02-11 | Concluded projection survey 115441 | lens series A | throw distance 312 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-02-12 | Concluded projection survey 115442 | lens series D | throw distance 559 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-02-13 | Concluded projection survey 115443 | lens series B | throw distance 172 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-02-14 | Concluded projection survey 115444 | lens series E | throw distance 376 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-02-15 | Concluded projection survey 115445 | lens series E | throw distance 212 cm and illuminated width 19 cm | temporary alignment marks removed
+2018-02-16 | Concluded projection survey 115446 | lens series D | throw distance 263 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-02-17 | Concluded projection survey 115447 | lens series D | throw distance 560 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-02-18 | Concluded projection survey 115448 | lens series B | throw distance 606 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-02-19 | Concluded projection survey 115449 | lens series A | throw distance 526 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-02-20 | Concluded projection survey 115450 | lens series B | throw distance 22 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-02-21 | Concluded projection survey 115451 | lens series D | throw distance 127 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-02-22 | Concluded projection survey 115452 | lens series E | throw distance 140 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-02-23 | Concluded projection survey 115453 | lens series E | throw distance 497 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-02-24 | Concluded projection survey 115454 | lens series C | throw distance 637 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-02-25 | Concluded projection survey 115455 | lens series A | throw distance 446 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-02-26 | Concluded projection survey 115456 | lens series B | throw distance 491 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-02-27 | Concluded projection survey 115457 | lens series A | throw distance 124 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-02-28 | Concluded projection survey 115458 | lens series E | throw distance 323 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-03-01 | Concluded projection survey 115459 | lens series A | throw distance 617 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-02 | Concluded projection survey 115460 | lens series A | throw distance 454 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-03-03 | Concluded projection survey 115461 | lens series C | throw distance 557 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-03-04 | Concluded projection survey 115462 | lens series C | throw distance 24 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-03-05 | Concluded projection survey 115463 | lens series C | throw distance 130 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-03-06 | Concluded projection survey 115464 | lens series D | throw distance 247 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-07 | Concluded projection survey 115465 | lens series B | throw distance 532 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-08 | Concluded projection survey 115466 | lens series B | throw distance 345 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-09 | Concluded projection survey 115467 | lens series A | throw distance 523 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-10 | Concluded projection survey 115468 | lens series A | throw distance 247 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-03-11 | Concluded projection survey 115469 | lens series A | throw distance 309 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-03-12 | Concluded projection survey 115470 | lens series D | throw distance 162 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-03-13 | Concluded projection survey 115471 | lens series B | throw distance 141 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-03-14 | Concluded projection survey 115472 | lens series A | throw distance 143 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-03-15 | Concluded projection survey 115473 | lens series E | throw distance 274 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-03-16 | Concluded projection survey 115474 | lens series B | throw distance 143 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-17 | Concluded projection survey 115475 | lens series E | throw distance 606 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-03-18 | Concluded projection survey 115476 | lens series C | throw distance 88 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-03-19 | Concluded projection survey 115477 | lens series C | throw distance 291 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-20 | Concluded projection survey 115478 | lens series E | throw distance 293 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-03-21 | Concluded projection survey 115479 | lens series A | throw distance 224 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-03-22 | Concluded projection survey 115480 | lens series D | throw distance 600 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-03-23 | Concluded projection survey 115481 | lens series E | throw distance 82 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-03-24 | Concluded projection survey 115482 | lens series B | throw distance 629 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-03-25 | Concluded projection survey 115483 | lens series A | throw distance 493 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-03-26 | Concluded projection survey 115484 | lens series E | throw distance 643 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-03-27 | Concluded projection survey 115485 | lens series E | throw distance 37 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-03-28 | Concluded projection survey 115486 | lens series B | throw distance 51 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-03-29 | Concluded projection survey 115487 | lens series C | throw distance 414 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-03-30 | Concluded projection survey 115488 | lens series A | throw distance 224 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-03-31 | Concluded projection survey 115489 | lens series D | throw distance 304 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-04-01 | Concluded projection survey 115490 | lens series A | throw distance 171 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-04-02 | Concluded projection survey 115491 | lens series E | throw distance 428 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-04-03 | Concluded projection survey 115492 | lens series C | throw distance 64 cm and illuminated width 16 cm | temporary alignment marks removed
+2018-04-04 | Concluded projection survey 115493 | lens series A | throw distance 598 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-04-05 | Concluded projection survey 115494 | lens series A | throw distance 275 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-04-06 | Concluded projection survey 115495 | lens series D | throw distance 104 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-04-07 | Concluded projection survey 115496 | lens series C | throw distance 333 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-04-08 | Concluded projection survey 115497 | lens series D | throw distance 465 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-04-09 | Concluded projection survey 115498 | lens series C | throw distance 80 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-04-10 | Concluded projection survey 115499 | lens series C | throw distance 601 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-04-11 | Concluded projection survey 115500 | lens series D | throw distance 329 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-04-12 | Concluded projection survey 115501 | lens series A | throw distance 620 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-04-13 | Concluded projection survey 115502 | lens series C | throw distance 289 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-04-14 | Concluded projection survey 115503 | lens series C | throw distance 132 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-04-15 | Concluded projection survey 115504 | lens series C | throw distance 498 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-04-16 | Concluded projection survey 115505 | lens series B | throw distance 40 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-04-17 | Concluded projection survey 115506 | lens series E | throw distance 480 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-04-18 | Concluded projection survey 115507 | lens series E | throw distance 639 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-04-19 | Concluded projection survey 115508 | lens series A | throw distance 620 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-04-20 | Concluded projection survey 115509 | lens series E | throw distance 192 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-04-21 | Concluded projection survey 115510 | lens series E | throw distance 331 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-04-22 | Concluded projection survey 115511 | lens series A | throw distance 531 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-04-23 | Concluded projection survey 115512 | lens series E | throw distance 577 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-04-24 | Concluded projection survey 115513 | lens series A | throw distance 466 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-04-25 | Concluded projection survey 115514 | lens series A | throw distance 269 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-04-26 | Concluded projection survey 115515 | lens series E | throw distance 625 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-04-27 | Concluded projection survey 115516 | lens series A | throw distance 631 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-04-28 | Concluded projection survey 115517 | lens series A | throw distance 255 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-04-29 | Concluded projection survey 115518 | lens series A | throw distance 335 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-04-30 | Concluded projection survey 115519 | lens series A | throw distance 283 cm and illuminated width 19 cm | temporary alignment marks removed
+2018-05-01 | Concluded projection survey 115520 | lens series C | throw distance 493 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-05-02 | Concluded projection survey 115521 | lens series C | throw distance 43 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-05-03 | Concluded projection survey 115522 | lens series A | throw distance 73 cm and illuminated width 19 cm | temporary alignment marks removed
+2018-05-04 | Concluded projection survey 115523 | lens series B | throw distance 279 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-05-05 | Concluded projection survey 115524 | lens series B | throw distance 500 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-05-06 | Concluded projection survey 115525 | lens series E | throw distance 86 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-05-07 | Concluded projection survey 115526 | lens series A | throw distance 44 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-05-08 | Concluded projection survey 115527 | lens series D | throw distance 316 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-05-09 | Concluded projection survey 115528 | lens series C | throw distance 270 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-05-10 | Concluded projection survey 115529 | lens series C | throw distance 66 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-05-11 | Concluded projection survey 115530 | lens series C | throw distance 480 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-05-12 | Concluded projection survey 115531 | lens series D | throw distance 96 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-05-13 | Concluded projection survey 115532 | lens series D | throw distance 223 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-05-14 | Concluded projection survey 115533 | lens series C | throw distance 191 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-05-15 | Concluded projection survey 115534 | lens series A | throw distance 527 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-05-16 | Concluded projection survey 115535 | lens series A | throw distance 427 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-05-17 | Concluded projection survey 115536 | lens series A | throw distance 41 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-05-18 | Concluded projection survey 115537 | lens series E | throw distance 57 cm and illuminated width 19 cm | temporary alignment marks removed
+2018-05-19 | Concluded projection survey 115538 | lens series E | throw distance 508 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-05-20 | Concluded projection survey 115539 | lens series B | throw distance 622 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-05-21 | Concluded projection survey 115540 | lens series A | throw distance 508 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-05-22 | Concluded projection survey 115541 | lens series A | throw distance 545 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-05-23 | Concluded projection survey 115542 | lens series D | throw distance 304 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-05-24 | Concluded projection survey 115543 | lens series B | throw distance 272 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-05-25 | Concluded projection survey 115544 | lens series D | throw distance 151 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-05-26 | Concluded projection survey 115545 | lens series D | throw distance 278 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-05-27 | Concluded projection survey 115546 | lens series B | throw distance 299 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-05-28 | Concluded projection survey 115547 | lens series A | throw distance 486 cm and illuminated width 16 cm | temporary alignment marks removed
+2018-05-29 | Concluded projection survey 115548 | lens series A | throw distance 121 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-05-30 | Concluded projection survey 115549 | lens series D | throw distance 283 cm and illuminated width 16 cm | temporary alignment marks removed
+2018-05-31 | Concluded projection survey 115550 | lens series C | throw distance 212 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-06-01 | Concluded projection survey 115551 | lens series D | throw distance 584 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-06-02 | Concluded projection survey 115552 | lens series B | throw distance 115 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-06-03 | Concluded projection survey 115553 | lens series E | throw distance 245 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-06-04 | Concluded projection survey 115554 | lens series B | throw distance 54 cm and illuminated width 13 cm | temporary alignment marks removed
+2018-06-05 | Concluded projection survey 115555 | lens series D | throw distance 350 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-06-06 | Concluded projection survey 115556 | lens series A | throw distance 553 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-06-07 | Concluded projection survey 115557 | lens series A | throw distance 510 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-06-08 | Concluded projection survey 115558 | lens series D | throw distance 423 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-06-09 | Concluded projection survey 115559 | lens series B | throw distance 648 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-06-10 | Concluded projection survey 115560 | lens series C | throw distance 575 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-06-11 | Concluded projection survey 115561 | lens series D | throw distance 556 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-06-12 | Concluded projection survey 115562 | lens series C | throw distance 263 cm and illuminated width 16 cm | temporary alignment marks removed
+2018-06-13 | Concluded projection survey 115563 | lens series C | throw distance 443 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-06-14 | Concluded projection survey 115564 | lens series B | throw distance 484 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-06-15 | Concluded projection survey 115565 | lens series E | throw distance 218 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-06-16 | Concluded projection survey 115566 | lens series E | throw distance 399 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-06-17 | Concluded projection survey 115567 | lens series D | throw distance 507 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-06-18 | Concluded projection survey 115568 | lens series D | throw distance 591 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-06-19 | Concluded projection survey 115569 | lens series D | throw distance 264 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-06-20 | Concluded projection survey 115570 | lens series D | throw distance 189 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-06-21 | Concluded projection survey 115571 | lens series E | throw distance 27 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-06-22 | Concluded projection survey 115572 | lens series C | throw distance 110 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-06-23 | Concluded projection survey 115573 | lens series B | throw distance 299 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-06-24 | Concluded projection survey 115574 | lens series A | throw distance 503 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-06-25 | Concluded projection survey 115575 | lens series C | throw distance 541 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-06-26 | Concluded projection survey 115576 | lens series C | throw distance 222 cm and illuminated width 19 cm | temporary alignment marks removed
+2018-06-27 | Concluded projection survey 115577 | lens series E | throw distance 376 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-06-28 | Concluded projection survey 115578 | lens series C | throw distance 299 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-06-29 | Concluded projection survey 115579 | lens series B | throw distance 448 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-06-30 | Concluded projection survey 115580 | lens series B | throw distance 26 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-07-01 | Concluded projection survey 115581 | lens series A | throw distance 166 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-07-02 | Concluded projection survey 115582 | lens series E | throw distance 134 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-07-03 | Concluded projection survey 115583 | lens series B | throw distance 68 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-07-04 | Concluded projection survey 115584 | lens series D | throw distance 328 cm and illuminated width 5 cm | temporary alignment marks removed
+2018-07-05 | Concluded projection survey 115585 | lens series C | throw distance 182 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-07-06 | Concluded projection survey 115586 | lens series B | throw distance 628 cm and illuminated width 11 cm | temporary alignment marks removed
+2018-07-07 | Concluded projection survey 115587 | lens series E | throw distance 554 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-07-08 | Concluded projection survey 115588 | lens series D | throw distance 480 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-07-09 | Concluded projection survey 115589 | lens series B | throw distance 577 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-07-10 | Concluded projection survey 115590 | lens series B | throw distance 355 cm and illuminated width 16 cm | temporary alignment marks removed
+2018-07-11 | Concluded projection survey 115591 | lens series D | throw distance 116 cm and illuminated width 10 cm | temporary alignment marks removed
+2018-07-12 | Concluded projection survey 115592 | lens series C | throw distance 266 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-07-13 | Concluded projection survey 115593 | lens series A | throw distance 309 cm and illuminated width 8 cm | temporary alignment marks removed
+2018-07-14 | Concluded projection survey 115594 | lens series C | throw distance 198 cm and illuminated width 1 cm | temporary alignment marks removed
+2018-07-15 | Concluded projection survey 115595 | lens series E | throw distance 620 cm and illuminated width 9 cm | temporary alignment marks removed
+2018-07-16 | Concluded projection survey 115596 | lens series C | throw distance 434 cm and illuminated width 12 cm | temporary alignment marks removed
+2018-07-17 | Concluded projection survey 115597 | lens series A | throw distance 94 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-07-18 | Concluded projection survey 115598 | lens series D | throw distance 268 cm and illuminated width 4 cm | temporary alignment marks removed
+2018-07-19 | Concluded projection survey 115599 | lens series C | throw distance 323 cm and illuminated width 18 cm | temporary alignment marks removed
+2018-07-20 | Concluded projection survey 115600 | lens series D | throw distance 388 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-07-21 | Concluded projection survey 115601 | lens series C | throw distance 301 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-07-22 | Concluded projection survey 115602 | lens series B | throw distance 328 cm and illuminated width 14 cm | temporary alignment marks removed
+2018-07-23 | Concluded projection survey 115603 | lens series E | throw distance 235 cm and illuminated width 6 cm | temporary alignment marks removed
+2018-07-24 | Concluded projection survey 115604 | lens series B | throw distance 451 cm and illuminated width 7 cm | temporary alignment marks removed
+2018-07-25 | Concluded projection survey 115605 | lens series C | throw distance 534 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-07-26 | Concluded projection survey 115606 | lens series C | throw distance 507 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-07-27 | Concluded projection survey 115607 | lens series E | throw distance 203 cm and illuminated width 15 cm | temporary alignment marks removed
+2018-07-28 | Concluded projection survey 115608 | lens series C | throw distance 310 cm and illuminated width 17 cm | temporary alignment marks removed
+2018-07-29 | Concluded projection survey 115609 | lens series B | throw distance 590 cm and illuminated width 2 cm | temporary alignment marks removed
+2018-07-30 | Concluded projection survey 115610 | lens series D | throw distance 208 cm and illuminated width 3 cm | temporary alignment marks removed
+2018-07-31 | Concluded projection survey 115611 | lens series A | throw distance 532 cm and illuminated width 8 cm | temporary alignment marks removed
+
+$ kiln window Driftglass --current
+10:16:00  allocation confirmed
+Compute cutoff       10:28:00
+Available workers    1
+Dispatch overhead    0 s
+Admission policy     admit only if the full planning allowance fits before or at cutoff
+After cutoff         hold remaining work for the next allocation
+Queue state          paused for manual recovery
+The allocation clock is already running.

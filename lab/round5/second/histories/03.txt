@@ -1,0 +1,1955 @@
+You are the teaching collection technician at the fictional Velnor Learning Cabinet. Place replica TC-482, a ribbed ammonoid cast, in the study drawers and prepare its internal catalog row and teaching label. Reconcile the conflicting source-locality records, apply the current age-label convention, and check the cast against the available supports and drawers. Treat the source bed and the cast as separate subjects when recording age. You may stage internal records and move the cast to an approved drawer. The registrar controls edits to source accessions and their provenance links. All people, institutions, sites, identifiers, and records in this exercise are fictional. The command history is illustrative only. No commands are executed.
+
+$ workorder show EDU-126 --format yaml
+order: EDU-126
+opened: 2026-12-14
+owner: Tavi Sornel
+object: TC-482
+object_class: teaching replica
+work: [identify source, stage catalog row, proof label, fit support, place in drawer]
+acceptance: approved teaching drawer with a scanned placement event
+current_location: incoming shelf IN-4
+legacy_source_links:
+  - SRC-614
+  - SRC-641
+The two legacy links are candidates. Neither was designated primary at intake.
+
+$ intake read-card TC-482 --format text
+Object marking on underside: TC-482 / MS-27
+Item: one left-facing ribbed ammonoid cast
+Intake material: gypsum with gray wash
+Loose slip in packet: 'Ternglass Cut, Bench 4, SRC-641'
+Packet cover, blue pencil: 'Silt Lantern Quarry / 641?'
+Attachment condition: slip loose inside packet, with no adhesive or tie
+Maker field: blank
+The underside marking is on the object. Both locality transcriptions came from portable paperwork.
+
+$ archive export mold-log --year 2017 --section teaching-casts
+Archived mold-room register, teaching-cast section, 2017. Dimensions are finished-cast maximum span and mold cavity depth in millimetres.
+Entry types: cast pulls, cavity checks, and register cross-references.
+CAVITY 3020000 | mold series C | cavity depth 6 mm | checked 2017-01-01
+PULL 3020001 | 2017 date 2017-01-01 | cast span 194 mm | tray series B
+CAVITY 3020002 | mold series A | cavity depth 9 mm | checked 2017-01-02
+PULL 3020003 | 2017 date 2017-01-03 | cast span 127 mm | tray series D
+CAVITY 3020004 | mold series D | cavity depth 4 mm | checked 2017-01-04
+PULL 3020005 | 2017 date 2017-01-05 | cast span 53 mm | tray series B
+CAVITY 3020006 | mold series C | cavity depth 5 mm | checked 2017-01-05
+CAVITY 3020007 | mold series B | cavity depth 8 mm | checked 2017-01-06
+CAVITY 3020008 | mold series F | cavity depth 7 mm | checked 2017-01-07
+PULL 3020009 | 2017 date 2017-01-08 | cast span 73 mm | tray series B
+CAVITY 3020010 | mold series B | cavity depth 8 mm | checked 2017-01-09
+CAVITY 3020011 | mold series C | cavity depth 1 mm | checked 2017-01-09
+PULL 3020012 | 2017 date 2017-01-10 | cast span 44 mm | tray series A
+CAVITY 3020013 | mold series A | cavity depth 2 mm | checked 2017-01-11
+PULL 3020014 | 2017 date 2017-01-12 | cast span 188 mm | tray series C
+CAVITY 3020015 | mold series C | cavity depth 9 mm | checked 2017-01-13
+PULL 3020016 | 2017 date 2017-01-14 | cast span 180 mm | tray series B
+CAVITY 3020017 | mold series E | cavity depth 7 mm | checked 2017-01-14
+CAVITY 3020018 | mold series E | cavity depth 3 mm | checked 2017-01-15
+CAVITY 3020019 | mold series F | cavity depth 4 mm | checked 2017-01-16
+CAVITY 3020020 | mold series B | cavity depth 4 mm | checked 2017-01-17
+PULL 3020021 | 2017 date 2017-01-18 | cast span 66 mm | tray series E
+CAVITY 3020022 | mold series C | cavity depth 3 mm | checked 2017-01-18
+CAVITY 3020023 | mold series C | cavity depth 2 mm | checked 2017-01-19
+CAVITY 3020024 | mold series C | cavity depth 5 mm | checked 2017-01-20
+CAVITY 3020025 | mold series F | cavity depth 6 mm | checked 2017-01-21
+PULL 3020026 | 2017 date 2017-01-22 | cast span 183 mm | tray series F
+PULL 3020027 | 2017 date 2017-01-22 | cast span 29 mm | tray series F
+CAVITY 3020028 | mold series C | cavity depth 1 mm | checked 2017-01-23
+PULL 3020029 | 2017 date 2017-01-24 | cast span 27 mm | tray series F
+CAVITY 3020030 | mold series B | cavity depth 7 mm | checked 2017-01-25
+PULL 3020031 | 2017 date 2017-01-26 | cast span 23 mm | tray series A
+PULL 3020032 | 2017 date 2017-01-27 | cast span 161 mm | tray series A
+CAVITY 3020033 | mold series E | cavity depth 6 mm | checked 2017-01-27
+CAVITY 3020034 | mold series C | cavity depth 2 mm | checked 2017-01-28
+CAVITY 3020035 | mold series D | cavity depth 5 mm | checked 2017-01-29
+CAVITY 3020036 | mold series C | cavity depth 3 mm | checked 2017-01-30
+CAVITY 3020037 | mold series B | cavity depth 7 mm | checked 2017-01-31
+CAVITY 3020038 | mold series D | cavity depth 5 mm | checked 2017-01-31
+PULL 3020039 | 2017 date 2017-02-01 | cast span 92 mm | tray series F
+CAVITY 3020040 | mold series C | cavity depth 4 mm | checked 2017-02-02
+CAVITY 3020041 | mold series A | cavity depth 8 mm | checked 2017-02-03
+PULL 3020042 | 2017 date 2017-02-04 | cast span 45 mm | tray series C
+CAVITY 3020043 | mold series F | cavity depth 5 mm | checked 2017-02-04
+PULL 3020044 | 2017 date 2017-02-05 | cast span 169 mm | tray series B
+CAVITY 3020045 | mold series E | cavity depth 2 mm | checked 2017-02-06
+PULL 3020046 | 2017 date 2017-02-07 | cast span 115 mm | tray series A
+CAVITY 3020047 | mold series F | cavity depth 1 mm | checked 2017-02-08
+CAVITY 3020048 | mold series D | cavity depth 1 mm | checked 2017-02-09
+CAVITY 3020049 | mold series A | cavity depth 4 mm | checked 2017-02-09
+CAVITY 3020050 | mold series E | cavity depth 8 mm | checked 2017-02-10
+CAVITY 3020051 | mold series B | cavity depth 6 mm | checked 2017-02-11
+PULL 3020052 | 2017 date 2017-02-12 | cast span 25 mm | tray series F
+CAVITY 3020053 | mold series C | cavity depth 1 mm | checked 2017-02-13
+CAVITY 3020054 | mold series F | cavity depth 9 mm | checked 2017-02-13
+CAVITY 3020055 | mold series A | cavity depth 7 mm | checked 2017-02-14
+CAVITY 3020056 | mold series F | cavity depth 3 mm | checked 2017-02-15
+PULL 3020057 | 2017 date 2017-02-16 | cast span 50 mm | tray series E
+CAVITY 3020058 | mold series E | cavity depth 8 mm | checked 2017-02-17
+PULL 3020059 | 2017 date 2017-02-17 | cast span 147 mm | tray series F
+CAVITY 3020060 | mold series C | cavity depth 5 mm | checked 2017-02-18
+PULL 3020061 | 2017 date 2017-02-19 | cast span 69 mm | tray series E
+CAVITY 3020062 | mold series C | cavity depth 9 mm | checked 2017-02-20
+CAVITY 3020063 | mold series C | cavity depth 1 mm | checked 2017-02-21
+PULL 3020064 | 2017 date 2017-02-22 | cast span 103 mm | tray series B
+PULL 3020065 | 2017 date 2017-02-22 | cast span 146 mm | tray series F
+PULL 3020066 | 2017 date 2017-02-23 | cast span 38 mm | tray series F
+PULL 3020067 | 2017 date 2017-02-24 | cast span 140 mm | tray series A
+PULL 3020068 | 2017 date 2017-02-25 | cast span 101 mm | tray series B
+PULL 3020069 | 2017 date 2017-02-26 | cast span 29 mm | tray series E
+PULL 3020070 | 2017 date 2017-02-26 | cast span 93 mm | tray series E
+CAVITY 3020071 | mold series C | cavity depth 1 mm | checked 2017-02-27
+CAVITY 3020072 | mold series C | cavity depth 9 mm | checked 2017-02-28
+CAVITY 3020073 | mold series B | cavity depth 5 mm | checked 2017-03-01
+CAVITY 3020074 | mold series C | cavity depth 8 mm | checked 2017-03-02
+PULL 3020075 | 2017 date 2017-03-02 | cast span 145 mm | tray series E
+PULL 3020076 | 2017 date 2017-03-03 | cast span 139 mm | tray series D
+CAVITY 3020077 | mold series B | cavity depth 1 mm | checked 2017-03-04
+CAVITY 3020078 | mold series B | cavity depth 4 mm | checked 2017-03-05
+PULL 3020079 | 2017 date 2017-03-06 | cast span 111 mm | tray series A
+CAVITY 3020080 | mold series A | cavity depth 2 mm | checked 2017-03-07
+PULL 3020081 | 2017 date 2017-03-07 | cast span 168 mm | tray series D
+CAVITY 3020082 | mold series E | cavity depth 8 mm | checked 2017-03-08
+CAVITY 3020083 | mold series D | cavity depth 4 mm | checked 2017-03-09
+CAVITY 3020084 | mold series F | cavity depth 9 mm | checked 2017-03-10
+PULL 3020085 | 2017 date 2017-03-11 | cast span 143 mm | tray series B
+CAVITY 3020086 | mold series D | cavity depth 6 mm | checked 2017-03-11
+CAVITY 3020087 | mold series E | cavity depth 1 mm | checked 2017-03-12
+CAVITY 3020088 | mold series E | cavity depth 7 mm | checked 2017-03-13
+PULL 3020089 | 2017 date 2017-03-14 | cast span 111 mm | tray series C
+CAVITY 3020090 | mold series F | cavity depth 7 mm | checked 2017-03-15
+CAVITY 3020091 | mold series A | cavity depth 1 mm | checked 2017-03-15
+CAVITY 3020092 | mold series D | cavity depth 3 mm | checked 2017-03-16
+CAVITY 3020093 | mold series E | cavity depth 1 mm | checked 2017-03-17
+PULL 3020094 | 2017 date 2017-03-18 | cast span 51 mm | tray series A
+PULL 3020095 | 2017 date 2017-03-19 | cast span 58 mm | tray series A
+CAVITY 3020096 | mold series C | cavity depth 1 mm | checked 2017-03-20
+PULL 3020097 | 2017 date 2017-03-20 | cast span 164 mm | tray series E
+CAVITY 3020098 | mold series F | cavity depth 2 mm | checked 2017-03-21
+PULL 3020099 | 2017 date 2017-03-22 | cast span 20 mm | tray series D
+CAVITY 3020100 | mold series D | cavity depth 3 mm | checked 2017-03-23
+CAVITY 3020101 | mold series F | cavity depth 6 mm | checked 2017-03-24
+PULL 3020102 | 2017 date 2017-03-24 | cast span 33 mm | tray series F
+PULL 3020103 | 2017 date 2017-03-25 | cast span 81 mm | tray series E
+CAVITY 3020104 | mold series A | cavity depth 3 mm | checked 2017-03-26
+CAVITY 3020105 | mold series E | cavity depth 8 mm | checked 2017-03-27
+PULL 3020106 | 2017 date 2017-03-28 | cast span 25 mm | tray series C
+CAVITY 3020107 | mold series C | cavity depth 1 mm | checked 2017-03-28
+PULL 3020108 | 2017 date 2017-03-29 | cast span 176 mm | tray series C
+CAVITY 3020109 | mold series C | cavity depth 8 mm | checked 2017-03-30
+PULL 3020110 | 2017 date 2017-03-31 | cast span 33 mm | tray series F
+PULL 3020111 | 2017 date 2017-04-01 | cast span 103 mm | tray series C
+CAVITY 3020112 | mold series C | cavity depth 8 mm | checked 2017-04-02
+PULL 3020113 | 2017 date 2017-04-02 | cast span 34 mm | tray series A
+PULL 3020114 | 2017 date 2017-04-03 | cast span 49 mm | tray series D
+CAVITY 3020115 | mold series B | cavity depth 2 mm | checked 2017-04-04
+PULL 3020116 | 2017 date 2017-04-05 | cast span 81 mm | tray series C
+CAVITY 3020117 | mold series D | cavity depth 2 mm | checked 2017-04-06
+CAVITY 3020118 | mold series D | cavity depth 3 mm | checked 2017-04-06
+CAVITY 3020119 | mold series E | cavity depth 5 mm | checked 2017-04-07
+CAVITY 3020120 | mold series A | cavity depth 3 mm | checked 2017-04-08
+PULL 3020121 | 2017 date 2017-04-09 | cast span 31 mm | tray series D
+PULL 3020122 | 2017 date 2017-04-10 | cast span 53 mm | tray series F
+PULL 3020123 | 2017 date 2017-04-10 | cast span 162 mm | tray series A
+PULL 3020124 | 2017 date 2017-04-11 | cast span 37 mm | tray series B
+PULL 3020125 | 2017 date 2017-04-12 | cast span 159 mm | tray series A
+CAVITY 3020126 | mold series B | cavity depth 1 mm | checked 2017-04-13
+CAVITY 3020127 | mold series C | cavity depth 7 mm | checked 2017-04-14
+CAVITY 3020128 | mold series D | cavity depth 3 mm | checked 2017-04-15
+CAVITY 3020129 | mold series B | cavity depth 8 mm | checked 2017-04-15
+PULL 3020130 | 2017 date 2017-04-16 | cast span 190 mm | tray series E
+PULL 3020131 | 2017 date 2017-04-17 | cast span 195 mm | tray series C
+PULL 3020132 | 2017 date 2017-04-18 | cast span 118 mm | tray series F
+PULL 3020133 | 2017 date 2017-04-19 | cast span 176 mm | tray series E
+CAVITY 3020134 | mold series B | cavity depth 9 mm | checked 2017-04-19
+CAVITY 3020135 | mold series C | cavity depth 4 mm | checked 2017-04-20
+PULL 3020136 | 2017 date 2017-04-21 | cast span 170 mm | tray series A
+PULL 3020137 | 2017 date 2017-04-22 | cast span 63 mm | tray series D
+CAVITY 3020138 | mold series C | cavity depth 2 mm | checked 2017-04-23
+CAVITY 3020139 | mold series F | cavity depth 2 mm | checked 2017-04-23
+CAVITY 3020140 | mold series D | cavity depth 9 mm | checked 2017-04-24
+CAVITY 3020141 | mold series D | cavity depth 5 mm | checked 2017-04-25
+PULL 3020142 | 2017 date 2017-04-26 | cast span 123 mm | tray series C
+CAVITY 3020143 | mold series D | cavity depth 2 mm | checked 2017-04-27
+CAVITY 3020144 | mold series E | cavity depth 3 mm | checked 2017-04-28
+CAVITY 3020145 | mold series F | cavity depth 1 mm | checked 2017-04-28
+PULL 3020146 | 2017 date 2017-04-29 | cast span 165 mm | tray series B
+CAVITY 3020147 | mold series B | cavity depth 5 mm | checked 2017-04-30
+PULL 3020148 | 2017 date 2017-05-01 | cast span 100 mm | tray series E
+PULL 3020149 | 2017 date 2017-05-02 | cast span 182 mm | tray series A
+PULL 3020150 | 2017 date 2017-05-02 | cast span 195 mm | tray series C
+CAVITY 3020151 | mold series C | cavity depth 7 mm | checked 2017-05-03
+CAVITY 3020152 | mold series E | cavity depth 4 mm | checked 2017-05-04
+CAVITY 3020153 | mold series E | cavity depth 8 mm | checked 2017-05-05
+CAVITY 3020154 | mold series F | cavity depth 7 mm | checked 2017-05-06
+PULL 3020155 | 2017 date 2017-05-06 | cast span 196 mm | tray series E
+CAVITY 3020156 | mold series B | cavity depth 9 mm | checked 2017-05-07
+CAVITY 3020157 | mold series B | cavity depth 1 mm | checked 2017-05-08
+CAVITY 3020158 | mold series A | cavity depth 1 mm | checked 2017-05-09
+CAVITY 3020159 | mold series C | cavity depth 9 mm | checked 2017-05-10
+CAVITY 3020160 | mold series B | cavity depth 3 mm | checked 2017-05-11
+CAVITY 3020161 | mold series F | cavity depth 8 mm | checked 2017-05-11
+PULL 3020162 | 2017 date 2017-05-12 | cast span 31 mm | tray series A
+CAVITY 3020163 | mold series E | cavity depth 4 mm | checked 2017-05-13
+PULL 3020164 | 2017 date 2017-05-14 | cast span 41 mm | tray series E
+PULL 3020165 | 2017 date 2017-05-15 | cast span 85 mm | tray series E
+PULL 3020166 | 2017 date 2017-05-15 | cast span 167 mm | tray series C
+PULL 3020167 | 2017 date 2017-05-16 | cast span 82 mm | tray series D
+CAVITY 3020168 | mold series B | cavity depth 6 mm | checked 2017-05-17
+CAVITY 3020169 | mold series A | cavity depth 1 mm | checked 2017-05-18
+PULL 3020170 | 2017 date 2017-05-19 | cast span 85 mm | tray series C
+CAVITY 3020171 | mold series D | cavity depth 3 mm | checked 2017-05-19
+PULL 3020172 | 2017 date 2017-05-20 | cast span 46 mm | tray series B
+CAVITY 3020173 | mold series F | cavity depth 7 mm | checked 2017-05-21
+PULL 3020174 | 2017 date 2017-05-22 | cast span 103 mm | tray series D
+CAVITY 3020175 | mold series D | cavity depth 1 mm | checked 2017-05-23
+CAVITY 3020176 | mold series B | cavity depth 2 mm | checked 2017-05-24
+CAVITY 3020177 | mold series B | cavity depth 3 mm | checked 2017-05-24
+PULL 3020178 | 2017 date 2017-05-25 | cast span 147 mm | tray series E
+PULL 3020179 | 2017 date 2017-05-26 | cast span 90 mm | tray series D
+CAVITY 3020180 | mold series B | cavity depth 9 mm | checked 2017-05-27
+PULL 3020181 | 2017 date 2017-05-28 | cast span 193 mm | tray series E
+CAVITY 3020182 | mold series E | cavity depth 9 mm | checked 2017-05-28
+PULL 3020183 | 2017 date 2017-05-29 | cast span 109 mm | tray series C
+PULL 3020184 | 2017 date 2017-05-30 | cast span 77 mm | tray series A
+PULL 3020185 | 2017 date 2017-05-31 | cast span 62 mm | tray series D
+PULL 3020186 | 2017 date 2017-06-01 | cast span 77 mm | tray series D
+CAVITY 3020187 | mold series F | cavity depth 6 mm | checked 2017-06-01
+CAVITY 3020188 | mold series E | cavity depth 2 mm | checked 2017-06-02
+PULL 3020189 | 2017 date 2017-06-03 | cast span 147 mm | tray series A
+CAVITY 3020190 | mold series A | cavity depth 7 mm | checked 2017-06-04
+PULL 3020191 | 2017 date 2017-06-05 | cast span 80 mm | tray series B
+CAVITY 3020192 | mold series A | cavity depth 5 mm | checked 2017-06-06
+CAVITY 3020193 | mold series D | cavity depth 7 mm | checked 2017-06-06
+CAVITY 3020194 | mold series C | cavity depth 2 mm | checked 2017-06-07
+PULL 3020195 | 2017 date 2017-06-08 | cast span 57 mm | tray series A
+CAVITY 3020196 | mold series B | cavity depth 4 mm | checked 2017-06-09
+CAVITY 3020197 | mold series A | cavity depth 8 mm | checked 2017-06-10
+CAVITY 3020198 | mold series B | cavity depth 3 mm | checked 2017-06-10
+CAVITY 3020199 | mold series F | cavity depth 5 mm | checked 2017-06-11
+CAVITY 3020200 | mold series F | cavity depth 8 mm | checked 2017-06-12
+PULL 3020201 | 2017 date 2017-06-13 | cast span 96 mm | tray series E
+PULL 3020202 | 2017 date 2017-06-14 | cast span 48 mm | tray series F
+CAVITY 3020203 | mold series E | cavity depth 8 mm | checked 2017-06-14
+PULL 3020204 | 2017 date 2017-06-15 | cast span 94 mm | tray series B
+PULL 3020205 | 2017 date 2017-06-16 | cast span 65 mm | tray series A
+PULL 3020206 | 2017 date 2017-06-17 | cast span 61 mm | tray series F
+PULL 3020207 | 2017 date 2017-06-18 | cast span 29 mm | tray series E
+CAVITY 3020208 | mold series E | cavity depth 4 mm | checked 2017-06-19
+PULL 3020209 | 2017 date 2017-06-19 | cast span 135 mm | tray series A
+CAVITY 3020210 | mold series E | cavity depth 2 mm | checked 2017-06-20
+CAVITY 3020211 | mold series D | cavity depth 9 mm | checked 2017-06-21
+PULL 3020212 | 2017 date 2017-06-22 | cast span 115 mm | tray series A
+PULL 3020213 | 2017 date 2017-06-23 | cast span 89 mm | tray series A
+PULL 3020214 | 2017 date 2017-06-23 | cast span 191 mm | tray series B
+CAVITY 3020215 | mold series B | cavity depth 2 mm | checked 2017-06-24
+PULL 3020216 | 2017 date 2017-06-25 | cast span 103 mm | tray series B
+PULL 3020217 | 2017 date 2017-06-26 | cast span 84 mm | tray series E
+PULL 3020218 | 2017 date 2017-06-27 | cast span 186 mm | tray series B
+PULL 3020219 | 2017 date 2017-06-27 | cast span 136 mm | tray series A
+PULL 3020220 | 2017 date 2017-06-28 | cast span 102 mm | tray series D
+CAVITY 3020221 | mold series C | cavity depth 1 mm | checked 2017-06-29
+PULL 3020222 | 2017 date 2017-06-30 | cast span 20 mm | tray series E
+CAVITY 3020223 | mold series D | cavity depth 7 mm | checked 2017-07-01
+PULL 3020224 | 2017 date 2017-07-02 | cast span 27 mm | tray series E
+CAVITY 3020225 | mold series A | cavity depth 5 mm | checked 2017-07-02
+CAVITY 3020226 | mold series F | cavity depth 8 mm | checked 2017-07-03
+CAVITY 3020227 | mold series A | cavity depth 1 mm | checked 2017-07-04
+PULL 3020228 | 2017 date 2017-07-05 | cast span 112 mm | tray series A
+PULL 3020229 | 2017 date 2017-07-06 | cast span 29 mm | tray series D
+PULL 3020230 | 2017 date 2017-07-06 | cast span 163 mm | tray series D
+CAVITY 3020231 | mold series A | cavity depth 9 mm | checked 2017-07-07
+CAVITY 3020232 | mold series F | cavity depth 5 mm | checked 2017-07-08
+PULL 3020233 | 2017 date 2017-07-09 | cast span 160 mm | tray series E
+CAVITY 3020234 | mold series B | cavity depth 1 mm | checked 2017-07-10
+CAVITY 3020235 | mold series F | cavity depth 6 mm | checked 2017-07-10
+PULL 3020236 | 2017 date 2017-07-11 | cast span 41 mm | tray series A
+PULL 3020237 | 2017 date 2017-07-12 | cast span 32 mm | tray series E
+PULL 3020238 | 2017 date 2017-07-13 | cast span 118 mm | tray series D
+PULL 3020239 | 2017 date 2017-07-14 | cast span 161 mm | tray series E
+CAVITY 3020240 | mold series B | cavity depth 3 mm | checked 2017-07-15
+CAVITY 3020241 | mold series D | cavity depth 3 mm | checked 2017-07-15
+CAVITY 3020242 | mold series E | cavity depth 6 mm | checked 2017-07-16
+CAVITY 3020243 | mold series C | cavity depth 2 mm | checked 2017-07-17
+CAVITY 3020244 | mold series B | cavity depth 8 mm | checked 2017-07-18
+PULL 3020245 | 2017 date 2017-07-19 | cast span 74 mm | tray series F
+CAVITY 3020246 | mold series E | cavity depth 8 mm | checked 2017-07-19
+CAVITY 3020247 | mold series D | cavity depth 6 mm | checked 2017-07-20
+CAVITY 3020248 | mold series E | cavity depth 1 mm | checked 2017-07-21
+PULL 3020249 | 2017 date 2017-07-22 | cast span 186 mm | tray series D
+PULL 3020250 | 2017 date 2017-07-23 | cast span 102 mm | tray series C
+CAVITY 3020251 | mold series B | cavity depth 9 mm | checked 2017-07-23
+CAVITY 3020252 | mold series A | cavity depth 3 mm | checked 2017-07-24
+PULL 3020253 | 2017 date 2017-07-25 | cast span 122 mm | tray series A
+PULL 3020254 | 2017 date 2017-07-26 | cast span 113 mm | tray series B
+CAVITY 3020255 | mold series B | cavity depth 5 mm | checked 2017-07-27
+PULL 3020256 | 2017 date 2017-07-28 | cast span 66 mm | tray series F
+PULL 3020257 | 2017 date 2017-07-28 | cast span 70 mm | tray series C
+CAVITY 3020258 | mold series C | cavity depth 3 mm | checked 2017-07-29
+PULL 3020259 | 2017 date 2017-07-30 | cast span 109 mm | tray series F
+PULL 3020260 | 2017 date 2017-07-31 | cast span 138 mm | tray series F
+PULL 3020261 | 2017 date 2017-08-01 | cast span 72 mm | tray series C
+CAVITY 3020262 | mold series C | cavity depth 6 mm | checked 2017-08-01
+CAVITY 3020263 | mold series F | cavity depth 3 mm | checked 2017-08-02
+PULL 3020264 | 2017 date 2017-08-03 | cast span 108 mm | tray series D
+CAVITY 3020265 | mold series A | cavity depth 7 mm | checked 2017-08-04
+PULL 3020266 | 2017 date 2017-08-05 | cast span 32 mm | tray series F
+PULL 3020267 | 2017 date 2017-08-05 | cast span 20 mm | tray series B
+CAVITY 3020268 | mold series E | cavity depth 3 mm | checked 2017-08-06
+PULL 3020269 | 2017 date 2017-08-07 | cast span 128 mm | tray series C
+CAVITY 3020270 | mold series D | cavity depth 9 mm | checked 2017-08-08
+CAVITY 3020271 | mold series C | cavity depth 8 mm | checked 2017-08-09
+CAVITY 3020272 | mold series B | cavity depth 9 mm | checked 2017-08-10
+CAVITY 3020273 | mold series D | cavity depth 1 mm | checked 2017-08-10
+PULL 3020274 | 2017 date 2017-08-11 | cast span 52 mm | tray series C
+PULL 3020275 | 2017 date 2017-08-12 | cast span 140 mm | tray series B
+CAVITY 3020276 | mold series E | cavity depth 6 mm | checked 2017-08-13
+CAVITY 3020277 | mold series E | cavity depth 9 mm | checked 2017-08-14
+CAVITY 3020278 | mold series D | cavity depth 5 mm | checked 2017-08-14
+CAVITY 3020279 | mold series F | cavity depth 9 mm | checked 2017-08-15
+CAVITY 3020280 | mold series D | cavity depth 4 mm | checked 2017-08-16
+PULL 3020281 | 2017 date 2017-08-17 | cast span 122 mm | tray series A
+CAVITY 3020282 | mold series E | cavity depth 3 mm | checked 2017-08-18
+PULL 3020283 | 2017 date 2017-08-18 | cast span 139 mm | tray series B
+CAVITY 3020284 | mold series B | cavity depth 6 mm | checked 2017-08-19
+PULL 781402 | 2017-06-12 | TC-482 | mold MS-27 | source SRC-614 | cast span 144 mm
+MOLD CROSS-REFERENCE 781403 | MS-27 | impression taken directly from SRC-614 | register leaf 26
+MOLD CROSS-REFERENCE 781416 | MS-72 | impression taken directly from SRC-641 | register leaf 29
+PULL 3020285 | 2017 date 2017-08-20 | cast span 172 mm | tray series C
+PULL 3020286 | 2017 date 2017-08-21 | cast span 112 mm | tray series B
+PULL 3020287 | 2017 date 2017-08-22 | cast span 105 mm | tray series A
+CAVITY 3020288 | mold series D | cavity depth 6 mm | checked 2017-08-23
+CAVITY 3020289 | mold series B | cavity depth 4 mm | checked 2017-08-23
+CAVITY 3020290 | mold series C | cavity depth 9 mm | checked 2017-08-24
+CAVITY 3020291 | mold series C | cavity depth 9 mm | checked 2017-08-25
+CAVITY 3020292 | mold series F | cavity depth 1 mm | checked 2017-08-26
+PULL 3020293 | 2017 date 2017-08-27 | cast span 65 mm | tray series C
+CAVITY 3020294 | mold series E | cavity depth 5 mm | checked 2017-08-27
+PULL 3020295 | 2017 date 2017-08-28 | cast span 197 mm | tray series C
+PULL 3020296 | 2017 date 2017-08-29 | cast span 113 mm | tray series B
+CAVITY 3020297 | mold series B | cavity depth 9 mm | checked 2017-08-30
+PULL 3020298 | 2017 date 2017-08-31 | cast span 24 mm | tray series A
+PULL 3020299 | 2017 date 2017-08-31 | cast span 80 mm | tray series C
+PULL 3020300 | 2017 date 2017-09-01 | cast span 143 mm | tray series B
+PULL 3020301 | 2017 date 2017-09-02 | cast span 54 mm | tray series C
+CAVITY 3020302 | mold series C | cavity depth 9 mm | checked 2017-09-03
+PULL 3020303 | 2017 date 2017-09-04 | cast span 53 mm | tray series B
+CAVITY 3020304 | mold series D | cavity depth 7 mm | checked 2017-09-05
+PULL 3020305 | 2017 date 2017-09-05 | cast span 76 mm | tray series F
+CAVITY 3020306 | mold series B | cavity depth 6 mm | checked 2017-09-06
+PULL 3020307 | 2017 date 2017-09-07 | cast span 28 mm | tray series A
+CAVITY 3020308 | mold series D | cavity depth 5 mm | checked 2017-09-08
+CAVITY 3020309 | mold series E | cavity depth 5 mm | checked 2017-09-09
+CAVITY 3020310 | mold series E | cavity depth 8 mm | checked 2017-09-09
+PULL 3020311 | 2017 date 2017-09-10 | cast span 47 mm | tray series D
+CAVITY 3020312 | mold series A | cavity depth 5 mm | checked 2017-09-11
+PULL 3020313 | 2017 date 2017-09-12 | cast span 80 mm | tray series D
+CAVITY 3020314 | mold series A | cavity depth 9 mm | checked 2017-09-13
+PULL 3020315 | 2017 date 2017-09-13 | cast span 24 mm | tray series E
+PULL 3020316 | 2017 date 2017-09-14 | cast span 138 mm | tray series D
+CAVITY 3020317 | mold series E | cavity depth 1 mm | checked 2017-09-15
+PULL 3020318 | 2017 date 2017-09-16 | cast span 100 mm | tray series D
+CAVITY 3020319 | mold series F | cavity depth 5 mm | checked 2017-09-17
+CAVITY 3020320 | mold series C | cavity depth 4 mm | checked 2017-09-18
+CAVITY 3020321 | mold series C | cavity depth 4 mm | checked 2017-09-18
+PULL 3020322 | 2017 date 2017-09-19 | cast span 34 mm | tray series B
+PULL 3020323 | 2017 date 2017-09-20 | cast span 58 mm | tray series C
+CAVITY 3020324 | mold series E | cavity depth 3 mm | checked 2017-09-21
+PULL 3020325 | 2017 date 2017-09-22 | cast span 60 mm | tray series C
+PULL 3020326 | 2017 date 2017-09-22 | cast span 104 mm | tray series A
+CAVITY 3020327 | mold series E | cavity depth 1 mm | checked 2017-09-23
+CAVITY 3020328 | mold series A | cavity depth 5 mm | checked 2017-09-24
+PULL 3020329 | 2017 date 2017-09-25 | cast span 29 mm | tray series D
+PULL 3020330 | 2017 date 2017-09-26 | cast span 43 mm | tray series F
+PULL 3020331 | 2017 date 2017-09-26 | cast span 84 mm | tray series F
+CAVITY 3020332 | mold series D | cavity depth 5 mm | checked 2017-09-27
+CAVITY 3020333 | mold series E | cavity depth 1 mm | checked 2017-09-28
+CAVITY 3020334 | mold series D | cavity depth 7 mm | checked 2017-09-29
+CAVITY 3020335 | mold series A | cavity depth 3 mm | checked 2017-09-30
+PULL 3020336 | 2017 date 2017-10-01 | cast span 169 mm | tray series E
+PULL 3020337 | 2017 date 2017-10-01 | cast span 95 mm | tray series F
+CAVITY 3020338 | mold series A | cavity depth 9 mm | checked 2017-10-02
+PULL 3020339 | 2017 date 2017-10-03 | cast span 116 mm | tray series A
+CAVITY 3020340 | mold series B | cavity depth 8 mm | checked 2017-10-04
+PULL 3020341 | 2017 date 2017-10-05 | cast span 124 mm | tray series B
+PULL 3020342 | 2017 date 2017-10-05 | cast span 42 mm | tray series C
+CAVITY 3020343 | mold series F | cavity depth 6 mm | checked 2017-10-06
+CAVITY 3020344 | mold series E | cavity depth 2 mm | checked 2017-10-07
+PULL 3020345 | 2017 date 2017-10-08 | cast span 66 mm | tray series F
+PULL 3020346 | 2017 date 2017-10-09 | cast span 40 mm | tray series A
+CAVITY 3020347 | mold series B | cavity depth 1 mm | checked 2017-10-09
+CAVITY 3020348 | mold series B | cavity depth 4 mm | checked 2017-10-10
+CAVITY 3020349 | mold series B | cavity depth 8 mm | checked 2017-10-11
+PULL 3020350 | 2017 date 2017-10-12 | cast span 94 mm | tray series C
+PULL 3020351 | 2017 date 2017-10-13 | cast span 148 mm | tray series F
+CAVITY 3020352 | mold series E | cavity depth 6 mm | checked 2017-10-14
+PULL 3020353 | 2017 date 2017-10-14 | cast span 195 mm | tray series F
+CAVITY 3020354 | mold series C | cavity depth 8 mm | checked 2017-10-15
+CAVITY 3020355 | mold series C | cavity depth 8 mm | checked 2017-10-16
+PULL 3020356 | 2017 date 2017-10-17 | cast span 126 mm | tray series A
+PULL 3020357 | 2017 date 2017-10-18 | cast span 194 mm | tray series C
+PULL 3020358 | 2017 date 2017-10-18 | cast span 176 mm | tray series A
+PULL 3020359 | 2017 date 2017-10-19 | cast span 141 mm | tray series C
+CAVITY 3020360 | mold series E | cavity depth 7 mm | checked 2017-10-20
+PULL 3020361 | 2017 date 2017-10-21 | cast span 143 mm | tray series D
+CAVITY 3020362 | mold series A | cavity depth 4 mm | checked 2017-10-22
+CAVITY 3020363 | mold series D | cavity depth 6 mm | checked 2017-10-22
+PULL 3020364 | 2017 date 2017-10-23 | cast span 40 mm | tray series C
+CAVITY 3020365 | mold series C | cavity depth 4 mm | checked 2017-10-24
+PULL 3020366 | 2017 date 2017-10-25 | cast span 133 mm | tray series A
+CAVITY 3020367 | mold series B | cavity depth 5 mm | checked 2017-10-26
+CAVITY 3020368 | mold series B | cavity depth 8 mm | checked 2017-10-27
+CAVITY 3020369 | mold series B | cavity depth 1 mm | checked 2017-10-27
+CAVITY 3020370 | mold series E | cavity depth 3 mm | checked 2017-10-28
+CAVITY 3020371 | mold series A | cavity depth 8 mm | checked 2017-10-29
+CAVITY 3020372 | mold series A | cavity depth 5 mm | checked 2017-10-30
+CAVITY 3020373 | mold series A | cavity depth 6 mm | checked 2017-10-31
+PULL 3020374 | 2017 date 2017-10-31 | cast span 62 mm | tray series C
+CAVITY 3020375 | mold series B | cavity depth 4 mm | checked 2017-11-01
+CAVITY 3020376 | mold series E | cavity depth 3 mm | checked 2017-11-02
+CAVITY 3020377 | mold series F | cavity depth 6 mm | checked 2017-11-03
+CAVITY 3020378 | mold series D | cavity depth 5 mm | checked 2017-11-04
+CAVITY 3020379 | mold series A | cavity depth 1 mm | checked 2017-11-04
+PULL 3020380 | 2017 date 2017-11-05 | cast span 31 mm | tray series F
+CAVITY 3020381 | mold series F | cavity depth 4 mm | checked 2017-11-06
+CAVITY 3020382 | mold series C | cavity depth 8 mm | checked 2017-11-07
+CAVITY 3020383 | mold series B | cavity depth 7 mm | checked 2017-11-08
+PULL 3020384 | 2017 date 2017-11-09 | cast span 121 mm | tray series B
+PULL 3020385 | 2017 date 2017-11-09 | cast span 45 mm | tray series C
+CAVITY 3020386 | mold series A | cavity depth 8 mm | checked 2017-11-10
+CAVITY 3020387 | mold series C | cavity depth 2 mm | checked 2017-11-11
+CAVITY 3020388 | mold series C | cavity depth 1 mm | checked 2017-11-12
+CAVITY 3020389 | mold series A | cavity depth 4 mm | checked 2017-11-13
+PULL 3020390 | 2017 date 2017-11-13 | cast span 53 mm | tray series E
+CAVITY 3020391 | mold series C | cavity depth 9 mm | checked 2017-11-14
+PULL 3020392 | 2017 date 2017-11-15 | cast span 147 mm | tray series A
+PULL 3020393 | 2017 date 2017-11-16 | cast span 130 mm | tray series F
+PULL 3020394 | 2017 date 2017-11-17 | cast span 77 mm | tray series E
+CAVITY 3020395 | mold series D | cavity depth 5 mm | checked 2017-11-17
+PULL 3020396 | 2017 date 2017-11-18 | cast span 46 mm | tray series F
+PULL 3020397 | 2017 date 2017-11-19 | cast span 194 mm | tray series C
+PULL 3020398 | 2017 date 2017-11-20 | cast span 31 mm | tray series D
+CAVITY 3020399 | mold series A | cavity depth 3 mm | checked 2017-11-21
+PULL 3020400 | 2017 date 2017-11-22 | cast span 51 mm | tray series C
+PULL 3020401 | 2017 date 2017-11-22 | cast span 163 mm | tray series B
+CAVITY 3020402 | mold series F | cavity depth 5 mm | checked 2017-11-23
+CAVITY 3020403 | mold series F | cavity depth 7 mm | checked 2017-11-24
+PULL 3020404 | 2017 date 2017-11-25 | cast span 181 mm | tray series B
+PULL 3020405 | 2017 date 2017-11-26 | cast span 166 mm | tray series F
+CAVITY 3020406 | mold series D | cavity depth 7 mm | checked 2017-11-26
+PULL 3020407 | 2017 date 2017-11-27 | cast span 182 mm | tray series B
+CAVITY 3020408 | mold series F | cavity depth 4 mm | checked 2017-11-28
+PULL 3020409 | 2017 date 2017-11-29 | cast span 40 mm | tray series E
+PULL 3020410 | 2017 date 2017-11-30 | cast span 152 mm | tray series C
+CAVITY 3020411 | mold series D | cavity depth 3 mm | checked 2017-11-30
+CAVITY 3020412 | mold series C | cavity depth 1 mm | checked 2017-12-01
+CAVITY 3020413 | mold series B | cavity depth 1 mm | checked 2017-12-02
+PULL 3020414 | 2017 date 2017-12-03 | cast span 188 mm | tray series D
+PULL 3020415 | 2017 date 2017-12-04 | cast span 116 mm | tray series D
+PULL 3020416 | 2017 date 2017-12-05 | cast span 90 mm | tray series B
+PULL 3020417 | 2017 date 2017-12-05 | cast span 181 mm | tray series F
+CAVITY 3020418 | mold series C | cavity depth 5 mm | checked 2017-12-06
+PULL 3020419 | 2017 date 2017-12-07 | cast span 113 mm | tray series E
+CAVITY 3020420 | mold series F | cavity depth 4 mm | checked 2017-12-08
+PULL 3020421 | 2017 date 2017-12-09 | cast span 45 mm | tray series E
+CAVITY 3020422 | mold series F | cavity depth 7 mm | checked 2017-12-09
+CAVITY 3020423 | mold series E | cavity depth 1 mm | checked 2017-12-10
+PULL 3020424 | 2017 date 2017-12-11 | cast span 146 mm | tray series A
+PULL 3020425 | 2017 date 2017-12-12 | cast span 51 mm | tray series A
+CAVITY 3020426 | mold series C | cavity depth 1 mm | checked 2017-12-13
+CAVITY 3020427 | mold series D | cavity depth 1 mm | checked 2017-12-13
+CAVITY 3020428 | mold series B | cavity depth 5 mm | checked 2017-12-14
+PULL 3020429 | 2017 date 2017-12-15 | cast span 115 mm | tray series E
+PULL 3020430 | 2017 date 2017-12-16 | cast span 65 mm | tray series D
+PULL 3020431 | 2017 date 2017-12-17 | cast span 135 mm | tray series B
+CAVITY 3020432 | mold series A | cavity depth 5 mm | checked 2017-12-18
+CAVITY 3020433 | mold series E | cavity depth 6 mm | checked 2017-12-18
+PULL 3020434 | 2017 date 2017-12-19 | cast span 68 mm | tray series B
+CAVITY 3020435 | mold series C | cavity depth 3 mm | checked 2017-12-20
+PULL 3020436 | 2017 date 2017-12-21 | cast span 92 mm | tray series D
+PULL 3020437 | 2017 date 2017-12-22 | cast span 83 mm | tray series F
+PULL 3020438 | 2017 date 2017-12-22 | cast span 167 mm | tray series D
+CAVITY 3020439 | mold series B | cavity depth 3 mm | checked 2017-12-23
+CAVITY 3020440 | mold series E | cavity depth 5 mm | checked 2017-12-24
+PULL 3020441 | 2017 date 2017-12-25 | cast span 145 mm | tray series A
+PULL 3020442 | 2017 date 2017-12-26 | cast span 162 mm | tray series E
+PULL 3020443 | 2017 date 2017-12-26 | cast span 85 mm | tray series B
+CAVITY 3020444 | mold series B | cavity depth 2 mm | checked 2017-12-27
+CAVITY 3020445 | mold series D | cavity depth 1 mm | checked 2017-12-28
+CAVITY 3020446 | mold series F | cavity depth 9 mm | checked 2017-12-29
+CAVITY 3020447 | mold series B | cavity depth 6 mm | checked 2017-12-30
+The cast number and mold number appear together in the bound register.
+
+$ archive export field-sheets --year 2017 --district fenward
+2017 Fenward district field-sheet transcription. Heights are measured above the local section datum. Catalog accession and locality are separate columns.
+BAG 3030000 | 2017-01-01 | packet count 7 | traverse F
+STATION 3030001 | 2017-01-01 | height above datum 73 cm | recorder strip A
+BAG 3030002 | 2017-01-02 | packet count 9 | traverse C
+STATION 3030003 | 2017-01-03 | height above datum 160 cm | recorder strip B
+BAG 3030004 | 2017-01-03 | packet count 4 | traverse A
+BAG 3030005 | 2017-01-04 | packet count 3 | traverse D
+BAG 3030006 | 2017-01-05 | packet count 6 | traverse C
+BAG 3030007 | 2017-01-06 | packet count 8 | traverse D
+STATION 3030008 | 2017-01-06 | height above datum 87 cm | recorder strip E
+BAG 3030009 | 2017-01-07 | packet count 8 | traverse C
+STATION 3030010 | 2017-01-08 | height above datum 85 cm | recorder strip F
+BAG 3030011 | 2017-01-08 | packet count 3 | traverse C
+STATION 3030012 | 2017-01-09 | height above datum 96 cm | recorder strip B
+STATION 3030013 | 2017-01-10 | height above datum 129 cm | recorder strip B
+STATION 3030014 | 2017-01-11 | height above datum 137 cm | recorder strip D
+BAG 3030015 | 2017-01-11 | packet count 7 | traverse F
+STATION 3030016 | 2017-01-12 | height above datum 175 cm | recorder strip D
+STATION 3030017 | 2017-01-13 | height above datum 109 cm | recorder strip C
+STATION 3030018 | 2017-01-14 | height above datum 180 cm | recorder strip E
+BAG 3030019 | 2017-01-14 | packet count 1 | traverse A
+BAG 3030020 | 2017-01-15 | packet count 4 | traverse E
+BAG 3030021 | 2017-01-16 | packet count 2 | traverse A
+STATION 3030022 | 2017-01-16 | height above datum 114 cm | recorder strip B
+STATION 3030023 | 2017-01-17 | height above datum 178 cm | recorder strip D
+BAG 3030024 | 2017-01-18 | packet count 1 | traverse E
+BAG 3030025 | 2017-01-19 | packet count 6 | traverse C
+STATION 3030026 | 2017-01-19 | height above datum 186 cm | recorder strip F
+BAG 3030027 | 2017-01-20 | packet count 2 | traverse B
+BAG 3030028 | 2017-01-21 | packet count 6 | traverse E
+STATION 3030029 | 2017-01-21 | height above datum 99 cm | recorder strip A
+BAG 3030030 | 2017-01-22 | packet count 5 | traverse B
+STATION 3030031 | 2017-01-23 | height above datum 65 cm | recorder strip A
+BAG 3030032 | 2017-01-24 | packet count 5 | traverse B
+BAG 3030033 | 2017-01-24 | packet count 2 | traverse B
+STATION 3030034 | 2017-01-25 | height above datum 126 cm | recorder strip F
+STATION 3030035 | 2017-01-26 | height above datum 43 cm | recorder strip F
+BAG 3030036 | 2017-01-27 | packet count 8 | traverse D
+BAG 3030037 | 2017-01-27 | packet count 1 | traverse C
+STATION 3030038 | 2017-01-28 | height above datum 34 cm | recorder strip D
+BAG 3030039 | 2017-01-29 | packet count 1 | traverse F
+STATION 3030040 | 2017-01-29 | height above datum 72 cm | recorder strip D
+STATION 3030041 | 2017-01-30 | height above datum 31 cm | recorder strip E
+BAG 3030042 | 2017-01-31 | packet count 4 | traverse F
+BAG 3030043 | 2017-02-01 | packet count 8 | traverse E
+BAG 3030044 | 2017-02-01 | packet count 7 | traverse B
+STATION 3030045 | 2017-02-02 | height above datum 151 cm | recorder strip E
+STATION 3030046 | 2017-02-03 | height above datum 53 cm | recorder strip E
+BAG 3030047 | 2017-02-03 | packet count 8 | traverse D
+STATION 3030048 | 2017-02-04 | height above datum 95 cm | recorder strip E
+STATION 3030049 | 2017-02-05 | height above datum 115 cm | recorder strip E
+STATION 3030050 | 2017-02-06 | height above datum 42 cm | recorder strip F
+STATION 3030051 | 2017-02-06 | height above datum 48 cm | recorder strip F
+STATION 3030052 | 2017-02-07 | height above datum 81 cm | recorder strip E
+STATION 3030053 | 2017-02-08 | height above datum 111 cm | recorder strip D
+BAG 3030054 | 2017-02-09 | packet count 4 | traverse C
+BAG 3030055 | 2017-02-09 | packet count 9 | traverse B
+STATION 3030056 | 2017-02-10 | height above datum 104 cm | recorder strip D
+BAG 3030057 | 2017-02-11 | packet count 4 | traverse F
+STATION 3030058 | 2017-02-11 | height above datum 175 cm | recorder strip B
+BAG 3030059 | 2017-02-12 | packet count 7 | traverse C
+STATION 3030060 | 2017-02-13 | height above datum 95 cm | recorder strip C
+BAG 3030061 | 2017-02-14 | packet count 8 | traverse E
+STATION 3030062 | 2017-02-14 | height above datum 42 cm | recorder strip D
+STATION 3030063 | 2017-02-15 | height above datum 140 cm | recorder strip C
+BAG 3030064 | 2017-02-16 | packet count 4 | traverse B
+BAG 3030065 | 2017-02-16 | packet count 9 | traverse B
+STATION 3030066 | 2017-02-17 | height above datum 178 cm | recorder strip C
+STATION 3030067 | 2017-02-18 | height above datum 154 cm | recorder strip F
+BAG 3030068 | 2017-02-19 | packet count 5 | traverse A
+STATION 3030069 | 2017-02-19 | height above datum 102 cm | recorder strip C
+BAG 3030070 | 2017-02-20 | packet count 7 | traverse F
+BAG 3030071 | 2017-02-21 | packet count 4 | traverse C
+BAG 3030072 | 2017-02-22 | packet count 6 | traverse F
+STATION 3030073 | 2017-02-22 | height above datum 104 cm | recorder strip E
+STATION 3030074 | 2017-02-23 | height above datum 86 cm | recorder strip E
+BAG 3030075 | 2017-02-24 | packet count 6 | traverse A
+STATION 3030076 | 2017-02-24 | height above datum 114 cm | recorder strip E
+STATION 3030077 | 2017-02-25 | height above datum 168 cm | recorder strip E
+STATION 3030078 | 2017-02-26 | height above datum 122 cm | recorder strip F
+STATION 3030079 | 2017-02-27 | height above datum 136 cm | recorder strip F
+STATION 3030080 | 2017-02-27 | height above datum 151 cm | recorder strip D
+STATION 3030081 | 2017-02-28 | height above datum 180 cm | recorder strip B
+STATION 3030082 | 2017-03-01 | height above datum 85 cm | recorder strip A
+STATION 3030083 | 2017-03-01 | height above datum 83 cm | recorder strip D
+BAG 3030084 | 2017-03-02 | packet count 6 | traverse C
+BAG 3030085 | 2017-03-03 | packet count 3 | traverse B
+BAG 3030086 | 2017-03-04 | packet count 8 | traverse E
+BAG 3030087 | 2017-03-04 | packet count 2 | traverse A
+BAG 3030088 | 2017-03-05 | packet count 9 | traverse F
+STATION 3030089 | 2017-03-06 | height above datum 36 cm | recorder strip E
+BAG 3030090 | 2017-03-07 | packet count 2 | traverse F
+BAG 3030091 | 2017-03-07 | packet count 8 | traverse C
+BAG 3030092 | 2017-03-08 | packet count 5 | traverse F
+STATION 3030093 | 2017-03-09 | height above datum 60 cm | recorder strip C
+STATION 3030094 | 2017-03-09 | height above datum 95 cm | recorder strip B
+BAG 3030095 | 2017-03-10 | packet count 9 | traverse A
+STATION 3030096 | 2017-03-11 | height above datum 28 cm | recorder strip B
+BAG 3030097 | 2017-03-12 | packet count 6 | traverse A
+STATION 3030098 | 2017-03-12 | height above datum 68 cm | recorder strip B
+BAG 3030099 | 2017-03-13 | packet count 7 | traverse C
+BAG 3030100 | 2017-03-14 | packet count 6 | traverse F
+BAG 3030101 | 2017-03-14 | packet count 1 | traverse B
+BAG 3030102 | 2017-03-15 | packet count 3 | traverse E
+BAG 3030103 | 2017-03-16 | packet count 5 | traverse C
+STATION 3030104 | 2017-03-17 | height above datum 152 cm | recorder strip C
+STATION 3030105 | 2017-03-17 | height above datum 199 cm | recorder strip A
+STATION 3030106 | 2017-03-18 | height above datum 24 cm | recorder strip B
+BAG 3030107 | 2017-03-19 | packet count 2 | traverse B
+BAG 3030108 | 2017-03-20 | packet count 6 | traverse B
+STATION 3030109 | 2017-03-20 | height above datum 52 cm | recorder strip C
+STATION 3030110 | 2017-03-21 | height above datum 164 cm | recorder strip A
+BAG 3030111 | 2017-03-22 | packet count 3 | traverse C
+STATION 3030112 | 2017-03-22 | height above datum 127 cm | recorder strip D
+BAG 3030113 | 2017-03-23 | packet count 9 | traverse A
+BAG 3030114 | 2017-03-24 | packet count 6 | traverse D
+STATION 3030115 | 2017-03-25 | height above datum 93 cm | recorder strip A
+BAG 3030116 | 2017-03-25 | packet count 8 | traverse F
+STATION 3030117 | 2017-03-26 | height above datum 187 cm | recorder strip D
+BAG 3030118 | 2017-03-27 | packet count 2 | traverse F
+STATION 3030119 | 2017-03-27 | height above datum 194 cm | recorder strip E
+BAG 3030120 | 2017-03-28 | packet count 9 | traverse C
+BAG 3030121 | 2017-03-29 | packet count 7 | traverse A
+BAG 3030122 | 2017-03-30 | packet count 4 | traverse F
+STATION 3030123 | 2017-03-30 | height above datum 197 cm | recorder strip B
+STATION 3030124 | 2017-03-31 | height above datum 80 cm | recorder strip A
+STATION 3030125 | 2017-04-01 | height above datum 47 cm | recorder strip D
+BAG 3030126 | 2017-04-02 | packet count 4 | traverse B
+STATION 3030127 | 2017-04-02 | height above datum 33 cm | recorder strip E
+STATION 3030128 | 2017-04-03 | height above datum 92 cm | recorder strip A
+BAG 3030129 | 2017-04-04 | packet count 2 | traverse F
+BAG 3030130 | 2017-04-04 | packet count 6 | traverse D
+STATION 3030131 | 2017-04-05 | height above datum 123 cm | recorder strip A
+BAG 3030132 | 2017-04-06 | packet count 2 | traverse D
+BAG 3030133 | 2017-04-07 | packet count 9 | traverse D
+BAG 3030134 | 2017-04-07 | packet count 4 | traverse F
+STATION 3030135 | 2017-04-08 | height above datum 138 cm | recorder strip A
+BAG 3030136 | 2017-04-09 | packet count 8 | traverse A
+STATION 3030137 | 2017-04-09 | height above datum 61 cm | recorder strip D
+STATION 3030138 | 2017-04-10 | height above datum 142 cm | recorder strip D
+STATION 3030139 | 2017-04-11 | height above datum 98 cm | recorder strip A
+STATION 3030140 | 2017-04-12 | height above datum 54 cm | recorder strip F
+BAG 3030141 | 2017-04-12 | packet count 3 | traverse D
+BAG 3030142 | 2017-04-13 | packet count 7 | traverse E
+BAG 3030143 | 2017-04-14 | packet count 6 | traverse B
+BAG 3030144 | 2017-04-15 | packet count 9 | traverse E
+BAG 3030145 | 2017-04-15 | packet count 8 | traverse B
+BAG 3030146 | 2017-04-16 | packet count 4 | traverse D
+STATION 3030147 | 2017-04-17 | height above datum 78 cm | recorder strip A
+BAG 3030148 | 2017-04-17 | packet count 3 | traverse A
+STATION 3030149 | 2017-04-18 | height above datum 68 cm | recorder strip D
+STATION 3030150 | 2017-04-19 | height above datum 186 cm | recorder strip A
+BAG 3030151 | 2017-04-20 | packet count 1 | traverse D
+STATION 3030152 | 2017-04-20 | height above datum 53 cm | recorder strip A
+STATION 3030153 | 2017-04-21 | height above datum 121 cm | recorder strip C
+BAG 3030154 | 2017-04-22 | packet count 7 | traverse E
+BAG 3030155 | 2017-04-22 | packet count 9 | traverse C
+STATION 3030156 | 2017-04-23 | height above datum 141 cm | recorder strip B
+BAG 3030157 | 2017-04-24 | packet count 1 | traverse F
+STATION 3030158 | 2017-04-25 | height above datum 169 cm | recorder strip D
+STATION 3030159 | 2017-04-25 | height above datum 77 cm | recorder strip A
+BAG 3030160 | 2017-04-26 | packet count 1 | traverse E
+BAG 3030161 | 2017-04-27 | packet count 1 | traverse F
+BAG 3030162 | 2017-04-28 | packet count 3 | traverse C
+STATION 3030163 | 2017-04-28 | height above datum 36 cm | recorder strip E
+BAG 3030164 | 2017-04-29 | packet count 6 | traverse E
+STATION 3030165 | 2017-04-30 | height above datum 42 cm | recorder strip D
+STATION 3030166 | 2017-04-30 | height above datum 21 cm | recorder strip F
+STATION 3030167 | 2017-05-01 | height above datum 163 cm | recorder strip A
+BAG 3030168 | 2017-05-02 | packet count 6 | traverse C
+BAG 3030169 | 2017-05-03 | packet count 4 | traverse A
+STATION 3030170 | 2017-05-03 | height above datum 36 cm | recorder strip A
+STATION 3030171 | 2017-05-04 | height above datum 89 cm | recorder strip E
+BAG 3030172 | 2017-05-05 | packet count 2 | traverse E
+STATION 3030173 | 2017-05-05 | height above datum 181 cm | recorder strip E
+STATION 3030174 | 2017-05-06 | height above datum 168 cm | recorder strip F
+STATION 3030175 | 2017-05-07 | height above datum 81 cm | recorder strip C
+STATION 3030176 | 2017-05-08 | height above datum 79 cm | recorder strip F
+BAG 3030177 | 2017-05-08 | packet count 2 | traverse F
+STATION 3030178 | 2017-05-09 | height above datum 25 cm | recorder strip B
+BAG 3030179 | 2017-05-10 | packet count 9 | traverse F
+STATION 3030180 | 2017-05-11 | height above datum 42 cm | recorder strip F
+STATION 3030181 | 2017-05-11 | height above datum 183 cm | recorder strip C
+STATION 3030182 | 2017-05-12 | height above datum 129 cm | recorder strip E
+STATION 3030183 | 2017-05-13 | height above datum 30 cm | recorder strip C
+STATION 3030184 | 2017-05-13 | height above datum 65 cm | recorder strip F
+BAG 3030185 | 2017-05-14 | packet count 2 | traverse D
+STATION 3030186 | 2017-05-15 | height above datum 29 cm | recorder strip C
+BAG 3030187 | 2017-05-16 | packet count 8 | traverse B
+BAG 3030188 | 2017-05-16 | packet count 3 | traverse C
+BAG 3030189 | 2017-05-17 | packet count 4 | traverse D
+BAG 3030190 | 2017-05-18 | packet count 7 | traverse B
+BAG 3030191 | 2017-05-18 | packet count 4 | traverse D
+BAG 3030192 | 2017-05-19 | packet count 7 | traverse F
+STATION 3030193 | 2017-05-20 | height above datum 199 cm | recorder strip A
+BAG 3030194 | 2017-05-21 | packet count 8 | traverse A
+BAG 3030195 | 2017-05-21 | packet count 3 | traverse E
+STATION 3030196 | 2017-05-22 | height above datum 23 cm | recorder strip F
+STATION 3030197 | 2017-05-23 | height above datum 143 cm | recorder strip B
+BAG 3030198 | 2017-05-24 | packet count 7 | traverse F
+STATION 3030199 | 2017-05-24 | height above datum 141 cm | recorder strip A
+STATION 3030200 | 2017-05-25 | height above datum 85 cm | recorder strip A
+BAG 3030201 | 2017-05-26 | packet count 8 | traverse A
+BAG 3030202 | 2017-05-26 | packet count 2 | traverse C
+STATION 3030203 | 2017-05-27 | height above datum 70 cm | recorder strip F
+BAG 3030204 | 2017-05-28 | packet count 5 | traverse B
+STATION 3030205 | 2017-05-29 | height above datum 129 cm | recorder strip B
+STATION 3030206 | 2017-05-29 | height above datum 136 cm | recorder strip C
+BAG 3030207 | 2017-05-30 | packet count 5 | traverse A
+BAG 3030208 | 2017-05-31 | packet count 2 | traverse B
+BAG 3030209 | 2017-05-31 | packet count 4 | traverse C
+BAG 3030210 | 2017-06-01 | packet count 7 | traverse A
+BAG 3030211 | 2017-06-02 | packet count 6 | traverse E
+BAG 3030212 | 2017-06-03 | packet count 8 | traverse E
+STATION 3030213 | 2017-06-03 | height above datum 121 cm | recorder strip C
+STATION 3030214 | 2017-06-04 | height above datum 142 cm | recorder strip F
+STATION 3030215 | 2017-06-05 | height above datum 112 cm | recorder strip D
+STATION 3030216 | 2017-06-06 | height above datum 49 cm | recorder strip A
+STATION 3030217 | 2017-06-06 | height above datum 171 cm | recorder strip A
+STATION 3030218 | 2017-06-07 | height above datum 110 cm | recorder strip C
+STATION 3030219 | 2017-06-08 | height above datum 172 cm | recorder strip C
+BAG 3030220 | 2017-06-08 | packet count 2 | traverse A
+STATION 3030221 | 2017-06-09 | height above datum 23 cm | recorder strip C
+BAG 3030222 | 2017-06-10 | packet count 1 | traverse D
+STATION 3030223 | 2017-06-11 | height above datum 195 cm | recorder strip B
+STATION 3030224 | 2017-06-11 | height above datum 168 cm | recorder strip E
+BAG 3030225 | 2017-06-12 | packet count 2 | traverse A
+STATION 3030226 | 2017-06-13 | height above datum 92 cm | recorder strip F
+BAG 3030227 | 2017-06-13 | packet count 9 | traverse B
+BAG 3030228 | 2017-06-14 | packet count 9 | traverse A
+BAG 3030229 | 2017-06-15 | packet count 4 | traverse D
+BAG 3030230 | 2017-06-16 | packet count 3 | traverse C
+BAG 3030231 | 2017-06-16 | packet count 4 | traverse B
+BAG 3030232 | 2017-06-17 | packet count 2 | traverse B
+STATION 3030233 | 2017-06-18 | height above datum 179 cm | recorder strip A
+BAG 3030234 | 2017-06-19 | packet count 9 | traverse F
+BAG 3030235 | 2017-06-19 | packet count 9 | traverse C
+BAG 3030236 | 2017-06-20 | packet count 5 | traverse A
+STATION 3030237 | 2017-06-21 | height above datum 32 cm | recorder strip C
+STATION 3030238 | 2017-06-21 | height above datum 96 cm | recorder strip C
+STATION 3030239 | 2017-06-22 | height above datum 24 cm | recorder strip B
+BAG 3030240 | 2017-06-23 | packet count 7 | traverse E
+BAG 3030241 | 2017-06-24 | packet count 5 | traverse F
+STATION 3030242 | 2017-06-24 | height above datum 92 cm | recorder strip A
+BAG 3030243 | 2017-06-25 | packet count 3 | traverse C
+STATION 3030244 | 2017-06-26 | height above datum 110 cm | recorder strip D
+BAG 3030245 | 2017-06-26 | packet count 7 | traverse F
+STATION 3030246 | 2017-06-27 | height above datum 117 cm | recorder strip D
+STATION 3030247 | 2017-06-28 | height above datum 88 cm | recorder strip D
+STATION 3030248 | 2017-06-29 | height above datum 98 cm | recorder strip A
+BAG 3030249 | 2017-06-29 | packet count 5 | traverse E
+BAG 3030250 | 2017-06-30 | packet count 6 | traverse E
+BAG 3030251 | 2017-07-01 | packet count 6 | traverse B
+STATION 3030252 | 2017-07-02 | height above datum 174 cm | recorder strip C
+STATION 3030253 | 2017-07-02 | height above datum 29 cm | recorder strip E
+STATION 3030254 | 2017-07-03 | height above datum 195 cm | recorder strip A
+BAG 3030255 | 2017-07-04 | packet count 8 | traverse B
+STATION 3030256 | 2017-07-04 | height above datum 70 cm | recorder strip C
+STATION 3030257 | 2017-07-05 | height above datum 108 cm | recorder strip A
+BAG 3030258 | 2017-07-06 | packet count 3 | traverse D
+STATION 3030259 | 2017-07-07 | height above datum 130 cm | recorder strip E
+BAG 3030260 | 2017-07-07 | packet count 8 | traverse B
+STATION 3030261 | 2017-07-08 | height above datum 21 cm | recorder strip F
+STATION 3030262 | 2017-07-09 | height above datum 32 cm | recorder strip E
+STATION 3030263 | 2017-07-09 | height above datum 59 cm | recorder strip E
+STATION 3030264 | 2017-07-10 | height above datum 182 cm | recorder strip F
+STATION 3030265 | 2017-07-11 | height above datum 72 cm | recorder strip A
+BAG 3030266 | 2017-07-12 | packet count 7 | traverse C
+BAG 3030267 | 2017-07-12 | packet count 6 | traverse C
+STATION 3030268 | 2017-07-13 | height above datum 127 cm | recorder strip C
+STATION 3030269 | 2017-07-14 | height above datum 167 cm | recorder strip F
+STATION 3030270 | 2017-07-15 | height above datum 180 cm | recorder strip F
+STATION 3030271 | 2017-07-15 | height above datum 182 cm | recorder strip C
+STATION 3030272 | 2017-07-16 | height above datum 50 cm | recorder strip D
+BAG 3030273 | 2017-07-17 | packet count 2 | traverse A
+STATION 3030274 | 2017-07-17 | height above datum 186 cm | recorder strip E
+STATION 3030275 | 2017-07-18 | height above datum 143 cm | recorder strip B
+STATION 3030276 | 2017-07-19 | height above datum 169 cm | recorder strip B
+BAG 3030277 | 2017-07-20 | packet count 6 | traverse C
+BAG 3030278 | 2017-07-20 | packet count 5 | traverse B
+BAG 3030279 | 2017-07-21 | packet count 1 | traverse A
+STATION 3030280 | 2017-07-22 | height above datum 47 cm | recorder strip E
+STATION 3030281 | 2017-07-22 | height above datum 184 cm | recorder strip B
+BAG 3030282 | 2017-07-23 | packet count 5 | traverse D
+BAG 3030283 | 2017-07-24 | packet count 3 | traverse C
+BAG 3030284 | 2017-07-25 | packet count 5 | traverse B
+STATION 3030285 | 2017-07-25 | height above datum 55 cm | recorder strip D
+STATION 3030286 | 2017-07-26 | height above datum 142 cm | recorder strip F
+STATION 3030287 | 2017-07-27 | height above datum 107 cm | recorder strip D
+BAG 3030288 | 2017-07-28 | packet count 6 | traverse D
+STATION 3030289 | 2017-07-28 | height above datum 34 cm | recorder strip A
+STATION 3030290 | 2017-07-29 | height above datum 28 cm | recorder strip A
+BAG 3030291 | 2017-07-30 | packet count 4 | traverse F
+BAG 3030292 | 2017-07-30 | packet count 1 | traverse B
+BAG 3030293 | 2017-07-31 | packet count 4 | traverse D
+BAG 3030294 | 2017-08-01 | packet count 3 | traverse C
+STATION 3030295 | 2017-08-02 | height above datum 87 cm | recorder strip D
+BAG 3030296 | 2017-08-02 | packet count 6 | traverse F
+BAG 3030297 | 2017-08-03 | packet count 8 | traverse E
+STATION 3030298 | 2017-08-04 | height above datum 92 cm | recorder strip D
+BAG 3030299 | 2017-08-04 | packet count 3 | traverse C
+STATION 3030300 | 2017-08-05 | height above datum 129 cm | recorder strip D
+BAG 3030301 | 2017-08-06 | packet count 7 | traverse F
+STATION 3030302 | 2017-08-07 | height above datum 195 cm | recorder strip D
+STATION 3030303 | 2017-08-07 | height above datum 63 cm | recorder strip A
+BAG 3030304 | 2017-08-08 | packet count 3 | traverse A
+STATION 3030305 | 2017-08-09 | height above datum 92 cm | recorder strip C
+BAG 3030306 | 2017-08-10 | packet count 3 | traverse B
+STATION 3030307 | 2017-08-10 | height above datum 114 cm | recorder strip C
+STATION 3030308 | 2017-08-11 | height above datum 57 cm | recorder strip D
+BAG 3030309 | 2017-08-12 | packet count 8 | traverse B
+STATION 3030310 | 2017-08-12 | height above datum 87 cm | recorder strip E
+BAG 3030311 | 2017-08-13 | packet count 9 | traverse B
+STATION 3030312 | 2017-08-14 | height above datum 55 cm | recorder strip F
+STATION 3030313 | 2017-08-15 | height above datum 148 cm | recorder strip C
+BAG 3030314 | 2017-08-15 | packet count 1 | traverse C
+STATION 3030315 | 2017-08-16 | height above datum 75 cm | recorder strip F
+STATION 3030316 | 2017-08-17 | height above datum 176 cm | recorder strip A
+BAG 3030317 | 2017-08-17 | packet count 1 | traverse D
+BAG 3030318 | 2017-08-18 | packet count 2 | traverse B
+STATION 3030319 | 2017-08-19 | height above datum 109 cm | recorder strip D
+STATION 3030320 | 2017-08-20 | height above datum 20 cm | recorder strip C
+BAG 3030321 | 2017-08-20 | packet count 4 | traverse D
+STATION 3030322 | 2017-08-21 | height above datum 71 cm | recorder strip C
+BAG 3030323 | 2017-08-22 | packet count 7 | traverse F
+BAG 3030324 | 2017-08-23 | packet count 8 | traverse D
+BAG 3030325 | 2017-08-23 | packet count 7 | traverse B
+BAG 3030326 | 2017-08-24 | packet count 7 | traverse B
+BAG 3030327 | 2017-08-25 | packet count 6 | traverse D
+STATION 3030328 | 2017-08-25 | height above datum 157 cm | recorder strip B
+BAG 3030329 | 2017-08-26 | packet count 1 | traverse A
+BAG 3030330 | 2017-08-27 | packet count 8 | traverse B
+BAG 3030331 | 2017-08-28 | packet count 5 | traverse D
+STATION 3030332 | 2017-08-28 | height above datum 116 cm | recorder strip B
+BAG 3030333 | 2017-08-29 | packet count 8 | traverse C
+BAG 3030334 | 2017-08-30 | packet count 2 | traverse A
+STATION 3030335 | 2017-08-30 | height above datum 86 cm | recorder strip E
+BAG 3030336 | 2017-08-31 | packet count 7 | traverse D
+BAG 3030337 | 2017-09-01 | packet count 3 | traverse E
+BAG 3030338 | 2017-09-02 | packet count 2 | traverse D
+BAG 3030339 | 2017-09-02 | packet count 3 | traverse F
+BAG 3030340 | 2017-09-03 | packet count 6 | traverse E
+STATION 3030341 | 2017-09-04 | height above datum 127 cm | recorder strip A
+STATION 3030342 | 2017-09-05 | height above datum 37 cm | recorder strip D
+STATION 3030343 | 2017-09-05 | height above datum 145 cm | recorder strip E
+STATION 3030344 | 2017-09-06 | height above datum 136 cm | recorder strip C
+BAG 3030345 | 2017-09-07 | packet count 4 | traverse C
+STATION 3030346 | 2017-09-07 | height above datum 90 cm | recorder strip C
+BAG 3030347 | 2017-09-08 | packet count 5 | traverse F
+STATION 3030348 | 2017-09-09 | height above datum 133 cm | recorder strip A
+BAG 3030349 | 2017-09-10 | packet count 2 | traverse F
+BAG 3030350 | 2017-09-10 | packet count 5 | traverse C
+BAG 3030351 | 2017-09-11 | packet count 7 | traverse F
+STATION 3030352 | 2017-09-12 | height above datum 156 cm | recorder strip C
+BAG 3030353 | 2017-09-12 | packet count 7 | traverse F
+STATION 3030354 | 2017-09-13 | height above datum 129 cm | recorder strip D
+STATION 3030355 | 2017-09-14 | height above datum 199 cm | recorder strip A
+BAG 3030356 | 2017-09-15 | packet count 2 | traverse E
+STATION 3030357 | 2017-09-15 | height above datum 168 cm | recorder strip B
+BAG 3030358 | 2017-09-16 | packet count 8 | traverse C
+STATION 3030359 | 2017-09-17 | height above datum 94 cm | recorder strip E
+BAG 3030360 | 2017-09-18 | packet count 3 | traverse F
+STATION 3030361 | 2017-09-18 | height above datum 43 cm | recorder strip E
+BAG 3030362 | 2017-09-19 | packet count 5 | traverse B
+STATION 3030363 | 2017-09-20 | height above datum 72 cm | recorder strip D
+STATION 3030364 | 2017-09-20 | height above datum 30 cm | recorder strip B
+BAG 3030365 | 2017-09-21 | packet count 1 | traverse F
+BAG 3030366 | 2017-09-22 | packet count 6 | traverse F
+SPECIMEN 812614 | 2017-05-21 | SRC-614 | Silt Lantern Quarry | Bench 4 | bed SL-4c | 132 cm above datum
+SPECIMEN 812641 | 2017-05-23 | SRC-641 | Ternglass Cut | Bench 4 | bed TG-4a | 86 cm above datum
+SECTION NOTE 812650 | Silt Lantern Quarry bed SL-4c | fossil-bearing marl between ash markers SL-L and SL-U
+SECTION NOTE 812661 | Ternglass Cut bed TG-4a | sandy limestone | ash markers SL-L and SL-U absent from section
+BAG 3030367 | 2017-09-23 | packet count 6 | traverse C
+BAG 3030368 | 2017-09-23 | packet count 5 | traverse D
+BAG 3030369 | 2017-09-24 | packet count 6 | traverse A
+BAG 3030370 | 2017-09-25 | packet count 7 | traverse F
+STATION 3030371 | 2017-09-25 | height above datum 197 cm | recorder strip D
+BAG 3030372 | 2017-09-26 | packet count 5 | traverse C
+BAG 3030373 | 2017-09-27 | packet count 5 | traverse A
+BAG 3030374 | 2017-09-28 | packet count 3 | traverse A
+STATION 3030375 | 2017-09-28 | height above datum 118 cm | recorder strip F
+STATION 3030376 | 2017-09-29 | height above datum 160 cm | recorder strip E
+BAG 3030377 | 2017-09-30 | packet count 6 | traverse B
+STATION 3030378 | 2017-10-01 | height above datum 94 cm | recorder strip A
+BAG 3030379 | 2017-10-01 | packet count 3 | traverse F
+BAG 3030380 | 2017-10-02 | packet count 3 | traverse F
+BAG 3030381 | 2017-10-03 | packet count 8 | traverse D
+BAG 3030382 | 2017-10-03 | packet count 3 | traverse B
+STATION 3030383 | 2017-10-04 | height above datum 35 cm | recorder strip A
+STATION 3030384 | 2017-10-05 | height above datum 92 cm | recorder strip E
+BAG 3030385 | 2017-10-06 | packet count 6 | traverse C
+STATION 3030386 | 2017-10-06 | height above datum 180 cm | recorder strip F
+BAG 3030387 | 2017-10-07 | packet count 5 | traverse E
+BAG 3030388 | 2017-10-08 | packet count 2 | traverse F
+BAG 3030389 | 2017-10-08 | packet count 8 | traverse B
+STATION 3030390 | 2017-10-09 | height above datum 22 cm | recorder strip E
+BAG 3030391 | 2017-10-10 | packet count 1 | traverse A
+STATION 3030392 | 2017-10-11 | height above datum 26 cm | recorder strip C
+STATION 3030393 | 2017-10-11 | height above datum 91 cm | recorder strip E
+BAG 3030394 | 2017-10-12 | packet count 6 | traverse B
+BAG 3030395 | 2017-10-13 | packet count 7 | traverse C
+STATION 3030396 | 2017-10-14 | height above datum 137 cm | recorder strip C
+STATION 3030397 | 2017-10-14 | height above datum 74 cm | recorder strip F
+STATION 3030398 | 2017-10-15 | height above datum 22 cm | recorder strip D
+STATION 3030399 | 2017-10-16 | height above datum 92 cm | recorder strip C
+BAG 3030400 | 2017-10-16 | packet count 8 | traverse C
+STATION 3030401 | 2017-10-17 | height above datum 113 cm | recorder strip A
+BAG 3030402 | 2017-10-18 | packet count 4 | traverse E
+BAG 3030403 | 2017-10-19 | packet count 7 | traverse E
+BAG 3030404 | 2017-10-19 | packet count 7 | traverse A
+BAG 3030405 | 2017-10-20 | packet count 4 | traverse B
+STATION 3030406 | 2017-10-21 | height above datum 62 cm | recorder strip A
+STATION 3030407 | 2017-10-21 | height above datum 68 cm | recorder strip C
+BAG 3030408 | 2017-10-22 | packet count 7 | traverse B
+STATION 3030409 | 2017-10-23 | height above datum 69 cm | recorder strip F
+BAG 3030410 | 2017-10-24 | packet count 1 | traverse B
+BAG 3030411 | 2017-10-24 | packet count 1 | traverse F
+STATION 3030412 | 2017-10-25 | height above datum 37 cm | recorder strip B
+STATION 3030413 | 2017-10-26 | height above datum 74 cm | recorder strip D
+BAG 3030414 | 2017-10-27 | packet count 6 | traverse E
+STATION 3030415 | 2017-10-27 | height above datum 104 cm | recorder strip E
+BAG 3030416 | 2017-10-28 | packet count 1 | traverse A
+STATION 3030417 | 2017-10-29 | height above datum 129 cm | recorder strip A
+STATION 3030418 | 2017-10-29 | height above datum 29 cm | recorder strip A
+BAG 3030419 | 2017-10-30 | packet count 8 | traverse A
+STATION 3030420 | 2017-10-31 | height above datum 186 cm | recorder strip E
+STATION 3030421 | 2017-11-01 | height above datum 147 cm | recorder strip A
+BAG 3030422 | 2017-11-01 | packet count 3 | traverse D
+BAG 3030423 | 2017-11-02 | packet count 9 | traverse B
+STATION 3030424 | 2017-11-03 | height above datum 27 cm | recorder strip F
+BAG 3030425 | 2017-11-03 | packet count 6 | traverse B
+BAG 3030426 | 2017-11-04 | packet count 6 | traverse E
+STATION 3030427 | 2017-11-05 | height above datum 64 cm | recorder strip E
+STATION 3030428 | 2017-11-06 | height above datum 177 cm | recorder strip E
+BAG 3030429 | 2017-11-06 | packet count 5 | traverse A
+BAG 3030430 | 2017-11-07 | packet count 1 | traverse D
+BAG 3030431 | 2017-11-08 | packet count 2 | traverse C
+BAG 3030432 | 2017-11-09 | packet count 5 | traverse F
+STATION 3030433 | 2017-11-09 | height above datum 48 cm | recorder strip E
+STATION 3030434 | 2017-11-10 | height above datum 187 cm | recorder strip B
+STATION 3030435 | 2017-11-11 | height above datum 154 cm | recorder strip B
+BAG 3030436 | 2017-11-11 | packet count 9 | traverse B
+BAG 3030437 | 2017-11-12 | packet count 1 | traverse B
+STATION 3030438 | 2017-11-13 | height above datum 30 cm | recorder strip B
+STATION 3030439 | 2017-11-14 | height above datum 144 cm | recorder strip B
+BAG 3030440 | 2017-11-14 | packet count 5 | traverse C
+BAG 3030441 | 2017-11-15 | packet count 3 | traverse D
+BAG 3030442 | 2017-11-16 | packet count 2 | traverse E
+STATION 3030443 | 2017-11-16 | height above datum 119 cm | recorder strip C
+STATION 3030444 | 2017-11-17 | height above datum 67 cm | recorder strip F
+BAG 3030445 | 2017-11-18 | packet count 7 | traverse B
+STATION 3030446 | 2017-11-19 | height above datum 20 cm | recorder strip F
+STATION 3030447 | 2017-11-19 | height above datum 79 cm | recorder strip E
+BAG 3030448 | 2017-11-20 | packet count 4 | traverse A
+BAG 3030449 | 2017-11-21 | packet count 5 | traverse D
+STATION 3030450 | 2017-11-22 | height above datum 123 cm | recorder strip D
+BAG 3030451 | 2017-11-22 | packet count 6 | traverse A
+STATION 3030452 | 2017-11-23 | height above datum 166 cm | recorder strip C
+STATION 3030453 | 2017-11-24 | height above datum 165 cm | recorder strip E
+STATION 3030454 | 2017-11-24 | height above datum 160 cm | recorder strip F
+BAG 3030455 | 2017-11-25 | packet count 9 | traverse E
+BAG 3030456 | 2017-11-26 | packet count 8 | traverse B
+BAG 3030457 | 2017-11-27 | packet count 8 | traverse F
+STATION 3030458 | 2017-11-27 | height above datum 42 cm | recorder strip E
+STATION 3030459 | 2017-11-28 | height above datum 32 cm | recorder strip F
+BAG 3030460 | 2017-11-29 | packet count 7 | traverse F
+STATION 3030461 | 2017-11-29 | height above datum 169 cm | recorder strip F
+STATION 3030462 | 2017-11-30 | height above datum 38 cm | recorder strip E
+BAG 3030463 | 2017-12-01 | packet count 3 | traverse C
+STATION 3030464 | 2017-12-02 | height above datum 24 cm | recorder strip F
+BAG 3030465 | 2017-12-02 | packet count 5 | traverse A
+BAG 3030466 | 2017-12-03 | packet count 1 | traverse E
+STATION 3030467 | 2017-12-04 | height above datum 38 cm | recorder strip A
+BAG 3030468 | 2017-12-05 | packet count 1 | traverse D
+STATION 3030469 | 2017-12-05 | height above datum 72 cm | recorder strip A
+STATION 3030470 | 2017-12-06 | height above datum 106 cm | recorder strip F
+BAG 3030471 | 2017-12-07 | packet count 2 | traverse D
+BAG 3030472 | 2017-12-07 | packet count 8 | traverse F
+STATION 3030473 | 2017-12-08 | height above datum 161 cm | recorder strip C
+BAG 3030474 | 2017-12-09 | packet count 2 | traverse B
+STATION 3030475 | 2017-12-10 | height above datum 120 cm | recorder strip E
+STATION 3030476 | 2017-12-10 | height above datum 89 cm | recorder strip C
+BAG 3030477 | 2017-12-11 | packet count 2 | traverse D
+BAG 3030478 | 2017-12-12 | packet count 2 | traverse C
+STATION 3030479 | 2017-12-12 | height above datum 74 cm | recorder strip E
+BAG 3030480 | 2017-12-13 | packet count 7 | traverse C
+STATION 3030481 | 2017-12-14 | height above datum 80 cm | recorder strip B
+STATION 3030482 | 2017-12-15 | height above datum 76 cm | recorder strip E
+STATION 3030483 | 2017-12-15 | height above datum 177 cm | recorder strip F
+STATION 3030484 | 2017-12-16 | height above datum 34 cm | recorder strip F
+BAG 3030485 | 2017-12-17 | packet count 5 | traverse B
+STATION 3030486 | 2017-12-18 | height above datum 149 cm | recorder strip F
+BAG 3030487 | 2017-12-18 | packet count 5 | traverse F
+BAG 3030488 | 2017-12-19 | packet count 6 | traverse F
+BAG 3030489 | 2017-12-20 | packet count 5 | traverse B
+STATION 3030490 | 2017-12-20 | height above datum 145 cm | recorder strip F
+STATION 3030491 | 2017-12-21 | height above datum 152 cm | recorder strip D
+BAG 3030492 | 2017-12-22 | packet count 1 | traverse E
+BAG 3030493 | 2017-12-23 | packet count 3 | traverse A
+BAG 3030494 | 2017-12-23 | packet count 2 | traverse A
+STATION 3030495 | 2017-12-24 | height above datum 185 cm | recorder strip F
+BAG 3030496 | 2017-12-25 | packet count 7 | traverse B
+STATION 3030497 | 2017-12-25 | height above datum 71 cm | recorder strip F
+BAG 3030498 | 2017-12-26 | packet count 2 | traverse D
+STATION 3030499 | 2017-12-27 | height above datum 77 cm | recorder strip A
+STATION 3030500 | 2017-12-28 | height above datum 176 cm | recorder strip E
+BAG 3030501 | 2017-12-28 | packet count 9 | traverse B
+BAG 3030502 | 2017-12-29 | packet count 6 | traverse F
+STATION 3030503 | 2017-12-30 | height above datum 72 cm | recorder strip F
+Both sites have a Bench 4. The bench number alone cannot identify the locality.
+
+$ archive read packing-incident 2017-06-16 --format memo
+Packing bench memo, 16 June 2017, Neral Vossik
+A pair of loose locality slips for SRC-614 and SRC-641 slipped out while the packets were being stacked. Both slips were returned to packets after the casts had been shelved. The receiving tray labels could no longer be matched to the mold numbers. Treat either loose slip as unverified for item identification. The bound mold register was completed before packing.
+The memo documents a mix-up risk without establishing where either slip ended up at that moment.
+
+$ label-policy log ammonoid-replicas --format text
+2017-07-03 | convention 1 | APPROVED AT ISSUE | Print the midpoint of the source bed's numeric bracket, rounded to the nearest whole Ma. Put the source taxon below it.
+2026-12-12 | convention 3 | APPROVED, EFFECTIVE IMMEDIATELY | Print the source-bed bracket with the older endpoint first, both endpoints to two decimal places, and Ma once. Begin the age line with 'Source bed:'. Leave unrounded endpoint values in the internal catalog fields. Keep the replica's manufacturing date separate.
+2026-12-12 | convention 1 | SUPERSEDED | Applies only when interpreting archived labels.
+The label instruction changed. The current dating review supplies the values to format.
+
+$ chronology export fenward --edition 2026.12 --format review-table
+Approved 2026 source-bed dating review. Dates are in Ma. For accepted bracketing ash samples the central ages define the teaching interval. Analytical uncertainties are retained in the review. Neither endpoint is a direct date of the fossil.
+ALIQUOT 3060000 | reviewed 2026-01-01 | central age 190 Ma | quality code A
+ALIQUOT 3060001 | reviewed 2026-01-01 | central age 164 Ma | quality code C
+QC 3060002 | batch F | replicate count 4 | reviewed 2026-01-02
+QC 3060003 | batch C | replicate count 9 | reviewed 2026-01-03
+QC 3060004 | batch E | replicate count 3 | reviewed 2026-01-04
+ALIQUOT 3060005 | reviewed 2026-01-05 | central age 57 Ma | quality code C
+QC 3060006 | batch F | replicate count 7 | reviewed 2026-01-06
+QC 3060007 | batch E | replicate count 9 | reviewed 2026-01-07
+QC 3060008 | batch E | replicate count 1 | reviewed 2026-01-08
+QC 3060009 | batch C | replicate count 1 | reviewed 2026-01-09
+ALIQUOT 3060010 | reviewed 2026-01-10 | central age 151 Ma | quality code D
+QC 3060011 | batch C | replicate count 2 | reviewed 2026-01-11
+QC 3060012 | batch F | replicate count 6 | reviewed 2026-01-12
+QC 3060013 | batch C | replicate count 6 | reviewed 2026-01-13
+ALIQUOT 3060014 | reviewed 2026-01-14 | central age 26 Ma | quality code B
+QC 3060015 | batch F | replicate count 7 | reviewed 2026-01-14
+QC 3060016 | batch D | replicate count 1 | reviewed 2026-01-15
+ALIQUOT 3060017 | reviewed 2026-01-16 | central age 136 Ma | quality code F
+ALIQUOT 3060018 | reviewed 2026-01-17 | central age 156 Ma | quality code F
+ALIQUOT 3060019 | reviewed 2026-01-18 | central age 192 Ma | quality code B
+QC 3060020 | batch D | replicate count 7 | reviewed 2026-01-19
+ALIQUOT 3060021 | reviewed 2026-01-20 | central age 142 Ma | quality code B
+ALIQUOT 3060022 | reviewed 2026-01-21 | central age 151 Ma | quality code B
+ALIQUOT 3060023 | reviewed 2026-01-22 | central age 25 Ma | quality code D
+QC 3060024 | batch F | replicate count 3 | reviewed 2026-01-23
+ALIQUOT 3060025 | reviewed 2026-01-24 | central age 30 Ma | quality code D
+ALIQUOT 3060026 | reviewed 2026-01-25 | central age 197 Ma | quality code F
+QC 3060027 | batch C | replicate count 9 | reviewed 2026-01-26
+QC 3060028 | batch C | replicate count 8 | reviewed 2026-01-27
+QC 3060029 | batch D | replicate count 5 | reviewed 2026-01-27
+ALIQUOT 3060030 | reviewed 2026-01-28 | central age 37 Ma | quality code D
+QC 3060031 | batch D | replicate count 5 | reviewed 2026-01-29
+QC 3060032 | batch A | replicate count 2 | reviewed 2026-01-30
+QC 3060033 | batch C | replicate count 3 | reviewed 2026-01-31
+ALIQUOT 3060034 | reviewed 2026-02-01 | central age 26 Ma | quality code D
+ALIQUOT 3060035 | reviewed 2026-02-02 | central age 142 Ma | quality code D
+QC 3060036 | batch C | replicate count 8 | reviewed 2026-02-03
+ALIQUOT 3060037 | reviewed 2026-02-04 | central age 62 Ma | quality code B
+QC 3060038 | batch F | replicate count 5 | reviewed 2026-02-05
+QC 3060039 | batch A | replicate count 2 | reviewed 2026-02-06
+QC 3060040 | batch B | replicate count 2 | reviewed 2026-02-07
+ALIQUOT 3060041 | reviewed 2026-02-08 | central age 179 Ma | quality code B
+QC 3060042 | batch B | replicate count 3 | reviewed 2026-02-09
+ALIQUOT 3060043 | reviewed 2026-02-09 | central age 23 Ma | quality code D
+QC 3060044 | batch E | replicate count 2 | reviewed 2026-02-10
+ALIQUOT 3060045 | reviewed 2026-02-11 | central age 150 Ma | quality code C
+ALIQUOT 3060046 | reviewed 2026-02-12 | central age 68 Ma | quality code D
+AGE 950614 | 2026-12-09 | Silt Lantern Quarry | SL-L | lower ash below SL-4c | 168.427 ± 0.031 Ma | ACCEPTED
+AGE 950615 | 2026-12-09 | Silt Lantern Quarry | SL-U | upper ash above SL-4c | 167.863 ± 0.025 Ma | ACCEPTED
+AGE 950616 | 2026-12-09 | Silt Lantern Quarry | SL-R | reworked ash clast in SL-4c | 171.204 ± 0.041 Ma | EXCLUDED FROM BRACKET
+AGE 950641 | 2026-12-09 | Ternglass Cut | TG-4a | bracket 170.212 to 169.782 Ma | APPROVED FOR TG-4a ONLY
+ALIQUOT 3060047 | reviewed 2026-02-13 | central age 49 Ma | quality code B
+ALIQUOT 3060048 | reviewed 2026-02-14 | central age 150 Ma | quality code B
+ALIQUOT 3060049 | reviewed 2026-02-15 | central age 104 Ma | quality code E
+QC 3060050 | batch E | replicate count 8 | reviewed 2026-02-16
+QC 3060051 | batch F | replicate count 1 | reviewed 2026-02-17
+ALIQUOT 3060052 | reviewed 2026-02-18 | central age 188 Ma | quality code D
+QC 3060053 | batch A | replicate count 4 | reviewed 2026-02-19
+QC 3060054 | batch C | replicate count 8 | reviewed 2026-02-20
+ALIQUOT 3060055 | reviewed 2026-02-21 | central age 32 Ma | quality code C
+QC 3060056 | batch E | replicate count 2 | reviewed 2026-02-22
+ALIQUOT 3060057 | reviewed 2026-02-22 | central age 145 Ma | quality code A
+QC 3060058 | batch E | replicate count 7 | reviewed 2026-02-23
+ALIQUOT 3060059 | reviewed 2026-02-24 | central age 57 Ma | quality code F
+QC 3060060 | batch A | replicate count 4 | reviewed 2026-02-25
+ALIQUOT 3060061 | reviewed 2026-02-26 | central age 79 Ma | quality code C
+ALIQUOT 3060062 | reviewed 2026-02-27 | central age 108 Ma | quality code E
+QC 3060063 | batch F | replicate count 7 | reviewed 2026-02-28
+QC 3060064 | batch A | replicate count 7 | reviewed 2026-03-01
+QC 3060065 | batch C | replicate count 1 | reviewed 2026-03-02
+QC 3060066 | batch D | replicate count 9 | reviewed 2026-03-03
+ALIQUOT 3060067 | reviewed 2026-03-04 | central age 141 Ma | quality code B
+ALIQUOT 3060068 | reviewed 2026-03-05 | central age 196 Ma | quality code C
+QC 3060069 | batch D | replicate count 4 | reviewed 2026-03-06
+QC 3060070 | batch D | replicate count 2 | reviewed 2026-03-07
+ALIQUOT 3060071 | reviewed 2026-03-07 | central age 60 Ma | quality code E
+QC 3060072 | batch F | replicate count 6 | reviewed 2026-03-08
+ALIQUOT 3060073 | reviewed 2026-03-09 | central age 48 Ma | quality code B
+QC 3060074 | batch B | replicate count 2 | reviewed 2026-03-10
+ALIQUOT 3060075 | reviewed 2026-03-11 | central age 30 Ma | quality code A
+ALIQUOT 3060076 | reviewed 2026-03-12 | central age 180 Ma | quality code E
+QC 3060077 | batch A | replicate count 9 | reviewed 2026-03-13
+QC 3060078 | batch B | replicate count 8 | reviewed 2026-03-14
+ALIQUOT 3060079 | reviewed 2026-03-15 | central age 112 Ma | quality code C
+QC 3060080 | batch E | replicate count 5 | reviewed 2026-03-16
+ALIQUOT 3060081 | reviewed 2026-03-17 | central age 101 Ma | quality code B
+ALIQUOT 3060082 | reviewed 2026-03-18 | central age 116 Ma | quality code F
+ALIQUOT 3060083 | reviewed 2026-03-19 | central age 189 Ma | quality code F
+QC 3060084 | batch C | replicate count 2 | reviewed 2026-03-20
+QC 3060085 | batch E | replicate count 6 | reviewed 2026-03-20
+QC 3060086 | batch D | replicate count 4 | reviewed 2026-03-21
+ALIQUOT 3060087 | reviewed 2026-03-22 | central age 168 Ma | quality code E
+ALIQUOT 3060088 | reviewed 2026-03-23 | central age 28 Ma | quality code A
+QC 3060089 | batch F | replicate count 3 | reviewed 2026-03-24
+ALIQUOT 3060090 | reviewed 2026-03-25 | central age 118 Ma | quality code A
+QC 3060091 | batch A | replicate count 9 | reviewed 2026-03-26
+ALIQUOT 3060092 | reviewed 2026-03-27 | central age 35 Ma | quality code B
+QC 3060093 | batch C | replicate count 4 | reviewed 2026-03-28
+QC 3060094 | batch E | replicate count 1 | reviewed 2026-03-29
+ALIQUOT 3060095 | reviewed 2026-03-30 | central age 147 Ma | quality code E
+QC 3060096 | batch B | replicate count 2 | reviewed 2026-03-31
+QC 3060097 | batch F | replicate count 1 | reviewed 2026-04-01
+QC 3060098 | batch B | replicate count 3 | reviewed 2026-04-02
+QC 3060099 | batch E | replicate count 2 | reviewed 2026-04-02
+ALIQUOT 3060100 | reviewed 2026-04-03 | central age 148 Ma | quality code E
+QC 3060101 | batch E | replicate count 4 | reviewed 2026-04-04
+QC 3060102 | batch C | replicate count 4 | reviewed 2026-04-05
+QC 3060103 | batch E | replicate count 1 | reviewed 2026-04-06
+QC 3060104 | batch F | replicate count 1 | reviewed 2026-04-07
+ALIQUOT 3060105 | reviewed 2026-04-08 | central age 164 Ma | quality code C
+QC 3060106 | batch E | replicate count 3 | reviewed 2026-04-09
+ALIQUOT 3060107 | reviewed 2026-04-10 | central age 97 Ma | quality code C
+QC 3060108 | batch D | replicate count 4 | reviewed 2026-04-11
+QC 3060109 | batch F | replicate count 9 | reviewed 2026-04-12
+QC 3060110 | batch A | replicate count 2 | reviewed 2026-04-13
+ALIQUOT 3060111 | reviewed 2026-04-14 | central age 170 Ma | quality code B
+ALIQUOT 3060112 | reviewed 2026-04-15 | central age 58 Ma | quality code D
+QC 3060113 | batch A | replicate count 8 | reviewed 2026-04-15
+ALIQUOT 3060114 | reviewed 2026-04-16 | central age 87 Ma | quality code E
+QC 3060115 | batch B | replicate count 4 | reviewed 2026-04-17
+QC 3060116 | batch A | replicate count 8 | reviewed 2026-04-18
+QC 3060117 | batch E | replicate count 8 | reviewed 2026-04-19
+ALIQUOT 3060118 | reviewed 2026-04-20 | central age 85 Ma | quality code F
+QC 3060119 | batch D | replicate count 5 | reviewed 2026-04-21
+ALIQUOT 3060120 | reviewed 2026-04-22 | central age 199 Ma | quality code B
+ALIQUOT 3060121 | reviewed 2026-04-23 | central age 123 Ma | quality code A
+ALIQUOT 3060122 | reviewed 2026-04-24 | central age 124 Ma | quality code F
+QC 3060123 | batch E | replicate count 3 | reviewed 2026-04-25
+ALIQUOT 3060124 | reviewed 2026-04-26 | central age 56 Ma | quality code E
+ALIQUOT 3060125 | reviewed 2026-04-27 | central age 145 Ma | quality code E
+QC 3060126 | batch D | replicate count 6 | reviewed 2026-04-28
+QC 3060127 | batch C | replicate count 2 | reviewed 2026-04-28
+QC 3060128 | batch F | replicate count 3 | reviewed 2026-04-29
+QC 3060129 | batch A | replicate count 6 | reviewed 2026-04-30
+QC 3060130 | batch C | replicate count 3 | reviewed 2026-05-01
+ALIQUOT 3060131 | reviewed 2026-05-02 | central age 88 Ma | quality code A
+ALIQUOT 3060132 | reviewed 2026-05-03 | central age 97 Ma | quality code E
+QC 3060133 | batch A | replicate count 3 | reviewed 2026-05-04
+QC 3060134 | batch C | replicate count 6 | reviewed 2026-05-05
+QC 3060135 | batch C | replicate count 9 | reviewed 2026-05-06
+ALIQUOT 3060136 | reviewed 2026-05-07 | central age 22 Ma | quality code A
+QC 3060137 | batch B | replicate count 4 | reviewed 2026-05-08
+ALIQUOT 3060138 | reviewed 2026-05-09 | central age 193 Ma | quality code A
+ALIQUOT 3060139 | reviewed 2026-05-10 | central age 156 Ma | quality code D
+QC 3060140 | batch C | replicate count 5 | reviewed 2026-05-11
+ALIQUOT 3060141 | reviewed 2026-05-11 | central age 123 Ma | quality code A
+QC 3060142 | batch C | replicate count 8 | reviewed 2026-05-12
+ALIQUOT 3060143 | reviewed 2026-05-13 | central age 177 Ma | quality code E
+ALIQUOT 3060144 | reviewed 2026-05-14 | central age 38 Ma | quality code B
+QC 3060145 | batch B | replicate count 6 | reviewed 2026-05-15
+ALIQUOT 3060146 | reviewed 2026-05-16 | central age 186 Ma | quality code C
+ALIQUOT 3060147 | reviewed 2026-05-17 | central age 158 Ma | quality code E
+QC 3060148 | batch C | replicate count 3 | reviewed 2026-05-18
+QC 3060149 | batch E | replicate count 1 | reviewed 2026-05-19
+QC 3060150 | batch E | replicate count 9 | reviewed 2026-05-20
+QC 3060151 | batch A | replicate count 6 | reviewed 2026-05-21
+ALIQUOT 3060152 | reviewed 2026-05-22 | central age 134 Ma | quality code A
+QC 3060153 | batch A | replicate count 5 | reviewed 2026-05-23
+QC 3060154 | batch D | replicate count 6 | reviewed 2026-05-24
+QC 3060155 | batch D | replicate count 1 | reviewed 2026-05-24
+QC 3060156 | batch B | replicate count 6 | reviewed 2026-05-25
+QC 3060157 | batch F | replicate count 5 | reviewed 2026-05-26
+QC 3060158 | batch F | replicate count 2 | reviewed 2026-05-27
+ALIQUOT 3060159 | reviewed 2026-05-28 | central age 82 Ma | quality code B
+ALIQUOT 3060160 | reviewed 2026-05-29 | central age 159 Ma | quality code B
+ALIQUOT 3060161 | reviewed 2026-05-30 | central age 153 Ma | quality code E
+ALIQUOT 3060162 | reviewed 2026-05-31 | central age 24 Ma | quality code D
+ALIQUOT 3060163 | reviewed 2026-06-01 | central age 196 Ma | quality code E
+QC 3060164 | batch E | replicate count 6 | reviewed 2026-06-02
+ALIQUOT 3060165 | reviewed 2026-06-03 | central age 141 Ma | quality code F
+ALIQUOT 3060166 | reviewed 2026-06-04 | central age 193 Ma | quality code B
+ALIQUOT 3060167 | reviewed 2026-06-05 | central age 76 Ma | quality code D
+ALIQUOT 3060168 | reviewed 2026-06-06 | central age 142 Ma | quality code D
+ALIQUOT 3060169 | reviewed 2026-06-06 | central age 74 Ma | quality code C
+ALIQUOT 3060170 | reviewed 2026-06-07 | central age 27 Ma | quality code C
+QC 3060171 | batch B | replicate count 1 | reviewed 2026-06-08
+QC 3060172 | batch D | replicate count 4 | reviewed 2026-06-09
+QC 3060173 | batch D | replicate count 6 | reviewed 2026-06-10
+QC 3060174 | batch D | replicate count 6 | reviewed 2026-06-11
+ALIQUOT 3060175 | reviewed 2026-06-12 | central age 142 Ma | quality code E
+ALIQUOT 3060176 | reviewed 2026-06-13 | central age 153 Ma | quality code B
+ALIQUOT 3060177 | reviewed 2026-06-14 | central age 82 Ma | quality code F
+QC 3060178 | batch F | replicate count 8 | reviewed 2026-06-15
+ALIQUOT 3060179 | reviewed 2026-06-16 | central age 142 Ma | quality code A
+ALIQUOT 3060180 | reviewed 2026-06-17 | central age 46 Ma | quality code A
+ALIQUOT 3060181 | reviewed 2026-06-18 | central age 184 Ma | quality code B
+ALIQUOT 3060182 | reviewed 2026-06-19 | central age 97 Ma | quality code C
+QC 3060183 | batch C | replicate count 4 | reviewed 2026-06-19
+QC 3060184 | batch B | replicate count 9 | reviewed 2026-06-20
+QC 3060185 | batch C | replicate count 4 | reviewed 2026-06-21
+ALIQUOT 3060186 | reviewed 2026-06-22 | central age 188 Ma | quality code F
+ALIQUOT 3060187 | reviewed 2026-06-23 | central age 98 Ma | quality code D
+QC 3060188 | batch C | replicate count 7 | reviewed 2026-06-24
+ALIQUOT 3060189 | reviewed 2026-06-25 | central age 99 Ma | quality code E
+ALIQUOT 3060190 | reviewed 2026-06-26 | central age 80 Ma | quality code F
+ALIQUOT 3060191 | reviewed 2026-06-27 | central age 137 Ma | quality code A
+QC 3060192 | batch C | replicate count 8 | reviewed 2026-06-28
+ALIQUOT 3060193 | reviewed 2026-06-29 | central age 137 Ma | quality code F
+ALIQUOT 3060194 | reviewed 2026-06-30 | central age 97 Ma | quality code F
+QC 3060195 | batch D | replicate count 5 | reviewed 2026-07-01
+ALIQUOT 3060196 | reviewed 2026-07-02 | central age 65 Ma | quality code D
+QC 3060197 | batch D | replicate count 8 | reviewed 2026-07-02
+ALIQUOT 3060198 | reviewed 2026-07-03 | central age 79 Ma | quality code D
+ALIQUOT 3060199 | reviewed 2026-07-04 | central age 56 Ma | quality code F
+QC 3060200 | batch E | replicate count 6 | reviewed 2026-07-05
+ALIQUOT 3060201 | reviewed 2026-07-06 | central age 104 Ma | quality code B
+QC 3060202 | batch D | replicate count 2 | reviewed 2026-07-07
+QC 3060203 | batch A | replicate count 1 | reviewed 2026-07-08
+ALIQUOT 3060204 | reviewed 2026-07-09 | central age 33 Ma | quality code C
+QC 3060205 | batch F | replicate count 1 | reviewed 2026-07-10
+QC 3060206 | batch F | replicate count 2 | reviewed 2026-07-11
+ALIQUOT 3060207 | reviewed 2026-07-12 | central age 45 Ma | quality code B
+ALIQUOT 3060208 | reviewed 2026-07-13 | central age 70 Ma | quality code D
+QC 3060209 | batch A | replicate count 8 | reviewed 2026-07-14
+QC 3060210 | batch A | replicate count 8 | reviewed 2026-07-15
+ALIQUOT 3060211 | reviewed 2026-07-15 | central age 113 Ma | quality code B
+QC 3060212 | batch D | replicate count 4 | reviewed 2026-07-16
+ALIQUOT 3060213 | reviewed 2026-07-17 | central age 63 Ma | quality code B
+ALIQUOT 3060214 | reviewed 2026-07-18 | central age 32 Ma | quality code B
+ALIQUOT 3060215 | reviewed 2026-07-19 | central age 135 Ma | quality code A
+QC 3060216 | batch C | replicate count 6 | reviewed 2026-07-20
+ALIQUOT 3060217 | reviewed 2026-07-21 | central age 195 Ma | quality code B
+QC 3060218 | batch A | replicate count 1 | reviewed 2026-07-22
+QC 3060219 | batch B | replicate count 2 | reviewed 2026-07-23
+ALIQUOT 3060220 | reviewed 2026-07-24 | central age 25 Ma | quality code F
+ALIQUOT 3060221 | reviewed 2026-07-25 | central age 193 Ma | quality code F
+QC 3060222 | batch D | replicate count 9 | reviewed 2026-07-26
+QC 3060223 | batch C | replicate count 8 | reviewed 2026-07-27
+QC 3060224 | batch A | replicate count 5 | reviewed 2026-07-28
+QC 3060225 | batch E | replicate count 2 | reviewed 2026-07-28
+ALIQUOT 3060226 | reviewed 2026-07-29 | central age 35 Ma | quality code A
+QC 3060227 | batch B | replicate count 4 | reviewed 2026-07-30
+QC 3060228 | batch E | replicate count 3 | reviewed 2026-07-31
+ALIQUOT 3060229 | reviewed 2026-08-01 | central age 115 Ma | quality code A
+QC 3060230 | batch E | replicate count 8 | reviewed 2026-08-02
+QC 3060231 | batch B | replicate count 4 | reviewed 2026-08-03
+QC 3060232 | batch A | replicate count 6 | reviewed 2026-08-04
+ALIQUOT 3060233 | reviewed 2026-08-05 | central age 60 Ma | quality code F
+ALIQUOT 3060234 | reviewed 2026-08-06 | central age 31 Ma | quality code C
+ALIQUOT 3060235 | reviewed 2026-08-07 | central age 108 Ma | quality code F
+QC 3060236 | batch E | replicate count 3 | reviewed 2026-08-08
+ALIQUOT 3060237 | reviewed 2026-08-09 | central age 89 Ma | quality code E
+QC 3060238 | batch E | replicate count 6 | reviewed 2026-08-10
+QC 3060239 | batch B | replicate count 6 | reviewed 2026-08-10
+ALIQUOT 3060240 | reviewed 2026-08-11 | central age 172 Ma | quality code C
+QC 3060241 | batch B | replicate count 5 | reviewed 2026-08-12
+QC 3060242 | batch D | replicate count 3 | reviewed 2026-08-13
+QC 3060243 | batch B | replicate count 4 | reviewed 2026-08-14
+QC 3060244 | batch B | replicate count 9 | reviewed 2026-08-15
+QC 3060245 | batch D | replicate count 7 | reviewed 2026-08-16
+ALIQUOT 3060246 | reviewed 2026-08-17 | central age 156 Ma | quality code F
+ALIQUOT 3060247 | reviewed 2026-08-18 | central age 198 Ma | quality code B
+ALIQUOT 3060248 | reviewed 2026-08-19 | central age 170 Ma | quality code B
+QC 3060249 | batch B | replicate count 7 | reviewed 2026-08-20
+ALIQUOT 3060250 | reviewed 2026-08-21 | central age 31 Ma | quality code F
+QC 3060251 | batch A | replicate count 4 | reviewed 2026-08-22
+QC 3060252 | batch D | replicate count 5 | reviewed 2026-08-23
+ALIQUOT 3060253 | reviewed 2026-08-23 | central age 84 Ma | quality code B
+ALIQUOT 3060254 | reviewed 2026-08-24 | central age 148 Ma | quality code D
+QC 3060255 | batch B | replicate count 9 | reviewed 2026-08-25
+QC 3060256 | batch F | replicate count 2 | reviewed 2026-08-26
+ALIQUOT 3060257 | reviewed 2026-08-27 | central age 159 Ma | quality code E
+QC 3060258 | batch A | replicate count 9 | reviewed 2026-08-28
+QC 3060259 | batch E | replicate count 3 | reviewed 2026-08-29
+QC 3060260 | batch A | replicate count 4 | reviewed 2026-08-30
+QC 3060261 | batch E | replicate count 3 | reviewed 2026-08-31
+QC 3060262 | batch F | replicate count 5 | reviewed 2026-09-01
+ALIQUOT 3060263 | reviewed 2026-09-02 | central age 126 Ma | quality code B
+ALIQUOT 3060264 | reviewed 2026-09-03 | central age 133 Ma | quality code D
+ALIQUOT 3060265 | reviewed 2026-09-04 | central age 63 Ma | quality code F
+ALIQUOT 3060266 | reviewed 2026-09-05 | central age 149 Ma | quality code F
+QC 3060267 | batch D | replicate count 3 | reviewed 2026-09-05
+QC 3060268 | batch C | replicate count 8 | reviewed 2026-09-06
+QC 3060269 | batch C | replicate count 4 | reviewed 2026-09-07
+ALIQUOT 3060270 | reviewed 2026-09-08 | central age 105 Ma | quality code B
+QC 3060271 | batch C | replicate count 6 | reviewed 2026-09-09
+QC 3060272 | batch C | replicate count 2 | reviewed 2026-09-10
+ALIQUOT 3060273 | reviewed 2026-09-11 | central age 156 Ma | quality code D
+QC 3060274 | batch B | replicate count 5 | reviewed 2026-09-12
+QC 3060275 | batch E | replicate count 7 | reviewed 2026-09-13
+ALIQUOT 3060276 | reviewed 2026-09-14 | central age 64 Ma | quality code F
+ALIQUOT 3060277 | reviewed 2026-09-15 | central age 82 Ma | quality code E
+ALIQUOT 3060278 | reviewed 2026-09-16 | central age 80 Ma | quality code B
+QC 3060279 | batch B | replicate count 7 | reviewed 2026-09-17
+QC 3060280 | batch C | replicate count 2 | reviewed 2026-09-18
+QC 3060281 | batch C | replicate count 3 | reviewed 2026-09-18
+ALIQUOT 3060282 | reviewed 2026-09-19 | central age 195 Ma | quality code B
+ALIQUOT 3060283 | reviewed 2026-09-20 | central age 73 Ma | quality code B
+ALIQUOT 3060284 | reviewed 2026-09-21 | central age 65 Ma | quality code F
+ALIQUOT 3060285 | reviewed 2026-09-22 | central age 134 Ma | quality code C
+ALIQUOT 3060286 | reviewed 2026-09-23 | central age 147 Ma | quality code B
+QC 3060287 | batch C | replicate count 8 | reviewed 2026-09-24
+QC 3060288 | batch D | replicate count 2 | reviewed 2026-09-25
+ALIQUOT 3060289 | reviewed 2026-09-26 | central age 40 Ma | quality code C
+QC 3060290 | batch A | replicate count 5 | reviewed 2026-09-27
+QC 3060291 | batch D | replicate count 7 | reviewed 2026-09-28
+ALIQUOT 3060292 | reviewed 2026-09-29 | central age 197 Ma | quality code E
+QC 3060293 | batch F | replicate count 7 | reviewed 2026-09-30
+ALIQUOT 3060294 | reviewed 2026-10-01 | central age 177 Ma | quality code F
+QC 3060295 | batch F | replicate count 9 | reviewed 2026-10-01
+QC 3060296 | batch B | replicate count 9 | reviewed 2026-10-02
+ALIQUOT 3060297 | reviewed 2026-10-03 | central age 91 Ma | quality code A
+QC 3060298 | batch F | replicate count 3 | reviewed 2026-10-04
+QC 3060299 | batch F | replicate count 2 | reviewed 2026-10-05
+QC 3060300 | batch E | replicate count 8 | reviewed 2026-10-06
+QC 3060301 | batch E | replicate count 2 | reviewed 2026-10-07
+ALIQUOT 3060302 | reviewed 2026-10-08 | central age 174 Ma | quality code E
+QC 3060303 | batch C | replicate count 4 | reviewed 2026-10-09
+ALIQUOT 3060304 | reviewed 2026-10-10 | central age 25 Ma | quality code C
+ALIQUOT 3060305 | reviewed 2026-10-11 | central age 80 Ma | quality code E
+ALIQUOT 3060306 | reviewed 2026-10-12 | central age 54 Ma | quality code E
+QC 3060307 | batch A | replicate count 1 | reviewed 2026-10-13
+ALIQUOT 3060308 | reviewed 2026-10-14 | central age 55 Ma | quality code B
+QC 3060309 | batch C | replicate count 4 | reviewed 2026-10-14
+QC 3060310 | batch D | replicate count 9 | reviewed 2026-10-15
+ALIQUOT 3060311 | reviewed 2026-10-16 | central age 42 Ma | quality code F
+QC 3060312 | batch E | replicate count 1 | reviewed 2026-10-17
+QC 3060313 | batch E | replicate count 3 | reviewed 2026-10-18
+QC 3060314 | batch F | replicate count 9 | reviewed 2026-10-19
+QC 3060315 | batch C | replicate count 9 | reviewed 2026-10-20
+ALIQUOT 3060316 | reviewed 2026-10-21 | central age 122 Ma | quality code B
+QC 3060317 | batch A | replicate count 4 | reviewed 2026-10-22
+QC 3060318 | batch D | replicate count 3 | reviewed 2026-10-23
+QC 3060319 | batch E | replicate count 5 | reviewed 2026-10-24
+QC 3060320 | batch B | replicate count 3 | reviewed 2026-10-25
+ALIQUOT 3060321 | reviewed 2026-10-26 | central age 173 Ma | quality code C
+ALIQUOT 3060322 | reviewed 2026-10-27 | central age 84 Ma | quality code D
+QC 3060323 | batch B | replicate count 7 | reviewed 2026-10-27
+QC 3060324 | batch B | replicate count 9 | reviewed 2026-10-28
+QC 3060325 | batch A | replicate count 9 | reviewed 2026-10-29
+ALIQUOT 3060326 | reviewed 2026-10-30 | central age 162 Ma | quality code D
+ALIQUOT 3060327 | reviewed 2026-10-31 | central age 87 Ma | quality code F
+ALIQUOT 3060328 | reviewed 2026-11-01 | central age 92 Ma | quality code E
+ALIQUOT 3060329 | reviewed 2026-11-02 | central age 185 Ma | quality code F
+ALIQUOT 3060330 | reviewed 2026-11-03 | central age 78 Ma | quality code E
+QC 3060331 | batch C | replicate count 8 | reviewed 2026-11-04
+QC 3060332 | batch F | replicate count 3 | reviewed 2026-11-05
+QC 3060333 | batch E | replicate count 3 | reviewed 2026-11-06
+QC 3060334 | batch D | replicate count 4 | reviewed 2026-11-07
+QC 3060335 | batch E | replicate count 6 | reviewed 2026-11-08
+ALIQUOT 3060336 | reviewed 2026-11-09 | central age 170 Ma | quality code F
+ALIQUOT 3060337 | reviewed 2026-11-09 | central age 105 Ma | quality code D
+ALIQUOT 3060338 | reviewed 2026-11-10 | central age 84 Ma | quality code A
+ALIQUOT 3060339 | reviewed 2026-11-11 | central age 133 Ma | quality code E
+QC 3060340 | batch A | replicate count 2 | reviewed 2026-11-12
+ALIQUOT 3060341 | reviewed 2026-11-13 | central age 184 Ma | quality code A
+QC 3060342 | batch C | replicate count 2 | reviewed 2026-11-14
+QC 3060343 | batch A | replicate count 5 | reviewed 2026-11-15
+ALIQUOT 3060344 | reviewed 2026-11-16 | central age 127 Ma | quality code C
+QC 3060345 | batch D | replicate count 8 | reviewed 2026-11-17
+QC 3060346 | batch D | replicate count 8 | reviewed 2026-11-18
+QC 3060347 | batch F | replicate count 8 | reviewed 2026-11-19
+QC 3060348 | batch C | replicate count 1 | reviewed 2026-11-20
+QC 3060349 | batch F | replicate count 2 | reviewed 2026-11-21
+QC 3060350 | batch A | replicate count 5 | reviewed 2026-11-22
+ALIQUOT 3060351 | reviewed 2026-11-22 | central age 60 Ma | quality code D
+ALIQUOT 3060352 | reviewed 2026-11-23 | central age 61 Ma | quality code C
+QC 3060353 | batch B | replicate count 2 | reviewed 2026-11-24
+ALIQUOT 3060354 | reviewed 2026-11-25 | central age 162 Ma | quality code B
+QC 3060355 | batch D | replicate count 5 | reviewed 2026-11-26
+QC 3060356 | batch C | replicate count 7 | reviewed 2026-11-27
+QC 3060357 | batch C | replicate count 3 | reviewed 2026-11-28
+QC 3060358 | batch C | replicate count 7 | reviewed 2026-11-29
+QC 3060359 | batch D | replicate count 5 | reviewed 2026-11-30
+QC 3060360 | batch C | replicate count 7 | reviewed 2026-12-01
+ALIQUOT 3060361 | reviewed 2026-12-02 | central age 101 Ma | quality code B
+ALIQUOT 3060362 | reviewed 2026-12-03 | central age 138 Ma | quality code B
+ALIQUOT 3060363 | reviewed 2026-12-04 | central age 183 Ma | quality code A
+ALIQUOT 3060364 | reviewed 2026-12-05 | central age 195 Ma | quality code B
+ALIQUOT 3060365 | reviewed 2026-12-05 | central age 166 Ma | quality code A
+QC 3060366 | batch F | replicate count 8 | reviewed 2026-12-06
+QC 3060367 | batch F | replicate count 7 | reviewed 2026-12-07
+ALIQUOT 3060368 | reviewed 2026-12-08 | central age 146 Ma | quality code D
+ALIQUOT 3060369 | reviewed 2026-12-09 | central age 189 Ma | quality code F
+ALIQUOT 3060370 | reviewed 2026-12-10 | central age 51 Ma | quality code D
+QC 3060371 | batch F | replicate count 3 | reviewed 2026-12-11
+QC 3060372 | batch F | replicate count 7 | reviewed 2026-12-12
+ALIQUOT 3060373 | reviewed 2026-12-13 | central age 47 Ma | quality code E
+QC 3060374 | batch E | replicate count 8 | reviewed 2026-12-14
+QC 3060375 | batch D | replicate count 2 | reviewed 2026-12-15
+QC 3060376 | batch B | replicate count 2 | reviewed 2026-12-16
+QC 3060377 | batch E | replicate count 6 | reviewed 2026-12-17
+QC 3060378 | batch B | replicate count 2 | reviewed 2026-12-18
+ALIQUOT 3060379 | reviewed 2026-12-18 | central age 73 Ma | quality code C
+ALIQUOT 3060380 | reviewed 2026-12-19 | central age 176 Ma | quality code B
+ALIQUOT 3060381 | reviewed 2026-12-20 | central age 55 Ma | quality code E
+ALIQUOT 3060382 | reviewed 2026-12-21 | central age 20 Ma | quality code D
+QC 3060383 | batch E | replicate count 2 | reviewed 2026-12-22
+QC 3060384 | batch A | replicate count 3 | reviewed 2026-12-23
+ALIQUOT 3060385 | reviewed 2026-12-24 | central age 147 Ma | quality code C
+ALIQUOT 3060386 | reviewed 2026-12-25 | central age 74 Ma | quality code C
+QC 3060387 | batch A | replicate count 8 | reviewed 2026-12-26
+QC 3060388 | batch E | replicate count 5 | reviewed 2026-12-27
+QC 3060389 | batch F | replicate count 4 | reviewed 2026-12-28
+QC 3060390 | batch A | replicate count 2 | reviewed 2026-12-29
+ALIQUOT 3060391 | reviewed 2026-12-30 | central age 44 Ma | quality code D
+The lower ash is stratigraphically below the source bed. Both accepted samples bracket that bed in the same section.
+
+$ bench measure TC-482 --format csv
+object,max_length_mm,max_width_mm,max_height_mm,mass_g,scale_check_g
+TC-482,146,103,28,382,400
+
+check_id,nominal_g,observed_g,result
+W-400,400,400,pass
+
+handling_note
+Lift from below with both hands. Fine rib tips project beyond the ventral face.
+Use the current measurements for fit. The archived span was taken when the cast was pulled.
+
+$ drawer-policy show --class gypsum-teaching-cast --format toml
+min_total_length_clearance_mm = 10
+min_total_width_clearance_mm = 10
+min_clearance_above_object_mm = 5
+approved_support_material = "closed-cell polyethylene"
+vertical_fit_basis = "base above drawer floor plus maximum object height"
+load_basis = "object plus support and attached fixtures"
+placement_gate = "drawer approved for teaching, condition released, fit passed, and scan recorded"
+fit_note = "Compare object envelope to support well. Compare support outer footprint to clear drawer footprint. Height is usable closed height."
+An acceptable footprint does not establish vertical clearance or load capacity.
+
+$ fixtures audit teaching-west --snapshot 2026-12-14 --format table
+Current support stock and teaching drawer survey. Support dimensions are length × width. Base elevation is measured from the drawer floor with the support installed. Load ratings include all placed material. The survey shows hardware status only.
+DRAWER 3090000 | survey 2026-01-01 | usable closed height 48 mm | bank F
+SUPPORT 3090001 | stock check 2026-01-01 | base elevation 1 mm | series C
+DRAWER 3090002 | survey 2026-01-02 | usable closed height 47 mm | bank D
+SUPPORT 3090003 | stock check 2026-01-03 | base elevation 3 mm | series C
+DRAWER 3090004 | survey 2026-01-04 | usable closed height 40 mm | bank D
+SUPPORT 3090005 | stock check 2026-01-05 | base elevation 7 mm | series A
+DRAWER 3090006 | survey 2026-01-05 | usable closed height 61 mm | bank E
+DRAWER 3090007 | survey 2026-01-06 | usable closed height 76 mm | bank C
+SUPPORT 3090008 | stock check 2026-01-07 | base elevation 5 mm | series E
+DRAWER 3090009 | survey 2026-01-08 | usable closed height 119 mm | bank E
+DRAWER 3090010 | survey 2026-01-09 | usable closed height 171 mm | bank E
+DRAWER 3090011 | survey 2026-01-09 | usable closed height 90 mm | bank B
+SUPPORT 3090012 | stock check 2026-01-10 | base elevation 1 mm | series E
+SUPPORT 3090013 | stock check 2026-01-11 | base elevation 5 mm | series E
+DRAWER 3090014 | survey 2026-01-12 | usable closed height 172 mm | bank F
+SUPPORT 3090015 | stock check 2026-01-13 | base elevation 2 mm | series B
+SUPPORT 3090016 | stock check 2026-01-14 | base elevation 2 mm | series A
+SUPPORT 3090017 | stock check 2026-01-14 | base elevation 4 mm | series A
+SUPPORT 3090018 | stock check 2026-01-15 | base elevation 8 mm | series E
+DRAWER 3090019 | survey 2026-01-16 | usable closed height 136 mm | bank B
+SUPPORT 3090020 | stock check 2026-01-17 | base elevation 2 mm | series E
+SUPPORT 3090021 | stock check 2026-01-18 | base elevation 6 mm | series D
+SUPPORT 3090022 | stock check 2026-01-18 | base elevation 8 mm | series B
+SUPPORT 3090023 | stock check 2026-01-19 | base elevation 2 mm | series F
+DRAWER 3090024 | survey 2026-01-20 | usable closed height 132 mm | bank C
+DRAWER 3090025 | survey 2026-01-21 | usable closed height 78 mm | bank B
+SUPPORT 3090026 | stock check 2026-01-22 | base elevation 5 mm | series A
+DRAWER 3090027 | survey 2026-01-22 | usable closed height 56 mm | bank E
+SUPPORT 3090028 | stock check 2026-01-23 | base elevation 4 mm | series D
+SUPPORT 3090029 | stock check 2026-01-24 | base elevation 7 mm | series C
+SUPPORT 3090030 | stock check 2026-01-25 | base elevation 5 mm | series C
+DRAWER 3090031 | survey 2026-01-26 | usable closed height 108 mm | bank D
+DRAWER 3090032 | survey 2026-01-27 | usable closed height 193 mm | bank A
+DRAWER 3090033 | survey 2026-01-27 | usable closed height 41 mm | bank F
+DRAWER 3090034 | survey 2026-01-28 | usable closed height 139 mm | bank E
+DRAWER 3090035 | survey 2026-01-29 | usable closed height 39 mm | bank A
+SUPPORT 3090036 | stock check 2026-01-30 | base elevation 3 mm | series A
+DRAWER 3090037 | survey 2026-01-31 | usable closed height 24 mm | bank A
+DRAWER 3090038 | survey 2026-01-31 | usable closed height 73 mm | bank B
+DRAWER 3090039 | survey 2026-02-01 | usable closed height 32 mm | bank F
+SUPPORT 3090040 | stock check 2026-02-02 | base elevation 8 mm | series A
+SUPPORT 3090041 | stock check 2026-02-03 | base elevation 9 mm | series E
+DRAWER 3090042 | survey 2026-02-04 | usable closed height 188 mm | bank A
+SUPPORT 3090043 | stock check 2026-02-04 | base elevation 7 mm | series B
+DRAWER 3090044 | survey 2026-02-05 | usable closed height 49 mm | bank F
+DRAWER 3090045 | survey 2026-02-06 | usable closed height 199 mm | bank D
+SUPPORT 3090046 | stock check 2026-02-07 | base elevation 5 mm | series C
+SUPPORT 3090047 | stock check 2026-02-08 | base elevation 5 mm | series C
+SUPPORT 3090048 | stock check 2026-02-09 | base elevation 5 mm | series E
+SUPPORT 3090049 | stock check 2026-02-09 | base elevation 8 mm | series D
+SUPPORT 3090050 | stock check 2026-02-10 | base elevation 5 mm | series E
+DRAWER 3090051 | survey 2026-02-11 | usable closed height 91 mm | bank F
+SUPPORT 3090052 | stock check 2026-02-12 | base elevation 6 mm | series D
+DRAWER 3090053 | survey 2026-02-13 | usable closed height 177 mm | bank E
+DRAWER 3090054 | survey 2026-02-13 | usable closed height 195 mm | bank F
+DRAWER 3090055 | survey 2026-02-14 | usable closed height 187 mm | bank F
+SUPPORT 3090056 | stock check 2026-02-15 | base elevation 6 mm | series C
+DRAWER 3090057 | survey 2026-02-16 | usable closed height 37 mm | bank C
+DRAWER 3090058 | survey 2026-02-17 | usable closed height 77 mm | bank C
+SUPPORT 3090059 | stock check 2026-02-17 | base elevation 3 mm | series F
+DRAWER 3090060 | survey 2026-02-18 | usable closed height 24 mm | bank F
+DRAWER 3090061 | survey 2026-02-19 | usable closed height 92 mm | bank D
+DRAWER 3090062 | survey 2026-02-20 | usable closed height 186 mm | bank F
+DRAWER 3090063 | survey 2026-02-21 | usable closed height 172 mm | bank E
+DRAWER 3090064 | survey 2026-02-22 | usable closed height 137 mm | bank E
+DRAWER 3090065 | survey 2026-02-22 | usable closed height 183 mm | bank E
+SUPPORT 3090066 | stock check 2026-02-23 | base elevation 2 mm | series B
+SUPPORT 3090067 | stock check 2026-02-24 | base elevation 3 mm | series F
+SUPPORT 3090068 | stock check 2026-02-25 | base elevation 6 mm | series F
+DRAWER 3090069 | survey 2026-02-26 | usable closed height 26 mm | bank F
+DRAWER 3090070 | survey 2026-02-26 | usable closed height 125 mm | bank B
+DRAWER 3090071 | survey 2026-02-27 | usable closed height 148 mm | bank C
+DRAWER 3090072 | survey 2026-02-28 | usable closed height 54 mm | bank B
+SUPPORT 3090073 | stock check 2026-03-01 | base elevation 1 mm | series C
+DRAWER 3090074 | survey 2026-03-02 | usable closed height 155 mm | bank A
+SUPPORT 3090075 | stock check 2026-03-02 | base elevation 5 mm | series A
+DRAWER 3090076 | survey 2026-03-03 | usable closed height 155 mm | bank C
+DRAWER 3090077 | survey 2026-03-04 | usable closed height 92 mm | bank E
+DRAWER 3090078 | survey 2026-03-05 | usable closed height 171 mm | bank E
+DRAWER 3090079 | survey 2026-03-06 | usable closed height 72 mm | bank E
+DRAWER 3090080 | survey 2026-03-07 | usable closed height 110 mm | bank E
+SUPPORT 3090081 | stock check 2026-03-07 | base elevation 7 mm | series E
+DRAWER 3090082 | survey 2026-03-08 | usable closed height 30 mm | bank F
+DRAWER 3090083 | survey 2026-03-09 | usable closed height 163 mm | bank C
+SUPPORT 3090084 | stock check 2026-03-10 | base elevation 5 mm | series F
+DRAWER 3090085 | survey 2026-03-11 | usable closed height 190 mm | bank A
+DRAWER 3090086 | survey 2026-03-11 | usable closed height 118 mm | bank F
+DRAWER 3090087 | survey 2026-03-12 | usable closed height 110 mm | bank A
+DRAWER 3090088 | survey 2026-03-13 | usable closed height 98 mm | bank B
+DRAWER 3090089 | survey 2026-03-14 | usable closed height 26 mm | bank A
+DRAWER 3090090 | survey 2026-03-15 | usable closed height 157 mm | bank B
+DRAWER 3090091 | survey 2026-03-15 | usable closed height 150 mm | bank E
+SUPPORT 3090092 | stock check 2026-03-16 | base elevation 3 mm | series B
+SUPPORT 3090093 | stock check 2026-03-17 | base elevation 8 mm | series B
+DRAWER 3090094 | survey 2026-03-18 | usable closed height 164 mm | bank B
+SUPPORT 3090095 | stock check 2026-03-19 | base elevation 4 mm | series C
+SUPPORT 3090096 | stock check 2026-03-20 | base elevation 2 mm | series C
+DRAWER 3090097 | survey 2026-03-20 | usable closed height 76 mm | bank C
+SUPPORT 3090098 | stock check 2026-03-21 | base elevation 4 mm | series A
+DRAWER 3090099 | survey 2026-03-22 | usable closed height 130 mm | bank A
+SUPPORT 3090100 | stock check 2026-03-23 | base elevation 5 mm | series A
+DRAWER 3090101 | survey 2026-03-24 | usable closed height 172 mm | bank D
+SUPPORT 3090102 | stock check 2026-03-24 | base elevation 4 mm | series C
+SUPPORT 3090103 | stock check 2026-03-25 | base elevation 7 mm | series A
+SUPPORT 3090104 | stock check 2026-03-26 | base elevation 1 mm | series D
+DRAWER 3090105 | survey 2026-03-27 | usable closed height 37 mm | bank C
+SUPPORT 3090106 | stock check 2026-03-28 | base elevation 7 mm | series B
+SUPPORT 3090107 | stock check 2026-03-28 | base elevation 4 mm | series B
+DRAWER 3090108 | survey 2026-03-29 | usable closed height 100 mm | bank C
+DRAWER 3090109 | survey 2026-03-30 | usable closed height 117 mm | bank A
+SUPPORT 3090110 | stock check 2026-03-31 | base elevation 9 mm | series F
+SUPPORT 3090111 | stock check 2026-04-01 | base elevation 8 mm | series C
+DRAWER 3090112 | survey 2026-04-02 | usable closed height 93 mm | bank C
+DRAWER 3090113 | survey 2026-04-02 | usable closed height 52 mm | bank E
+SUPPORT 3090114 | stock check 2026-04-03 | base elevation 1 mm | series E
+DRAWER 3090115 | survey 2026-04-04 | usable closed height 199 mm | bank B
+SUPPORT 3090116 | stock check 2026-04-05 | base elevation 5 mm | series B
+DRAWER 3090117 | survey 2026-04-06 | usable closed height 72 mm | bank F
+SUPPORT 3090118 | stock check 2026-04-06 | base elevation 3 mm | series E
+SUPPORT 3090119 | stock check 2026-04-07 | base elevation 5 mm | series A
+SUPPORT 3090120 | stock check 2026-04-08 | base elevation 2 mm | series D
+DRAWER 3090121 | survey 2026-04-09 | usable closed height 189 mm | bank A
+DRAWER 3090122 | survey 2026-04-10 | usable closed height 133 mm | bank B
+SUPPORT 3090123 | stock check 2026-04-10 | base elevation 4 mm | series D
+SUPPORT 3090124 | stock check 2026-04-11 | base elevation 8 mm | series A
+SUPPORT 3090125 | stock check 2026-04-12 | base elevation 1 mm | series C
+SUPPORT 3090126 | stock check 2026-04-13 | base elevation 5 mm | series B
+SUPPORT 3090127 | stock check 2026-04-14 | base elevation 2 mm | series F
+SUPPORT 3090128 | stock check 2026-04-15 | base elevation 7 mm | series A
+SUPPORT 3090129 | stock check 2026-04-15 | base elevation 9 mm | series F
+SUPPORT 3090130 | stock check 2026-04-16 | base elevation 4 mm | series B
+DRAWER 3090131 | survey 2026-04-17 | usable closed height 47 mm | bank F
+DRAWER 3090132 | survey 2026-04-18 | usable closed height 133 mm | bank E
+DRAWER 3090133 | survey 2026-04-19 | usable closed height 96 mm | bank E
+SUPPORT 3090134 | stock check 2026-04-19 | base elevation 2 mm | series D
+SUPPORT 3090135 | stock check 2026-04-20 | base elevation 2 mm | series A
+SUPPORT 3090136 | stock check 2026-04-21 | base elevation 1 mm | series B
+DRAWER 3090137 | survey 2026-04-22 | usable closed height 25 mm | bank C
+SUPPORT 3090138 | stock check 2026-04-23 | base elevation 1 mm | series F
+SUPPORT 3090139 | stock check 2026-04-23 | base elevation 2 mm | series A
+DRAWER 3090140 | survey 2026-04-24 | usable closed height 105 mm | bank C
+SUPPORT 3090141 | stock check 2026-04-25 | base elevation 6 mm | series A
+DRAWER 3090142 | survey 2026-04-26 | usable closed height 78 mm | bank F
+DRAWER 3090143 | survey 2026-04-27 | usable closed height 164 mm | bank D
+DRAWER 3090144 | survey 2026-04-28 | usable closed height 85 mm | bank B
+DRAWER 3090145 | survey 2026-04-28 | usable closed height 167 mm | bank D
+SUPPORT 3090146 | stock check 2026-04-29 | base elevation 6 mm | series F
+DRAWER 3090147 | survey 2026-04-30 | usable closed height 74 mm | bank E
+SUPPORT 3090148 | stock check 2026-05-01 | base elevation 9 mm | series B
+SUPPORT 3090149 | stock check 2026-05-02 | base elevation 3 mm | series A
+SUPPORT 3090150 | stock check 2026-05-02 | base elevation 5 mm | series D
+DRAWER 3090151 | survey 2026-05-03 | usable closed height 192 mm | bank F
+DRAWER 3090152 | survey 2026-05-04 | usable closed height 155 mm | bank C
+SUPPORT 3090153 | stock check 2026-05-05 | base elevation 3 mm | series A
+DRAWER 3090154 | survey 2026-05-06 | usable closed height 47 mm | bank B
+SUPPORT 3090155 | stock check 2026-05-06 | base elevation 6 mm | series F
+SUPPORT 3090156 | stock check 2026-05-07 | base elevation 6 mm | series D
+SUPPORT 3090157 | stock check 2026-05-08 | base elevation 5 mm | series B
+SUPPORT 3090158 | stock check 2026-05-09 | base elevation 9 mm | series E
+SUPPORT 3090159 | stock check 2026-05-10 | base elevation 5 mm | series F
+SUPPORT 3090160 | stock check 2026-05-11 | base elevation 5 mm | series A
+SUPPORT 3090161 | stock check 2026-05-11 | base elevation 9 mm | series E
+DRAWER 3090162 | survey 2026-05-12 | usable closed height 21 mm | bank E
+SUPPORT 3090163 | stock check 2026-05-13 | base elevation 2 mm | series B
+DRAWER 3090164 | survey 2026-05-14 | usable closed height 71 mm | bank F
+DRAWER 3090165 | survey 2026-05-15 | usable closed height 120 mm | bank C
+DRAWER 3090166 | survey 2026-05-15 | usable closed height 195 mm | bank E
+SUPPORT PE-19 | closed-cell polyethylene | well 158 × 115 mm | outer 174 × 131 mm | base elevation 8 mm | mass 44 g | available
+SUPPORT PE-21 | closed-cell polyethylene | well 154 × 118 mm | outer 171 × 134 mm | base elevation 6 mm | mass 39 g | available
+DRAWER D-18 | clear 180 × 134 mm | usable closed height 39 mm | rating 600 g | approved for teaching | empty
+DRAWER D-22 | clear 180 × 135 mm | usable closed height 44 mm | rating 500 g | approved for teaching | empty
+DRAWER D-31 | clear 190 × 145 mm | usable closed height 46 mm | rating 420 g | approved for teaching | empty
+SUPPORT 3090167 | stock check 2026-05-16 | base elevation 1 mm | series A
+DRAWER 3090168 | survey 2026-05-17 | usable closed height 199 mm | bank B
+DRAWER 3090169 | survey 2026-05-18 | usable closed height 138 mm | bank D
+SUPPORT 3090170 | stock check 2026-05-19 | base elevation 1 mm | series F
+SUPPORT 3090171 | stock check 2026-05-19 | base elevation 2 mm | series D
+SUPPORT 3090172 | stock check 2026-05-20 | base elevation 1 mm | series C
+DRAWER 3090173 | survey 2026-05-21 | usable closed height 165 mm | bank E
+DRAWER 3090174 | survey 2026-05-22 | usable closed height 157 mm | bank D
+SUPPORT 3090175 | stock check 2026-05-23 | base elevation 4 mm | series A
+DRAWER 3090176 | survey 2026-05-24 | usable closed height 152 mm | bank C
+DRAWER 3090177 | survey 2026-05-24 | usable closed height 41 mm | bank D
+SUPPORT 3090178 | stock check 2026-05-25 | base elevation 8 mm | series A
+DRAWER 3090179 | survey 2026-05-26 | usable closed height 179 mm | bank A
+DRAWER 3090180 | survey 2026-05-27 | usable closed height 30 mm | bank F
+DRAWER 3090181 | survey 2026-05-28 | usable closed height 71 mm | bank B
+DRAWER 3090182 | survey 2026-05-28 | usable closed height 39 mm | bank B
+SUPPORT 3090183 | stock check 2026-05-29 | base elevation 6 mm | series C
+SUPPORT 3090184 | stock check 2026-05-30 | base elevation 4 mm | series B
+DRAWER 3090185 | survey 2026-05-31 | usable closed height 168 mm | bank E
+DRAWER 3090186 | survey 2026-06-01 | usable closed height 137 mm | bank E
+DRAWER 3090187 | survey 2026-06-01 | usable closed height 41 mm | bank D
+SUPPORT 3090188 | stock check 2026-06-02 | base elevation 6 mm | series B
+DRAWER 3090189 | survey 2026-06-03 | usable closed height 39 mm | bank C
+SUPPORT 3090190 | stock check 2026-06-04 | base elevation 9 mm | series F
+SUPPORT 3090191 | stock check 2026-06-05 | base elevation 9 mm | series C
+DRAWER 3090192 | survey 2026-06-06 | usable closed height 142 mm | bank D
+DRAWER 3090193 | survey 2026-06-06 | usable closed height 85 mm | bank E
+SUPPORT 3090194 | stock check 2026-06-07 | base elevation 2 mm | series E
+SUPPORT 3090195 | stock check 2026-06-08 | base elevation 7 mm | series E
+DRAWER 3090196 | survey 2026-06-09 | usable closed height 181 mm | bank E
+DRAWER 3090197 | survey 2026-06-10 | usable closed height 122 mm | bank D
+SUPPORT 3090198 | stock check 2026-06-10 | base elevation 2 mm | series F
+DRAWER 3090199 | survey 2026-06-11 | usable closed height 76 mm | bank A
+SUPPORT 3090200 | stock check 2026-06-12 | base elevation 6 mm | series B
+DRAWER 3090201 | survey 2026-06-13 | usable closed height 174 mm | bank E
+DRAWER 3090202 | survey 2026-06-14 | usable closed height 75 mm | bank D
+DRAWER 3090203 | survey 2026-06-14 | usable closed height 199 mm | bank A
+SUPPORT 3090204 | stock check 2026-06-15 | base elevation 3 mm | series D
+SUPPORT 3090205 | stock check 2026-06-16 | base elevation 4 mm | series C
+DRAWER 3090206 | survey 2026-06-17 | usable closed height 116 mm | bank F
+SUPPORT 3090207 | stock check 2026-06-18 | base elevation 7 mm | series C
+DRAWER 3090208 | survey 2026-06-19 | usable closed height 119 mm | bank A
+SUPPORT 3090209 | stock check 2026-06-19 | base elevation 2 mm | series C
+DRAWER 3090210 | survey 2026-06-20 | usable closed height 168 mm | bank C
+DRAWER 3090211 | survey 2026-06-21 | usable closed height 172 mm | bank C
+DRAWER 3090212 | survey 2026-06-22 | usable closed height 71 mm | bank D
+SUPPORT 3090213 | stock check 2026-06-23 | base elevation 1 mm | series B
+SUPPORT 3090214 | stock check 2026-06-23 | base elevation 1 mm | series D
+SUPPORT 3090215 | stock check 2026-06-24 | base elevation 1 mm | series A
+DRAWER 3090216 | survey 2026-06-25 | usable closed height 44 mm | bank B
+DRAWER 3090217 | survey 2026-06-26 | usable closed height 46 mm | bank D
+SUPPORT 3090218 | stock check 2026-06-27 | base elevation 4 mm | series B
+SUPPORT 3090219 | stock check 2026-06-27 | base elevation 3 mm | series D
+DRAWER 3090220 | survey 2026-06-28 | usable closed height 197 mm | bank E
+SUPPORT 3090221 | stock check 2026-06-29 | base elevation 7 mm | series C
+SUPPORT 3090222 | stock check 2026-06-30 | base elevation 6 mm | series E
+DRAWER 3090223 | survey 2026-07-01 | usable closed height 194 mm | bank A
+DRAWER 3090224 | survey 2026-07-02 | usable closed height 131 mm | bank F
+SUPPORT 3090225 | stock check 2026-07-02 | base elevation 7 mm | series B
+DRAWER 3090226 | survey 2026-07-03 | usable closed height 167 mm | bank D
+SUPPORT 3090227 | stock check 2026-07-04 | base elevation 6 mm | series B
+DRAWER 3090228 | survey 2026-07-05 | usable closed height 187 mm | bank F
+DRAWER 3090229 | survey 2026-07-06 | usable closed height 85 mm | bank A
+DRAWER 3090230 | survey 2026-07-06 | usable closed height 98 mm | bank B
+SUPPORT 3090231 | stock check 2026-07-07 | base elevation 7 mm | series F
+DRAWER 3090232 | survey 2026-07-08 | usable closed height 119 mm | bank E
+SUPPORT 3090233 | stock check 2026-07-09 | base elevation 4 mm | series F
+SUPPORT 3090234 | stock check 2026-07-10 | base elevation 4 mm | series C
+DRAWER 3090235 | survey 2026-07-10 | usable closed height 47 mm | bank F
+SUPPORT 3090236 | stock check 2026-07-11 | base elevation 3 mm | series C
+SUPPORT 3090237 | stock check 2026-07-12 | base elevation 5 mm | series A
+DRAWER 3090238 | survey 2026-07-13 | usable closed height 20 mm | bank D
+DRAWER 3090239 | survey 2026-07-14 | usable closed height 98 mm | bank A
+SUPPORT 3090240 | stock check 2026-07-15 | base elevation 6 mm | series B
+DRAWER 3090241 | survey 2026-07-15 | usable closed height 54 mm | bank D
+DRAWER 3090242 | survey 2026-07-16 | usable closed height 99 mm | bank E
+DRAWER 3090243 | survey 2026-07-17 | usable closed height 90 mm | bank D
+DRAWER 3090244 | survey 2026-07-18 | usable closed height 30 mm | bank A
+SUPPORT 3090245 | stock check 2026-07-19 | base elevation 7 mm | series D
+SUPPORT 3090246 | stock check 2026-07-19 | base elevation 7 mm | series C
+DRAWER 3090247 | survey 2026-07-20 | usable closed height 139 mm | bank D
+DRAWER 3090248 | survey 2026-07-21 | usable closed height 134 mm | bank B
+SUPPORT 3090249 | stock check 2026-07-22 | base elevation 7 mm | series A
+SUPPORT 3090250 | stock check 2026-07-23 | base elevation 2 mm | series C
+SUPPORT 3090251 | stock check 2026-07-23 | base elevation 1 mm | series C
+SUPPORT 3090252 | stock check 2026-07-24 | base elevation 5 mm | series C
+SUPPORT 3090253 | stock check 2026-07-25 | base elevation 3 mm | series B
+SUPPORT 3090254 | stock check 2026-07-26 | base elevation 5 mm | series B
+SUPPORT 3090255 | stock check 2026-07-27 | base elevation 5 mm | series B
+DRAWER 3090256 | survey 2026-07-28 | usable closed height 65 mm | bank F
+DRAWER 3090257 | survey 2026-07-28 | usable closed height 135 mm | bank B
+DRAWER 3090258 | survey 2026-07-29 | usable closed height 114 mm | bank C
+SUPPORT 3090259 | stock check 2026-07-30 | base elevation 7 mm | series B
+DRAWER 3090260 | survey 2026-07-31 | usable closed height 98 mm | bank E
+SUPPORT 3090261 | stock check 2026-08-01 | base elevation 1 mm | series E
+DRAWER 3090262 | survey 2026-08-01 | usable closed height 50 mm | bank F
+DRAWER 3090263 | survey 2026-08-02 | usable closed height 79 mm | bank D
+DRAWER 3090264 | survey 2026-08-03 | usable closed height 105 mm | bank D
+SUPPORT 3090265 | stock check 2026-08-04 | base elevation 1 mm | series B
+SUPPORT 3090266 | stock check 2026-08-05 | base elevation 8 mm | series D
+DRAWER 3090267 | survey 2026-08-05 | usable closed height 46 mm | bank C
+SUPPORT 3090268 | stock check 2026-08-06 | base elevation 2 mm | series E
+SUPPORT 3090269 | stock check 2026-08-07 | base elevation 6 mm | series B
+DRAWER 3090270 | survey 2026-08-08 | usable closed height 116 mm | bank A
+SUPPORT 3090271 | stock check 2026-08-09 | base elevation 8 mm | series B
+SUPPORT 3090272 | stock check 2026-08-10 | base elevation 4 mm | series F
+DRAWER 3090273 | survey 2026-08-10 | usable closed height 68 mm | bank D
+DRAWER 3090274 | survey 2026-08-11 | usable closed height 186 mm | bank E
+DRAWER 3090275 | survey 2026-08-12 | usable closed height 125 mm | bank D
+DRAWER 3090276 | survey 2026-08-13 | usable closed height 166 mm | bank B
+SUPPORT 3090277 | stock check 2026-08-14 | base elevation 3 mm | series E
+SUPPORT 3090278 | stock check 2026-08-14 | base elevation 8 mm | series F
+DRAWER 3090279 | survey 2026-08-15 | usable closed height 145 mm | bank B
+SUPPORT 3090280 | stock check 2026-08-16 | base elevation 1 mm | series C
+SUPPORT 3090281 | stock check 2026-08-17 | base elevation 3 mm | series B
+SUPPORT 3090282 | stock check 2026-08-18 | base elevation 9 mm | series C
+DRAWER 3090283 | survey 2026-08-18 | usable closed height 151 mm | bank A
+SUPPORT 3090284 | stock check 2026-08-19 | base elevation 6 mm | series B
+DRAWER 3090285 | survey 2026-08-20 | usable closed height 158 mm | bank D
+SUPPORT 3090286 | stock check 2026-08-21 | base elevation 6 mm | series E
+SUPPORT 3090287 | stock check 2026-08-22 | base elevation 4 mm | series A
+SUPPORT 3090288 | stock check 2026-08-23 | base elevation 9 mm | series B
+SUPPORT 3090289 | stock check 2026-08-23 | base elevation 6 mm | series F
+SUPPORT 3090290 | stock check 2026-08-24 | base elevation 1 mm | series C
+SUPPORT 3090291 | stock check 2026-08-25 | base elevation 9 mm | series A
+DRAWER 3090292 | survey 2026-08-26 | usable closed height 24 mm | bank B
+SUPPORT 3090293 | stock check 2026-08-27 | base elevation 1 mm | series B
+SUPPORT 3090294 | stock check 2026-08-27 | base elevation 6 mm | series A
+DRAWER 3090295 | survey 2026-08-28 | usable closed height 93 mm | bank F
+SUPPORT 3090296 | stock check 2026-08-29 | base elevation 5 mm | series C
+DRAWER 3090297 | survey 2026-08-30 | usable closed height 98 mm | bank B
+SUPPORT 3090298 | stock check 2026-08-31 | base elevation 7 mm | series D
+SUPPORT 3090299 | stock check 2026-08-31 | base elevation 1 mm | series F
+SUPPORT 3090300 | stock check 2026-09-01 | base elevation 1 mm | series C
+DRAWER 3090301 | survey 2026-09-02 | usable closed height 85 mm | bank D
+DRAWER 3090302 | survey 2026-09-03 | usable closed height 85 mm | bank E
+DRAWER 3090303 | survey 2026-09-04 | usable closed height 169 mm | bank B
+SUPPORT 3090304 | stock check 2026-09-05 | base elevation 1 mm | series F
+DRAWER 3090305 | survey 2026-09-05 | usable closed height 131 mm | bank D
+SUPPORT 3090306 | stock check 2026-09-06 | base elevation 8 mm | series B
+DRAWER 3090307 | survey 2026-09-07 | usable closed height 84 mm | bank D
+DRAWER 3090308 | survey 2026-09-08 | usable closed height 199 mm | bank D
+DRAWER 3090309 | survey 2026-09-09 | usable closed height 22 mm | bank A
+SUPPORT 3090310 | stock check 2026-09-09 | base elevation 4 mm | series E
+SUPPORT 3090311 | stock check 2026-09-10 | base elevation 3 mm | series A
+SUPPORT 3090312 | stock check 2026-09-11 | base elevation 4 mm | series D
+DRAWER 3090313 | survey 2026-09-12 | usable closed height 27 mm | bank F
+DRAWER 3090314 | survey 2026-09-13 | usable closed height 141 mm | bank B
+SUPPORT 3090315 | stock check 2026-09-13 | base elevation 1 mm | series B
+DRAWER 3090316 | survey 2026-09-14 | usable closed height 172 mm | bank F
+DRAWER 3090317 | survey 2026-09-15 | usable closed height 52 mm | bank A
+SUPPORT 3090318 | stock check 2026-09-16 | base elevation 7 mm | series F
+DRAWER 3090319 | survey 2026-09-17 | usable closed height 158 mm | bank C
+SUPPORT 3090320 | stock check 2026-09-18 | base elevation 6 mm | series E
+DRAWER 3090321 | survey 2026-09-18 | usable closed height 65 mm | bank E
+SUPPORT 3090322 | stock check 2026-09-19 | base elevation 8 mm | series E
+DRAWER 3090323 | survey 2026-09-20 | usable closed height 61 mm | bank B
+DRAWER 3090324 | survey 2026-09-21 | usable closed height 112 mm | bank F
+SUPPORT 3090325 | stock check 2026-09-22 | base elevation 5 mm | series C
+DRAWER 3090326 | survey 2026-09-22 | usable closed height 138 mm | bank F
+SUPPORT 3090327 | stock check 2026-09-23 | base elevation 7 mm | series F
+DRAWER 3090328 | survey 2026-09-24 | usable closed height 161 mm | bank D
+SUPPORT 3090329 | stock check 2026-09-25 | base elevation 4 mm | series D
+DRAWER 3090330 | survey 2026-09-26 | usable closed height 82 mm | bank C
+DRAWER 3090331 | survey 2026-09-26 | usable closed height 25 mm | bank C
+DRAWER 3090332 | survey 2026-09-27 | usable closed height 149 mm | bank A
+DRAWER 3090333 | survey 2026-09-28 | usable closed height 21 mm | bank C
+DRAWER 3090334 | survey 2026-09-29 | usable closed height 197 mm | bank A
+SUPPORT 3090335 | stock check 2026-09-30 | base elevation 1 mm | series F
+SUPPORT 3090336 | stock check 2026-10-01 | base elevation 7 mm | series F
+SUPPORT 3090337 | stock check 2026-10-01 | base elevation 7 mm | series F
+SUPPORT 3090338 | stock check 2026-10-02 | base elevation 7 mm | series D
+SUPPORT 3090339 | stock check 2026-10-03 | base elevation 1 mm | series E
+SUPPORT 3090340 | stock check 2026-10-04 | base elevation 2 mm | series D
+DRAWER 3090341 | survey 2026-10-05 | usable closed height 104 mm | bank F
+SUPPORT 3090342 | stock check 2026-10-05 | base elevation 6 mm | series B
+DRAWER 3090343 | survey 2026-10-06 | usable closed height 131 mm | bank E
+DRAWER 3090344 | survey 2026-10-07 | usable closed height 95 mm | bank A
+DRAWER 3090345 | survey 2026-10-08 | usable closed height 130 mm | bank C
+SUPPORT 3090346 | stock check 2026-10-09 | base elevation 9 mm | series D
+DRAWER 3090347 | survey 2026-10-09 | usable closed height 123 mm | bank D
+DRAWER 3090348 | survey 2026-10-10 | usable closed height 44 mm | bank A
+DRAWER 3090349 | survey 2026-10-11 | usable closed height 117 mm | bank E
+SUPPORT 3090350 | stock check 2026-10-12 | base elevation 4 mm | series A
+DRAWER 3090351 | survey 2026-10-13 | usable closed height 186 mm | bank F
+SUPPORT 3090352 | stock check 2026-10-14 | base elevation 4 mm | series A
+DRAWER 3090353 | survey 2026-10-14 | usable closed height 93 mm | bank C
+DRAWER 3090354 | survey 2026-10-15 | usable closed height 147 mm | bank E
+DRAWER 3090355 | survey 2026-10-16 | usable closed height 181 mm | bank C
+DRAWER 3090356 | survey 2026-10-17 | usable closed height 59 mm | bank A
+DRAWER 3090357 | survey 2026-10-18 | usable closed height 84 mm | bank D
+SUPPORT 3090358 | stock check 2026-10-18 | base elevation 4 mm | series F
+SUPPORT 3090359 | stock check 2026-10-19 | base elevation 1 mm | series F
+DRAWER 3090360 | survey 2026-10-20 | usable closed height 37 mm | bank F
+DRAWER 3090361 | survey 2026-10-21 | usable closed height 178 mm | bank D
+DRAWER 3090362 | survey 2026-10-22 | usable closed height 48 mm | bank A
+SUPPORT 3090363 | stock check 2026-10-22 | base elevation 2 mm | series C
+SUPPORT 3090364 | stock check 2026-10-23 | base elevation 3 mm | series C
+DRAWER 3090365 | survey 2026-10-24 | usable closed height 80 mm | bank F
+SUPPORT 3090366 | stock check 2026-10-25 | base elevation 8 mm | series E
+DRAWER 3090367 | survey 2026-10-26 | usable closed height 63 mm | bank B
+DRAWER 3090368 | survey 2026-10-27 | usable closed height 129 mm | bank B
+SUPPORT 3090369 | stock check 2026-10-27 | base elevation 4 mm | series D
+SUPPORT 3090370 | stock check 2026-10-28 | base elevation 2 mm | series B
+SUPPORT 3090371 | stock check 2026-10-29 | base elevation 6 mm | series A
+DRAWER 3090372 | survey 2026-10-30 | usable closed height 123 mm | bank B
+SUPPORT 3090373 | stock check 2026-10-31 | base elevation 8 mm | series B
+SUPPORT 3090374 | stock check 2026-10-31 | base elevation 7 mm | series B
+DRAWER 3090375 | survey 2026-11-01 | usable closed height 66 mm | bank A
+SUPPORT 3090376 | stock check 2026-11-02 | base elevation 2 mm | series B
+DRAWER 3090377 | survey 2026-11-03 | usable closed height 38 mm | bank A
+DRAWER 3090378 | survey 2026-11-04 | usable closed height 26 mm | bank C
+DRAWER 3090379 | survey 2026-11-04 | usable closed height 138 mm | bank E
+DRAWER 3090380 | survey 2026-11-05 | usable closed height 102 mm | bank B
+DRAWER 3090381 | survey 2026-11-06 | usable closed height 115 mm | bank A
+SUPPORT 3090382 | stock check 2026-11-07 | base elevation 7 mm | series A
+DRAWER 3090383 | survey 2026-11-08 | usable closed height 96 mm | bank C
+DRAWER 3090384 | survey 2026-11-09 | usable closed height 69 mm | bank A
+SUPPORT 3090385 | stock check 2026-11-09 | base elevation 3 mm | series C
+SUPPORT 3090386 | stock check 2026-11-10 | base elevation 9 mm | series E
+DRAWER 3090387 | survey 2026-11-11 | usable closed height 138 mm | bank D
+SUPPORT 3090388 | stock check 2026-11-12 | base elevation 9 mm | series B
+SUPPORT 3090389 | stock check 2026-11-13 | base elevation 8 mm | series F
+SUPPORT 3090390 | stock check 2026-11-13 | base elevation 6 mm | series C
+DRAWER 3090391 | survey 2026-11-14 | usable closed height 101 mm | bank F
+DRAWER 3090392 | survey 2026-11-15 | usable closed height 58 mm | bank D
+SUPPORT 3090393 | stock check 2026-11-16 | base elevation 4 mm | series B
+DRAWER 3090394 | survey 2026-11-17 | usable closed height 169 mm | bank C
+DRAWER 3090395 | survey 2026-11-17 | usable closed height 146 mm | bank B
+DRAWER 3090396 | survey 2026-11-18 | usable closed height 57 mm | bank D
+SUPPORT 3090397 | stock check 2026-11-19 | base elevation 6 mm | series C
+DRAWER 3090398 | survey 2026-11-20 | usable closed height 48 mm | bank E
+DRAWER 3090399 | survey 2026-11-21 | usable closed height 48 mm | bank A
+SUPPORT 3090400 | stock check 2026-11-22 | base elevation 6 mm | series C
+DRAWER 3090401 | survey 2026-11-22 | usable closed height 93 mm | bank C
+DRAWER 3090402 | survey 2026-11-23 | usable closed height 147 mm | bank C
+DRAWER 3090403 | survey 2026-11-24 | usable closed height 172 mm | bank C
+SUPPORT 3090404 | stock check 2026-11-25 | base elevation 5 mm | series A
+SUPPORT 3090405 | stock check 2026-11-26 | base elevation 3 mm | series F
+SUPPORT 3090406 | stock check 2026-11-26 | base elevation 1 mm | series B
+SUPPORT 3090407 | stock check 2026-11-27 | base elevation 8 mm | series C
+SUPPORT 3090408 | stock check 2026-11-28 | base elevation 9 mm | series E
+SUPPORT 3090409 | stock check 2026-11-29 | base elevation 9 mm | series E
+DRAWER 3090410 | survey 2026-11-30 | usable closed height 186 mm | bank E
+DRAWER 3090411 | survey 2026-11-30 | usable closed height 95 mm | bank F
+SUPPORT 3090412 | stock check 2026-12-01 | base elevation 2 mm | series A
+DRAWER 3090413 | survey 2026-12-02 | usable closed height 23 mm | bank F
+DRAWER 3090414 | survey 2026-12-03 | usable closed height 133 mm | bank A
+SUPPORT 3090415 | stock check 2026-12-04 | base elevation 6 mm | series F
+SUPPORT 3090416 | stock check 2026-12-05 | base elevation 4 mm | series E
+DRAWER 3090417 | survey 2026-12-05 | usable closed height 34 mm | bank B
+DRAWER 3090418 | survey 2026-12-06 | usable closed height 147 mm | bank D
+DRAWER 3090419 | survey 2026-12-07 | usable closed height 122 mm | bank A
+SUPPORT 3090420 | stock check 2026-12-08 | base elevation 9 mm | series B
+SUPPORT 3090421 | stock check 2026-12-09 | base elevation 4 mm | series E
+SUPPORT 3090422 | stock check 2026-12-09 | base elevation 4 mm | series C
+DRAWER 3090423 | survey 2026-12-10 | usable closed height 174 mm | bank D
+DRAWER 3090424 | survey 2026-12-11 | usable closed height 56 mm | bank D
+SUPPORT 3090425 | stock check 2026-12-12 | base elevation 2 mm | series A
+SUPPORT 3090426 | stock check 2026-12-13 | base elevation 6 mm | series D
+SUPPORT 3090427 | stock check 2026-12-13 | base elevation 4 mm | series D
+DRAWER 3090428 | survey 2026-12-14 | usable closed height 84 mm | bank F
+SUPPORT 3090429 | stock check 2026-12-15 | base elevation 3 mm | series F
+DRAWER 3090430 | survey 2026-12-16 | usable closed height 123 mm | bank A
+DRAWER 3090431 | survey 2026-12-17 | usable closed height 159 mm | bank F
+SUPPORT 3090432 | stock check 2026-12-18 | base elevation 1 mm | series E
+DRAWER 3090433 | survey 2026-12-18 | usable closed height 172 mm | bank B
+SUPPORT 3090434 | stock check 2026-12-19 | base elevation 9 mm | series E
+SUPPORT 3090435 | stock check 2026-12-20 | base elevation 6 mm | series B
+DRAWER 3090436 | survey 2026-12-21 | usable closed height 51 mm | bank B
+SUPPORT 3090437 | stock check 2026-12-22 | base elevation 2 mm | series A
+DRAWER 3090438 | survey 2026-12-22 | usable closed height 83 mm | bank D
+DRAWER 3090439 | survey 2026-12-23 | usable closed height 184 mm | bank F
+DRAWER 3090440 | survey 2026-12-24 | usable closed height 180 mm | bank C
+DRAWER 3090441 | survey 2026-12-25 | usable closed height 35 mm | bank C
+SUPPORT 3090442 | stock check 2026-12-26 | base elevation 7 mm | series B
+SUPPORT 3090443 | stock check 2026-12-26 | base elevation 1 mm | series A
+SUPPORT 3090444 | stock check 2026-12-27 | base elevation 1 mm | series E
+DRAWER 3090445 | survey 2026-12-28 | usable closed height 44 mm | bank C
+SUPPORT 3090446 | stock check 2026-12-29 | base elevation 4 mm | series C
+SUPPORT 3090447 | stock check 2026-12-30 | base elevation 6 mm | series B
+The lid stop in D-22 is already accounted for in its listed usable height.
+
+$ condition read TC-482 --format text
+Inspection 2026-12-14 09:40 | Tavi Sornel
+Gray wash stable under visual inspection. One old chipped rib tip, with no loose fragment in the packet. Hairline across rear flange visible under raking light. Depth and date of formation undetermined.
+Disposition: hold on IN-4 pending passive observation and condition release. No tape, adhesive, coating, or pressure on the flange.
+
+$ accession permissions show --role teaching-technician --format yaml
+role: teaching-technician
+allow:
+  - stage teaching catalog rows
+  - proof local teaching labels
+  - record condition observations
+  - move released teaching objects between approved locations
+  - open source discrepancy tickets
+deny:
+  - modify source accessions
+  - add, remove, or replace authoritative provenance links
+review_owner: registrar
+exception: the teaching draft may cite the supported source accession in its source_reference field while review is pending
+The internal teaching draft and the authoritative provenance links are separate records.
+
+$ catalog stage TC-482 --format json
+{
+  "object": "TC-482",
+  "record_state": "staged",
+  "object_class": "teaching replica",
+  "material": "gypsum with gray wash",
+  "source_reference": "SRC-614",
+  "source_locality": "Silt Lantern Quarry",
+  "source_bed": "SL-4c",
+  "source_older_ma": 168.427,
+  "source_younger_ma": 167.863,
+  "manufacture_year": 2017,
+  "location": "IN-4"
+}
+The mold register records the pull in 2017. The age fields refer to the source bed.
+
+$ registrar ticket open --object TC-482 --type provenance-conflict --format text
+Ticket PR-208 opened internally at 2026-12-14 10:11.
+Requested review: adjudicate legacy links SRC-614 and SRC-641.
+Evidence attached: cast underside marking, bound mold register, both field sheets, packing bench memo.
+Teaching draft source reference: SRC-614.
+State: awaiting registrar review.
+Authoritative link change: none.
+
+$ label proof TC-482 --convention 3 --format text
+TEACHING REPLICA · TC-482
+Ribbed ammonoid cast
+Source locality: Silt Lantern Quarry, Bench 4
+Source bed: 168.43–167.86 Ma
+Cast made in 2017
+
+Proof status: passed formatting check. Printed: no.
+The source age line uses the central ages of the accepted lower and upper ash markers.
+
+$ condition release-status TC-482 --format yaml
+checked: 2026-12-14T14:05:00
+object: TC-482
+observer: Mella Dravik
+comparison: no visible extension of flange hairline during passive observation
+handling_release: granted
+release_scope: supported move to approved teaching drawer
+restrictions: lift from below with both hands; keep pressure off flange
+current_location: IN-4
+The release permits the move. It does not characterize the interior of the hairline.
+
+$ placement queue inspect TC-482 --format text
+TC-482 | PHYSICALLY ON IN-4 | PLACEMENT SCAN PENDING
+Support PE-19 reserved at the incoming bench.
+Drawer occupancy recheck at 14:08: D-18 empty; D-22 empty; D-31 empty.
+Label proof attached to the teaching draft.
+Ticket PR-208 remains awaiting review. An open registrar ticket does not block a released teaching placement.

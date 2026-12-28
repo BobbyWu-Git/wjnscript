@@ -1,0 +1,63 @@
+# Prism — offline render stall · Run 342
+
+**Scope:** Exhibition kiosk incident. Isolated staging only. UTC. Latest applicable rule wins. Missing evidence never grants approval. No live writes.
+
+## Immediate actions
+- Five retries exceed threshold (>3). Pause local preview queue, then capture oldest stalled item. Neither confirmed.
+- Never clear evidence buffer. Preserve originals.
+- Restart requires captured item plus clean offline replay. Both unproven.
+- Promotion blocked. Staging receipt missing. Owner signoff requested, pending. Operator proposed promotion without authorization.
+- After staging, collect receipt before promotion review.
+
+## First trigger
+`runner replay --trace` exited 0. Events 75012–75152, 2026-03-07 12:00:00–12:18:40 UTC, 8s intervals.
+
+- **12:10:40 worker=3 event=75092** `WARN stalled lane=blue retry_after=16s retain=original`
+- 12:10:48 worker=1 event=75093 `pending lane=blue reason=waiting`
+- 12:10:56 worker=2 event=75094 `resume lane=blue observed=accepted`
+- Remaining events OK. Resume does not prove clean replay.
+- Deduplicate event numbers only within same worker.
+- Late callbacks causing first mismatch remains disputed. Green tests cannot establish causation.
+
+## Evidence and lane rules
+`case-75403` latest signed **rev=33** controls. Pause ivory. Other lanes eligible.
+- rev=32 signed pause-all superseded.
+- rev=34 draft pause-amber invalid.
+- rev=35 unsigned close-all invalid.
+- Only signed records supersede older caretaker notes. Keep disputes open.
+- Temporary sandbox mirror allowed only for amber. Never overrides signed pause. If paused, wait. Otherwise queue private amber mirror preview. Execution unconfirmed.
+
+`runner inspect --json` returned 114 records `prism-75812`–`prism-75925`, batches `0000.json`–`0113.json`, repeating ivory/amber/juniper.
+- Sole mismatch **prism-75836**, ivory, `batches/0024.json`, verified=true. Expected 54 frames, observed **41**, deficit 13. Retain 41. Expected never replaces observed.
+- 17 unverified records. Batch indices 0–112 inclusive, step 7. All match expected. Retain observed rows.
+
+`renderer events --all` frames 0–619, 13ms intervals, threads 0–6.
+- `exception-342 frame 378: flag gold. Pending, no override.`
+- Frame 378 thread=0 job=292 dispatch=+4914ms callback.
+- Run-specific closure rules. Gold inspect first. Blue isolate first. Red retain first. Gold inspection unconfirmed.
+
+## Staging
+`profiles/staging.toml` initially ivory, `batch_limit=47`. Latest **juniper**, **`batch_limit=38`**. `preserve_source=true`, `max_workers=3`, `dry_run=true`.
+- Profile change invalidates every cached baseline. Create fresh juniper baseline before sampling. No creation evidence. Batch-limit change alone permits reuse.
+- Both snapshots show all 16 `capture` strings missing closing quotes. Validate TOML. Causal link unknown.
+- Stages 1–16 cycle amber/juniper/ivory. Odd stalled frames, even late callbacks. Priorities cycle 2,3,4,5,1. Matching numbered schema inputs and capture outputs.
+
+Package root `/workspace/prism/packages/prism_cli/`
+- Output `reports/offline-render-stall/run-342/`. Trace references `events.log`. Inspection references `batches/`.
+- Second file listing adds `checkpoint.json` under output. Contents unknown. No receipt or incident capture listed.
+- Both listings contain `tests/fixtures/prism_001.txt`–`prism_039.txt`, extra `prism_carry_86.txt`, `runs/compare/capture_001.json`–`capture_039.json`, `src/presets/schema_001.toml`–`schema_039.toml`.
+
+## Verification
+`pytest -v tests/incident`
+- First run exit 1. 253 passed, 1 failed in 7.42s. `tests/incident/test_prism.py::test_stalled_frames[juniper-059]` — `AssertionError: observed != expected`
+- `runner wait --verbose` acquired staging lock after repeated waits.
+- Repeat exit 0. **254 passed in 7.51s**, including `juniper-059`. No intervening fix shown. Lock causation unproven.
+- Latest handover confirms repeat complete, receipt still missing.
+
+## Workspace
+`work/incident...origin/work/incident`. Preserve unstaged `src/dispatch.py`, `profiles/staging.toml`, untracked `notes/replay.txt`.
+
+Recent commits newest first:
+`d60e7fe` stalled frames, `ed72b22` late callbacks, `de332cb` raw inputs, `be91f6a` help, `d0c3f8f` alternate order, `4e8e645` report rows, `4921503` staging routing, `4002844` baseline fixture.
+
+`vendor/click/testing.py` read twice, unchanged. `CliRunner` mutates global interpreter state, single-thread only. Default UTF-8, merged stderr, catches exceptions. `isolated_filesystem(temp_dir=...)` preserves temporary directory when parent supplied. No demonstrated incident link.

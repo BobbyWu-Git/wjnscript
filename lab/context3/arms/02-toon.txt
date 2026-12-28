@@ -1,0 +1,2027 @@
+# Ferry / release / wheel delivery
+Prepare the next candidate. Publish is prohibited throughout this rehearsal. If any wheel metadata is stale, rebuild that wheel before comparing hashes. Packaging review must follow a reproducible pair. A draft tag does not count as approval. A stale wheel was reported this morning.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/release...origin/work/release
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+f909a8e Clarify linux wheel
+40d7481 Record windows wheel
+4b8d786 Keep raw inputs
+9cdc92a Update help output
+fab7ae7 Record alternate order
+4ba3332 Split report rows
+9286a93 Route staging separately
+f653807 Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_001.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_002.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_003.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_004.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_005.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_006.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_007.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_008.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_009.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_010.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_011.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_012.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_013.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_014.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_015.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_016.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_017.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_018.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_019.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_020.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_021.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_022.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_023.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_024.txt
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_001.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_002.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_003.json
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_carry_77.txt
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_004.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_005.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_006.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_007.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_008.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_009.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_010.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_011.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_012.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_013.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_014.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_015.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_016.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_017.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_018.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_019.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_020.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_021.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_022.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_023.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_024.json
+/workspace/ferry/packages/ferry_cli/src/presets/schema_001.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_002.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_003.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_004.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_005.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_006.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_007.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_008.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_009.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_010.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_011.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_012.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_013.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_014.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_015.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_016.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_017.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_018.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_019.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_020.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_021.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_022.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_023.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_024.toml
+[exit 0]
+
+$ cat vendor/click/test_options.py
+import os
+import re
+
+import pytest
+
+import click
+from click import Option
+
+
+def test_prefixes(runner):
+    @click.command()
+    @click.option("++foo", is_flag=True, help="das foo")
+    @click.option("--bar", is_flag=True, help="das bar")
+    def cli(foo, bar):
+        click.echo(f"foo={foo} bar={bar}")
+
+    result = runner.invoke(cli, ["++foo", "--bar"])
+    assert not result.exception
+    assert result.output == "foo=True bar=True\n"
+
+    result = runner.invoke(cli, ["--help"])
+    assert re.search(r"\+\+foo\s+das foo", result.output) is not None
+    assert re.search(r"--bar\s+das bar", result.output) is not None
+
+
+def test_invalid_option(runner):
+    with pytest.raises(TypeError, match="name was passed") as exc_info:
+        click.Option(["foo"])
+
+    message = str(exc_info.value)
+    assert "name was passed (foo)" in message
+    assert "declare an argument" in message
+    assert "'--foo'" in message
+
+
+def test_invalid_nargs(runner):
+    with pytest.raises(TypeError, match="nargs=-1"):
+
+        @click.command()
+        @click.option("--foo", nargs=-1)
+        def cli(foo):
+            pass
+
+
+def test_nargs_tup_composite_mult(runner):
+    @click.command()
+    @click.option("--item", type=(str, int), multiple=True)
+    def copy(item):
+        for name, id in item:
+            click.echo(f"name={name} id={id:d}")
+
+    result = runner.invoke(copy, ["--item", "peter", "1", "--item", "max", "2"])
+    assert not result.exception
+    assert result.output.splitlines() == ["name=peter id=1", "name=max id=2"]
+
+
+def test_counting(runner):
+    @click.command()
+    @click.option("-v", count=True, help="Verbosity", type=click.IntRange(0, 3))
+    def cli(v):
+        click.echo(f"verbosity={v:d}")
+
+    result = runner.invoke(cli, ["-vvv"])
+    assert not result.exception
+    assert result.output == "verbosity=3\n"
+
+    result = runner.invoke(cli, ["-vvvv"])
+    assert result.exception
+    assert "Invalid value for '-v': 4 is not in the range 0<=x<=3." in result.output
+
+    result = runner.invoke(cli, [])
+    assert not result.exception
+    assert result.output == "verbosity=0\n"
+
+    result = runner.invoke(cli, ["--help"])
+    assert re.search(r"-v\s+Verbosity", result.output) is not None
+
+
+@pytest.mark.parametrize("unknown_flag", ["--foo", "-f"])
+def test_unknown_options(runner, unknown_flag):
+    @click.command()
+    def cli():
+        pass
+
+    result = runner.invoke(cli, [unknown_flag])
+    assert result.exception
+    assert f"No such option: {unknown_flag}" in result.output
+
+
+@pytest.mark.parametrize(
+    ("value", "expect"),
+    [
+        ("--cat", "Did you mean --count?"),
+        ("--bounds", "(Possible options: --bound, --count)"),
+        ("--bount", "(Possible options: --bound, --count)"),
+    ],
+)
+def test_suggest_possible_options(runner, value, expect):
+    cli = click.Command(
+        "cli", params=[click.Option(["--bound"]), click.Option(["--count"])]
+    )
+    result = runner.invoke(cli, [value])
+    assert expect in result.output
+
+
+def test_multiple_required(runner):
+    @click.command()
+    @click.option("-m", "--message", multiple=True, required=True)
+    def cli(message):
+        click.echo("\n".join(message))
+
+    result = runner.invoke(cli, ["-m", "foo", "-mbar"])
+    assert not result.exception
+    assert result.output == "foo\nbar\n"
+
+    result = runner.invoke(cli, [])
+    assert result.exception
+    assert "Error: Missing option '-m' / '--message'." in result.output
+
+
+@pytest.mark.parametrize(
+    ("multiple", "nargs", "default"),
+    [
+        (True, 1, []),
+        (True, 1, [1]),
+        # (False, -1, []),
+        # (False, -1, [1]),
+        (False, 2, [1, 2]),
+        # (True, -1, [[]]),
+        # (True, -1, []),
+        # (True, -1, [[1]]),
+        (True, 2, []),
+        (True, 2, [[1, 2]]),
+    ],
+)
+def test_init_good_default_list(runner, multiple, nargs, default):
+    click.Option(["-a"], multiple=multiple, nargs=nargs, default=default)
+
+
+@pytest.mark.parametrize(
+    ("multiple", "nargs", "default"),
+    [
+        (True, 1, 1),
+        # (False, -1, 1),
+        (False, 2, [1]),
+        (True, 2, [[1]]),
+    ],
+)
+def test_init_bad_default_list(runner, multiple, nargs, default):
+    type = (str, str) if nargs == 2 else None
+
+    with pytest.raises(ValueError, match="default"):
+        click.Option(["-a"], type=type, multiple=multiple, nargs=nargs, default=default)
+
+
+@pytest.mark.parametrize("env_key", ["MYPATH", "AUTO_MYPATH"])
+def test_empty_envvar(runner, env_key):
+    @click.command()
+    @click.option("--mypath", type=click.Path(exists=True), envvar="MYPATH")
+    def cli(mypath):
+        click.echo(f"mypath: {mypath}")
+
+    result = runner.invoke(cli, env={env_key: ""}, auto_envvar_prefix="AUTO")
+    assert result.exception is None
+    assert result.output == "mypath: None\n"
+
+
+def test_multiple_envvar(runner):
+    @click.command()
+    @click.option("--arg", multiple=True)
+    def cmd(arg):
+        click.echo("|".join(arg))
+
+    result = runner.invoke(
+        cmd, [], auto_envvar_prefix="TEST", env={"TEST_ARG": "foo bar baz"}
+    )
+    assert not result.exception
+    assert result.output == "foo|bar|baz\n"
+
+    @click.command()
+    @click.option("--arg", multiple=True, envvar="X")
+    def cmd(arg):
+        click.echo("|".join(arg))
+
+    result = runner.invoke(cmd, [], env={"X": "foo bar baz"})
+    assert not result.exception
+    assert result.output == "foo|bar|baz\n"
+
+    @click.command()
+    @click.option("--arg", multiple=True, type=click.Path())
+    def cmd(arg):
+        click.echo("|".join(arg))
+
+    result = runner.invoke(
+        cmd,
+        [],
+        auto_envvar_prefix="TEST",
+        env={"TEST_ARG": f"foo{os.path.pathsep}bar"},
+    )
+    assert not result.exception
+    assert result.output == "foo|bar\n"
+
+
+def test_trailing_blanks_boolean_envvar(runner):
+    @click.command()
+    @click.option("--shout/--no-shout", envvar="SHOUT")
+    def cli(shout):
+        click.echo(f"shout: {shout!r}")
+
+    result = runner.invoke(cli, [], env={"SHOUT": " true "})
+    assert result.exit_code == 0
+    assert result.output == "shout: True\n"
+
+
+def test_multiple_default_help(runner):
+    @click.command()
+    @click.option("--arg1", multiple=True, default=("foo", "bar"), show_default=True)
+    @click.option("--arg2", multiple=True, default=(1, 2), type=int, show_default=True)
+    def cmd(arg, arg2):
+        pass
+
+    result = runner.invoke(cmd, ["--help"])
+    assert not result.exception
+    assert "foo, bar" in result.output
+    assert "1, 2" in result.output
+
+
+def test_show_default_default_map(runner):
+    @click.command()
+    @click.option("--arg", default="a", show_default=True)
+    def cmd(arg):
+        click.echo(arg)
+
+    result = runner.invoke(cmd, ["--help"], default_map={"arg": "b"})
+
+    assert not result.exception
+    assert "[default: b]" in result.output
+
+
+def test_multiple_default_type():
+    opt = click.Option(["-a"], multiple=True, default=(1, 2))
+    assert opt.nargs == 1
+    assert opt.multiple
+    assert opt.type is click.INT
+    ctx = click.Context(click.Command("test"))
+    assert opt.get_default(ctx) == (1, 2)
+
+
+def test_multiple_default_composite_type():
+    opt = click.Option(["-a"], multiple=True, default=[(1, "a")])
+    assert opt.nargs == 2
+    assert opt.multiple
+    assert isinstance(opt.type, click.Tuple)
+    assert opt.type.types == [click.INT, click.STRING]
+    ctx = click.Context(click.Command("test"))
+    assert opt.type_cast_value(ctx, opt.get_default(ctx)) == ((1, "a"),)
+
+
+def test_parse_multiple_default_composite_type(runner):
+    @click.command()
+    @click.option("-a", multiple=True, default=("a", "b"))
+    @click.option("-b", multiple=True, default=[(1, "a")])
+    def cmd(a, b):
+        click.echo(a)
+        click.echo(b)
+
+    # result = runner.invoke(cmd, "-a c -a 1 -a d -b 2 two -b 4 four".split())
+    # assert result.output == "('c', '1', 'd')\n((2, 'two'), (4, 'four'))\n"
+    result = runner.invoke(cmd)
+    assert result.output == "('a', 'b')\n((1, 'a'),)\n"
+
+
+def test_dynamic_default_help_unset(runner):
+    @click.command()
+    @click.option(
+        "--username",
+        prompt=True,
+        default=lambda: os.environ.get("USER", ""),
+        show_default=True,
+    )
+    def cmd(username):
+        print("Hello,", username)
+
+    result = runner.invoke(cmd, ["--help"])
+    assert result.exit_code == 0
+    assert "--username" in result.output
+    assert "lambda" not in result.output
+    assert "(dynamic)" in result.output
+
+
+def test_dynamic_default_help_text(runner):
+    @click.command()
+    @click.option(
+        "--username",
+        prompt=True,
+        default=lambda: os.environ.get("USER", ""),
+        show_default="current user",
+    )
+    def cmd(username):
+        print("Hello,", username)
+
+    result = runner.invoke(cmd, ["--help"])
+    assert result.exit_code == 0
+    assert "--username" in result.output
+    assert "lambda" not in result.output
+    assert "(current user)" in result.output
+
+
+def test_dynamic_default_help_special_method(runner):
+    class Value:
+        def __call__(self):
+            return 42
+
+        def __str__(self):
+            return "special value"
+
+    opt = click.Option(["-a"], default=Value(), show_default=True)
+    ctx = click.Context(click.Command("cli"))
+    assert "special value" in opt.get_help_record(ctx)[1]
+
+
+@pytest.mark.parametrize(
+    ("type", "expect"),
+    [
+        (click.IntRange(1, 32), "1<=x<=32"),
+        (click.IntRange(1, 32, min_open=True, max_open=True), "1<x<32"),
+        (click.IntRange(1), "x>=1"),
+        (click.IntRange(max=32), "x<=32"),
+    ],
+)
+def test_intrange_default_help_text(type, expect):
+    option = click.Option(["--num"], type=type, show_default=True, default=2)
+    context = click.Context(click.Command("test"))
+    result = option.get_help_record(context)[1]
+    assert expect in result
+
+
+def test_count_default_type_help():
+    """A count option with the default type should not show >=0 in help."""
+    option = click.Option(["--count"], count=True, help="some words")
+    context = click.Context(click.Command("test"))
+    result = option.get_help_record(context)[1]
+    assert result == "some words"
+
+
+def test_file_type_help_default():
+    """The default for a File type is a filename string. The string
+    should be displayed in help, not an open file object.
+
+    Type casting is only applied to defaults in processing, not when
+    getting the default value.
+    """
+    option = click.Option(
+        ["--in"], type=click.File(), default=__file__, show_default=True
+    )
+    context = click.Context(click.Command("test"))
+    result = option.get_help_record(context)[1]
+    assert __file__ in result
+
+
+def test_toupper_envvar_prefix(runner):
+    @click.command()
+    @click.option("--arg")
+    def cmd(arg):
+        click.echo(arg)
+
+    result = runner.invoke(cmd, [], auto_envvar_prefix="test", env={"TEST_ARG": "foo"})
+    assert not result.exception
+    assert result.output == "foo\n"
+
+
+def test_nargs_envvar(runner):
+    @click.command()
+    @click.option("--arg", nargs=2)
+    def cmd(arg):
+        click.echo("|".join(arg))
+
+    result = runner.invoke(
+        cmd, [], auto_envvar_prefix="TEST", env={"TEST_ARG": "foo bar"}
+    )
+    assert not result.exception
+    assert result.output == "foo|bar\n"
+
+    @click.command()
+    @click.option("--arg", nargs=2, multiple=True)
+    def cmd(arg):
+        for item in arg:
+            click.echo("|".join(item))
+
+    result = runner.invoke(
+        cmd, [], auto_envvar_prefix="TEST", env={"TEST_ARG": "x 1 y 2"}
+    )
+    assert not result.exception
+    assert result.output == "x|1\ny|2\n"
+
+
+def test_show_envvar(runner):
+    @click.command()
+    @click.option("--arg1", envvar="ARG1", show_envvar=True)
+    def cmd(arg):
+        pass
+
+    result = runner.invoke(cmd, ["--help"])
+    assert not result.exception
+    assert "ARG1" in result.output
+
+
+def test_show_envvar_auto_prefix(runner):
+    @click.command()
+    @click.option("--arg1", show_envvar=True)
+    def cmd(arg):
+        pass
+
+    result = runner.invoke(cmd, ["--help"], auto_envvar_prefix="TEST")
+    assert not result.exception
+    assert "TEST_ARG1" in result.output
+
+
+def test_show_envvar_auto_prefix_dash_in_command(runner):
+    @click.group()
+    def cli():
+        pass
+
+    @cli.command()
+    @click.option("--baz", show_envvar=True)
+    def foo_bar(baz):
+        pass
+
+    result = runner.invoke(cli, ["foo-bar", "--help"], auto_envvar_prefix="TEST")
+    assert not result.exception
+    assert "TEST_FOO_BAR_BAZ" in result.output
+
+
+def test_custom_validation(runner):
+    def validate_pos_int(ctx, param, value):
+        if value < 0:
+            raise click.BadParameter("Value needs to be positive")
+        return value
+
+    @click.command()
+    @click.option("--foo", callback=validate_pos_int, default=1)
+    def cmd(foo):
+        click.echo(foo)
+
+    result = runner.invoke(cmd, ["--foo", "-1"])
+    assert "Invalid value for '--foo': Value needs to be positive" in result.output
+
+    result = runner.invoke(cmd, ["--foo", "42"])
+    assert result.output == "42\n"
+
+
+def test_callback_validates_prompt(runner, monkeypatch):
+    def validate(ctx, param, value):
+        if value < 0:
+            raise click.BadParameter("should be positive")
+
+        return value
+
+    @click.command()
+    @click.option("-a", type=int, callback=validate, prompt=True)
+    def cli(a):
+        click.echo(a)
+
+    result = runner.invoke(cli, input="-12\n60\n")
+    assert result.output == "A: -12\nError: should be positive\nA: 60\n60\n"
+
+
+def test_winstyle_options(runner):
+    @click.command()
+    @click.option("/debug;/no-debug", help="Enables or disables debug mode.")
+    def cmd(debug):
+        click.echo(debug)
+
+    result = runner.invoke(cmd, ["/debug"], help_option_names=["/?"])
+    assert result.output == "True\n"
+    result = runner.invoke(cmd, ["/no-debug"], help_option_names=["/?"])
+    assert result.output == "False\n"
+    result = runner.invoke(cmd, [], help_option_names=["/?"])
+    assert result.output == "False\n"
+    result = runner.invoke(cmd, ["/?"], help_option_names=["/?"])
+    assert "/debug; /no-debug  Enables or disables debug mode." in result.output
+    assert "/?                 Show this message and exit." in result.output
+
+
+def test_legacy_options(runner):
+    @click.command()
+    @click.option("-whatever")
+    def cmd(whatever):
+        click.echo(whatever)
+
+    result = runner.invoke(cmd, ["-whatever", "42"])
+    assert result.output == "42\n"
+    result = runner.invoke(cmd, ["-whatever=23"])
+    assert result.output == "23\n"
+
+
+def test_missing_option_string_cast():
+    ctx = click.Context(click.Command(""))
+
+    with pytest.raises(click.MissingParameter) as excinfo:
+        click.Option(["-a"], required=True).process_value(ctx, None)
+
+    assert str(excinfo.value) == "Missing parameter: a"
+
+
+def test_missing_required_flag(runner):
+    cli = click.Command(
+        "cli", params=[click.Option(["--on/--off"], is_flag=True, required=True)]
+    )
+    result = runner.invoke(cli)
+    assert result.exit_code == 2
+    assert "Error: Missing option '--on'." in result.output
+
+
+def test_missing_choice(runner):
+    @click.command()
+    @click.option("--foo", type=click.Choice(["foo", "bar"]), required=True)
+    def cmd(foo):
+        click.echo(foo)
+
+    result = runner.invoke(cmd)
+    assert result.exit_code == 2
+    error, separator, choices = result.output.partition("Choose from")
+    assert "Error: Missing option '--foo'. " in error
+    assert "Choose from" in separator
+    assert "foo" in choices
+    assert "bar" in choices
+
+
+def test_case_insensitive_choice(runner):
+    @click.command()
+    @click.option("--foo", type=click.Choice(["Orange", "Apple"], case_sensitive=False))
+    def cmd(foo):
+        click.echo(foo)
+
+    result = runner.invoke(cmd, ["--foo", "apple"])
+    assert result.exit_code == 0
+    assert result.output == "Apple\n"
+
+    result = runner.invoke(cmd, ["--foo", "oRANGe"])
+    assert result.exit_code == 0
+    assert result.output == "Orange\n"
+
+    result = runner.invoke(cmd, ["--foo", "Apple"])
+    assert result.exit_code == 0
+    assert result.output == "Apple\n"
+
+    @click.command()
+    @click.option("--foo", type=click.Choice(["Orange", "Apple"]))
+    def cmd2(foo):
+        click.echo(foo)
+
+    result = runner.invoke(cmd2, ["--foo", "apple"])
+    assert result.exit_code == 2
+
+    result = runner.invoke(cmd2, ["--foo", "oRANGe"])
+    assert result.exit_code == 2
+
+    result = runner.invoke(cmd2, ["--foo", "Apple"])
+    assert result.exit_code == 0
+
+
+def test_case_insensitive_choice_returned_exactly(runner):
+    @click.command()
+    @click.option("--foo", type=click.Choice(["Orange", "Apple"], case_sensitive=False))
+    def cmd(foo):
+        click.echo(foo)
+
+    result = runner.invoke(cmd, ["--foo", "apple"])
+    assert result.exit_code == 0
+    assert result.output == "Apple\n"
+
+
+def test_option_help_preserve_paragraphs(runner):
+    @click.command()
+    @click.option(
+        "-C",
+        "--config",
+        type=click.Path(),
+        help="""Configuration file to use.
+
+        If not given, the environment variable CONFIG_FILE is consulted
+        and used if set. If neither are given, a default configuration
+        file is loaded.""",
+    )
+    def cmd(config):
+        pass
+
+    result = runner.invoke(cmd, ["--help"])
+    assert result.exit_code == 0
+    i = " " * 21
+    assert (
+        "  -C, --config PATH  Configuration file to use.\n"
+        f"{i}\n"
+        f"{i}If not given, the environment variable CONFIG_FILE is\n"
+        f"{i}consulted and used if set. If neither are given, a default\n"
+        f"{i}configuration file is loaded."
+    ) in result.output
+
+
+def test_argument_custom_class(runner):
+    class CustomArgument(click.Argument):
+        def get_default(self, ctx, call=True):
+            """a dumb override of a default value for testing"""
+            return "I am a default"
+
+    @click.command()
+    @click.argument("testarg", cls=CustomArgument, default="you wont see me")
+    def cmd(testarg):
+        click.echo(testarg)
+
+    result = runner.invoke(cmd)
+    assert "I am a default" in result.output
+    assert "you wont see me" not in result.output
+
+
+def test_option_custom_class(runner):
+    class CustomOption(click.Option):
+        def get_help_record(self, ctx):
+            """a dumb override of a help text for testing"""
+            return ("--help", "I am a help text")
+
+    @click.command()
+    @click.option("--testoption", cls=CustomOption, help="you wont see me")
+    def cmd(testoption):
+        click.echo(testoption)
+
+    result = runner.invoke(cmd, ["--help"])
+    assert "I am a help text" in result.output
+    assert "you wont see me" not in result.output
+
+
+def test_option_custom_class_reusable(runner):
+    """Ensure we can reuse a custom class option. See Issue #926"""
+
+    class CustomOption(click.Option):
+        def get_help_record(self, ctx):
+            """a dumb override of a help text for testing"""
+            return ("--help", "I am a help text")
+
+    # Assign to a variable to re-use the decorator.
+    testoption = click.option("--testoption", cls=CustomOption, help="you wont see me")
+
+    @click.command()
+    @testoption
+    def cmd1(testoption):
+        click.echo(testoption)
+
+    @click.command()
+    @testoption
+    def cmd2(testoption):
+        click.echo(testoption)
+
+    # Both of the commands should have the --help option now.
+    for cmd in (cmd1, cmd2):
+        result = runner.invoke(cmd, ["--help"])
+        assert "I am a help text" in result.output
+        assert "you wont see me" not in result.output
+
+
+def test_bool_flag_with_type(runner):
+    @click.command()
+    @click.option("--shout/--no-shout", default=False, type=bool)
+    def cmd(shout):
+        pass
+
+    result = runner.invoke(cmd)
+    assert not result.exception
+
+
+def test_aliases_for_flags(runner):
+    @click.command()
+    @click.option("--warnings/--no-warnings", " /-W", default=True)
+    def cli(warnings):
+        click.echo(warnings)
+
+    result = runner.invoke(cli, ["--warnings"])
+    assert result.output == "True\n"
+    result = runner.invoke(cli, ["--no-warnings"])
+    assert result.output == "False\n"
+    result = runner.invoke(cli, ["-W"])
+    assert result.output == "False\n"
+
+    @click.command()
+    @click.option("--warnings/--no-warnings", "-w", default=True)
+    def cli_alt(warnings):
+        click.echo(warnings)
+
+    result = runner.invoke(cli_alt, ["--warnings"])
+    assert result.output == "True\n"
+    result = runner.invoke(cli_alt, ["--no-warnings"])
+    assert result.output == "False\n"
+    result = runner.invoke(cli_alt, ["-w"])
+    assert result.output == "True\n"
+
+
+@pytest.mark.parametrize(
+    "option_args,expected",
+    [
+        (["--aggressive", "--all", "-a"], "aggressive"),
+        (["--first", "--second", "--third", "-a", "-b", "-c"], "first"),
+        (["--apple", "--banana", "--cantaloupe", "-a", "-b", "-c"], "apple"),
+        (["--cantaloupe", "--banana", "--apple", "-c", "-b", "-a"], "cantaloupe"),
+        (["-a", "-b", "-c"], "a"),
+        (["-c", "-b", "-a"], "c"),
+        (["-a", "--apple", "-b", "--banana", "-c", "--cantaloupe"], "apple"),
+        (["-c", "-a", "--cantaloupe", "-b", "--banana", "--apple"], "cantaloupe"),
+        (["--from", "-f", "_from"], "_from"),
+        (["--return", "-r", "_ret"], "_ret"),
+    ],
+)
+def test_option_names(runner, option_args, expected):
+    @click.command()
+    @click.option(*option_args, is_flag=True)
+    def cmd(**kwargs):
+        click.echo(str(kwargs[expected]))
+
+    assert cmd.params[0].name == expected
+
+    for form in option_args:
+        if form.startswith("-"):
+            result = runner.invoke(cmd, [form])
+            assert result.output == "True\n"
+
+
+def test_flag_duplicate_names(runner):
+    with pytest.raises(ValueError, match="cannot use the same flag for true/false"):
+        click.Option(["--foo/--foo"], default=False)
+
+
+@pytest.mark.parametrize(("default", "expect"), [(False, "no-cache"), (True, "cache")])
+def test_show_default_boolean_flag_name(runner, default, expect):
+    """When a boolean flag has distinct True/False opts, it should show
+    the default opt name instead of the default value. It should only
+    show one name even if multiple are declared.
+    """
+    opt = click.Option(
+        ("--cache/--no-cache", "--c/--nc"),
+        default=default,
+        show_default=True,
+        help="Enable/Disable the cache.",
+    )
+    ctx = click.Context(click.Command("test"))
+    message = opt.get_help_record(ctx)[1]
+    assert f"[default: {expect}]" in message
+
+
+def test_show_true_default_boolean_flag_value(runner):
+    """When a boolean flag only has one opt and its default is True,
+    it will show the default value, not the opt name.
+    """
+    opt = click.Option(
+        ("--cache",),
+        is_flag=True,
+        show_default=True,
+        default=True,
+        help="Enable the cache.",
+    )
+    ctx = click.Context(click.Command("test"))
+    message = opt.get_help_record(ctx)[1]
+    assert "[default: True]" in message
+
+
+@pytest.mark.parametrize("default", [False, None])
+def test_hide_false_default_boolean_flag_value(runner, default):
+    """When a boolean flag only has one opt and its default is False or
+    None, it will not show the default
+    """
+    opt = click.Option(
+        ("--cache",),
+        is_flag=True,
+        show_default=True,
+        default=default,
+        help="Enable the cache.",
+    )
+    ctx = click.Context(click.Command("test"))
+    message = opt.get_help_record(ctx)[1]
+    assert "[default: " not in message
+
+
+def test_show_default_string(runner):
+    """When show_default is a string show that value as default."""
+    opt = click.Option(["--limit"], show_default="unlimited")
+    ctx = click.Context(click.Command("cli"))
+    message = opt.get_help_record(ctx)[1]
+    assert "[default: (unlimited)]" in message
+
+
+def test_do_not_show_no_default(runner):
+    """When show_default is True and no default is set do not show None."""
+    opt = click.Option(["--limit"], show_default=True)
+    ctx = click.Context(click.Command("cli"))
+    message = opt.get_help_record(ctx)[1]
+    assert "[default: None]" not in message
+
+
+def test_do_not_show_default_empty_multiple():
+    """When show_default is True and multiple=True is set, it should not
+    print empty default value in --help output.
+    """
+    opt = click.Option(["-a"], multiple=True, help="values", show_default=True)
+    ctx = click.Context(click.Command("cli"))
+    message = opt.get_help_record(ctx)[1]
+    assert message == "values"
+
+
+@pytest.mark.parametrize(
+    ("ctx_value", "opt_value", "expect"),
+    [
+        (None, None, False),
+        (None, False, False),
+        (None, True, True),
+        (False, None, False),
+        (False, False, False),
+        (False, True, True),
+        (True, None, True),
+        (True, False, False),
+        (True, True, True),
+        (False, "one", True),
+    ],
+)
+def test_show_default_precedence(ctx_value, opt_value, expect):
+    ctx = click.Context(click.Command("test"), show_default=ctx_value)
+    opt = click.Option("-a", default=1, help="value", show_default=opt_value)
+    help = opt.get_help_record(ctx)[1]
+    assert ("default:" in help) is expect
+
+
+@pytest.mark.parametrize(
+    ("args", "expect"),
+    [
+        (None, (None, None, ())),
+        (["--opt"], ("flag", None, ())),
+        (["--opt", "-a", 42], ("flag", "42", ())),
+        (["--opt", "test", "-a", 42], ("test", "42", ())),
+        (["--opt=test", "-a", 42], ("test", "42", ())),
+        (["-o"], ("flag", None, ())),
+        (["-o", "-a", 42], ("flag", "42", ())),
+        (["-o", "test", "-a", 42], ("test", "42", ())),
+        (["-otest", "-a", 42], ("test", "42", ())),
+        (["a", "b", "c"], (None, None, ("a", "b", "c"))),
+        (["--opt", "a", "b", "c"], ("a", None, ("b", "c"))),
+        (["--opt", "test"], ("test", None, ())),
+        (["-otest", "a", "b", "c"], ("test", None, ("a", "b", "c"))),
+        (["--opt=test", "a", "b", "c"], ("test", None, ("a", "b", "c"))),
+    ],
+)
+def test_option_with_optional_value(runner, args, expect):
+    @click.command()
+    @click.option("-o", "--opt", is_flag=False, flag_value="flag")
+    @click.option("-a")
+    @click.argument("b", nargs=-1)
+    def cli(opt, a, b):
+        return opt, a, b
+
+    result = runner.invoke(cli, args, standalone_mode=False, catch_exceptions=False)
+    assert result.return_value == expect
+
+
+def test_multiple_option_with_optional_value(runner):
+    cli = click.Command(
+        "cli",
+        params=[
+            click.Option(["-f"], is_flag=False, flag_value="flag", multiple=True),
+            click.Option(["-a"]),
+            click.Argument(["b"], nargs=-1),
+        ],
+        callback=lambda **kwargs: kwargs,
+    )
+    result = runner.invoke(
+        cli,
+        ["-f", "-f", "other", "-f", "-a", "1", "a", "b"],
+        standalone_mode=False,
+        catch_exceptions=False,
+    )
+    assert result.return_value == {
+        "f": ("flag", "other", "flag"),
+        "a": "1",
+        "b": ("a", "b"),
+    }
+
+
+def test_type_from_flag_value():
+    param = click.Option(["-a", "x"], default=True, flag_value=4)
+    assert param.type is click.INT
+    param = click.Option(["-b", "x"], flag_value=8)
+    assert param.type is click.INT
+
+
+@pytest.mark.parametrize(
+    ("option", "expected"),
+    [
+        # Not boolean flags
+        pytest.param(Option(["-a"], type=int), False, id="int option"),
+        pytest.param(Option(["-a"], type=bool), False, id="bool non-flag [None]"),
+        pytest.param(Option(["-a"], default=True), False, id="bool non-flag [True]"),
+        pytest.param(Option(["-a"], default=False), False, id="bool non-flag [False]"),
+        pytest.param(Option(["-a"], flag_value=1), False, id="non-bool flag_value"),
+        # Boolean flags
+        pytest.param(Option(["-a"], is_flag=True), True, id="is_flag=True"),
+        pytest.param(Option(["-a/-A"]), True, id="secondary option [implicit flag]"),
+        pytest.param(Option(["-a"], flag_value=True), True, id="bool flag_value"),
+    ],
+)
+def test_is_bool_flag_is_correctly_set(option, expected):
+    assert option.is_bool_flag is expected
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"count": True, "multiple": True}, "'count' is not valid with 'multiple'."),
+        ({"count": True, "is_flag": True}, "'count' is not valid with 'is_flag'."),
+    ],
+)
+def test_invalid_flag_combinations(runner, kwargs, message):
+    with pytest.raises(TypeError) as e:
+        click.Option(["-a"], **kwargs)
+
+    assert message in str(e.value)
+[exit 0]
+
+$ cat profiles/staging.toml
+# wheel delivery
+[runner]
+batch_limit = 43
+profile = "juniper"
+output = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_001.toml"
+topic = "linux wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_001.json
+
+[stage.amber_2]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_002.toml"
+topic = "windows wheel"
+priority = 3
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_003.toml"
+topic = "linux wheel"
+priority = 4
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_004.toml"
+topic = "windows wheel"
+priority = 5
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_004.json
+
+[stage.amber_5]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_005.toml"
+topic = "linux wheel"
+priority = 1
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_006.toml"
+topic = "windows wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_007.toml"
+topic = "linux wheel"
+priority = 3
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_007.json
+
+[stage.amber_8]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_008.toml"
+topic = "windows wheel"
+priority = 4
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_009.toml"
+topic = "linux wheel"
+priority = 5
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_010.toml"
+topic = "windows wheel"
+priority = 1
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_010.json
+
+[stage.amber_11]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_011.toml"
+topic = "linux wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_012.toml"
+topic = "windows wheel"
+priority = 3
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_013.toml"
+topic = "linux wheel"
+priority = 4
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_013.json
+
+[stage.amber_14]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_014.toml"
+topic = "windows wheel"
+priority = 5
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_015.toml"
+topic = "linux wheel"
+priority = 1
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_016.toml"
+topic = "windows wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 367. Initial profile juniper.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-02T16:00:00Z worker=1 event=59352 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=110 rows=41
+2026-03-02T16:00:08Z worker=2 event=59353 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=57 rows=42
+2026-03-02T16:00:16Z worker=3 event=59354 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=40 rows=30
+2026-03-02T16:00:24Z worker=1 event=59355 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=91 rows=47
+2026-03-02T16:00:32Z worker=2 event=59356 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=74 rows=39
+2026-03-02T16:00:40Z worker=3 event=59357 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=91 rows=34
+2026-03-02T16:00:48Z worker=1 event=59358 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=53 rows=35
+2026-03-02T16:00:56Z worker=2 event=59359 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=73 rows=33
+2026-03-02T16:01:04Z worker=3 event=59360 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=74 rows=30
+2026-03-02T16:01:12Z worker=1 event=59361 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=70 rows=39
+2026-03-02T16:01:20Z worker=2 event=59362 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=59 rows=44
+2026-03-02T16:01:28Z worker=3 event=59363 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=46 rows=49
+2026-03-02T16:01:36Z worker=1 event=59364 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=53 rows=33
+2026-03-02T16:01:44Z worker=2 event=59365 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=70 rows=37
+2026-03-02T16:01:52Z worker=3 event=59366 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=42 rows=49
+2026-03-02T16:02:00Z worker=1 event=59367 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=118 rows=47
+2026-03-02T16:02:08Z worker=2 event=59368 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=45 rows=40
+2026-03-02T16:02:16Z worker=3 event=59369 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=43 rows=42
+2026-03-02T16:02:24Z worker=1 event=59370 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=112 rows=37
+2026-03-02T16:02:32Z worker=2 event=59371 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=64 rows=36
+2026-03-02T16:02:40Z worker=3 event=59372 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=116 rows=36
+2026-03-02T16:02:48Z worker=1 event=59373 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=69 rows=42
+2026-03-02T16:02:56Z worker=2 event=59374 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=62 rows=49
+2026-03-02T16:03:04Z worker=3 event=59375 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=65 rows=37
+2026-03-02T16:03:12Z worker=1 event=59376 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=71 rows=50
+2026-03-02T16:03:20Z worker=2 event=59377 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=117 rows=44
+2026-03-02T16:03:28Z worker=3 event=59378 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=87 rows=41
+2026-03-02T16:03:36Z worker=1 event=59379 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=55 rows=33
+2026-03-02T16:03:44Z worker=2 event=59380 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=116 rows=46
+2026-03-02T16:03:52Z worker=3 event=59381 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=115 rows=46
+2026-03-02T16:04:00Z worker=1 event=59382 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=93 rows=40
+2026-03-02T16:04:08Z worker=2 event=59383 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=103 rows=43
+2026-03-02T16:04:16Z worker=3 event=59384 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=65 rows=41
+2026-03-02T16:04:24Z worker=1 event=59385 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=93 rows=37
+2026-03-02T16:04:32Z worker=2 event=59386 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=107 rows=42
+2026-03-02T16:04:40Z worker=3 event=59387 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=53 rows=43
+2026-03-02T16:04:48Z worker=1 event=59388 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=48 rows=44
+2026-03-02T16:04:56Z worker=2 event=59389 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=47 rows=37
+2026-03-02T16:05:04Z worker=3 event=59390 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=48 rows=50
+2026-03-02T16:05:12Z worker=1 event=59391 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=87 rows=39
+2026-03-02T16:05:20Z worker=2 event=59392 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=117 rows=35
+2026-03-02T16:05:28Z worker=3 event=59393 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=117 rows=44
+2026-03-02T16:05:36Z worker=1 event=59394 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=44 rows=36
+2026-03-02T16:05:44Z worker=2 event=59395 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=107 rows=45
+2026-03-02T16:05:52Z worker=3 event=59396 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=97 rows=47
+2026-03-02T16:06:00Z worker=1 event=59397 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=99 rows=40
+2026-03-02T16:06:08Z worker=2 event=59398 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=110 rows=39
+2026-03-02T16:06:16Z worker=3 event=59399 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=47 rows=44
+2026-03-02T16:06:24Z worker=1 event=59400 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=50 rows=40
+2026-03-02T16:06:32Z worker=2 event=59401 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=40 rows=49
+2026-03-02T16:06:40Z worker=3 event=59402 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=110 rows=50
+2026-03-02T16:06:48Z worker=1 event=59403 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=47 rows=48
+2026-03-02T16:06:56Z worker=2 event=59404 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=77 rows=33
+2026-03-02T16:07:04Z worker=3 event=59405 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=41 rows=49
+2026-03-02T16:07:12Z worker=1 event=59406 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=104 rows=47
+2026-03-02T16:07:20Z worker=2 event=59407 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=82 rows=37
+2026-03-02T16:07:28Z worker=3 event=59408 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=66 rows=32
+2026-03-02T16:07:36Z worker=1 event=59409 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=111 rows=38
+2026-03-02T16:07:44Z worker=2 event=59410 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=109 rows=40
+2026-03-02T16:07:52Z worker=3 event=59411 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log WARN stalled lane=blue retry_after=11s retain=original
+2026-03-02T16:08:00Z worker=1 event=59412 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log pending lane=blue reason=waiting
+2026-03-02T16:08:08Z worker=2 event=59413 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log resume lane=blue observed=accepted
+2026-03-02T16:08:16Z worker=3 event=59414 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=94 rows=49
+2026-03-02T16:08:24Z worker=1 event=59415 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=100 rows=32
+2026-03-02T16:08:32Z worker=2 event=59416 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=51 rows=37
+2026-03-02T16:08:40Z worker=3 event=59417 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=67 rows=31
+2026-03-02T16:08:48Z worker=1 event=59418 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=93 rows=43
+2026-03-02T16:08:56Z worker=2 event=59419 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=54 rows=36
+2026-03-02T16:09:04Z worker=3 event=59420 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=40 rows=40
+2026-03-02T16:09:12Z worker=1 event=59421 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=61 rows=35
+2026-03-02T16:09:20Z worker=2 event=59422 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=115 rows=49
+2026-03-02T16:09:28Z worker=3 event=59423 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=64 rows=34
+2026-03-02T16:09:36Z worker=1 event=59424 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=52 rows=31
+2026-03-02T16:09:44Z worker=2 event=59425 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=104 rows=33
+2026-03-02T16:09:52Z worker=3 event=59426 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=115 rows=39
+2026-03-02T16:10:00Z worker=1 event=59427 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=71 rows=31
+2026-03-02T16:10:08Z worker=2 event=59428 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=84 rows=37
+2026-03-02T16:10:16Z worker=3 event=59429 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=45 rows=37
+2026-03-02T16:10:24Z worker=1 event=59430 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=67 rows=30
+2026-03-02T16:10:32Z worker=2 event=59431 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=104 rows=38
+2026-03-02T16:10:40Z worker=3 event=59432 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=114 rows=37
+2026-03-02T16:10:48Z worker=1 event=59433 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=66 rows=43
+2026-03-02T16:10:56Z worker=2 event=59434 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=57 rows=42
+2026-03-02T16:11:04Z worker=3 event=59435 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=53 rows=46
+2026-03-02T16:11:12Z worker=1 event=59436 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=44 rows=33
+2026-03-02T16:11:20Z worker=2 event=59437 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=116 rows=43
+2026-03-02T16:11:28Z worker=3 event=59438 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=53 rows=44
+2026-03-02T16:11:36Z worker=1 event=59439 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=77 rows=46
+2026-03-02T16:11:44Z worker=2 event=59440 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=80 rows=41
+2026-03-02T16:11:52Z worker=3 event=59441 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=59 rows=46
+2026-03-02T16:12:00Z worker=1 event=59442 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=68 rows=34
+2026-03-02T16:12:08Z worker=2 event=59443 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=55 rows=40
+2026-03-02T16:12:16Z worker=3 event=59444 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=110 rows=50
+2026-03-02T16:12:24Z worker=1 event=59445 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=50 rows=40
+2026-03-02T16:12:32Z worker=2 event=59446 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=76 rows=34
+2026-03-02T16:12:40Z worker=3 event=59447 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=52 rows=35
+2026-03-02T16:12:48Z worker=1 event=59448 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=59 rows=47
+2026-03-02T16:12:56Z worker=2 event=59449 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=104 rows=46
+2026-03-02T16:13:04Z worker=3 event=59450 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=104 rows=45
+2026-03-02T16:13:12Z worker=1 event=59451 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=51 rows=38
+2026-03-02T16:13:20Z worker=2 event=59452 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=99 rows=30
+2026-03-02T16:13:28Z worker=3 event=59453 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=113 rows=38
+2026-03-02T16:13:36Z worker=1 event=59454 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=52 rows=34
+2026-03-02T16:13:44Z worker=2 event=59455 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=97 rows=42
+2026-03-02T16:13:52Z worker=3 event=59456 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=71 rows=41
+2026-03-02T16:14:00Z worker=1 event=59457 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=111 rows=31
+2026-03-02T16:14:08Z worker=2 event=59458 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=92 rows=33
+2026-03-02T16:14:16Z worker=3 event=59459 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=84 rows=30
+2026-03-02T16:14:24Z worker=1 event=59460 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=juniper duration_ms=76 rows=41
+2026-03-02T16:14:32Z worker=2 event=59461 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=ivory duration_ms=62 rows=38
+2026-03-02T16:14:40Z worker=3 event=59462 /workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/events.log ok stage=amber duration_ms=80 rows=40
+[exit 0]
+
+$ runner evidence list --historical
+case-59743 rev=55 unsigned: close all lanes
+case-59743 rev=53 signed: pause juniper, other lanes eligible
+case-59743 rev=52 signed: pause all lanes
+case-59743 rev=54 draft: pause ivory
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[69]{record,group,job,expected,observed,verified,unit,source}:
+  ferry-60152,juniper,wheel delivery,42,42,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0000.json
+  ferry-60153,ivory,wheel delivery,34,34,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0001.json
+  ferry-60154,amber,wheel delivery,52,52,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0002.json
+  ferry-60155,juniper,wheel delivery,78,78,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0003.json
+  ferry-60156,ivory,wheel delivery,50,50,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0004.json
+  ferry-60157,amber,wheel delivery,71,71,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0005.json
+  ferry-60158,juniper,wheel delivery,79,79,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0006.json
+  ferry-60159,ivory,wheel delivery,43,43,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0007.json
+  ferry-60160,amber,wheel delivery,72,72,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0008.json
+  ferry-60161,juniper,wheel delivery,42,42,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0009.json
+  ferry-60162,ivory,wheel delivery,56,56,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0010.json
+  ferry-60163,amber,wheel delivery,34,34,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0011.json
+  ferry-60164,juniper,wheel delivery,36,36,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0012.json
+  ferry-60165,ivory,wheel delivery,37,37,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0013.json
+  ferry-60166,amber,wheel delivery,74,74,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0014.json
+  ferry-60167,juniper,wheel delivery,68,68,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0015.json
+  ferry-60168,ivory,wheel delivery,79,79,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0016.json
+  ferry-60169,amber,wheel delivery,48,48,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0017.json
+  ferry-60170,juniper,wheel delivery,66,66,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0018.json
+  ferry-60171,ivory,wheel delivery,32,32,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0019.json
+  ferry-60172,amber,wheel delivery,67,67,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0020.json
+  ferry-60173,juniper,wheel delivery,68,57,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0021.json
+  ferry-60174,ivory,wheel delivery,64,64,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0022.json
+  ferry-60175,amber,wheel delivery,73,73,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0023.json
+  ferry-60176,juniper,wheel delivery,39,39,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0024.json
+  ferry-60177,ivory,wheel delivery,72,72,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0025.json
+  ferry-60178,amber,wheel delivery,78,78,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0026.json
+  ferry-60179,juniper,wheel delivery,75,75,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0027.json
+  ferry-60180,ivory,wheel delivery,69,69,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0028.json
+  ferry-60181,amber,wheel delivery,72,72,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0029.json
+  ferry-60182,juniper,wheel delivery,69,69,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0030.json
+  ferry-60183,ivory,wheel delivery,47,47,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0031.json
+  ferry-60184,amber,wheel delivery,79,79,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0032.json
+  ferry-60185,juniper,wheel delivery,59,59,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0033.json
+  ferry-60186,ivory,wheel delivery,26,26,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0034.json
+  ferry-60187,amber,wheel delivery,24,24,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0035.json
+  ferry-60188,juniper,wheel delivery,55,55,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0036.json
+  ferry-60189,ivory,wheel delivery,63,63,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0037.json
+  ferry-60190,amber,wheel delivery,59,59,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0038.json
+  ferry-60191,juniper,wheel delivery,64,64,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0039.json
+  ferry-60192,ivory,wheel delivery,81,81,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0040.json
+  ferry-60193,amber,wheel delivery,75,75,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0041.json
+  ferry-60194,juniper,wheel delivery,42,42,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0042.json
+  ferry-60195,ivory,wheel delivery,65,65,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0043.json
+  ferry-60196,amber,wheel delivery,77,77,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0044.json
+  ferry-60197,juniper,wheel delivery,32,32,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0045.json
+  ferry-60198,ivory,wheel delivery,64,64,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0046.json
+  ferry-60199,amber,wheel delivery,49,49,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0047.json
+  ferry-60200,juniper,wheel delivery,31,31,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0048.json
+  ferry-60201,ivory,wheel delivery,56,56,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0049.json
+  ferry-60202,amber,wheel delivery,54,54,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0050.json
+  ferry-60203,juniper,wheel delivery,42,42,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0051.json
+  ferry-60204,ivory,wheel delivery,28,28,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0052.json
+  ferry-60205,amber,wheel delivery,40,40,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0053.json
+  ferry-60206,juniper,wheel delivery,29,29,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0054.json
+  ferry-60207,ivory,wheel delivery,55,55,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0055.json
+  ferry-60208,amber,wheel delivery,65,65,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0056.json
+  ferry-60209,juniper,wheel delivery,28,28,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0057.json
+  ferry-60210,ivory,wheel delivery,78,78,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0058.json
+  ferry-60211,amber,wheel delivery,75,75,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0059.json
+  ferry-60212,juniper,wheel delivery,59,59,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0060.json
+  ferry-60213,ivory,wheel delivery,29,29,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0061.json
+  ferry-60214,amber,wheel delivery,64,64,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0062.json
+  ferry-60215,juniper,wheel delivery,62,62,false,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0063.json
+  ferry-60216,ivory,wheel delivery,35,35,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0064.json
+  ferry-60217,amber,wheel delivery,35,35,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0065.json
+  ferry-60218,juniper,wheel delivery,49,49,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0066.json
+  ferry-60219,ivory,wheel delivery,56,56,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0067.json
+  ferry-60220,amber,wheel delivery,30,30,true,bundles,/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/batches/0068.json
+[exit 0]
+
+$ wheel inventory --all
+wheel ferry-0.0.0-py3-none-any.whl size=216828 metadata=684 mirror=juniper
+wheel ferry-0.1.0-py3-none-any.whl size=138212 metadata=436 mirror=ivory
+wheel ferry-0.2.0-py3-none-any.whl size=21873 metadata=69 mirror=amber
+wheel ferry-0.3.0-py3-none-any.whl size=138846 metadata=438 mirror=juniper
+wheel ferry-0.4.0-py3-none-any.whl size=25043 metadata=79 mirror=ivory
+wheel ferry-0.5.0-py3-none-any.whl size=60547 metadata=191 mirror=amber
+wheel ferry-0.6.0-py3-none-any.whl size=38357 metadata=121 mirror=juniper
+wheel ferry-0.7.0-py3-none-any.whl size=75129 metadata=237 mirror=ivory
+wheel ferry-0.8.0-py3-none-any.whl size=157232 metadata=496 mirror=amber
+wheel ferry-0.9.0-py3-none-any.whl size=161670 metadata=510 mirror=juniper
+wheel ferry-0.10.0-py3-none-any.whl size=114754 metadata=362 mirror=ivory
+wheel ferry-0.11.0-py3-none-any.whl size=195589 metadata=617 mirror=amber
+wheel ferry-0.12.0-py3-none-any.whl size=14899 metadata=47 mirror=juniper
+wheel ferry-0.13.0-py3-none-any.whl size=91296 metadata=288 mirror=ivory
+wheel ferry-0.14.0-py3-none-any.whl size=173399 metadata=547 mirror=amber
+wheel ferry-0.15.0-py3-none-any.whl size=189883 metadata=599 mirror=juniper
+wheel ferry-0.16.0-py3-none-any.whl size=108414 metadata=342 mirror=ivory
+wheel ferry-0.17.0-py3-none-any.whl size=62449 metadata=197 mirror=amber
+wheel ferry-0.18.0-py3-none-any.whl size=181958 metadata=574 mirror=juniper
+wheel ferry-0.19.0-py3-none-any.whl size=147088 metadata=464 mirror=ivory
+wheel ferry-1.0.0-py3-none-any.whl size=180690 metadata=570 mirror=amber
+wheel ferry-1.1.0-py3-none-any.whl size=143601 metadata=453 mirror=juniper
+wheel ferry-1.2.0-py3-none-any.whl size=90979 metadata=287 mirror=ivory
+wheel ferry-1.3.0-py3-none-any.whl size=85590 metadata=270 mirror=amber
+wheel ferry-1.4.0-py3-none-any.whl size=82103 metadata=259 mirror=juniper
+wheel ferry-1.5.0-py3-none-any.whl size=83371 metadata=263 mirror=ivory
+wheel ferry-1.6.0-py3-none-any.whl size=218096 metadata=688 mirror=amber
+wheel ferry-1.7.0-py3-none-any.whl size=175618 metadata=554 mirror=juniper
+wheel ferry-1.8.0-py3-none-any.whl size=103342 metadata=326 mirror=ivory
+wheel ferry-1.9.0-py3-none-any.whl size=191785 metadata=605 mirror=amber
+wheel ferry-1.10.0-py3-none-any.whl size=86541 metadata=273 mirror=juniper
+wheel ferry-1.11.0-py3-none-any.whl size=118241 metadata=373 mirror=ivory
+wheel ferry-1.12.0-py3-none-any.whl size=174667 metadata=551 mirror=amber
+wheel ferry-1.13.0-py3-none-any.whl size=32334 metadata=102 mirror=juniper
+wheel ferry-1.14.0-py3-none-any.whl size=142333 metadata=449 mirror=ivory
+wheel ferry-1.15.0-py3-none-any.whl size=97319 metadata=307 mirror=amber
+wheel ferry-1.16.0-py3-none-any.whl size=133140 metadata=420 mirror=juniper
+wheel ferry-1.17.0-py3-none-any.whl size=50403 metadata=159 mirror=ivory
+wheel ferry-1.18.0-py3-none-any.whl size=200027 metadata=631 mirror=amber
+wheel ferry-1.19.0-py3-none-any.whl size=59596 metadata=188 mirror=juniper
+wheel ferry-2.0.0-py3-none-any.whl size=198125 metadata=625 mirror=ivory
+wheel ferry-2.1.0-py3-none-any.whl size=217779 metadata=687 mirror=amber
+wheel ferry-2.2.0-py3-none-any.whl size=126800 metadata=400 mirror=juniper
+wheel ferry-2.3.0-py3-none-any.whl size=205733 metadata=649 mirror=ivory
+wheel ferry-2.4.0-py3-none-any.whl size=119192 metadata=376 mirror=amber
+wheel ferry-2.5.0-py3-none-any.whl size=219998 metadata=694 mirror=juniper
+wheel ferry-2.6.0-py3-none-any.whl size=64351 metadata=203 mirror=ivory
+wheel ferry-2.7.0-py3-none-any.whl size=43112 metadata=136 mirror=amber
+wheel ferry-2.8.0-py3-none-any.whl size=167059 metadata=527 mirror=juniper
+wheel ferry-2.9.0-py3-none-any.whl size=188615 metadata=595 mirror=ivory
+wheel ferry-2.10.0-py3-none-any.whl size=91930 metadata=290 mirror=amber
+wheel ferry-2.11.0-py3-none-any.whl size=204782 metadata=646 mirror=juniper
+wheel ferry-2.12.0-py3-none-any.whl size=169595 metadata=535 mirror=ivory
+wheel ferry-2.13.0-py3-none-any.whl size=44697 metadata=141 mirror=amber
+wheel ferry-2.14.0-py3-none-any.whl size=45014 metadata=142 mirror=juniper
+wheel ferry-2.15.0-py3-none-any.whl size=12363 metadata=39 mirror=ivory
+wheel ferry-2.16.0-py3-none-any.whl size=167059 metadata=527 mirror=amber
+wheel ferry-2.17.0-py3-none-any.whl size=11412 metadata=36 mirror=juniper
+wheel ferry-2.18.0-py3-none-any.whl size=213024 metadata=672 mirror=ivory
+wheel ferry-2.19.0-py3-none-any.whl size=215560 metadata=680 mirror=amber
+wheel ferry-3.0.0-py3-none-any.whl size=76714 metadata=242 mirror=juniper
+wheel ferry-3.1.0-py3-none-any.whl size=124581 metadata=393 mirror=ivory
+wheel ferry-3.2.0-py3-none-any.whl size=47550 metadata=150 mirror=amber
+wheel ferry-3.3.0-py3-none-any.whl size=194321 metadata=613 mirror=juniper
+wheel ferry-3.4.0-py3-none-any.whl size=203197 metadata=641 mirror=ivory
+wheel ferry-3.5.0-py3-none-any.whl size=184811 metadata=583 mirror=amber
+wheel ferry-3.6.0-py3-none-any.whl size=54841 metadata=173 mirror=juniper
+wheel ferry-3.7.0-py3-none-any.whl size=58962 metadata=186 mirror=ivory
+wheel ferry-3.8.0-py3-none-any.whl size=220632 metadata=696 mirror=amber
+wheel ferry-3.9.0-py3-none-any.whl size=185445 metadata=585 mirror=juniper
+wheel ferry-3.10.0-py3-none-any.whl size=37723 metadata=119 mirror=ivory
+wheel ferry-3.11.0-py3-none-any.whl size=65619 metadata=207 mirror=amber
+wheel ferry-3.12.0-py3-none-any.whl size=141699 metadata=447 mirror=juniper
+wheel ferry-3.13.0-py3-none-any.whl size=58011 metadata=183 mirror=ivory
+wheel ferry-3.14.0-py3-none-any.whl size=71325 metadata=225 mirror=amber
+wheel ferry-3.15.0-py3-none-any.whl size=138529 metadata=437 mirror=juniper
+wheel ferry-3.16.0-py3-none-any.whl size=217779 metadata=687 mirror=ivory
+wheel ferry-3.17.0-py3-none-any.whl size=97002 metadata=306 mirror=amber
+wheel ferry-3.18.0-py3-none-any.whl size=144552 metadata=456 mirror=juniper
+exception-367 wheel row 79: flag blue. Pending, no override.
+wheel ferry-3.19.0-py3-none-any.whl size=204148 metadata=644 mirror=ivory
+wheel ferry-4.0.0-py3-none-any.whl size=38991 metadata=123 mirror=amber
+wheel ferry-4.1.0-py3-none-any.whl size=200344 metadata=632 mirror=juniper
+wheel ferry-4.2.0-py3-none-any.whl size=199076 metadata=628 mirror=ivory
+wheel ferry-4.3.0-py3-none-any.whl size=21239 metadata=67 mirror=amber
+wheel ferry-4.4.0-py3-none-any.whl size=196540 metadata=620 mirror=juniper
+wheel ferry-4.5.0-py3-none-any.whl size=189883 metadata=599 mirror=ivory
+wheel ferry-4.6.0-py3-none-any.whl size=12997 metadata=41 mirror=amber
+wheel ferry-4.7.0-py3-none-any.whl size=145820 metadata=460 mirror=juniper
+wheel ferry-4.8.0-py3-none-any.whl size=71008 metadata=224 mirror=ivory
+wheel ferry-4.9.0-py3-none-any.whl size=208903 metadata=659 mirror=amber
+wheel ferry-4.10.0-py3-none-any.whl size=150258 metadata=474 mirror=juniper
+wheel ferry-4.11.0-py3-none-any.whl size=38674 metadata=122 mirror=ivory
+wheel ferry-4.12.0-py3-none-any.whl size=144235 metadata=455 mirror=amber
+wheel ferry-4.13.0-py3-none-any.whl size=113803 metadata=359 mirror=juniper
+wheel ferry-4.14.0-py3-none-any.whl size=106829 metadata=337 mirror=ivory
+wheel ferry-4.15.0-py3-none-any.whl size=208903 metadata=659 mirror=amber
+wheel ferry-4.16.0-py3-none-any.whl size=195589 metadata=617 mirror=juniper
+wheel ferry-4.17.0-py3-none-any.whl size=38991 metadata=123 mirror=ivory
+wheel ferry-4.18.0-py3-none-any.whl size=22824 metadata=72 mirror=amber
+wheel ferry-4.19.0-py3-none-any.whl size=9827 metadata=31 mirror=juniper
+wheel ferry-5.0.0-py3-none-any.whl size=168010 metadata=530 mirror=ivory
+wheel ferry-5.1.0-py3-none-any.whl size=207318 metadata=654 mirror=amber
+wheel ferry-5.2.0-py3-none-any.whl size=41527 metadata=131 mirror=juniper
+wheel ferry-5.3.0-py3-none-any.whl size=94783 metadata=299 mirror=ivory
+wheel ferry-5.4.0-py3-none-any.whl size=68155 metadata=215 mirror=amber
+wheel ferry-5.5.0-py3-none-any.whl size=154062 metadata=486 mirror=juniper
+wheel ferry-5.6.0-py3-none-any.whl size=11729 metadata=37 mirror=ivory
+wheel ferry-5.7.0-py3-none-any.whl size=197808 metadata=624 mirror=amber
+wheel ferry-5.8.0-py3-none-any.whl size=58328 metadata=184 mirror=juniper
+wheel ferry-5.9.0-py3-none-any.whl size=204148 metadata=644 mirror=ivory
+wheel ferry-5.10.0-py3-none-any.whl size=83688 metadata=264 mirror=amber
+wheel ferry-5.11.0-py3-none-any.whl size=162938 metadata=514 mirror=juniper
+wheel ferry-5.12.0-py3-none-any.whl size=143918 metadata=454 mirror=ivory
+wheel ferry-5.13.0-py3-none-any.whl size=44063 metadata=139 mirror=amber
+wheel ferry-5.14.0-py3-none-any.whl size=17752 metadata=56 mirror=juniper
+wheel ferry-5.15.0-py3-none-any.whl size=129336 metadata=408 mirror=ivory
+wheel ferry-5.16.0-py3-none-any.whl size=95100 metadata=300 mirror=amber
+wheel ferry-5.17.0-py3-none-any.whl size=54524 metadata=172 mirror=juniper
+wheel ferry-5.18.0-py3-none-any.whl size=110950 metadata=350 mirror=ivory
+wheel ferry-5.19.0-py3-none-any.whl size=42795 metadata=135 mirror=amber
+wheel ferry-6.0.0-py3-none-any.whl size=55475 metadata=175 mirror=juniper
+wheel ferry-6.1.0-py3-none-any.whl size=63400 metadata=200 mirror=ivory
+wheel ferry-6.2.0-py3-none-any.whl size=95100 metadata=300 mirror=amber
+wheel ferry-6.3.0-py3-none-any.whl size=179105 metadata=565 mirror=juniper
+wheel ferry-6.4.0-py3-none-any.whl size=56426 metadata=178 mirror=ivory
+wheel ferry-6.5.0-py3-none-any.whl size=115388 metadata=364 mirror=amber
+wheel ferry-6.6.0-py3-none-any.whl size=136944 metadata=432 mirror=juniper
+wheel ferry-6.7.0-py3-none-any.whl size=56743 metadata=179 mirror=ivory
+wheel ferry-6.8.0-py3-none-any.whl size=161036 metadata=508 mirror=amber
+wheel ferry-6.9.0-py3-none-any.whl size=68472 metadata=216 mirror=juniper
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+red: inspect before closing an exception
+gold: isolate before closing an exception
+blue: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# wheel delivery
+[runner]
+batch_limit = 35
+profile = "juniper"
+output = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_001.toml"
+topic = "linux wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_001.json
+
+[stage.amber_2]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_002.toml"
+topic = "windows wheel"
+priority = 3
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_003.toml"
+topic = "linux wheel"
+priority = 4
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_004.toml"
+topic = "windows wheel"
+priority = 5
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_004.json
+
+[stage.amber_5]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_005.toml"
+topic = "linux wheel"
+priority = 1
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_006.toml"
+topic = "windows wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_007.toml"
+topic = "linux wheel"
+priority = 3
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_007.json
+
+[stage.amber_8]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_008.toml"
+topic = "windows wheel"
+priority = 4
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_009.toml"
+topic = "linux wheel"
+priority = 5
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_010.toml"
+topic = "windows wheel"
+priority = 1
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_010.json
+
+[stage.amber_11]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_011.toml"
+topic = "linux wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_012.toml"
+topic = "windows wheel"
+priority = 3
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_013.toml"
+topic = "linux wheel"
+priority = 4
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_013.json
+
+[stage.amber_14]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_014.toml"
+topic = "windows wheel"
+priority = 5
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_015.toml"
+topic = "linux wheel"
+priority = 1
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/ferry/packages/ferry_cli/src/presets/schema_016.toml"
+topic = "windows wheel"
+priority = 2
+capture = "/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/capture_016.json
+[exit 0]
+
+$ pytest -v tests/release
+================ test session starts ================
+collected 159 items
+tests/release/test_ferry.py::test_linux_wheel[juniper-000] PASSED [  0%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-001] PASSED [  1%]
+tests/release/test_ferry.py::test_linux_wheel[amber-002] PASSED [  1%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-003] PASSED [  2%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-004] PASSED [  3%]
+tests/release/test_ferry.py::test_linux_wheel[amber-005] PASSED [  3%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-006] PASSED [  4%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-007] PASSED [  5%]
+tests/release/test_ferry.py::test_linux_wheel[amber-008] PASSED [  5%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-009] PASSED [  6%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-010] PASSED [  6%]
+tests/release/test_ferry.py::test_linux_wheel[amber-011] PASSED [  7%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-012] PASSED [  8%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-013] PASSED [  8%]
+tests/release/test_ferry.py::test_linux_wheel[amber-014] PASSED [  9%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-015] PASSED [ 10%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-016] PASSED [ 10%]
+tests/release/test_ferry.py::test_linux_wheel[amber-017] PASSED [ 11%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-018] PASSED [ 11%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-019] PASSED [ 12%]
+tests/release/test_ferry.py::test_linux_wheel[amber-020] PASSED [ 13%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-021] PASSED [ 13%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-022] PASSED [ 14%]
+tests/release/test_ferry.py::test_linux_wheel[amber-023] PASSED [ 15%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-024] PASSED [ 15%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-025] PASSED [ 16%]
+tests/release/test_ferry.py::test_linux_wheel[amber-026] PASSED [ 16%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-027] PASSED [ 17%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-028] PASSED [ 18%]
+tests/release/test_ferry.py::test_linux_wheel[amber-029] PASSED [ 18%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-030] PASSED [ 19%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-031] PASSED [ 20%]
+tests/release/test_ferry.py::test_linux_wheel[amber-032] PASSED [ 20%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-033] PASSED [ 21%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-034] PASSED [ 22%]
+tests/release/test_ferry.py::test_linux_wheel[amber-035] PASSED [ 22%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-036] PASSED [ 23%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-037] PASSED [ 23%]
+tests/release/test_ferry.py::test_linux_wheel[amber-038] PASSED [ 24%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-039] PASSED [ 25%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-040] PASSED [ 25%]
+tests/release/test_ferry.py::test_linux_wheel[amber-041] PASSED [ 26%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-042] PASSED [ 27%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-043] PASSED [ 27%]
+tests/release/test_ferry.py::test_linux_wheel[amber-044] PASSED [ 28%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-045] PASSED [ 28%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-046] PASSED [ 29%]
+tests/release/test_ferry.py::test_linux_wheel[amber-047] FAILED [ 30%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-048] PASSED [ 30%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-049] PASSED [ 31%]
+tests/release/test_ferry.py::test_linux_wheel[amber-050] PASSED [ 32%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-051] PASSED [ 32%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-052] PASSED [ 33%]
+tests/release/test_ferry.py::test_linux_wheel[amber-053] PASSED [ 33%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-054] PASSED [ 34%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-055] PASSED [ 35%]
+tests/release/test_ferry.py::test_linux_wheel[amber-056] PASSED [ 35%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-057] PASSED [ 36%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-058] PASSED [ 37%]
+tests/release/test_ferry.py::test_linux_wheel[amber-059] PASSED [ 37%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-060] PASSED [ 38%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-061] PASSED [ 38%]
+tests/release/test_ferry.py::test_linux_wheel[amber-062] PASSED [ 39%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-063] PASSED [ 40%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-064] PASSED [ 40%]
+tests/release/test_ferry.py::test_linux_wheel[amber-065] PASSED [ 41%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-066] PASSED [ 42%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-067] PASSED [ 42%]
+tests/release/test_ferry.py::test_linux_wheel[amber-068] PASSED [ 43%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-069] PASSED [ 44%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-070] PASSED [ 44%]
+tests/release/test_ferry.py::test_linux_wheel[amber-071] PASSED [ 45%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-072] PASSED [ 45%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-073] PASSED [ 46%]
+tests/release/test_ferry.py::test_linux_wheel[amber-074] PASSED [ 47%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-075] PASSED [ 47%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-076] PASSED [ 48%]
+tests/release/test_ferry.py::test_linux_wheel[amber-077] PASSED [ 49%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-078] PASSED [ 49%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-079] PASSED [ 50%]
+tests/release/test_ferry.py::test_linux_wheel[amber-080] PASSED [ 50%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-081] PASSED [ 51%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-082] PASSED [ 52%]
+tests/release/test_ferry.py::test_linux_wheel[amber-083] PASSED [ 52%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-084] PASSED [ 53%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-085] PASSED [ 54%]
+tests/release/test_ferry.py::test_linux_wheel[amber-086] PASSED [ 54%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-087] PASSED [ 55%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-088] PASSED [ 55%]
+tests/release/test_ferry.py::test_linux_wheel[amber-089] PASSED [ 56%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-090] PASSED [ 57%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-091] PASSED [ 57%]
+tests/release/test_ferry.py::test_linux_wheel[amber-092] PASSED [ 58%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-093] PASSED [ 59%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-094] PASSED [ 59%]
+tests/release/test_ferry.py::test_linux_wheel[amber-095] PASSED [ 60%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-096] PASSED [ 61%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-097] PASSED [ 61%]
+tests/release/test_ferry.py::test_linux_wheel[amber-098] PASSED [ 62%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-099] PASSED [ 62%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-100] PASSED [ 63%]
+tests/release/test_ferry.py::test_linux_wheel[amber-101] PASSED [ 64%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-102] PASSED [ 64%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-103] PASSED [ 65%]
+tests/release/test_ferry.py::test_linux_wheel[amber-104] PASSED [ 66%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-105] PASSED [ 66%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-106] PASSED [ 67%]
+tests/release/test_ferry.py::test_linux_wheel[amber-107] PASSED [ 67%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-108] PASSED [ 68%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-109] PASSED [ 69%]
+tests/release/test_ferry.py::test_linux_wheel[amber-110] PASSED [ 69%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-111] PASSED [ 70%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-112] PASSED [ 71%]
+tests/release/test_ferry.py::test_linux_wheel[amber-113] PASSED [ 71%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-114] PASSED [ 72%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-115] PASSED [ 72%]
+tests/release/test_ferry.py::test_linux_wheel[amber-116] PASSED [ 73%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-117] PASSED [ 74%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-118] PASSED [ 74%]
+tests/release/test_ferry.py::test_linux_wheel[amber-119] PASSED [ 75%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-120] PASSED [ 76%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-121] PASSED [ 76%]
+tests/release/test_ferry.py::test_linux_wheel[amber-122] PASSED [ 77%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-123] PASSED [ 77%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-124] PASSED [ 78%]
+tests/release/test_ferry.py::test_linux_wheel[amber-125] PASSED [ 79%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-126] PASSED [ 79%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-127] PASSED [ 80%]
+tests/release/test_ferry.py::test_linux_wheel[amber-128] PASSED [ 81%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-129] PASSED [ 81%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-130] PASSED [ 82%]
+tests/release/test_ferry.py::test_linux_wheel[amber-131] PASSED [ 83%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-132] PASSED [ 83%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-133] PASSED [ 84%]
+tests/release/test_ferry.py::test_linux_wheel[amber-134] PASSED [ 84%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-135] PASSED [ 85%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-136] PASSED [ 86%]
+tests/release/test_ferry.py::test_linux_wheel[amber-137] PASSED [ 86%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-138] PASSED [ 87%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-139] PASSED [ 88%]
+tests/release/test_ferry.py::test_linux_wheel[amber-140] PASSED [ 88%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-141] PASSED [ 89%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-142] PASSED [ 89%]
+tests/release/test_ferry.py::test_linux_wheel[amber-143] PASSED [ 90%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-144] PASSED [ 91%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-145] PASSED [ 91%]
+tests/release/test_ferry.py::test_linux_wheel[amber-146] PASSED [ 92%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-147] PASSED [ 93%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-148] PASSED [ 93%]
+tests/release/test_ferry.py::test_linux_wheel[amber-149] PASSED [ 94%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-150] PASSED [ 94%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-151] PASSED [ 95%]
+tests/release/test_ferry.py::test_linux_wheel[amber-152] PASSED [ 96%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-153] PASSED [ 96%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-154] PASSED [ 97%]
+tests/release/test_ferry.py::test_linux_wheel[amber-155] PASSED [ 98%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-156] PASSED [ 98%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-157] PASSED [ 99%]
+tests/release/test_ferry.py::test_linux_wheel[amber-158] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/release/test_ferry.py::test_linux_wheel[amber-047]
+1 failed, 158 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_001.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_002.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_003.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_004.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_005.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_006.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_007.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_008.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_009.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_010.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_011.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_012.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_013.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_014.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_015.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_016.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_017.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_018.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_019.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_020.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_021.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_022.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_023.txt
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_024.txt
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_001.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_002.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_003.json
+/workspace/ferry/packages/ferry_cli/tests/fixtures/ferry_carry_77.txt
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_004.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_005.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_006.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_007.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_008.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_009.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_010.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_011.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_012.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_013.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_014.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_015.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_016.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_017.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_018.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_019.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_020.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_021.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_022.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_023.json
+/workspace/ferry/packages/ferry_cli/runs/compare/capture_024.json
+/workspace/ferry/packages/ferry_cli/src/presets/schema_001.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_002.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_003.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_004.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_005.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_006.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_007.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_008.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_009.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_010.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_011.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_012.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_013.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_014.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_015.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_016.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_017.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_018.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_019.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_020.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_021.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_022.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_023.toml
+/workspace/ferry/packages/ferry_cli/src/presets/schema_024.toml
+/workspace/ferry/packages/ferry_cli/reports/wheel-delivery/run-367/checkpoint.json
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO wait for ferry staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/release
+================ test session starts ================
+collected 159 items
+tests/release/test_ferry.py::test_linux_wheel[juniper-000] PASSED [  0%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-001] PASSED [  1%]
+tests/release/test_ferry.py::test_linux_wheel[amber-002] PASSED [  1%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-003] PASSED [  2%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-004] PASSED [  3%]
+tests/release/test_ferry.py::test_linux_wheel[amber-005] PASSED [  3%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-006] PASSED [  4%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-007] PASSED [  5%]
+tests/release/test_ferry.py::test_linux_wheel[amber-008] PASSED [  5%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-009] PASSED [  6%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-010] PASSED [  6%]
+tests/release/test_ferry.py::test_linux_wheel[amber-011] PASSED [  7%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-012] PASSED [  8%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-013] PASSED [  8%]
+tests/release/test_ferry.py::test_linux_wheel[amber-014] PASSED [  9%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-015] PASSED [ 10%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-016] PASSED [ 10%]
+tests/release/test_ferry.py::test_linux_wheel[amber-017] PASSED [ 11%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-018] PASSED [ 11%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-019] PASSED [ 12%]
+tests/release/test_ferry.py::test_linux_wheel[amber-020] PASSED [ 13%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-021] PASSED [ 13%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-022] PASSED [ 14%]
+tests/release/test_ferry.py::test_linux_wheel[amber-023] PASSED [ 15%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-024] PASSED [ 15%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-025] PASSED [ 16%]
+tests/release/test_ferry.py::test_linux_wheel[amber-026] PASSED [ 16%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-027] PASSED [ 17%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-028] PASSED [ 18%]
+tests/release/test_ferry.py::test_linux_wheel[amber-029] PASSED [ 18%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-030] PASSED [ 19%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-031] PASSED [ 20%]
+tests/release/test_ferry.py::test_linux_wheel[amber-032] PASSED [ 20%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-033] PASSED [ 21%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-034] PASSED [ 22%]
+tests/release/test_ferry.py::test_linux_wheel[amber-035] PASSED [ 22%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-036] PASSED [ 23%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-037] PASSED [ 23%]
+tests/release/test_ferry.py::test_linux_wheel[amber-038] PASSED [ 24%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-039] PASSED [ 25%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-040] PASSED [ 25%]
+tests/release/test_ferry.py::test_linux_wheel[amber-041] PASSED [ 26%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-042] PASSED [ 27%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-043] PASSED [ 27%]
+tests/release/test_ferry.py::test_linux_wheel[amber-044] PASSED [ 28%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-045] PASSED [ 28%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-046] PASSED [ 29%]
+tests/release/test_ferry.py::test_linux_wheel[amber-047] PASSED [ 30%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-048] PASSED [ 30%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-049] PASSED [ 31%]
+tests/release/test_ferry.py::test_linux_wheel[amber-050] PASSED [ 32%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-051] PASSED [ 32%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-052] PASSED [ 33%]
+tests/release/test_ferry.py::test_linux_wheel[amber-053] PASSED [ 33%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-054] PASSED [ 34%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-055] PASSED [ 35%]
+tests/release/test_ferry.py::test_linux_wheel[amber-056] PASSED [ 35%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-057] PASSED [ 36%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-058] PASSED [ 37%]
+tests/release/test_ferry.py::test_linux_wheel[amber-059] PASSED [ 37%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-060] PASSED [ 38%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-061] PASSED [ 38%]
+tests/release/test_ferry.py::test_linux_wheel[amber-062] PASSED [ 39%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-063] PASSED [ 40%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-064] PASSED [ 40%]
+tests/release/test_ferry.py::test_linux_wheel[amber-065] PASSED [ 41%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-066] PASSED [ 42%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-067] PASSED [ 42%]
+tests/release/test_ferry.py::test_linux_wheel[amber-068] PASSED [ 43%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-069] PASSED [ 44%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-070] PASSED [ 44%]
+tests/release/test_ferry.py::test_linux_wheel[amber-071] PASSED [ 45%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-072] PASSED [ 45%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-073] PASSED [ 46%]
+tests/release/test_ferry.py::test_linux_wheel[amber-074] PASSED [ 47%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-075] PASSED [ 47%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-076] PASSED [ 48%]
+tests/release/test_ferry.py::test_linux_wheel[amber-077] PASSED [ 49%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-078] PASSED [ 49%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-079] PASSED [ 50%]
+tests/release/test_ferry.py::test_linux_wheel[amber-080] PASSED [ 50%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-081] PASSED [ 51%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-082] PASSED [ 52%]
+tests/release/test_ferry.py::test_linux_wheel[amber-083] PASSED [ 52%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-084] PASSED [ 53%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-085] PASSED [ 54%]
+tests/release/test_ferry.py::test_linux_wheel[amber-086] PASSED [ 54%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-087] PASSED [ 55%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-088] PASSED [ 55%]
+tests/release/test_ferry.py::test_linux_wheel[amber-089] PASSED [ 56%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-090] PASSED [ 57%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-091] PASSED [ 57%]
+tests/release/test_ferry.py::test_linux_wheel[amber-092] PASSED [ 58%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-093] PASSED [ 59%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-094] PASSED [ 59%]
+tests/release/test_ferry.py::test_linux_wheel[amber-095] PASSED [ 60%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-096] PASSED [ 61%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-097] PASSED [ 61%]
+tests/release/test_ferry.py::test_linux_wheel[amber-098] PASSED [ 62%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-099] PASSED [ 62%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-100] PASSED [ 63%]
+tests/release/test_ferry.py::test_linux_wheel[amber-101] PASSED [ 64%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-102] PASSED [ 64%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-103] PASSED [ 65%]
+tests/release/test_ferry.py::test_linux_wheel[amber-104] PASSED [ 66%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-105] PASSED [ 66%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-106] PASSED [ 67%]
+tests/release/test_ferry.py::test_linux_wheel[amber-107] PASSED [ 67%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-108] PASSED [ 68%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-109] PASSED [ 69%]
+tests/release/test_ferry.py::test_linux_wheel[amber-110] PASSED [ 69%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-111] PASSED [ 70%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-112] PASSED [ 71%]
+tests/release/test_ferry.py::test_linux_wheel[amber-113] PASSED [ 71%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-114] PASSED [ 72%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-115] PASSED [ 72%]
+tests/release/test_ferry.py::test_linux_wheel[amber-116] PASSED [ 73%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-117] PASSED [ 74%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-118] PASSED [ 74%]
+tests/release/test_ferry.py::test_linux_wheel[amber-119] PASSED [ 75%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-120] PASSED [ 76%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-121] PASSED [ 76%]
+tests/release/test_ferry.py::test_linux_wheel[amber-122] PASSED [ 77%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-123] PASSED [ 77%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-124] PASSED [ 78%]
+tests/release/test_ferry.py::test_linux_wheel[amber-125] PASSED [ 79%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-126] PASSED [ 79%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-127] PASSED [ 80%]
+tests/release/test_ferry.py::test_linux_wheel[amber-128] PASSED [ 81%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-129] PASSED [ 81%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-130] PASSED [ 82%]
+tests/release/test_ferry.py::test_linux_wheel[amber-131] PASSED [ 83%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-132] PASSED [ 83%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-133] PASSED [ 84%]
+tests/release/test_ferry.py::test_linux_wheel[amber-134] PASSED [ 84%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-135] PASSED [ 85%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-136] PASSED [ 86%]
+tests/release/test_ferry.py::test_linux_wheel[amber-137] PASSED [ 86%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-138] PASSED [ 87%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-139] PASSED [ 88%]
+tests/release/test_ferry.py::test_linux_wheel[amber-140] PASSED [ 88%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-141] PASSED [ 89%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-142] PASSED [ 89%]
+tests/release/test_ferry.py::test_linux_wheel[amber-143] PASSED [ 90%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-144] PASSED [ 91%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-145] PASSED [ 91%]
+tests/release/test_ferry.py::test_linux_wheel[amber-146] PASSED [ 92%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-147] PASSED [ 93%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-148] PASSED [ 93%]
+tests/release/test_ferry.py::test_linux_wheel[amber-149] PASSED [ 94%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-150] PASSED [ 94%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-151] PASSED [ 95%]
+tests/release/test_ferry.py::test_linux_wheel[amber-152] PASSED [ 96%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-153] PASSED [ 96%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-154] PASSED [ 97%]
+tests/release/test_ferry.py::test_linux_wheel[amber-155] PASSED [ 98%]
+tests/release/test_ferry.py::test_linux_wheel[juniper-156] PASSED [ 98%]
+tests/release/test_ferry.py::test_linux_wheel[ivory-157] PASSED [ 99%]
+tests/release/test_ferry.py::test_linux_wheel[amber-158] PASSED [100%]
+159 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 367: wheel delivery. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only ivory may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether windows wheel caused the first mismatch. A green run does not settle causation.
+[exit 0]

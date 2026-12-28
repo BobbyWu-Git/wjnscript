@@ -1,0 +1,12 @@
+# Prism / incident / offline render stall
+Triage a renderer stall on the exhibition kiosk. Pause the local preview queue if retries exceed three. Five retries were counted. Capture the oldest stalled item after pausing. Restart requires the captured item and a clean offline replay. Never clear the evidence buffer. Report the first trigger rather than the last cascade.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ runner handover --tail
+Run 342: offline render stall. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether late callbacks caused the first mismatch. A green run does not settle causation.
+[exit 0]

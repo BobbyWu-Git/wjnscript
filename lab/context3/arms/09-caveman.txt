@@ -1,0 +1,84 @@
+# Cobalt cache benchmark — run 706
+
+**Status:** Repeat green. Promotion blocked. No live writes. Isolated staging only. UTC. Latest applicable rule wins. Missing evidence never grants approval.
+
+## Benchmark
+
+- Measure import latency. Separate cold/warm before computing medians. Never substitute mean. Retain slow trials.
+- Performance claim requires ≥8 matched pairs, equal input sizes. Smaller sample supports pilot only.
+- `latency.csv` headerless, 1,800 observations, IDs 0–1799. Even cold, odd warm, 900 each. All `ok`. Column 4 = column 3 + 17 throughout. Column 5 = ID modulo 5.
+- Column meanings, units, matched pairs, equal input sizes unconfirmed. Medians pending. No supported performance claim yet.
+- Embedded non-CSV annotation `exception-706 benchmark row 1098: flag blue. Pending, no override.` Preserve separately. Retain `1098,cold,576,593,3,ok`.
+- Run-specific closure prerequisites: blue inspect, gold isolate, red retain. Exception 706 remains open.
+
+## Staging
+
+`profiles/staging.toml` initially `profile="ivory"`, `batch_limit=42`. Latest `profile="amber"`, `batch_limit=33`.
+
+- Profile change invalidates every cached baseline. Create fresh baseline before sampling. No creation evidence. Batch-limit change alone permits reuse.
+- Unchanged `preserve_source=true`, `max_workers=3`, `dry_run=true`.
+- Package root `/workspace/cobalt/packages/cobalt_cli`.
+- Output `reports/cache-benchmark/run-706` under package root.
+- 16 stages, numbered 1–16. Lane cycle amber/juniper/ivory. Odd cold, even warm. Priority `1 + n % 5`. Inputs `src/presets/schema_NNN.toml`, outputs `capture_NNN.json`.
+- Both displayed TOML versions lack closing quotes on all capture paths. Validate before sampling.
+
+## Authority
+
+`case-58262` latest signed revision **53** pauses amber only. Other lanes eligible. Supersedes signed rev 52 pausing all. Ignore draft rev 54 pausing ivory, unsigned rev 55 closing all. Only signed records supersede caretaker notes.
+
+Only amber may use temporary sandbox mirror. Signed pause overrides mirror access. **Wait. No private mirror preview while paused.** Otherwise queue private preview.
+
+Staging receipt missing. Owner signoff requested, pending. Operator proposed promotion without authorization. Collect receipt after staging, before promotion review. Green checks never waive receipt.
+
+## Evidence
+
+`runner inspect --json` returned 132 sample records `cobalt-58671`–`cobalt-58802`, corresponding to `batches/0000.json`–`0131.json`. Groups cycle ivory/amber/juniper. Every seventh index starting 0000 unverified, 19 total.
+
+Only discrepancy `cobalt-58779`, ivory, `batches/0108.json`, verified true. Expected 77, observed **63 samples**, deficit 14. Preserve 63. Expected never overrides observed. Keep disputed entries open.
+
+`events.log` replay 2026-03-09 08:00:00–08:15:12 UTC. Events 57871–58023, 6-second intervals. Workers 1/2/3 normally ivory/amber/juniper. 150 successful events, durations 40–118 ms, 30–50 rows. Deduplicate only identical `(worker,event)` pairs.
+
+Violet interruption:
+- 08:07:18 worker 2 event 57944 `WARN stalled lane=violet retry_after=7s retain=original`
+- 08:07:24 worker 3 event 57945 `pending lane=violet reason=waiting`
+- 08:07:30 worker 1 event 57946 `resume lane=violet observed=accepted`
+
+## Tests
+
+`pytest -v tests/performance` collected 292 cold-load cases.
+
+- Initial exit 1. `1 failed, 291 passed in 7.42s`. `tests/performance/test_cobalt.py::test_cold_load[juniper-074]` raised `AssertionError: observed != expected`.
+- `runner wait --verbose` acquired staging lock after nine waits.
+- Repeat exit 0. `292 passed in 7.51s`, including juniper-074.
+- Warm-load causation remains disputed. Green repeat proves no cause. No established link between test failure and ivory batch discrepancy.
+
+## Workspace
+
+Branch `work/performance` tracks `origin/work/performance`. Modified `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve changes.
+
+Recent commits newest first:
+```text
+896f817 Clarify cold load
+08d9af2 Record warm load
+719a2b1 Keep raw inputs
+c990aa5 Update help output
+848e66e Record alternate order
+51fcb90 Split report rows
+ee5c1a7 Route staging separately
+9ac909c Add baseline fixture
+```
+
+Package inventory `tests/fixtures/cobalt_001.txt`–`045.txt`, extra `cobalt_carry_65.txt`, `runs/compare/capture_001.json`–`045.json`, `src/presets/schema_001.toml`–`045.toml`. Second inventory adds output `checkpoint.json` only. Checkpoint does not establish receipt.
+
+`vendor/click/_textwrap.py` unchanged across reads. Custom `TextWrapper` handles long words, temporary indentation with restoration, indentation-only formatting.
+
+All recorded commands exited 0 except initial pytest.
+
+## Continue
+
+1. Preserve existing edits, raw observations, disputed records.
+2. Validate TOML. Inspect blue exception, batch discrepancy, unverified evidence.
+3. Respect amber pause. Verify fresh baseline before sampling.
+4. Confirm CSV semantics, matched pairs, equal input sizes. Compute separate cold/warm medians retaining all trials.
+5. Investigate initial mismatch without assuming warm-load causation.
+6. Collect staging receipt and owner signoff before promotion review. No live writes.

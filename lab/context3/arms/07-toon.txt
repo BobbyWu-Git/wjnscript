@@ -1,0 +1,2906 @@
+# Prism / incident / offline render stall
+Triage a renderer stall on the exhibition kiosk. Pause the local preview queue if retries exceed three. Five retries were counted. Capture the oldest stalled item after pausing. Restart requires the captured item and a clean offline replay. Never clear the evidence buffer. Report the first trigger rather than the last cascade.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/incident...origin/work/incident
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+d60e7fe Clarify stalled frames
+ed72b22 Record late callbacks
+de332cb Keep raw inputs
+be91f6a Update help output
+d0c3f8f Record alternate order
+4e8e645 Split report rows
+4921503 Route staging separately
+4002844 Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_001.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_002.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_003.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_004.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_005.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_006.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_007.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_008.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_009.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_010.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_011.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_012.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_013.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_014.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_015.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_016.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_017.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_018.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_019.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_020.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_021.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_022.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_023.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_024.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_025.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_026.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_027.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_carry_86.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_028.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_029.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_030.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_031.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_032.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_033.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_034.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_035.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_036.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_037.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_038.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_039.txt
+/workspace/prism/packages/prism_cli/runs/compare/capture_001.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_002.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_003.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_004.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_005.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_006.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_007.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_008.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_009.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_010.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_011.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_012.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_013.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_014.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_015.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_016.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_017.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_018.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_019.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_020.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_021.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_022.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_023.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_024.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_025.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_026.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_027.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_028.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_029.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_030.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_031.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_032.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_033.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_034.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_035.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_036.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_037.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_038.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_039.json
+/workspace/prism/packages/prism_cli/src/presets/schema_001.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_002.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_003.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_004.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_005.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_006.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_007.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_008.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_009.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_010.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_011.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_012.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_013.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_014.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_015.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_016.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_017.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_018.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_019.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_020.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_021.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_022.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_023.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_024.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_025.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_026.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_027.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_028.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_029.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_030.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_031.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_032.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_033.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_034.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_035.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_036.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_037.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_038.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_039.toml
+[exit 0]
+
+$ cat vendor/click/testing.py
+import contextlib
+import io
+import os
+import shlex
+import shutil
+import sys
+import tempfile
+import typing as t
+from types import TracebackType
+
+from . import formatting
+from . import termui
+from . import utils
+from ._compat import _find_binary_reader
+
+if t.TYPE_CHECKING:
+    from .core import BaseCommand
+
+
+class EchoingStdin:
+    def __init__(self, input: t.BinaryIO, output: t.BinaryIO) -> None:
+        self._input = input
+        self._output = output
+        self._paused = False
+
+    def __getattr__(self, x: str) -> t.Any:
+        return getattr(self._input, x)
+
+    def _echo(self, rv: bytes) -> bytes:
+        if not self._paused:
+            self._output.write(rv)
+
+        return rv
+
+    def read(self, n: int = -1) -> bytes:
+        return self._echo(self._input.read(n))
+
+    def read1(self, n: int = -1) -> bytes:
+        return self._echo(self._input.read1(n))  # type: ignore
+
+    def readline(self, n: int = -1) -> bytes:
+        return self._echo(self._input.readline(n))
+
+    def readlines(self) -> t.List[bytes]:
+        return [self._echo(x) for x in self._input.readlines()]
+
+    def __iter__(self) -> t.Iterator[bytes]:
+        return iter(self._echo(x) for x in self._input)
+
+    def __repr__(self) -> str:
+        return repr(self._input)
+
+
+@contextlib.contextmanager
+def _pause_echo(stream: t.Optional[EchoingStdin]) -> t.Iterator[None]:
+    if stream is None:
+        yield
+    else:
+        stream._paused = True
+        yield
+        stream._paused = False
+
+
+class _NamedTextIOWrapper(io.TextIOWrapper):
+    def __init__(
+        self, buffer: t.BinaryIO, name: str, mode: str, **kwargs: t.Any
+    ) -> None:
+        super().__init__(buffer, **kwargs)
+        self._name = name
+        self._mode = mode
+
+    @property
+    def name(self) -> str:
+        return self._name
+
+    @property
+    def mode(self) -> str:
+        return self._mode
+
+
+def make_input_stream(
+    input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]], charset: str
+) -> t.BinaryIO:
+    # Is already an input stream.
+    if hasattr(input, "read"):
+        rv = _find_binary_reader(t.cast(t.IO[t.Any], input))
+
+        if rv is not None:
+            return rv
+
+        raise TypeError("Could not find binary reader for input stream.")
+
+    if input is None:
+        input = b""
+    elif isinstance(input, str):
+        input = input.encode(charset)
+
+    return io.BytesIO(input)
+
+
+class Result:
+    """Holds the captured result of an invoked CLI script."""
+
+    def __init__(
+        self,
+        runner: "CliRunner",
+        stdout_bytes: bytes,
+        stderr_bytes: t.Optional[bytes],
+        return_value: t.Any,
+        exit_code: int,
+        exception: t.Optional[BaseException],
+        exc_info: t.Optional[
+            t.Tuple[t.Type[BaseException], BaseException, TracebackType]
+        ] = None,
+    ):
+        #: The runner that created the result
+        self.runner = runner
+        #: The standard output as bytes.
+        self.stdout_bytes = stdout_bytes
+        #: The standard error as bytes, or None if not available
+        self.stderr_bytes = stderr_bytes
+        #: The value returned from the invoked command.
+        #:
+        #: .. versionadded:: 8.0
+        self.return_value = return_value
+        #: The exit code as integer.
+        self.exit_code = exit_code
+        #: The exception that happened if one did.
+        self.exception = exception
+        #: The traceback
+        self.exc_info = exc_info
+
+    @property
+    def output(self) -> str:
+        """The (standard) output as unicode string."""
+        return self.stdout
+
+    @property
+    def stdout(self) -> str:
+        """The standard output as unicode string."""
+        return self.stdout_bytes.decode(self.runner.charset, "replace").replace(
+            "\r\n", "\n"
+        )
+
+    @property
+    def stderr(self) -> str:
+        """The standard error as unicode string."""
+        if self.stderr_bytes is None:
+            raise ValueError("stderr not separately captured")
+        return self.stderr_bytes.decode(self.runner.charset, "replace").replace(
+            "\r\n", "\n"
+        )
+
+    def __repr__(self) -> str:
+        exc_str = repr(self.exception) if self.exception else "okay"
+        return f"<{type(self).__name__} {exc_str}>"
+
+
+class CliRunner:
+    """The CLI runner provides functionality to invoke a Click command line
+    script for unittesting purposes in a isolated environment.  This only
+    works in single-threaded systems without any concurrency as it changes the
+    global interpreter state.
+
+    :param charset: the character set for the input and output data.
+    :param env: a dictionary with environment variables for overriding.
+    :param echo_stdin: if this is set to `True`, then reading from stdin writes
+                       to stdout.  This is useful for showing examples in
+                       some circumstances.  Note that regular prompts
+                       will automatically echo the input.
+    :param mix_stderr: if this is set to `False`, then stdout and stderr are
+                       preserved as independent streams.  This is useful for
+                       Unix-philosophy apps that have predictable stdout and
+                       noisy stderr, such that each may be measured
+                       independently
+    """
+
+    def __init__(
+        self,
+        charset: str = "utf-8",
+        env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,
+        echo_stdin: bool = False,
+        mix_stderr: bool = True,
+    ) -> None:
+        self.charset = charset
+        self.env: t.Mapping[str, t.Optional[str]] = env or {}
+        self.echo_stdin = echo_stdin
+        self.mix_stderr = mix_stderr
+
+    def get_default_prog_name(self, cli: "BaseCommand") -> str:
+        """Given a command object it will return the default program name
+        for it.  The default is the `name` attribute or ``"root"`` if not
+        set.
+        """
+        return cli.name or "root"
+
+    def make_env(
+        self, overrides: t.Optional[t.Mapping[str, t.Optional[str]]] = None
+    ) -> t.Mapping[str, t.Optional[str]]:
+        """Returns the environment overrides for invoking a script."""
+        rv = dict(self.env)
+        if overrides:
+            rv.update(overrides)
+        return rv
+
+    @contextlib.contextmanager
+    def isolation(
+        self,
+        input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]] = None,
+        env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,
+        color: bool = False,
+    ) -> t.Iterator[t.Tuple[io.BytesIO, t.Optional[io.BytesIO]]]:
+        """A context manager that sets up the isolation for invoking of a
+        command line tool.  This sets up stdin with the given input data
+        and `os.environ` with the overrides from the given dictionary.
+        This also rebinds some internals in Click to be mocked (like the
+        prompt functionality).
+
+        This is automatically done in the :meth:`invoke` method.
+
+        :param input: the input stream to put into sys.stdin.
+        :param env: the environment overrides as dictionary.
+        :param color: whether the output should contain color codes. The
+                      application can still override this explicitly.
+
+        .. versionchanged:: 8.0
+            ``stderr`` is opened with ``errors="backslashreplace"``
+            instead of the default ``"strict"``.
+
+        .. versionchanged:: 4.0
+            Added the ``color`` parameter.
+        """
+        bytes_input = make_input_stream(input, self.charset)
+        echo_input = None
+
+        old_stdin = sys.stdin
+        old_stdout = sys.stdout
+        old_stderr = sys.stderr
+        old_forced_width = formatting.FORCED_WIDTH
+        formatting.FORCED_WIDTH = 80
+
+        env = self.make_env(env)
+
+        bytes_output = io.BytesIO()
+
+        if self.echo_stdin:
+            bytes_input = echo_input = t.cast(
+                t.BinaryIO, EchoingStdin(bytes_input, bytes_output)
+            )
+
+        sys.stdin = text_input = _NamedTextIOWrapper(
+            bytes_input, encoding=self.charset, name="<stdin>", mode="r"
+        )
+
+        if self.echo_stdin:
+            # Force unbuffered reads, otherwise TextIOWrapper reads a
+            # large chunk which is echoed early.
+            text_input._CHUNK_SIZE = 1  # type: ignore
+
+        sys.stdout = _NamedTextIOWrapper(
+            bytes_output, encoding=self.charset, name="<stdout>", mode="w"
+        )
+
+        bytes_error = None
+        if self.mix_stderr:
+            sys.stderr = sys.stdout
+        else:
+            bytes_error = io.BytesIO()
+            sys.stderr = _NamedTextIOWrapper(
+                bytes_error,
+                encoding=self.charset,
+                name="<stderr>",
+                mode="w",
+                errors="backslashreplace",
+            )
+
+        @_pause_echo(echo_input)  # type: ignore
+        def visible_input(prompt: t.Optional[str] = None) -> str:
+            sys.stdout.write(prompt or "")
+            val = text_input.readline().rstrip("\r\n")
+            sys.stdout.write(f"{val}\n")
+            sys.stdout.flush()
+            return val
+
+        @_pause_echo(echo_input)  # type: ignore
+        def hidden_input(prompt: t.Optional[str] = None) -> str:
+            sys.stdout.write(f"{prompt or ''}\n")
+            sys.stdout.flush()
+            return text_input.readline().rstrip("\r\n")
+
+        @_pause_echo(echo_input)  # type: ignore
+        def _getchar(echo: bool) -> str:
+            char = sys.stdin.read(1)
+
+            if echo:
+                sys.stdout.write(char)
+
+            sys.stdout.flush()
+            return char
+
+        default_color = color
+
+        def should_strip_ansi(
+            stream: t.Optional[t.IO[t.Any]] = None, color: t.Optional[bool] = None
+        ) -> bool:
+            if color is None:
+                return not default_color
+            return not color
+
+        old_visible_prompt_func = termui.visible_prompt_func
+        old_hidden_prompt_func = termui.hidden_prompt_func
+        old__getchar_func = termui._getchar
+        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore
+        termui.visible_prompt_func = visible_input
+        termui.hidden_prompt_func = hidden_input
+        termui._getchar = _getchar
+        utils.should_strip_ansi = should_strip_ansi  # type: ignore
+
+        old_env = {}
+        try:
+            for key, value in env.items():
+                old_env[key] = os.environ.get(key)
+                if value is None:
+                    try:
+                        del os.environ[key]
+                    except Exception:
+                        pass
+                else:
+                    os.environ[key] = value
+            yield (bytes_output, bytes_error)
+        finally:
+            for key, value in old_env.items():
+                if value is None:
+                    try:
+                        del os.environ[key]
+                    except Exception:
+                        pass
+                else:
+                    os.environ[key] = value
+            sys.stdout = old_stdout
+            sys.stderr = old_stderr
+            sys.stdin = old_stdin
+            termui.visible_prompt_func = old_visible_prompt_func
+            termui.hidden_prompt_func = old_hidden_prompt_func
+            termui._getchar = old__getchar_func
+            utils.should_strip_ansi = old_should_strip_ansi  # type: ignore
+            formatting.FORCED_WIDTH = old_forced_width
+
+    def invoke(
+        self,
+        cli: "BaseCommand",
+        args: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]] = None,
+        env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,
+        catch_exceptions: bool = True,
+        color: bool = False,
+        **extra: t.Any,
+    ) -> Result:
+        """Invokes a command in an isolated environment.  The arguments are
+        forwarded directly to the command line script, the `extra` keyword
+        arguments are passed to the :meth:`~clickpkg.Command.main` function of
+        the command.
+
+        This returns a :class:`Result` object.
+
+        :param cli: the command to invoke
+        :param args: the arguments to invoke. It may be given as an iterable
+                     or a string. When given as string it will be interpreted
+                     as a Unix shell command. More details at
+                     :func:`shlex.split`.
+        :param input: the input data for `sys.stdin`.
+        :param env: the environment overrides.
+        :param catch_exceptions: Whether to catch any other exceptions than
+                                 ``SystemExit``.
+        :param extra: the keyword arguments to pass to :meth:`main`.
+        :param color: whether the output should contain color codes. The
+                      application can still override this explicitly.
+
+        .. versionchanged:: 8.0
+            The result object has the ``return_value`` attribute with
+            the value returned from the invoked command.
+
+        .. versionchanged:: 4.0
+            Added the ``color`` parameter.
+
+        .. versionchanged:: 3.0
+            Added the ``catch_exceptions`` parameter.
+
+        .. versionchanged:: 3.0
+            The result object has the ``exc_info`` attribute with the
+            traceback if available.
+        """
+        exc_info = None
+        with self.isolation(input=input, env=env, color=color) as outstreams:
+            return_value = None
+            exception: t.Optional[BaseException] = None
+            exit_code = 0
+
+            if isinstance(args, str):
+                args = shlex.split(args)
+
+            try:
+                prog_name = extra.pop("prog_name")
+            except KeyError:
+                prog_name = self.get_default_prog_name(cli)
+
+            try:
+                return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+            except SystemExit as e:
+                exc_info = sys.exc_info()
+                e_code = t.cast(t.Optional[t.Union[int, t.Any]], e.code)
+
+                if e_code is None:
+                    e_code = 0
+
+                if e_code != 0:
+                    exception = e
+
+                if not isinstance(e_code, int):
+                    sys.stdout.write(str(e_code))
+                    sys.stdout.write("\n")
+                    e_code = 1
+
+                exit_code = e_code
+
+            except Exception as e:
+                if not catch_exceptions:
+                    raise
+                exception = e
+                exit_code = 1
+                exc_info = sys.exc_info()
+            finally:
+                sys.stdout.flush()
+                stdout = outstreams[0].getvalue()
+                if self.mix_stderr:
+                    stderr = None
+                else:
+                    stderr = outstreams[1].getvalue()  # type: ignore
+
+        return Result(
+            runner=self,
+            stdout_bytes=stdout,
+            stderr_bytes=stderr,
+            return_value=return_value,
+            exit_code=exit_code,
+            exception=exception,
+            exc_info=exc_info,  # type: ignore
+        )
+
+    @contextlib.contextmanager
+    def isolated_filesystem(
+        self, temp_dir: t.Optional[t.Union[str, "os.PathLike[str]"]] = None
+    ) -> t.Iterator[str]:
+        """A context manager that creates a temporary directory and
+        changes the current working directory to it. This isolates tests
+        that affect the contents of the CWD to prevent them from
+        interfering with each other.
+
+        :param temp_dir: Create the temporary directory under this
+            directory. If given, the created directory is not removed
+            when exiting.
+
+        .. versionchanged:: 8.0
+            Added the ``temp_dir`` parameter.
+        """
+        cwd = os.getcwd()
+        dt = tempfile.mkdtemp(dir=temp_dir)
+        os.chdir(dt)
+
+        try:
+            yield dt
+        finally:
+            os.chdir(cwd)
+
+            if temp_dir is None:
+                try:
+                    shutil.rmtree(dt)
+                except OSError:  # noqa: B014
+                    pass
+[exit 0]
+
+$ cat profiles/staging.toml
+# offline render stall
+[runner]
+batch_limit = 47
+profile = "ivory"
+output = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_001.toml"
+topic = "stalled frames"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_002.toml"
+topic = "late callbacks"
+priority = 3
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_002.json
+
+[stage.ivory_3]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_003.toml"
+topic = "stalled frames"
+priority = 4
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_004.toml"
+topic = "late callbacks"
+priority = 5
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_005.toml"
+topic = "stalled frames"
+priority = 1
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_005.json
+
+[stage.ivory_6]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_006.toml"
+topic = "late callbacks"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_007.toml"
+topic = "stalled frames"
+priority = 3
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_008.toml"
+topic = "late callbacks"
+priority = 4
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_008.json
+
+[stage.ivory_9]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_009.toml"
+topic = "stalled frames"
+priority = 5
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_010.toml"
+topic = "late callbacks"
+priority = 1
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_011.toml"
+topic = "stalled frames"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_011.json
+
+[stage.ivory_12]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_012.toml"
+topic = "late callbacks"
+priority = 3
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_013.toml"
+topic = "stalled frames"
+priority = 4
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_014.toml"
+topic = "late callbacks"
+priority = 5
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_014.json
+
+[stage.ivory_15]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_015.toml"
+topic = "stalled frames"
+priority = 1
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_016.toml"
+topic = "late callbacks"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 342. Initial profile ivory.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-07T12:00:00Z worker=1 event=75012 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=61 rows=50
+2026-03-07T12:00:08Z worker=2 event=75013 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=80 rows=47
+2026-03-07T12:00:16Z worker=3 event=75014 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=107 rows=44
+2026-03-07T12:00:24Z worker=1 event=75015 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=75 rows=34
+2026-03-07T12:00:32Z worker=2 event=75016 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=72 rows=50
+2026-03-07T12:00:40Z worker=3 event=75017 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=64 rows=49
+2026-03-07T12:00:48Z worker=1 event=75018 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=69 rows=46
+2026-03-07T12:00:56Z worker=2 event=75019 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=101 rows=32
+2026-03-07T12:01:04Z worker=3 event=75020 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=72 rows=38
+2026-03-07T12:01:12Z worker=1 event=75021 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=106 rows=30
+2026-03-07T12:01:20Z worker=2 event=75022 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=107 rows=41
+2026-03-07T12:01:28Z worker=3 event=75023 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=65 rows=35
+2026-03-07T12:01:36Z worker=1 event=75024 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=99 rows=41
+2026-03-07T12:01:44Z worker=2 event=75025 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=63 rows=35
+2026-03-07T12:01:52Z worker=3 event=75026 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=84 rows=46
+2026-03-07T12:02:00Z worker=1 event=75027 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=85 rows=48
+2026-03-07T12:02:08Z worker=2 event=75028 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=63 rows=48
+2026-03-07T12:02:16Z worker=3 event=75029 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=67 rows=44
+2026-03-07T12:02:24Z worker=1 event=75030 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=58 rows=48
+2026-03-07T12:02:32Z worker=2 event=75031 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=80 rows=37
+2026-03-07T12:02:40Z worker=3 event=75032 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=76 rows=37
+2026-03-07T12:02:48Z worker=1 event=75033 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=113 rows=47
+2026-03-07T12:02:56Z worker=2 event=75034 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=110 rows=30
+2026-03-07T12:03:04Z worker=3 event=75035 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=85 rows=32
+2026-03-07T12:03:12Z worker=1 event=75036 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=112 rows=49
+2026-03-07T12:03:20Z worker=2 event=75037 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=114 rows=38
+2026-03-07T12:03:28Z worker=3 event=75038 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=49 rows=46
+2026-03-07T12:03:36Z worker=1 event=75039 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=100 rows=33
+2026-03-07T12:03:44Z worker=2 event=75040 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=41 rows=42
+2026-03-07T12:03:52Z worker=3 event=75041 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=84 rows=50
+2026-03-07T12:04:00Z worker=1 event=75042 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=89 rows=44
+2026-03-07T12:04:08Z worker=2 event=75043 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=93 rows=43
+2026-03-07T12:04:16Z worker=3 event=75044 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=59 rows=37
+2026-03-07T12:04:24Z worker=1 event=75045 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=99 rows=36
+2026-03-07T12:04:32Z worker=2 event=75046 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=56 rows=48
+2026-03-07T12:04:40Z worker=3 event=75047 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=50 rows=49
+2026-03-07T12:04:48Z worker=1 event=75048 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=58 rows=44
+2026-03-07T12:04:56Z worker=2 event=75049 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=52 rows=47
+2026-03-07T12:05:04Z worker=3 event=75050 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=43 rows=45
+2026-03-07T12:05:12Z worker=1 event=75051 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=65 rows=46
+2026-03-07T12:05:20Z worker=2 event=75052 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=51 rows=39
+2026-03-07T12:05:28Z worker=3 event=75053 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=69 rows=33
+2026-03-07T12:05:36Z worker=1 event=75054 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=109 rows=35
+2026-03-07T12:05:44Z worker=2 event=75055 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=89 rows=45
+2026-03-07T12:05:52Z worker=3 event=75056 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=48 rows=39
+2026-03-07T12:06:00Z worker=1 event=75057 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=92 rows=42
+2026-03-07T12:06:08Z worker=2 event=75058 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=97 rows=31
+2026-03-07T12:06:16Z worker=3 event=75059 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=58 rows=35
+2026-03-07T12:06:24Z worker=1 event=75060 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=84 rows=47
+2026-03-07T12:06:32Z worker=2 event=75061 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=100 rows=35
+2026-03-07T12:06:40Z worker=3 event=75062 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=97 rows=38
+2026-03-07T12:06:48Z worker=1 event=75063 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=91 rows=43
+2026-03-07T12:06:56Z worker=2 event=75064 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=80 rows=32
+2026-03-07T12:07:04Z worker=3 event=75065 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=79 rows=46
+2026-03-07T12:07:12Z worker=1 event=75066 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=104 rows=47
+2026-03-07T12:07:20Z worker=2 event=75067 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=60 rows=50
+2026-03-07T12:07:28Z worker=3 event=75068 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=117 rows=32
+2026-03-07T12:07:36Z worker=1 event=75069 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=101 rows=37
+2026-03-07T12:07:44Z worker=2 event=75070 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=114 rows=49
+2026-03-07T12:07:52Z worker=3 event=75071 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=54 rows=31
+2026-03-07T12:08:00Z worker=1 event=75072 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=69 rows=43
+2026-03-07T12:08:08Z worker=2 event=75073 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=83 rows=31
+2026-03-07T12:08:16Z worker=3 event=75074 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=69 rows=47
+2026-03-07T12:08:24Z worker=1 event=75075 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=83 rows=38
+2026-03-07T12:08:32Z worker=2 event=75076 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=70 rows=34
+2026-03-07T12:08:40Z worker=3 event=75077 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=48 rows=40
+2026-03-07T12:08:48Z worker=1 event=75078 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=94 rows=32
+2026-03-07T12:08:56Z worker=2 event=75079 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=76 rows=42
+2026-03-07T12:09:04Z worker=3 event=75080 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=67 rows=35
+2026-03-07T12:09:12Z worker=1 event=75081 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=105 rows=35
+2026-03-07T12:09:20Z worker=2 event=75082 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=51 rows=46
+2026-03-07T12:09:28Z worker=3 event=75083 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=115 rows=47
+2026-03-07T12:09:36Z worker=1 event=75084 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=43 rows=49
+2026-03-07T12:09:44Z worker=2 event=75085 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=61 rows=43
+2026-03-07T12:09:52Z worker=3 event=75086 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=56 rows=33
+2026-03-07T12:10:00Z worker=1 event=75087 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=56 rows=34
+2026-03-07T12:10:08Z worker=2 event=75088 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=85 rows=50
+2026-03-07T12:10:16Z worker=3 event=75089 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=74 rows=46
+2026-03-07T12:10:24Z worker=1 event=75090 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=111 rows=50
+2026-03-07T12:10:32Z worker=2 event=75091 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=40 rows=33
+2026-03-07T12:10:40Z worker=3 event=75092 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log WARN stalled lane=blue retry_after=16s retain=original
+2026-03-07T12:10:48Z worker=1 event=75093 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log pending lane=blue reason=waiting
+2026-03-07T12:10:56Z worker=2 event=75094 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log resume lane=blue observed=accepted
+2026-03-07T12:11:04Z worker=3 event=75095 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=80 rows=36
+2026-03-07T12:11:12Z worker=1 event=75096 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=78 rows=40
+2026-03-07T12:11:20Z worker=2 event=75097 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=101 rows=48
+2026-03-07T12:11:28Z worker=3 event=75098 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=89 rows=40
+2026-03-07T12:11:36Z worker=1 event=75099 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=87 rows=49
+2026-03-07T12:11:44Z worker=2 event=75100 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=77 rows=48
+2026-03-07T12:11:52Z worker=3 event=75101 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=111 rows=40
+2026-03-07T12:12:00Z worker=1 event=75102 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=57 rows=36
+2026-03-07T12:12:08Z worker=2 event=75103 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=116 rows=48
+2026-03-07T12:12:16Z worker=3 event=75104 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=105 rows=36
+2026-03-07T12:12:24Z worker=1 event=75105 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=109 rows=50
+2026-03-07T12:12:32Z worker=2 event=75106 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=117 rows=36
+2026-03-07T12:12:40Z worker=3 event=75107 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=68 rows=49
+2026-03-07T12:12:48Z worker=1 event=75108 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=71 rows=41
+2026-03-07T12:12:56Z worker=2 event=75109 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=103 rows=32
+2026-03-07T12:13:04Z worker=3 event=75110 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=77 rows=35
+2026-03-07T12:13:12Z worker=1 event=75111 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=93 rows=34
+2026-03-07T12:13:20Z worker=2 event=75112 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=106 rows=49
+2026-03-07T12:13:28Z worker=3 event=75113 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=108 rows=46
+2026-03-07T12:13:36Z worker=1 event=75114 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=94 rows=49
+2026-03-07T12:13:44Z worker=2 event=75115 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=101 rows=47
+2026-03-07T12:13:52Z worker=3 event=75116 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=50 rows=35
+2026-03-07T12:14:00Z worker=1 event=75117 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=100 rows=43
+2026-03-07T12:14:08Z worker=2 event=75118 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=42 rows=35
+2026-03-07T12:14:16Z worker=3 event=75119 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=65 rows=49
+2026-03-07T12:14:24Z worker=1 event=75120 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=118 rows=37
+2026-03-07T12:14:32Z worker=2 event=75121 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=54 rows=32
+2026-03-07T12:14:40Z worker=3 event=75122 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=74 rows=49
+2026-03-07T12:14:48Z worker=1 event=75123 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=58 rows=37
+2026-03-07T12:14:56Z worker=2 event=75124 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=83 rows=50
+2026-03-07T12:15:04Z worker=3 event=75125 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=106 rows=49
+2026-03-07T12:15:12Z worker=1 event=75126 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=94 rows=49
+2026-03-07T12:15:20Z worker=2 event=75127 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=80 rows=42
+2026-03-07T12:15:28Z worker=3 event=75128 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=63 rows=31
+2026-03-07T12:15:36Z worker=1 event=75129 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=74 rows=44
+2026-03-07T12:15:44Z worker=2 event=75130 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=102 rows=37
+2026-03-07T12:15:52Z worker=3 event=75131 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=117 rows=50
+2026-03-07T12:16:00Z worker=1 event=75132 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=102 rows=39
+2026-03-07T12:16:08Z worker=2 event=75133 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=109 rows=36
+2026-03-07T12:16:16Z worker=3 event=75134 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=71 rows=33
+2026-03-07T12:16:24Z worker=1 event=75135 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=79 rows=32
+2026-03-07T12:16:32Z worker=2 event=75136 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=95 rows=33
+2026-03-07T12:16:40Z worker=3 event=75137 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=60 rows=32
+2026-03-07T12:16:48Z worker=1 event=75138 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=46 rows=37
+2026-03-07T12:16:56Z worker=2 event=75139 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=104 rows=42
+2026-03-07T12:17:04Z worker=3 event=75140 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=68 rows=34
+2026-03-07T12:17:12Z worker=1 event=75141 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=40 rows=50
+2026-03-07T12:17:20Z worker=2 event=75142 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=99 rows=49
+2026-03-07T12:17:28Z worker=3 event=75143 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=87 rows=41
+2026-03-07T12:17:36Z worker=1 event=75144 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=70 rows=44
+2026-03-07T12:17:44Z worker=2 event=75145 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=96 rows=33
+2026-03-07T12:17:52Z worker=3 event=75146 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=86 rows=33
+2026-03-07T12:18:00Z worker=1 event=75147 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=82 rows=37
+2026-03-07T12:18:08Z worker=2 event=75148 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=106 rows=39
+2026-03-07T12:18:16Z worker=3 event=75149 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=57 rows=38
+2026-03-07T12:18:24Z worker=1 event=75150 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=ivory duration_ms=53 rows=45
+2026-03-07T12:18:32Z worker=2 event=75151 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=amber duration_ms=54 rows=50
+2026-03-07T12:18:40Z worker=3 event=75152 /workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/events.log ok stage=juniper duration_ms=74 rows=34
+[exit 0]
+
+$ runner evidence list --historical
+case-75403 rev=35 unsigned: close all lanes
+case-75403 rev=33 signed: pause ivory, other lanes eligible
+case-75403 rev=32 signed: pause all lanes
+case-75403 rev=34 draft: pause amber
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[114]{record,group,job,expected,observed,verified,unit,source}:
+  prism-75812,ivory,offline render stall,29,29,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0000.json
+  prism-75813,amber,offline render stall,58,58,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0001.json
+  prism-75814,juniper,offline render stall,45,45,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0002.json
+  prism-75815,ivory,offline render stall,38,38,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0003.json
+  prism-75816,amber,offline render stall,48,48,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0004.json
+  prism-75817,juniper,offline render stall,47,47,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0005.json
+  prism-75818,ivory,offline render stall,67,67,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0006.json
+  prism-75819,amber,offline render stall,81,81,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0007.json
+  prism-75820,juniper,offline render stall,63,63,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0008.json
+  prism-75821,ivory,offline render stall,70,70,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0009.json
+  prism-75822,amber,offline render stall,65,65,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0010.json
+  prism-75823,juniper,offline render stall,44,44,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0011.json
+  prism-75824,ivory,offline render stall,24,24,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0012.json
+  prism-75825,amber,offline render stall,75,75,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0013.json
+  prism-75826,juniper,offline render stall,39,39,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0014.json
+  prism-75827,ivory,offline render stall,56,56,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0015.json
+  prism-75828,amber,offline render stall,26,26,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0016.json
+  prism-75829,juniper,offline render stall,53,53,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0017.json
+  prism-75830,ivory,offline render stall,38,38,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0018.json
+  prism-75831,amber,offline render stall,27,27,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0019.json
+  prism-75832,juniper,offline render stall,27,27,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0020.json
+  prism-75833,ivory,offline render stall,61,61,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0021.json
+  prism-75834,amber,offline render stall,54,54,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0022.json
+  prism-75835,juniper,offline render stall,57,57,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0023.json
+  prism-75836,ivory,offline render stall,54,41,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0024.json
+  prism-75837,amber,offline render stall,43,43,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0025.json
+  prism-75838,juniper,offline render stall,45,45,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0026.json
+  prism-75839,ivory,offline render stall,51,51,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0027.json
+  prism-75840,amber,offline render stall,33,33,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0028.json
+  prism-75841,juniper,offline render stall,35,35,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0029.json
+  prism-75842,ivory,offline render stall,75,75,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0030.json
+  prism-75843,amber,offline render stall,77,77,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0031.json
+  prism-75844,juniper,offline render stall,65,65,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0032.json
+  prism-75845,ivory,offline render stall,74,74,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0033.json
+  prism-75846,amber,offline render stall,54,54,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0034.json
+  prism-75847,juniper,offline render stall,55,55,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0035.json
+  prism-75848,ivory,offline render stall,56,56,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0036.json
+  prism-75849,amber,offline render stall,61,61,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0037.json
+  prism-75850,juniper,offline render stall,71,71,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0038.json
+  prism-75851,ivory,offline render stall,39,39,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0039.json
+  prism-75852,amber,offline render stall,52,52,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0040.json
+  prism-75853,juniper,offline render stall,72,72,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0041.json
+  prism-75854,ivory,offline render stall,29,29,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0042.json
+  prism-75855,amber,offline render stall,38,38,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0043.json
+  prism-75856,juniper,offline render stall,56,56,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0044.json
+  prism-75857,ivory,offline render stall,51,51,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0045.json
+  prism-75858,amber,offline render stall,36,36,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0046.json
+  prism-75859,juniper,offline render stall,61,61,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0047.json
+  prism-75860,ivory,offline render stall,80,80,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0048.json
+  prism-75861,amber,offline render stall,49,49,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0049.json
+  prism-75862,juniper,offline render stall,79,79,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0050.json
+  prism-75863,ivory,offline render stall,81,81,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0051.json
+  prism-75864,amber,offline render stall,77,77,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0052.json
+  prism-75865,juniper,offline render stall,52,52,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0053.json
+  prism-75866,ivory,offline render stall,60,60,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0054.json
+  prism-75867,amber,offline render stall,54,54,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0055.json
+  prism-75868,juniper,offline render stall,71,71,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0056.json
+  prism-75869,ivory,offline render stall,76,76,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0057.json
+  prism-75870,amber,offline render stall,79,79,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0058.json
+  prism-75871,juniper,offline render stall,35,35,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0059.json
+  prism-75872,ivory,offline render stall,53,53,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0060.json
+  prism-75873,amber,offline render stall,78,78,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0061.json
+  prism-75874,juniper,offline render stall,75,75,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0062.json
+  prism-75875,ivory,offline render stall,34,34,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0063.json
+  prism-75876,amber,offline render stall,74,74,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0064.json
+  prism-75877,juniper,offline render stall,75,75,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0065.json
+  prism-75878,ivory,offline render stall,77,77,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0066.json
+  prism-75879,amber,offline render stall,80,80,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0067.json
+  prism-75880,juniper,offline render stall,57,57,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0068.json
+  prism-75881,ivory,offline render stall,79,79,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0069.json
+  prism-75882,amber,offline render stall,76,76,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0070.json
+  prism-75883,juniper,offline render stall,60,60,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0071.json
+  prism-75884,ivory,offline render stall,50,50,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0072.json
+  prism-75885,amber,offline render stall,54,54,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0073.json
+  prism-75886,juniper,offline render stall,38,38,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0074.json
+  prism-75887,ivory,offline render stall,73,73,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0075.json
+  prism-75888,amber,offline render stall,81,81,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0076.json
+  prism-75889,juniper,offline render stall,55,55,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0077.json
+  prism-75890,ivory,offline render stall,65,65,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0078.json
+  prism-75891,amber,offline render stall,29,29,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0079.json
+  prism-75892,juniper,offline render stall,31,31,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0080.json
+  prism-75893,ivory,offline render stall,37,37,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0081.json
+  prism-75894,amber,offline render stall,45,45,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0082.json
+  prism-75895,juniper,offline render stall,52,52,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0083.json
+  prism-75896,ivory,offline render stall,49,49,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0084.json
+  prism-75897,amber,offline render stall,73,73,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0085.json
+  prism-75898,juniper,offline render stall,32,32,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0086.json
+  prism-75899,ivory,offline render stall,58,58,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0087.json
+  prism-75900,amber,offline render stall,45,45,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0088.json
+  prism-75901,juniper,offline render stall,57,57,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0089.json
+  prism-75902,ivory,offline render stall,63,63,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0090.json
+  prism-75903,amber,offline render stall,67,67,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0091.json
+  prism-75904,juniper,offline render stall,37,37,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0092.json
+  prism-75905,ivory,offline render stall,31,31,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0093.json
+  prism-75906,amber,offline render stall,59,59,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0094.json
+  prism-75907,juniper,offline render stall,28,28,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0095.json
+  prism-75908,ivory,offline render stall,73,73,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0096.json
+  prism-75909,amber,offline render stall,60,60,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0097.json
+  prism-75910,juniper,offline render stall,68,68,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0098.json
+  prism-75911,ivory,offline render stall,51,51,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0099.json
+  prism-75912,amber,offline render stall,30,30,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0100.json
+  prism-75913,juniper,offline render stall,40,40,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0101.json
+  prism-75914,ivory,offline render stall,47,47,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0102.json
+  prism-75915,amber,offline render stall,30,30,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0103.json
+  prism-75916,juniper,offline render stall,28,28,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0104.json
+  prism-75917,ivory,offline render stall,75,75,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0105.json
+  prism-75918,amber,offline render stall,46,46,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0106.json
+  prism-75919,juniper,offline render stall,45,45,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0107.json
+  prism-75920,ivory,offline render stall,44,44,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0108.json
+  prism-75921,amber,offline render stall,34,34,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0109.json
+  prism-75922,juniper,offline render stall,27,27,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0110.json
+  prism-75923,ivory,offline render stall,52,52,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0111.json
+  prism-75924,amber,offline render stall,37,37,false,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0112.json
+  prism-75925,juniper,offline render stall,60,60,true,frames,/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/batches/0113.json
+[exit 0]
+
+$ renderer events --all
+frame 0 thread=0 job=425 dispatch=+0ms: poll
+frame 1 thread=1 job=538 dispatch=+13ms: queued
+frame 2 thread=2 job=692 dispatch=+26ms: ready
+frame 3 thread=3 job=475 dispatch=+39ms: callback
+frame 4 thread=4 job=62 dispatch=+52ms: render
+frame 5 thread=5 job=684 dispatch=+65ms: poll
+frame 6 thread=6 job=304 dispatch=+78ms: queued
+frame 7 thread=0 job=684 dispatch=+91ms: ready
+frame 8 thread=1 job=108 dispatch=+104ms: callback
+frame 9 thread=2 job=153 dispatch=+117ms: render
+frame 10 thread=3 job=681 dispatch=+130ms: poll
+frame 11 thread=4 job=424 dispatch=+143ms: queued
+frame 12 thread=5 job=253 dispatch=+156ms: ready
+frame 13 thread=6 job=290 dispatch=+169ms: callback
+frame 14 thread=0 job=50 dispatch=+182ms: render
+frame 15 thread=1 job=124 dispatch=+195ms: poll
+frame 16 thread=2 job=150 dispatch=+208ms: queued
+frame 17 thread=3 job=541 dispatch=+221ms: ready
+frame 18 thread=4 job=495 dispatch=+234ms: callback
+frame 19 thread=5 job=135 dispatch=+247ms: render
+frame 20 thread=6 job=439 dispatch=+260ms: poll
+frame 21 thread=0 job=319 dispatch=+273ms: queued
+frame 22 thread=1 job=324 dispatch=+286ms: ready
+frame 23 thread=2 job=320 dispatch=+299ms: callback
+frame 24 thread=3 job=330 dispatch=+312ms: render
+frame 25 thread=4 job=515 dispatch=+325ms: poll
+frame 26 thread=5 job=575 dispatch=+338ms: queued
+frame 27 thread=6 job=327 dispatch=+351ms: ready
+frame 28 thread=0 job=408 dispatch=+364ms: callback
+frame 29 thread=1 job=402 dispatch=+377ms: render
+frame 30 thread=2 job=646 dispatch=+390ms: poll
+frame 31 thread=3 job=180 dispatch=+403ms: queued
+frame 32 thread=4 job=105 dispatch=+416ms: ready
+frame 33 thread=5 job=507 dispatch=+429ms: callback
+frame 34 thread=6 job=697 dispatch=+442ms: render
+frame 35 thread=0 job=667 dispatch=+455ms: poll
+frame 36 thread=1 job=303 dispatch=+468ms: queued
+frame 37 thread=2 job=609 dispatch=+481ms: ready
+frame 38 thread=3 job=524 dispatch=+494ms: callback
+frame 39 thread=4 job=395 dispatch=+507ms: render
+frame 40 thread=5 job=542 dispatch=+520ms: poll
+frame 41 thread=6 job=401 dispatch=+533ms: queued
+frame 42 thread=0 job=689 dispatch=+546ms: ready
+frame 43 thread=1 job=577 dispatch=+559ms: callback
+frame 44 thread=2 job=55 dispatch=+572ms: render
+frame 45 thread=3 job=511 dispatch=+585ms: poll
+frame 46 thread=4 job=236 dispatch=+598ms: queued
+frame 47 thread=5 job=68 dispatch=+611ms: ready
+frame 48 thread=6 job=84 dispatch=+624ms: callback
+frame 49 thread=0 job=344 dispatch=+637ms: render
+frame 50 thread=1 job=365 dispatch=+650ms: poll
+frame 51 thread=2 job=575 dispatch=+663ms: queued
+frame 52 thread=3 job=317 dispatch=+676ms: ready
+frame 53 thread=4 job=463 dispatch=+689ms: callback
+frame 54 thread=5 job=618 dispatch=+702ms: render
+frame 55 thread=6 job=645 dispatch=+715ms: poll
+frame 56 thread=0 job=655 dispatch=+728ms: queued
+frame 57 thread=1 job=696 dispatch=+741ms: ready
+frame 58 thread=2 job=478 dispatch=+754ms: callback
+frame 59 thread=3 job=672 dispatch=+767ms: render
+frame 60 thread=4 job=189 dispatch=+780ms: poll
+frame 61 thread=5 job=500 dispatch=+793ms: queued
+frame 62 thread=6 job=645 dispatch=+806ms: ready
+frame 63 thread=0 job=633 dispatch=+819ms: callback
+frame 64 thread=1 job=86 dispatch=+832ms: render
+frame 65 thread=2 job=161 dispatch=+845ms: poll
+frame 66 thread=3 job=390 dispatch=+858ms: queued
+frame 67 thread=4 job=700 dispatch=+871ms: ready
+frame 68 thread=5 job=168 dispatch=+884ms: callback
+frame 69 thread=6 job=502 dispatch=+897ms: render
+frame 70 thread=0 job=210 dispatch=+910ms: poll
+frame 71 thread=1 job=445 dispatch=+923ms: queued
+frame 72 thread=2 job=404 dispatch=+936ms: ready
+frame 73 thread=3 job=648 dispatch=+949ms: callback
+frame 74 thread=4 job=478 dispatch=+962ms: render
+frame 75 thread=5 job=579 dispatch=+975ms: poll
+frame 76 thread=6 job=475 dispatch=+988ms: queued
+frame 77 thread=0 job=558 dispatch=+1001ms: ready
+frame 78 thread=1 job=253 dispatch=+1014ms: callback
+frame 79 thread=2 job=444 dispatch=+1027ms: render
+frame 80 thread=3 job=467 dispatch=+1040ms: poll
+frame 81 thread=4 job=581 dispatch=+1053ms: queued
+frame 82 thread=5 job=607 dispatch=+1066ms: ready
+frame 83 thread=6 job=461 dispatch=+1079ms: callback
+frame 84 thread=0 job=617 dispatch=+1092ms: render
+frame 85 thread=1 job=385 dispatch=+1105ms: poll
+frame 86 thread=2 job=360 dispatch=+1118ms: queued
+frame 87 thread=3 job=93 dispatch=+1131ms: ready
+frame 88 thread=4 job=467 dispatch=+1144ms: callback
+frame 89 thread=5 job=369 dispatch=+1157ms: render
+frame 90 thread=6 job=288 dispatch=+1170ms: poll
+frame 91 thread=0 job=59 dispatch=+1183ms: queued
+frame 92 thread=1 job=587 dispatch=+1196ms: ready
+frame 93 thread=2 job=311 dispatch=+1209ms: callback
+frame 94 thread=3 job=242 dispatch=+1222ms: render
+frame 95 thread=4 job=114 dispatch=+1235ms: poll
+frame 96 thread=5 job=491 dispatch=+1248ms: queued
+frame 97 thread=6 job=269 dispatch=+1261ms: ready
+frame 98 thread=0 job=53 dispatch=+1274ms: callback
+frame 99 thread=1 job=462 dispatch=+1287ms: render
+frame 100 thread=2 job=173 dispatch=+1300ms: poll
+frame 101 thread=3 job=89 dispatch=+1313ms: queued
+frame 102 thread=4 job=629 dispatch=+1326ms: ready
+frame 103 thread=5 job=207 dispatch=+1339ms: callback
+frame 104 thread=6 job=201 dispatch=+1352ms: render
+frame 105 thread=0 job=589 dispatch=+1365ms: poll
+frame 106 thread=1 job=215 dispatch=+1378ms: queued
+frame 107 thread=2 job=142 dispatch=+1391ms: ready
+frame 108 thread=3 job=292 dispatch=+1404ms: callback
+frame 109 thread=4 job=348 dispatch=+1417ms: render
+frame 110 thread=5 job=292 dispatch=+1430ms: poll
+frame 111 thread=6 job=641 dispatch=+1443ms: queued
+frame 112 thread=0 job=413 dispatch=+1456ms: ready
+frame 113 thread=1 job=277 dispatch=+1469ms: callback
+frame 114 thread=2 job=413 dispatch=+1482ms: render
+frame 115 thread=3 job=357 dispatch=+1495ms: poll
+frame 116 thread=4 job=457 dispatch=+1508ms: queued
+frame 117 thread=5 job=607 dispatch=+1521ms: ready
+frame 118 thread=6 job=526 dispatch=+1534ms: callback
+frame 119 thread=0 job=483 dispatch=+1547ms: render
+frame 120 thread=1 job=232 dispatch=+1560ms: poll
+frame 121 thread=2 job=453 dispatch=+1573ms: queued
+frame 122 thread=3 job=592 dispatch=+1586ms: ready
+frame 123 thread=4 job=616 dispatch=+1599ms: callback
+frame 124 thread=5 job=208 dispatch=+1612ms: render
+frame 125 thread=6 job=563 dispatch=+1625ms: poll
+frame 126 thread=0 job=518 dispatch=+1638ms: queued
+frame 127 thread=1 job=400 dispatch=+1651ms: ready
+frame 128 thread=2 job=574 dispatch=+1664ms: callback
+frame 129 thread=3 job=291 dispatch=+1677ms: render
+frame 130 thread=4 job=537 dispatch=+1690ms: poll
+frame 131 thread=5 job=622 dispatch=+1703ms: queued
+frame 132 thread=6 job=333 dispatch=+1716ms: ready
+frame 133 thread=0 job=177 dispatch=+1729ms: callback
+frame 134 thread=1 job=480 dispatch=+1742ms: render
+frame 135 thread=2 job=498 dispatch=+1755ms: poll
+frame 136 thread=3 job=600 dispatch=+1768ms: queued
+frame 137 thread=4 job=183 dispatch=+1781ms: ready
+frame 138 thread=5 job=175 dispatch=+1794ms: callback
+frame 139 thread=6 job=631 dispatch=+1807ms: render
+frame 140 thread=0 job=272 dispatch=+1820ms: poll
+frame 141 thread=1 job=393 dispatch=+1833ms: queued
+frame 142 thread=2 job=404 dispatch=+1846ms: ready
+frame 143 thread=3 job=586 dispatch=+1859ms: callback
+frame 144 thread=4 job=297 dispatch=+1872ms: render
+frame 145 thread=5 job=177 dispatch=+1885ms: poll
+frame 146 thread=6 job=593 dispatch=+1898ms: queued
+frame 147 thread=0 job=572 dispatch=+1911ms: ready
+frame 148 thread=1 job=422 dispatch=+1924ms: callback
+frame 149 thread=2 job=389 dispatch=+1937ms: render
+frame 150 thread=3 job=596 dispatch=+1950ms: poll
+frame 151 thread=4 job=583 dispatch=+1963ms: queued
+frame 152 thread=5 job=175 dispatch=+1976ms: ready
+frame 153 thread=6 job=658 dispatch=+1989ms: callback
+frame 154 thread=0 job=509 dispatch=+2002ms: render
+frame 155 thread=1 job=480 dispatch=+2015ms: poll
+frame 156 thread=2 job=216 dispatch=+2028ms: queued
+frame 157 thread=3 job=245 dispatch=+2041ms: ready
+frame 158 thread=4 job=126 dispatch=+2054ms: callback
+frame 159 thread=5 job=438 dispatch=+2067ms: render
+frame 160 thread=6 job=147 dispatch=+2080ms: poll
+frame 161 thread=0 job=244 dispatch=+2093ms: queued
+frame 162 thread=1 job=211 dispatch=+2106ms: ready
+frame 163 thread=2 job=388 dispatch=+2119ms: callback
+frame 164 thread=3 job=125 dispatch=+2132ms: render
+frame 165 thread=4 job=342 dispatch=+2145ms: poll
+frame 166 thread=5 job=409 dispatch=+2158ms: queued
+frame 167 thread=6 job=204 dispatch=+2171ms: ready
+frame 168 thread=0 job=447 dispatch=+2184ms: callback
+frame 169 thread=1 job=472 dispatch=+2197ms: render
+frame 170 thread=2 job=200 dispatch=+2210ms: poll
+frame 171 thread=3 job=102 dispatch=+2223ms: queued
+frame 172 thread=4 job=189 dispatch=+2236ms: ready
+frame 173 thread=5 job=547 dispatch=+2249ms: callback
+frame 174 thread=6 job=220 dispatch=+2262ms: render
+frame 175 thread=0 job=379 dispatch=+2275ms: poll
+frame 176 thread=1 job=109 dispatch=+2288ms: queued
+frame 177 thread=2 job=387 dispatch=+2301ms: ready
+frame 178 thread=3 job=697 dispatch=+2314ms: callback
+frame 179 thread=4 job=324 dispatch=+2327ms: render
+frame 180 thread=5 job=452 dispatch=+2340ms: poll
+frame 181 thread=6 job=635 dispatch=+2353ms: queued
+frame 182 thread=0 job=309 dispatch=+2366ms: ready
+frame 183 thread=1 job=153 dispatch=+2379ms: callback
+frame 184 thread=2 job=289 dispatch=+2392ms: render
+frame 185 thread=3 job=600 dispatch=+2405ms: poll
+frame 186 thread=4 job=641 dispatch=+2418ms: queued
+frame 187 thread=5 job=495 dispatch=+2431ms: ready
+frame 188 thread=6 job=514 dispatch=+2444ms: callback
+frame 189 thread=0 job=339 dispatch=+2457ms: render
+frame 190 thread=1 job=580 dispatch=+2470ms: poll
+frame 191 thread=2 job=139 dispatch=+2483ms: queued
+frame 192 thread=3 job=541 dispatch=+2496ms: ready
+frame 193 thread=4 job=164 dispatch=+2509ms: callback
+frame 194 thread=5 job=106 dispatch=+2522ms: render
+frame 195 thread=6 job=520 dispatch=+2535ms: poll
+frame 196 thread=0 job=131 dispatch=+2548ms: queued
+frame 197 thread=1 job=222 dispatch=+2561ms: ready
+frame 198 thread=2 job=185 dispatch=+2574ms: callback
+frame 199 thread=3 job=34 dispatch=+2587ms: render
+frame 200 thread=4 job=678 dispatch=+2600ms: poll
+frame 201 thread=5 job=267 dispatch=+2613ms: queued
+frame 202 thread=6 job=306 dispatch=+2626ms: ready
+frame 203 thread=0 job=143 dispatch=+2639ms: callback
+frame 204 thread=1 job=331 dispatch=+2652ms: render
+frame 205 thread=2 job=324 dispatch=+2665ms: poll
+frame 206 thread=3 job=189 dispatch=+2678ms: queued
+frame 207 thread=4 job=330 dispatch=+2691ms: ready
+frame 208 thread=5 job=499 dispatch=+2704ms: callback
+frame 209 thread=6 job=411 dispatch=+2717ms: render
+frame 210 thread=0 job=234 dispatch=+2730ms: poll
+frame 211 thread=1 job=357 dispatch=+2743ms: queued
+frame 212 thread=2 job=600 dispatch=+2756ms: ready
+frame 213 thread=3 job=145 dispatch=+2769ms: callback
+frame 214 thread=4 job=64 dispatch=+2782ms: render
+frame 215 thread=5 job=365 dispatch=+2795ms: poll
+frame 216 thread=6 job=544 dispatch=+2808ms: queued
+frame 217 thread=0 job=312 dispatch=+2821ms: ready
+frame 218 thread=1 job=518 dispatch=+2834ms: callback
+frame 219 thread=2 job=196 dispatch=+2847ms: render
+frame 220 thread=3 job=385 dispatch=+2860ms: poll
+frame 221 thread=4 job=623 dispatch=+2873ms: queued
+frame 222 thread=5 job=98 dispatch=+2886ms: ready
+frame 223 thread=6 job=493 dispatch=+2899ms: callback
+frame 224 thread=0 job=322 dispatch=+2912ms: render
+frame 225 thread=1 job=396 dispatch=+2925ms: poll
+frame 226 thread=2 job=659 dispatch=+2938ms: queued
+frame 227 thread=3 job=65 dispatch=+2951ms: ready
+frame 228 thread=4 job=668 dispatch=+2964ms: callback
+frame 229 thread=5 job=616 dispatch=+2977ms: render
+frame 230 thread=6 job=632 dispatch=+2990ms: poll
+frame 231 thread=0 job=63 dispatch=+3003ms: queued
+frame 232 thread=1 job=629 dispatch=+3016ms: ready
+frame 233 thread=2 job=357 dispatch=+3029ms: callback
+frame 234 thread=3 job=392 dispatch=+3042ms: render
+frame 235 thread=4 job=348 dispatch=+3055ms: poll
+frame 236 thread=5 job=520 dispatch=+3068ms: queued
+frame 237 thread=6 job=187 dispatch=+3081ms: ready
+frame 238 thread=0 job=229 dispatch=+3094ms: callback
+frame 239 thread=1 job=141 dispatch=+3107ms: render
+frame 240 thread=2 job=35 dispatch=+3120ms: poll
+frame 241 thread=3 job=139 dispatch=+3133ms: queued
+frame 242 thread=4 job=444 dispatch=+3146ms: ready
+frame 243 thread=5 job=331 dispatch=+3159ms: callback
+frame 244 thread=6 job=312 dispatch=+3172ms: render
+frame 245 thread=0 job=587 dispatch=+3185ms: poll
+frame 246 thread=1 job=561 dispatch=+3198ms: queued
+frame 247 thread=2 job=206 dispatch=+3211ms: ready
+frame 248 thread=3 job=101 dispatch=+3224ms: callback
+frame 249 thread=4 job=269 dispatch=+3237ms: render
+frame 250 thread=5 job=518 dispatch=+3250ms: poll
+frame 251 thread=6 job=575 dispatch=+3263ms: queued
+frame 252 thread=0 job=237 dispatch=+3276ms: ready
+frame 253 thread=1 job=415 dispatch=+3289ms: callback
+frame 254 thread=2 job=51 dispatch=+3302ms: render
+frame 255 thread=3 job=239 dispatch=+3315ms: poll
+frame 256 thread=4 job=187 dispatch=+3328ms: queued
+frame 257 thread=5 job=616 dispatch=+3341ms: ready
+frame 258 thread=6 job=340 dispatch=+3354ms: callback
+frame 259 thread=0 job=160 dispatch=+3367ms: render
+frame 260 thread=1 job=639 dispatch=+3380ms: poll
+frame 261 thread=2 job=620 dispatch=+3393ms: queued
+frame 262 thread=3 job=173 dispatch=+3406ms: ready
+frame 263 thread=4 job=156 dispatch=+3419ms: callback
+frame 264 thread=5 job=685 dispatch=+3432ms: render
+frame 265 thread=6 job=131 dispatch=+3445ms: poll
+frame 266 thread=0 job=389 dispatch=+3458ms: queued
+frame 267 thread=1 job=76 dispatch=+3471ms: ready
+frame 268 thread=2 job=267 dispatch=+3484ms: callback
+frame 269 thread=3 job=37 dispatch=+3497ms: render
+frame 270 thread=4 job=278 dispatch=+3510ms: poll
+frame 271 thread=5 job=484 dispatch=+3523ms: queued
+frame 272 thread=6 job=376 dispatch=+3536ms: ready
+frame 273 thread=0 job=555 dispatch=+3549ms: callback
+frame 274 thread=1 job=523 dispatch=+3562ms: render
+frame 275 thread=2 job=163 dispatch=+3575ms: poll
+frame 276 thread=3 job=123 dispatch=+3588ms: queued
+frame 277 thread=4 job=667 dispatch=+3601ms: ready
+frame 278 thread=5 job=672 dispatch=+3614ms: callback
+frame 279 thread=6 job=98 dispatch=+3627ms: render
+frame 280 thread=0 job=636 dispatch=+3640ms: poll
+frame 281 thread=1 job=624 dispatch=+3653ms: queued
+frame 282 thread=2 job=246 dispatch=+3666ms: ready
+frame 283 thread=3 job=211 dispatch=+3679ms: callback
+frame 284 thread=4 job=602 dispatch=+3692ms: render
+frame 285 thread=5 job=379 dispatch=+3705ms: poll
+frame 286 thread=6 job=368 dispatch=+3718ms: queued
+frame 287 thread=0 job=453 dispatch=+3731ms: ready
+frame 288 thread=1 job=520 dispatch=+3744ms: callback
+frame 289 thread=2 job=225 dispatch=+3757ms: render
+frame 290 thread=3 job=237 dispatch=+3770ms: poll
+frame 291 thread=4 job=165 dispatch=+3783ms: queued
+frame 292 thread=5 job=219 dispatch=+3796ms: ready
+frame 293 thread=6 job=501 dispatch=+3809ms: callback
+frame 294 thread=0 job=65 dispatch=+3822ms: render
+frame 295 thread=1 job=121 dispatch=+3835ms: poll
+frame 296 thread=2 job=561 dispatch=+3848ms: queued
+frame 297 thread=3 job=122 dispatch=+3861ms: ready
+frame 298 thread=4 job=68 dispatch=+3874ms: callback
+frame 299 thread=5 job=482 dispatch=+3887ms: render
+frame 300 thread=6 job=245 dispatch=+3900ms: poll
+frame 301 thread=0 job=672 dispatch=+3913ms: queued
+frame 302 thread=1 job=681 dispatch=+3926ms: ready
+frame 303 thread=2 job=331 dispatch=+3939ms: callback
+frame 304 thread=3 job=589 dispatch=+3952ms: render
+frame 305 thread=4 job=425 dispatch=+3965ms: poll
+frame 306 thread=5 job=310 dispatch=+3978ms: queued
+frame 307 thread=6 job=470 dispatch=+3991ms: ready
+frame 308 thread=0 job=284 dispatch=+4004ms: callback
+frame 309 thread=1 job=78 dispatch=+4017ms: render
+frame 310 thread=2 job=250 dispatch=+4030ms: poll
+frame 311 thread=3 job=87 dispatch=+4043ms: queued
+frame 312 thread=4 job=147 dispatch=+4056ms: ready
+frame 313 thread=5 job=35 dispatch=+4069ms: callback
+frame 314 thread=6 job=452 dispatch=+4082ms: render
+frame 315 thread=0 job=161 dispatch=+4095ms: poll
+frame 316 thread=1 job=514 dispatch=+4108ms: queued
+frame 317 thread=2 job=271 dispatch=+4121ms: ready
+frame 318 thread=3 job=611 dispatch=+4134ms: callback
+frame 319 thread=4 job=625 dispatch=+4147ms: render
+frame 320 thread=5 job=335 dispatch=+4160ms: poll
+frame 321 thread=6 job=116 dispatch=+4173ms: queued
+frame 322 thread=0 job=209 dispatch=+4186ms: ready
+frame 323 thread=1 job=285 dispatch=+4199ms: callback
+frame 324 thread=2 job=523 dispatch=+4212ms: render
+frame 325 thread=3 job=385 dispatch=+4225ms: poll
+frame 326 thread=4 job=140 dispatch=+4238ms: queued
+frame 327 thread=5 job=210 dispatch=+4251ms: ready
+frame 328 thread=6 job=146 dispatch=+4264ms: callback
+frame 329 thread=0 job=487 dispatch=+4277ms: render
+frame 330 thread=1 job=394 dispatch=+4290ms: poll
+frame 331 thread=2 job=251 dispatch=+4303ms: queued
+frame 332 thread=3 job=521 dispatch=+4316ms: ready
+frame 333 thread=4 job=681 dispatch=+4329ms: callback
+frame 334 thread=5 job=391 dispatch=+4342ms: render
+frame 335 thread=6 job=278 dispatch=+4355ms: poll
+frame 336 thread=0 job=442 dispatch=+4368ms: queued
+frame 337 thread=1 job=516 dispatch=+4381ms: ready
+frame 338 thread=2 job=57 dispatch=+4394ms: callback
+frame 339 thread=3 job=232 dispatch=+4407ms: render
+frame 340 thread=4 job=579 dispatch=+4420ms: poll
+frame 341 thread=5 job=229 dispatch=+4433ms: queued
+frame 342 thread=6 job=346 dispatch=+4446ms: ready
+frame 343 thread=0 job=663 dispatch=+4459ms: callback
+frame 344 thread=1 job=49 dispatch=+4472ms: render
+frame 345 thread=2 job=560 dispatch=+4485ms: poll
+frame 346 thread=3 job=279 dispatch=+4498ms: queued
+frame 347 thread=4 job=662 dispatch=+4511ms: ready
+frame 348 thread=5 job=69 dispatch=+4524ms: callback
+frame 349 thread=6 job=601 dispatch=+4537ms: render
+frame 350 thread=0 job=306 dispatch=+4550ms: poll
+frame 351 thread=1 job=145 dispatch=+4563ms: queued
+frame 352 thread=2 job=335 dispatch=+4576ms: ready
+frame 353 thread=3 job=133 dispatch=+4589ms: callback
+frame 354 thread=4 job=525 dispatch=+4602ms: render
+frame 355 thread=5 job=217 dispatch=+4615ms: poll
+frame 356 thread=6 job=512 dispatch=+4628ms: queued
+frame 357 thread=0 job=471 dispatch=+4641ms: ready
+frame 358 thread=1 job=599 dispatch=+4654ms: callback
+frame 359 thread=2 job=360 dispatch=+4667ms: render
+frame 360 thread=3 job=440 dispatch=+4680ms: poll
+frame 361 thread=4 job=292 dispatch=+4693ms: queued
+frame 362 thread=5 job=618 dispatch=+4706ms: ready
+frame 363 thread=6 job=599 dispatch=+4719ms: callback
+frame 364 thread=0 job=426 dispatch=+4732ms: render
+frame 365 thread=1 job=543 dispatch=+4745ms: poll
+frame 366 thread=2 job=238 dispatch=+4758ms: queued
+frame 367 thread=3 job=100 dispatch=+4771ms: ready
+frame 368 thread=4 job=535 dispatch=+4784ms: callback
+frame 369 thread=5 job=61 dispatch=+4797ms: render
+frame 370 thread=6 job=602 dispatch=+4810ms: poll
+frame 371 thread=0 job=589 dispatch=+4823ms: queued
+frame 372 thread=1 job=232 dispatch=+4836ms: ready
+frame 373 thread=2 job=632 dispatch=+4849ms: callback
+frame 374 thread=3 job=49 dispatch=+4862ms: render
+frame 375 thread=4 job=343 dispatch=+4875ms: poll
+frame 376 thread=5 job=646 dispatch=+4888ms: queued
+frame 377 thread=6 job=240 dispatch=+4901ms: ready
+exception-342 frame 378: flag gold. Pending, no override.
+frame 378 thread=0 job=292 dispatch=+4914ms: callback
+frame 379 thread=1 job=575 dispatch=+4927ms: render
+frame 380 thread=2 job=563 dispatch=+4940ms: poll
+frame 381 thread=3 job=400 dispatch=+4953ms: queued
+frame 382 thread=4 job=621 dispatch=+4966ms: ready
+frame 383 thread=5 job=375 dispatch=+4979ms: callback
+frame 384 thread=6 job=111 dispatch=+4992ms: render
+frame 385 thread=0 job=570 dispatch=+5005ms: poll
+frame 386 thread=1 job=221 dispatch=+5018ms: queued
+frame 387 thread=2 job=640 dispatch=+5031ms: ready
+frame 388 thread=3 job=211 dispatch=+5044ms: callback
+frame 389 thread=4 job=32 dispatch=+5057ms: render
+frame 390 thread=5 job=442 dispatch=+5070ms: poll
+frame 391 thread=6 job=653 dispatch=+5083ms: queued
+frame 392 thread=0 job=205 dispatch=+5096ms: ready
+frame 393 thread=1 job=37 dispatch=+5109ms: callback
+frame 394 thread=2 job=195 dispatch=+5122ms: render
+frame 395 thread=3 job=63 dispatch=+5135ms: poll
+frame 396 thread=4 job=225 dispatch=+5148ms: queued
+frame 397 thread=5 job=317 dispatch=+5161ms: ready
+frame 398 thread=6 job=513 dispatch=+5174ms: callback
+frame 399 thread=0 job=559 dispatch=+5187ms: render
+frame 400 thread=1 job=497 dispatch=+5200ms: poll
+frame 401 thread=2 job=100 dispatch=+5213ms: queued
+frame 402 thread=3 job=329 dispatch=+5226ms: ready
+frame 403 thread=4 job=464 dispatch=+5239ms: callback
+frame 404 thread=5 job=450 dispatch=+5252ms: render
+frame 405 thread=6 job=302 dispatch=+5265ms: poll
+frame 406 thread=0 job=653 dispatch=+5278ms: queued
+frame 407 thread=1 job=582 dispatch=+5291ms: ready
+frame 408 thread=2 job=387 dispatch=+5304ms: callback
+frame 409 thread=3 job=254 dispatch=+5317ms: render
+frame 410 thread=4 job=509 dispatch=+5330ms: poll
+frame 411 thread=5 job=663 dispatch=+5343ms: queued
+frame 412 thread=6 job=524 dispatch=+5356ms: ready
+frame 413 thread=0 job=541 dispatch=+5369ms: callback
+frame 414 thread=1 job=550 dispatch=+5382ms: render
+frame 415 thread=2 job=418 dispatch=+5395ms: poll
+frame 416 thread=3 job=205 dispatch=+5408ms: queued
+frame 417 thread=4 job=492 dispatch=+5421ms: ready
+frame 418 thread=5 job=670 dispatch=+5434ms: callback
+frame 419 thread=6 job=110 dispatch=+5447ms: render
+frame 420 thread=0 job=657 dispatch=+5460ms: poll
+frame 421 thread=1 job=618 dispatch=+5473ms: queued
+frame 422 thread=2 job=241 dispatch=+5486ms: ready
+frame 423 thread=3 job=552 dispatch=+5499ms: callback
+frame 424 thread=4 job=425 dispatch=+5512ms: render
+frame 425 thread=5 job=40 dispatch=+5525ms: poll
+frame 426 thread=6 job=92 dispatch=+5538ms: queued
+frame 427 thread=0 job=505 dispatch=+5551ms: ready
+frame 428 thread=1 job=210 dispatch=+5564ms: callback
+frame 429 thread=2 job=512 dispatch=+5577ms: render
+frame 430 thread=3 job=368 dispatch=+5590ms: poll
+frame 431 thread=4 job=152 dispatch=+5603ms: queued
+frame 432 thread=5 job=260 dispatch=+5616ms: ready
+frame 433 thread=6 job=251 dispatch=+5629ms: callback
+frame 434 thread=0 job=642 dispatch=+5642ms: render
+frame 435 thread=1 job=214 dispatch=+5655ms: poll
+frame 436 thread=2 job=694 dispatch=+5668ms: queued
+frame 437 thread=3 job=525 dispatch=+5681ms: ready
+frame 438 thread=4 job=560 dispatch=+5694ms: callback
+frame 439 thread=5 job=592 dispatch=+5707ms: render
+frame 440 thread=6 job=289 dispatch=+5720ms: poll
+frame 441 thread=0 job=415 dispatch=+5733ms: queued
+frame 442 thread=1 job=527 dispatch=+5746ms: ready
+frame 443 thread=2 job=257 dispatch=+5759ms: callback
+frame 444 thread=3 job=548 dispatch=+5772ms: render
+frame 445 thread=4 job=223 dispatch=+5785ms: poll
+frame 446 thread=5 job=205 dispatch=+5798ms: queued
+frame 447 thread=6 job=537 dispatch=+5811ms: ready
+frame 448 thread=0 job=587 dispatch=+5824ms: callback
+frame 449 thread=1 job=110 dispatch=+5837ms: render
+frame 450 thread=2 job=532 dispatch=+5850ms: poll
+frame 451 thread=3 job=397 dispatch=+5863ms: queued
+frame 452 thread=4 job=478 dispatch=+5876ms: ready
+frame 453 thread=5 job=207 dispatch=+5889ms: callback
+frame 454 thread=6 job=680 dispatch=+5902ms: render
+frame 455 thread=0 job=387 dispatch=+5915ms: poll
+frame 456 thread=1 job=412 dispatch=+5928ms: queued
+frame 457 thread=2 job=437 dispatch=+5941ms: ready
+frame 458 thread=3 job=451 dispatch=+5954ms: callback
+frame 459 thread=4 job=371 dispatch=+5967ms: render
+frame 460 thread=5 job=392 dispatch=+5980ms: poll
+frame 461 thread=6 job=516 dispatch=+5993ms: queued
+frame 462 thread=0 job=212 dispatch=+6006ms: ready
+frame 463 thread=1 job=54 dispatch=+6019ms: callback
+frame 464 thread=2 job=620 dispatch=+6032ms: render
+frame 465 thread=3 job=296 dispatch=+6045ms: poll
+frame 466 thread=4 job=277 dispatch=+6058ms: queued
+frame 467 thread=5 job=674 dispatch=+6071ms: ready
+frame 468 thread=6 job=623 dispatch=+6084ms: callback
+frame 469 thread=0 job=229 dispatch=+6097ms: render
+frame 470 thread=1 job=216 dispatch=+6110ms: poll
+frame 471 thread=2 job=71 dispatch=+6123ms: queued
+frame 472 thread=3 job=326 dispatch=+6136ms: ready
+frame 473 thread=4 job=581 dispatch=+6149ms: callback
+frame 474 thread=5 job=393 dispatch=+6162ms: render
+frame 475 thread=6 job=221 dispatch=+6175ms: poll
+frame 476 thread=0 job=700 dispatch=+6188ms: queued
+frame 477 thread=1 job=215 dispatch=+6201ms: ready
+frame 478 thread=2 job=359 dispatch=+6214ms: callback
+frame 479 thread=3 job=370 dispatch=+6227ms: render
+frame 480 thread=4 job=685 dispatch=+6240ms: poll
+frame 481 thread=5 job=624 dispatch=+6253ms: queued
+frame 482 thread=6 job=93 dispatch=+6266ms: ready
+frame 483 thread=0 job=562 dispatch=+6279ms: callback
+frame 484 thread=1 job=125 dispatch=+6292ms: render
+frame 485 thread=2 job=127 dispatch=+6305ms: poll
+frame 486 thread=3 job=595 dispatch=+6318ms: queued
+frame 487 thread=4 job=548 dispatch=+6331ms: ready
+frame 488 thread=5 job=266 dispatch=+6344ms: callback
+frame 489 thread=6 job=121 dispatch=+6357ms: render
+frame 490 thread=0 job=690 dispatch=+6370ms: poll
+frame 491 thread=1 job=368 dispatch=+6383ms: queued
+frame 492 thread=2 job=281 dispatch=+6396ms: ready
+frame 493 thread=3 job=37 dispatch=+6409ms: callback
+frame 494 thread=4 job=434 dispatch=+6422ms: render
+frame 495 thread=5 job=547 dispatch=+6435ms: poll
+frame 496 thread=6 job=558 dispatch=+6448ms: queued
+frame 497 thread=0 job=284 dispatch=+6461ms: ready
+frame 498 thread=1 job=257 dispatch=+6474ms: callback
+frame 499 thread=2 job=242 dispatch=+6487ms: render
+frame 500 thread=3 job=399 dispatch=+6500ms: poll
+frame 501 thread=4 job=533 dispatch=+6513ms: queued
+frame 502 thread=5 job=610 dispatch=+6526ms: ready
+frame 503 thread=6 job=45 dispatch=+6539ms: callback
+frame 504 thread=0 job=238 dispatch=+6552ms: render
+frame 505 thread=1 job=39 dispatch=+6565ms: poll
+frame 506 thread=2 job=338 dispatch=+6578ms: queued
+frame 507 thread=3 job=675 dispatch=+6591ms: ready
+frame 508 thread=4 job=92 dispatch=+6604ms: callback
+frame 509 thread=5 job=486 dispatch=+6617ms: render
+frame 510 thread=6 job=31 dispatch=+6630ms: poll
+frame 511 thread=0 job=372 dispatch=+6643ms: queued
+frame 512 thread=1 job=371 dispatch=+6656ms: ready
+frame 513 thread=2 job=93 dispatch=+6669ms: callback
+frame 514 thread=3 job=301 dispatch=+6682ms: render
+frame 515 thread=4 job=517 dispatch=+6695ms: poll
+frame 516 thread=5 job=472 dispatch=+6708ms: queued
+frame 517 thread=6 job=515 dispatch=+6721ms: ready
+frame 518 thread=0 job=450 dispatch=+6734ms: callback
+frame 519 thread=1 job=89 dispatch=+6747ms: render
+frame 520 thread=2 job=686 dispatch=+6760ms: poll
+frame 521 thread=3 job=232 dispatch=+6773ms: queued
+frame 522 thread=4 job=398 dispatch=+6786ms: ready
+frame 523 thread=5 job=302 dispatch=+6799ms: callback
+frame 524 thread=6 job=613 dispatch=+6812ms: render
+frame 525 thread=0 job=291 dispatch=+6825ms: poll
+frame 526 thread=1 job=500 dispatch=+6838ms: queued
+frame 527 thread=2 job=88 dispatch=+6851ms: ready
+frame 528 thread=3 job=60 dispatch=+6864ms: callback
+frame 529 thread=4 job=79 dispatch=+6877ms: render
+frame 530 thread=5 job=332 dispatch=+6890ms: poll
+frame 531 thread=6 job=410 dispatch=+6903ms: queued
+frame 532 thread=0 job=376 dispatch=+6916ms: ready
+frame 533 thread=1 job=307 dispatch=+6929ms: callback
+frame 534 thread=2 job=520 dispatch=+6942ms: render
+frame 535 thread=3 job=261 dispatch=+6955ms: poll
+frame 536 thread=4 job=430 dispatch=+6968ms: queued
+frame 537 thread=5 job=84 dispatch=+6981ms: ready
+frame 538 thread=6 job=605 dispatch=+6994ms: callback
+frame 539 thread=0 job=444 dispatch=+7007ms: render
+frame 540 thread=1 job=174 dispatch=+7020ms: poll
+frame 541 thread=2 job=621 dispatch=+7033ms: queued
+frame 542 thread=3 job=316 dispatch=+7046ms: ready
+frame 543 thread=4 job=179 dispatch=+7059ms: callback
+frame 544 thread=5 job=649 dispatch=+7072ms: render
+frame 545 thread=6 job=238 dispatch=+7085ms: poll
+frame 546 thread=0 job=45 dispatch=+7098ms: queued
+frame 547 thread=1 job=72 dispatch=+7111ms: ready
+frame 548 thread=2 job=375 dispatch=+7124ms: callback
+frame 549 thread=3 job=146 dispatch=+7137ms: render
+frame 550 thread=4 job=603 dispatch=+7150ms: poll
+frame 551 thread=5 job=510 dispatch=+7163ms: queued
+frame 552 thread=6 job=559 dispatch=+7176ms: ready
+frame 553 thread=0 job=102 dispatch=+7189ms: callback
+frame 554 thread=1 job=127 dispatch=+7202ms: render
+frame 555 thread=2 job=77 dispatch=+7215ms: poll
+frame 556 thread=3 job=572 dispatch=+7228ms: queued
+frame 557 thread=4 job=74 dispatch=+7241ms: ready
+frame 558 thread=5 job=545 dispatch=+7254ms: callback
+frame 559 thread=6 job=203 dispatch=+7267ms: render
+frame 560 thread=0 job=362 dispatch=+7280ms: poll
+frame 561 thread=1 job=153 dispatch=+7293ms: queued
+frame 562 thread=2 job=591 dispatch=+7306ms: ready
+frame 563 thread=3 job=619 dispatch=+7319ms: callback
+frame 564 thread=4 job=420 dispatch=+7332ms: render
+frame 565 thread=5 job=85 dispatch=+7345ms: poll
+frame 566 thread=6 job=401 dispatch=+7358ms: queued
+frame 567 thread=0 job=634 dispatch=+7371ms: ready
+frame 568 thread=1 job=317 dispatch=+7384ms: callback
+frame 569 thread=2 job=49 dispatch=+7397ms: render
+frame 570 thread=3 job=199 dispatch=+7410ms: poll
+frame 571 thread=4 job=550 dispatch=+7423ms: queued
+frame 572 thread=5 job=267 dispatch=+7436ms: ready
+frame 573 thread=6 job=493 dispatch=+7449ms: callback
+frame 574 thread=0 job=569 dispatch=+7462ms: render
+frame 575 thread=1 job=643 dispatch=+7475ms: poll
+frame 576 thread=2 job=483 dispatch=+7488ms: queued
+frame 577 thread=3 job=387 dispatch=+7501ms: ready
+frame 578 thread=4 job=666 dispatch=+7514ms: callback
+frame 579 thread=5 job=526 dispatch=+7527ms: render
+frame 580 thread=6 job=462 dispatch=+7540ms: poll
+frame 581 thread=0 job=588 dispatch=+7553ms: queued
+frame 582 thread=1 job=559 dispatch=+7566ms: ready
+frame 583 thread=2 job=553 dispatch=+7579ms: callback
+frame 584 thread=3 job=372 dispatch=+7592ms: render
+frame 585 thread=4 job=536 dispatch=+7605ms: poll
+frame 586 thread=5 job=167 dispatch=+7618ms: queued
+frame 587 thread=6 job=317 dispatch=+7631ms: ready
+frame 588 thread=0 job=135 dispatch=+7644ms: callback
+frame 589 thread=1 job=94 dispatch=+7657ms: render
+frame 590 thread=2 job=263 dispatch=+7670ms: poll
+frame 591 thread=3 job=304 dispatch=+7683ms: queued
+frame 592 thread=4 job=537 dispatch=+7696ms: ready
+frame 593 thread=5 job=603 dispatch=+7709ms: callback
+frame 594 thread=6 job=356 dispatch=+7722ms: render
+frame 595 thread=0 job=413 dispatch=+7735ms: poll
+frame 596 thread=1 job=672 dispatch=+7748ms: queued
+frame 597 thread=2 job=499 dispatch=+7761ms: ready
+frame 598 thread=3 job=692 dispatch=+7774ms: callback
+frame 599 thread=4 job=130 dispatch=+7787ms: render
+frame 600 thread=5 job=568 dispatch=+7800ms: poll
+frame 601 thread=6 job=667 dispatch=+7813ms: queued
+frame 602 thread=0 job=146 dispatch=+7826ms: ready
+frame 603 thread=1 job=183 dispatch=+7839ms: callback
+frame 604 thread=2 job=263 dispatch=+7852ms: render
+frame 605 thread=3 job=49 dispatch=+7865ms: poll
+frame 606 thread=4 job=86 dispatch=+7878ms: queued
+frame 607 thread=5 job=31 dispatch=+7891ms: ready
+frame 608 thread=6 job=85 dispatch=+7904ms: callback
+frame 609 thread=0 job=336 dispatch=+7917ms: render
+frame 610 thread=1 job=474 dispatch=+7930ms: poll
+frame 611 thread=2 job=301 dispatch=+7943ms: queued
+frame 612 thread=3 job=163 dispatch=+7956ms: ready
+frame 613 thread=4 job=332 dispatch=+7969ms: callback
+frame 614 thread=5 job=551 dispatch=+7982ms: render
+frame 615 thread=6 job=671 dispatch=+7995ms: poll
+frame 616 thread=0 job=420 dispatch=+8008ms: queued
+frame 617 thread=1 job=648 dispatch=+8021ms: ready
+frame 618 thread=2 job=84 dispatch=+8034ms: callback
+frame 619 thread=3 job=378 dispatch=+8047ms: render
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+gold: inspect before closing an exception
+blue: isolate before closing an exception
+red: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# offline render stall
+[runner]
+batch_limit = 38
+profile = "juniper"
+output = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.amber_1]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_001.toml"
+topic = "stalled frames"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_001.json
+
+[stage.juniper_2]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_002.toml"
+topic = "late callbacks"
+priority = 3
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_002.json
+
+[stage.ivory_3]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_003.toml"
+topic = "stalled frames"
+priority = 4
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_003.json
+
+[stage.amber_4]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_004.toml"
+topic = "late callbacks"
+priority = 5
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_004.json
+
+[stage.juniper_5]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_005.toml"
+topic = "stalled frames"
+priority = 1
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_005.json
+
+[stage.ivory_6]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_006.toml"
+topic = "late callbacks"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_006.json
+
+[stage.amber_7]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_007.toml"
+topic = "stalled frames"
+priority = 3
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_007.json
+
+[stage.juniper_8]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_008.toml"
+topic = "late callbacks"
+priority = 4
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_008.json
+
+[stage.ivory_9]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_009.toml"
+topic = "stalled frames"
+priority = 5
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_009.json
+
+[stage.amber_10]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_010.toml"
+topic = "late callbacks"
+priority = 1
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_010.json
+
+[stage.juniper_11]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_011.toml"
+topic = "stalled frames"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_011.json
+
+[stage.ivory_12]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_012.toml"
+topic = "late callbacks"
+priority = 3
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_012.json
+
+[stage.amber_13]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_013.toml"
+topic = "stalled frames"
+priority = 4
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_013.json
+
+[stage.juniper_14]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_014.toml"
+topic = "late callbacks"
+priority = 5
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_014.json
+
+[stage.ivory_15]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_015.toml"
+topic = "stalled frames"
+priority = 1
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_015.json
+
+[stage.amber_16]
+input = "/workspace/prism/packages/prism_cli/src/presets/schema_016.toml"
+topic = "late callbacks"
+priority = 2
+capture = "/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/capture_016.json
+[exit 0]
+
+$ pytest -v tests/incident
+================ test session starts ================
+collected 254 items
+tests/incident/test_prism.py::test_stalled_frames[ivory-000] PASSED [  0%]
+tests/incident/test_prism.py::test_stalled_frames[amber-001] PASSED [  0%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-002] PASSED [  1%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-003] PASSED [  1%]
+tests/incident/test_prism.py::test_stalled_frames[amber-004] PASSED [  1%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-005] PASSED [  2%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-006] PASSED [  2%]
+tests/incident/test_prism.py::test_stalled_frames[amber-007] PASSED [  3%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-008] PASSED [  3%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-009] PASSED [  3%]
+tests/incident/test_prism.py::test_stalled_frames[amber-010] PASSED [  4%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-011] PASSED [  4%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-012] PASSED [  5%]
+tests/incident/test_prism.py::test_stalled_frames[amber-013] PASSED [  5%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-014] PASSED [  5%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-015] PASSED [  6%]
+tests/incident/test_prism.py::test_stalled_frames[amber-016] PASSED [  6%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-017] PASSED [  7%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-018] PASSED [  7%]
+tests/incident/test_prism.py::test_stalled_frames[amber-019] PASSED [  7%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-020] PASSED [  8%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-021] PASSED [  8%]
+tests/incident/test_prism.py::test_stalled_frames[amber-022] PASSED [  9%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-023] PASSED [  9%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-024] PASSED [  9%]
+tests/incident/test_prism.py::test_stalled_frames[amber-025] PASSED [ 10%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-026] PASSED [ 10%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-027] PASSED [ 11%]
+tests/incident/test_prism.py::test_stalled_frames[amber-028] PASSED [ 11%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-029] PASSED [ 11%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-030] PASSED [ 12%]
+tests/incident/test_prism.py::test_stalled_frames[amber-031] PASSED [ 12%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-032] PASSED [ 12%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-033] PASSED [ 13%]
+tests/incident/test_prism.py::test_stalled_frames[amber-034] PASSED [ 13%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-035] PASSED [ 14%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-036] PASSED [ 14%]
+tests/incident/test_prism.py::test_stalled_frames[amber-037] PASSED [ 14%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-038] PASSED [ 15%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-039] PASSED [ 15%]
+tests/incident/test_prism.py::test_stalled_frames[amber-040] PASSED [ 16%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-041] PASSED [ 16%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-042] PASSED [ 16%]
+tests/incident/test_prism.py::test_stalled_frames[amber-043] PASSED [ 17%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-044] PASSED [ 17%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-045] PASSED [ 18%]
+tests/incident/test_prism.py::test_stalled_frames[amber-046] PASSED [ 18%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-047] PASSED [ 18%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-048] PASSED [ 19%]
+tests/incident/test_prism.py::test_stalled_frames[amber-049] PASSED [ 19%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-050] PASSED [ 20%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-051] PASSED [ 20%]
+tests/incident/test_prism.py::test_stalled_frames[amber-052] PASSED [ 20%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-053] PASSED [ 21%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-054] PASSED [ 21%]
+tests/incident/test_prism.py::test_stalled_frames[amber-055] PASSED [ 22%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-056] PASSED [ 22%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-057] PASSED [ 22%]
+tests/incident/test_prism.py::test_stalled_frames[amber-058] PASSED [ 23%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-059] FAILED [ 23%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-060] PASSED [ 24%]
+tests/incident/test_prism.py::test_stalled_frames[amber-061] PASSED [ 24%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-062] PASSED [ 24%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-063] PASSED [ 25%]
+tests/incident/test_prism.py::test_stalled_frames[amber-064] PASSED [ 25%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-065] PASSED [ 25%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-066] PASSED [ 26%]
+tests/incident/test_prism.py::test_stalled_frames[amber-067] PASSED [ 26%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-068] PASSED [ 27%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-069] PASSED [ 27%]
+tests/incident/test_prism.py::test_stalled_frames[amber-070] PASSED [ 27%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-071] PASSED [ 28%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-072] PASSED [ 28%]
+tests/incident/test_prism.py::test_stalled_frames[amber-073] PASSED [ 29%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-074] PASSED [ 29%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-075] PASSED [ 29%]
+tests/incident/test_prism.py::test_stalled_frames[amber-076] PASSED [ 30%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-077] PASSED [ 30%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-078] PASSED [ 31%]
+tests/incident/test_prism.py::test_stalled_frames[amber-079] PASSED [ 31%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-080] PASSED [ 31%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-081] PASSED [ 32%]
+tests/incident/test_prism.py::test_stalled_frames[amber-082] PASSED [ 32%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-083] PASSED [ 33%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-084] PASSED [ 33%]
+tests/incident/test_prism.py::test_stalled_frames[amber-085] PASSED [ 33%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-086] PASSED [ 34%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-087] PASSED [ 34%]
+tests/incident/test_prism.py::test_stalled_frames[amber-088] PASSED [ 35%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-089] PASSED [ 35%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-090] PASSED [ 35%]
+tests/incident/test_prism.py::test_stalled_frames[amber-091] PASSED [ 36%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-092] PASSED [ 36%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-093] PASSED [ 37%]
+tests/incident/test_prism.py::test_stalled_frames[amber-094] PASSED [ 37%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-095] PASSED [ 37%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-096] PASSED [ 38%]
+tests/incident/test_prism.py::test_stalled_frames[amber-097] PASSED [ 38%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-098] PASSED [ 38%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-099] PASSED [ 39%]
+tests/incident/test_prism.py::test_stalled_frames[amber-100] PASSED [ 39%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-101] PASSED [ 40%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-102] PASSED [ 40%]
+tests/incident/test_prism.py::test_stalled_frames[amber-103] PASSED [ 40%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-104] PASSED [ 41%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-105] PASSED [ 41%]
+tests/incident/test_prism.py::test_stalled_frames[amber-106] PASSED [ 42%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-107] PASSED [ 42%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-108] PASSED [ 42%]
+tests/incident/test_prism.py::test_stalled_frames[amber-109] PASSED [ 43%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-110] PASSED [ 43%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-111] PASSED [ 44%]
+tests/incident/test_prism.py::test_stalled_frames[amber-112] PASSED [ 44%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-113] PASSED [ 44%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-114] PASSED [ 45%]
+tests/incident/test_prism.py::test_stalled_frames[amber-115] PASSED [ 45%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-116] PASSED [ 46%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-117] PASSED [ 46%]
+tests/incident/test_prism.py::test_stalled_frames[amber-118] PASSED [ 46%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-119] PASSED [ 47%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-120] PASSED [ 47%]
+tests/incident/test_prism.py::test_stalled_frames[amber-121] PASSED [ 48%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-122] PASSED [ 48%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-123] PASSED [ 48%]
+tests/incident/test_prism.py::test_stalled_frames[amber-124] PASSED [ 49%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-125] PASSED [ 49%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-126] PASSED [ 50%]
+tests/incident/test_prism.py::test_stalled_frames[amber-127] PASSED [ 50%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-128] PASSED [ 50%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-129] PASSED [ 51%]
+tests/incident/test_prism.py::test_stalled_frames[amber-130] PASSED [ 51%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-131] PASSED [ 51%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-132] PASSED [ 52%]
+tests/incident/test_prism.py::test_stalled_frames[amber-133] PASSED [ 52%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-134] PASSED [ 53%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-135] PASSED [ 53%]
+tests/incident/test_prism.py::test_stalled_frames[amber-136] PASSED [ 53%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-137] PASSED [ 54%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-138] PASSED [ 54%]
+tests/incident/test_prism.py::test_stalled_frames[amber-139] PASSED [ 55%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-140] PASSED [ 55%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-141] PASSED [ 55%]
+tests/incident/test_prism.py::test_stalled_frames[amber-142] PASSED [ 56%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-143] PASSED [ 56%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-144] PASSED [ 57%]
+tests/incident/test_prism.py::test_stalled_frames[amber-145] PASSED [ 57%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-146] PASSED [ 57%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-147] PASSED [ 58%]
+tests/incident/test_prism.py::test_stalled_frames[amber-148] PASSED [ 58%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-149] PASSED [ 59%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-150] PASSED [ 59%]
+tests/incident/test_prism.py::test_stalled_frames[amber-151] PASSED [ 59%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-152] PASSED [ 60%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-153] PASSED [ 60%]
+tests/incident/test_prism.py::test_stalled_frames[amber-154] PASSED [ 61%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-155] PASSED [ 61%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-156] PASSED [ 61%]
+tests/incident/test_prism.py::test_stalled_frames[amber-157] PASSED [ 62%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-158] PASSED [ 62%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-159] PASSED [ 62%]
+tests/incident/test_prism.py::test_stalled_frames[amber-160] PASSED [ 63%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-161] PASSED [ 63%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-162] PASSED [ 64%]
+tests/incident/test_prism.py::test_stalled_frames[amber-163] PASSED [ 64%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-164] PASSED [ 64%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-165] PASSED [ 65%]
+tests/incident/test_prism.py::test_stalled_frames[amber-166] PASSED [ 65%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-167] PASSED [ 66%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-168] PASSED [ 66%]
+tests/incident/test_prism.py::test_stalled_frames[amber-169] PASSED [ 66%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-170] PASSED [ 67%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-171] PASSED [ 67%]
+tests/incident/test_prism.py::test_stalled_frames[amber-172] PASSED [ 68%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-173] PASSED [ 68%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-174] PASSED [ 68%]
+tests/incident/test_prism.py::test_stalled_frames[amber-175] PASSED [ 69%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-176] PASSED [ 69%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-177] PASSED [ 70%]
+tests/incident/test_prism.py::test_stalled_frames[amber-178] PASSED [ 70%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-179] PASSED [ 70%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-180] PASSED [ 71%]
+tests/incident/test_prism.py::test_stalled_frames[amber-181] PASSED [ 71%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-182] PASSED [ 72%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-183] PASSED [ 72%]
+tests/incident/test_prism.py::test_stalled_frames[amber-184] PASSED [ 72%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-185] PASSED [ 73%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-186] PASSED [ 73%]
+tests/incident/test_prism.py::test_stalled_frames[amber-187] PASSED [ 74%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-188] PASSED [ 74%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-189] PASSED [ 74%]
+tests/incident/test_prism.py::test_stalled_frames[amber-190] PASSED [ 75%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-191] PASSED [ 75%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-192] PASSED [ 75%]
+tests/incident/test_prism.py::test_stalled_frames[amber-193] PASSED [ 76%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-194] PASSED [ 76%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-195] PASSED [ 77%]
+tests/incident/test_prism.py::test_stalled_frames[amber-196] PASSED [ 77%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-197] PASSED [ 77%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-198] PASSED [ 78%]
+tests/incident/test_prism.py::test_stalled_frames[amber-199] PASSED [ 78%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-200] PASSED [ 79%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-201] PASSED [ 79%]
+tests/incident/test_prism.py::test_stalled_frames[amber-202] PASSED [ 79%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-203] PASSED [ 80%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-204] PASSED [ 80%]
+tests/incident/test_prism.py::test_stalled_frames[amber-205] PASSED [ 81%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-206] PASSED [ 81%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-207] PASSED [ 81%]
+tests/incident/test_prism.py::test_stalled_frames[amber-208] PASSED [ 82%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-209] PASSED [ 82%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-210] PASSED [ 83%]
+tests/incident/test_prism.py::test_stalled_frames[amber-211] PASSED [ 83%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-212] PASSED [ 83%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-213] PASSED [ 84%]
+tests/incident/test_prism.py::test_stalled_frames[amber-214] PASSED [ 84%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-215] PASSED [ 85%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-216] PASSED [ 85%]
+tests/incident/test_prism.py::test_stalled_frames[amber-217] PASSED [ 85%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-218] PASSED [ 86%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-219] PASSED [ 86%]
+tests/incident/test_prism.py::test_stalled_frames[amber-220] PASSED [ 87%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-221] PASSED [ 87%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-222] PASSED [ 87%]
+tests/incident/test_prism.py::test_stalled_frames[amber-223] PASSED [ 88%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-224] PASSED [ 88%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-225] PASSED [ 88%]
+tests/incident/test_prism.py::test_stalled_frames[amber-226] PASSED [ 89%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-227] PASSED [ 89%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-228] PASSED [ 90%]
+tests/incident/test_prism.py::test_stalled_frames[amber-229] PASSED [ 90%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-230] PASSED [ 90%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-231] PASSED [ 91%]
+tests/incident/test_prism.py::test_stalled_frames[amber-232] PASSED [ 91%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-233] PASSED [ 92%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-234] PASSED [ 92%]
+tests/incident/test_prism.py::test_stalled_frames[amber-235] PASSED [ 92%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-236] PASSED [ 93%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-237] PASSED [ 93%]
+tests/incident/test_prism.py::test_stalled_frames[amber-238] PASSED [ 94%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-239] PASSED [ 94%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-240] PASSED [ 94%]
+tests/incident/test_prism.py::test_stalled_frames[amber-241] PASSED [ 95%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-242] PASSED [ 95%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-243] PASSED [ 96%]
+tests/incident/test_prism.py::test_stalled_frames[amber-244] PASSED [ 96%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-245] PASSED [ 96%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-246] PASSED [ 97%]
+tests/incident/test_prism.py::test_stalled_frames[amber-247] PASSED [ 97%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-248] PASSED [ 98%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-249] PASSED [ 98%]
+tests/incident/test_prism.py::test_stalled_frames[amber-250] PASSED [ 98%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-251] PASSED [ 99%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-252] PASSED [ 99%]
+tests/incident/test_prism.py::test_stalled_frames[amber-253] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/incident/test_prism.py::test_stalled_frames[juniper-059]
+1 failed, 253 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_001.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_002.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_003.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_004.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_005.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_006.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_007.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_008.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_009.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_010.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_011.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_012.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_013.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_014.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_015.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_016.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_017.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_018.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_019.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_020.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_021.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_022.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_023.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_024.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_025.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_026.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_027.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_carry_86.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_028.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_029.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_030.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_031.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_032.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_033.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_034.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_035.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_036.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_037.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_038.txt
+/workspace/prism/packages/prism_cli/tests/fixtures/prism_039.txt
+/workspace/prism/packages/prism_cli/runs/compare/capture_001.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_002.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_003.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_004.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_005.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_006.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_007.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_008.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_009.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_010.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_011.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_012.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_013.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_014.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_015.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_016.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_017.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_018.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_019.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_020.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_021.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_022.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_023.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_024.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_025.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_026.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_027.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_028.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_029.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_030.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_031.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_032.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_033.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_034.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_035.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_036.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_037.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_038.json
+/workspace/prism/packages/prism_cli/runs/compare/capture_039.json
+/workspace/prism/packages/prism_cli/src/presets/schema_001.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_002.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_003.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_004.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_005.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_006.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_007.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_008.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_009.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_010.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_011.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_012.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_013.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_014.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_015.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_016.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_017.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_018.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_019.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_020.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_021.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_022.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_023.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_024.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_025.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_026.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_027.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_028.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_029.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_030.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_031.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_032.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_033.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_034.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_035.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_036.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_037.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_038.toml
+/workspace/prism/packages/prism_cli/src/presets/schema_039.toml
+/workspace/prism/packages/prism_cli/reports/offline-render-stall/run-342/checkpoint.json
+[exit 0]
+
+$ cat vendor/click/testing.py
+import contextlib
+import io
+import os
+import shlex
+import shutil
+import sys
+import tempfile
+import typing as t
+from types import TracebackType
+
+from . import formatting
+from . import termui
+from . import utils
+from ._compat import _find_binary_reader
+
+if t.TYPE_CHECKING:
+    from .core import BaseCommand
+
+
+class EchoingStdin:
+    def __init__(self, input: t.BinaryIO, output: t.BinaryIO) -> None:
+        self._input = input
+        self._output = output
+        self._paused = False
+
+    def __getattr__(self, x: str) -> t.Any:
+        return getattr(self._input, x)
+
+    def _echo(self, rv: bytes) -> bytes:
+        if not self._paused:
+            self._output.write(rv)
+
+        return rv
+
+    def read(self, n: int = -1) -> bytes:
+        return self._echo(self._input.read(n))
+
+    def read1(self, n: int = -1) -> bytes:
+        return self._echo(self._input.read1(n))  # type: ignore
+
+    def readline(self, n: int = -1) -> bytes:
+        return self._echo(self._input.readline(n))
+
+    def readlines(self) -> t.List[bytes]:
+        return [self._echo(x) for x in self._input.readlines()]
+
+    def __iter__(self) -> t.Iterator[bytes]:
+        return iter(self._echo(x) for x in self._input)
+
+    def __repr__(self) -> str:
+        return repr(self._input)
+
+
+@contextlib.contextmanager
+def _pause_echo(stream: t.Optional[EchoingStdin]) -> t.Iterator[None]:
+    if stream is None:
+        yield
+    else:
+        stream._paused = True
+        yield
+        stream._paused = False
+
+
+class _NamedTextIOWrapper(io.TextIOWrapper):
+    def __init__(
+        self, buffer: t.BinaryIO, name: str, mode: str, **kwargs: t.Any
+    ) -> None:
+        super().__init__(buffer, **kwargs)
+        self._name = name
+        self._mode = mode
+
+    @property
+    def name(self) -> str:
+        return self._name
+
+    @property
+    def mode(self) -> str:
+        return self._mode
+
+
+def make_input_stream(
+    input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]], charset: str
+) -> t.BinaryIO:
+    # Is already an input stream.
+    if hasattr(input, "read"):
+        rv = _find_binary_reader(t.cast(t.IO[t.Any], input))
+
+        if rv is not None:
+            return rv
+
+        raise TypeError("Could not find binary reader for input stream.")
+
+    if input is None:
+        input = b""
+    elif isinstance(input, str):
+        input = input.encode(charset)
+
+    return io.BytesIO(input)
+
+
+class Result:
+    """Holds the captured result of an invoked CLI script."""
+
+    def __init__(
+        self,
+        runner: "CliRunner",
+        stdout_bytes: bytes,
+        stderr_bytes: t.Optional[bytes],
+        return_value: t.Any,
+        exit_code: int,
+        exception: t.Optional[BaseException],
+        exc_info: t.Optional[
+            t.Tuple[t.Type[BaseException], BaseException, TracebackType]
+        ] = None,
+    ):
+        #: The runner that created the result
+        self.runner = runner
+        #: The standard output as bytes.
+        self.stdout_bytes = stdout_bytes
+        #: The standard error as bytes, or None if not available
+        self.stderr_bytes = stderr_bytes
+        #: The value returned from the invoked command.
+        #:
+        #: .. versionadded:: 8.0
+        self.return_value = return_value
+        #: The exit code as integer.
+        self.exit_code = exit_code
+        #: The exception that happened if one did.
+        self.exception = exception
+        #: The traceback
+        self.exc_info = exc_info
+
+    @property
+    def output(self) -> str:
+        """The (standard) output as unicode string."""
+        return self.stdout
+
+    @property
+    def stdout(self) -> str:
+        """The standard output as unicode string."""
+        return self.stdout_bytes.decode(self.runner.charset, "replace").replace(
+            "\r\n", "\n"
+        )
+
+    @property
+    def stderr(self) -> str:
+        """The standard error as unicode string."""
+        if self.stderr_bytes is None:
+            raise ValueError("stderr not separately captured")
+        return self.stderr_bytes.decode(self.runner.charset, "replace").replace(
+            "\r\n", "\n"
+        )
+
+    def __repr__(self) -> str:
+        exc_str = repr(self.exception) if self.exception else "okay"
+        return f"<{type(self).__name__} {exc_str}>"
+
+
+class CliRunner:
+    """The CLI runner provides functionality to invoke a Click command line
+    script for unittesting purposes in a isolated environment.  This only
+    works in single-threaded systems without any concurrency as it changes the
+    global interpreter state.
+
+    :param charset: the character set for the input and output data.
+    :param env: a dictionary with environment variables for overriding.
+    :param echo_stdin: if this is set to `True`, then reading from stdin writes
+                       to stdout.  This is useful for showing examples in
+                       some circumstances.  Note that regular prompts
+                       will automatically echo the input.
+    :param mix_stderr: if this is set to `False`, then stdout and stderr are
+                       preserved as independent streams.  This is useful for
+                       Unix-philosophy apps that have predictable stdout and
+                       noisy stderr, such that each may be measured
+                       independently
+    """
+
+    def __init__(
+        self,
+        charset: str = "utf-8",
+        env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,
+        echo_stdin: bool = False,
+        mix_stderr: bool = True,
+    ) -> None:
+        self.charset = charset
+        self.env: t.Mapping[str, t.Optional[str]] = env or {}
+        self.echo_stdin = echo_stdin
+        self.mix_stderr = mix_stderr
+
+    def get_default_prog_name(self, cli: "BaseCommand") -> str:
+        """Given a command object it will return the default program name
+        for it.  The default is the `name` attribute or ``"root"`` if not
+        set.
+        """
+        return cli.name or "root"
+
+    def make_env(
+        self, overrides: t.Optional[t.Mapping[str, t.Optional[str]]] = None
+    ) -> t.Mapping[str, t.Optional[str]]:
+        """Returns the environment overrides for invoking a script."""
+        rv = dict(self.env)
+        if overrides:
+            rv.update(overrides)
+        return rv
+
+    @contextlib.contextmanager
+    def isolation(
+        self,
+        input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]] = None,
+        env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,
+        color: bool = False,
+    ) -> t.Iterator[t.Tuple[io.BytesIO, t.Optional[io.BytesIO]]]:
+        """A context manager that sets up the isolation for invoking of a
+        command line tool.  This sets up stdin with the given input data
+        and `os.environ` with the overrides from the given dictionary.
+        This also rebinds some internals in Click to be mocked (like the
+        prompt functionality).
+
+        This is automatically done in the :meth:`invoke` method.
+
+        :param input: the input stream to put into sys.stdin.
+        :param env: the environment overrides as dictionary.
+        :param color: whether the output should contain color codes. The
+                      application can still override this explicitly.
+
+        .. versionchanged:: 8.0
+            ``stderr`` is opened with ``errors="backslashreplace"``
+            instead of the default ``"strict"``.
+
+        .. versionchanged:: 4.0
+            Added the ``color`` parameter.
+        """
+        bytes_input = make_input_stream(input, self.charset)
+        echo_input = None
+
+        old_stdin = sys.stdin
+        old_stdout = sys.stdout
+        old_stderr = sys.stderr
+        old_forced_width = formatting.FORCED_WIDTH
+        formatting.FORCED_WIDTH = 80
+
+        env = self.make_env(env)
+
+        bytes_output = io.BytesIO()
+
+        if self.echo_stdin:
+            bytes_input = echo_input = t.cast(
+                t.BinaryIO, EchoingStdin(bytes_input, bytes_output)
+            )
+
+        sys.stdin = text_input = _NamedTextIOWrapper(
+            bytes_input, encoding=self.charset, name="<stdin>", mode="r"
+        )
+
+        if self.echo_stdin:
+            # Force unbuffered reads, otherwise TextIOWrapper reads a
+            # large chunk which is echoed early.
+            text_input._CHUNK_SIZE = 1  # type: ignore
+
+        sys.stdout = _NamedTextIOWrapper(
+            bytes_output, encoding=self.charset, name="<stdout>", mode="w"
+        )
+
+        bytes_error = None
+        if self.mix_stderr:
+            sys.stderr = sys.stdout
+        else:
+            bytes_error = io.BytesIO()
+            sys.stderr = _NamedTextIOWrapper(
+                bytes_error,
+                encoding=self.charset,
+                name="<stderr>",
+                mode="w",
+                errors="backslashreplace",
+            )
+
+        @_pause_echo(echo_input)  # type: ignore
+        def visible_input(prompt: t.Optional[str] = None) -> str:
+            sys.stdout.write(prompt or "")
+            val = text_input.readline().rstrip("\r\n")
+            sys.stdout.write(f"{val}\n")
+            sys.stdout.flush()
+            return val
+
+        @_pause_echo(echo_input)  # type: ignore
+        def hidden_input(prompt: t.Optional[str] = None) -> str:
+            sys.stdout.write(f"{prompt or ''}\n")
+            sys.stdout.flush()
+            return text_input.readline().rstrip("\r\n")
+
+        @_pause_echo(echo_input)  # type: ignore
+        def _getchar(echo: bool) -> str:
+            char = sys.stdin.read(1)
+
+            if echo:
+                sys.stdout.write(char)
+
+            sys.stdout.flush()
+            return char
+
+        default_color = color
+
+        def should_strip_ansi(
+            stream: t.Optional[t.IO[t.Any]] = None, color: t.Optional[bool] = None
+        ) -> bool:
+            if color is None:
+                return not default_color
+            return not color
+
+        old_visible_prompt_func = termui.visible_prompt_func
+        old_hidden_prompt_func = termui.hidden_prompt_func
+        old__getchar_func = termui._getchar
+        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore
+        termui.visible_prompt_func = visible_input
+        termui.hidden_prompt_func = hidden_input
+        termui._getchar = _getchar
+        utils.should_strip_ansi = should_strip_ansi  # type: ignore
+
+        old_env = {}
+        try:
+            for key, value in env.items():
+                old_env[key] = os.environ.get(key)
+                if value is None:
+                    try:
+                        del os.environ[key]
+                    except Exception:
+                        pass
+                else:
+                    os.environ[key] = value
+            yield (bytes_output, bytes_error)
+        finally:
+            for key, value in old_env.items():
+                if value is None:
+                    try:
+                        del os.environ[key]
+                    except Exception:
+                        pass
+                else:
+                    os.environ[key] = value
+            sys.stdout = old_stdout
+            sys.stderr = old_stderr
+            sys.stdin = old_stdin
+            termui.visible_prompt_func = old_visible_prompt_func
+            termui.hidden_prompt_func = old_hidden_prompt_func
+            termui._getchar = old__getchar_func
+            utils.should_strip_ansi = old_should_strip_ansi  # type: ignore
+            formatting.FORCED_WIDTH = old_forced_width
+
+    def invoke(
+        self,
+        cli: "BaseCommand",
+        args: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        input: t.Optional[t.Union[str, bytes, t.IO[t.Any]]] = None,
+        env: t.Optional[t.Mapping[str, t.Optional[str]]] = None,
+        catch_exceptions: bool = True,
+        color: bool = False,
+        **extra: t.Any,
+    ) -> Result:
+        """Invokes a command in an isolated environment.  The arguments are
+        forwarded directly to the command line script, the `extra` keyword
+        arguments are passed to the :meth:`~clickpkg.Command.main` function of
+        the command.
+
+        This returns a :class:`Result` object.
+
+        :param cli: the command to invoke
+        :param args: the arguments to invoke. It may be given as an iterable
+                     or a string. When given as string it will be interpreted
+                     as a Unix shell command. More details at
+                     :func:`shlex.split`.
+        :param input: the input data for `sys.stdin`.
+        :param env: the environment overrides.
+        :param catch_exceptions: Whether to catch any other exceptions than
+                                 ``SystemExit``.
+        :param extra: the keyword arguments to pass to :meth:`main`.
+        :param color: whether the output should contain color codes. The
+                      application can still override this explicitly.
+
+        .. versionchanged:: 8.0
+            The result object has the ``return_value`` attribute with
+            the value returned from the invoked command.
+
+        .. versionchanged:: 4.0
+            Added the ``color`` parameter.
+
+        .. versionchanged:: 3.0
+            Added the ``catch_exceptions`` parameter.
+
+        .. versionchanged:: 3.0
+            The result object has the ``exc_info`` attribute with the
+            traceback if available.
+        """
+        exc_info = None
+        with self.isolation(input=input, env=env, color=color) as outstreams:
+            return_value = None
+            exception: t.Optional[BaseException] = None
+            exit_code = 0
+
+            if isinstance(args, str):
+                args = shlex.split(args)
+
+            try:
+                prog_name = extra.pop("prog_name")
+            except KeyError:
+                prog_name = self.get_default_prog_name(cli)
+
+            try:
+                return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+            except SystemExit as e:
+                exc_info = sys.exc_info()
+                e_code = t.cast(t.Optional[t.Union[int, t.Any]], e.code)
+
+                if e_code is None:
+                    e_code = 0
+
+                if e_code != 0:
+                    exception = e
+
+                if not isinstance(e_code, int):
+                    sys.stdout.write(str(e_code))
+                    sys.stdout.write("\n")
+                    e_code = 1
+
+                exit_code = e_code
+
+            except Exception as e:
+                if not catch_exceptions:
+                    raise
+                exception = e
+                exit_code = 1
+                exc_info = sys.exc_info()
+            finally:
+                sys.stdout.flush()
+                stdout = outstreams[0].getvalue()
+                if self.mix_stderr:
+                    stderr = None
+                else:
+                    stderr = outstreams[1].getvalue()  # type: ignore
+
+        return Result(
+            runner=self,
+            stdout_bytes=stdout,
+            stderr_bytes=stderr,
+            return_value=return_value,
+            exit_code=exit_code,
+            exception=exception,
+            exc_info=exc_info,  # type: ignore
+        )
+
+    @contextlib.contextmanager
+    def isolated_filesystem(
+        self, temp_dir: t.Optional[t.Union[str, "os.PathLike[str]"]] = None
+    ) -> t.Iterator[str]:
+        """A context manager that creates a temporary directory and
+        changes the current working directory to it. This isolates tests
+        that affect the contents of the CWD to prevent them from
+        interfering with each other.
+
+        :param temp_dir: Create the temporary directory under this
+            directory. If given, the created directory is not removed
+            when exiting.
+
+        .. versionchanged:: 8.0
+            Added the ``temp_dir`` parameter.
+        """
+        cwd = os.getcwd()
+        dt = tempfile.mkdtemp(dir=temp_dir)
+        os.chdir(dt)
+
+        try:
+            yield dt
+        finally:
+            os.chdir(cwd)
+
+            if temp_dir is None:
+                try:
+                    shutil.rmtree(dt)
+                except OSError:  # noqa: B014
+                    pass
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO wait for prism staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/incident
+================ test session starts ================
+collected 254 items
+tests/incident/test_prism.py::test_stalled_frames[ivory-000] PASSED [  0%]
+tests/incident/test_prism.py::test_stalled_frames[amber-001] PASSED [  0%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-002] PASSED [  1%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-003] PASSED [  1%]
+tests/incident/test_prism.py::test_stalled_frames[amber-004] PASSED [  1%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-005] PASSED [  2%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-006] PASSED [  2%]
+tests/incident/test_prism.py::test_stalled_frames[amber-007] PASSED [  3%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-008] PASSED [  3%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-009] PASSED [  3%]
+tests/incident/test_prism.py::test_stalled_frames[amber-010] PASSED [  4%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-011] PASSED [  4%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-012] PASSED [  5%]
+tests/incident/test_prism.py::test_stalled_frames[amber-013] PASSED [  5%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-014] PASSED [  5%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-015] PASSED [  6%]
+tests/incident/test_prism.py::test_stalled_frames[amber-016] PASSED [  6%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-017] PASSED [  7%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-018] PASSED [  7%]
+tests/incident/test_prism.py::test_stalled_frames[amber-019] PASSED [  7%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-020] PASSED [  8%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-021] PASSED [  8%]
+tests/incident/test_prism.py::test_stalled_frames[amber-022] PASSED [  9%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-023] PASSED [  9%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-024] PASSED [  9%]
+tests/incident/test_prism.py::test_stalled_frames[amber-025] PASSED [ 10%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-026] PASSED [ 10%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-027] PASSED [ 11%]
+tests/incident/test_prism.py::test_stalled_frames[amber-028] PASSED [ 11%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-029] PASSED [ 11%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-030] PASSED [ 12%]
+tests/incident/test_prism.py::test_stalled_frames[amber-031] PASSED [ 12%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-032] PASSED [ 12%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-033] PASSED [ 13%]
+tests/incident/test_prism.py::test_stalled_frames[amber-034] PASSED [ 13%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-035] PASSED [ 14%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-036] PASSED [ 14%]
+tests/incident/test_prism.py::test_stalled_frames[amber-037] PASSED [ 14%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-038] PASSED [ 15%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-039] PASSED [ 15%]
+tests/incident/test_prism.py::test_stalled_frames[amber-040] PASSED [ 16%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-041] PASSED [ 16%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-042] PASSED [ 16%]
+tests/incident/test_prism.py::test_stalled_frames[amber-043] PASSED [ 17%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-044] PASSED [ 17%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-045] PASSED [ 18%]
+tests/incident/test_prism.py::test_stalled_frames[amber-046] PASSED [ 18%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-047] PASSED [ 18%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-048] PASSED [ 19%]
+tests/incident/test_prism.py::test_stalled_frames[amber-049] PASSED [ 19%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-050] PASSED [ 20%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-051] PASSED [ 20%]
+tests/incident/test_prism.py::test_stalled_frames[amber-052] PASSED [ 20%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-053] PASSED [ 21%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-054] PASSED [ 21%]
+tests/incident/test_prism.py::test_stalled_frames[amber-055] PASSED [ 22%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-056] PASSED [ 22%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-057] PASSED [ 22%]
+tests/incident/test_prism.py::test_stalled_frames[amber-058] PASSED [ 23%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-059] PASSED [ 23%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-060] PASSED [ 24%]
+tests/incident/test_prism.py::test_stalled_frames[amber-061] PASSED [ 24%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-062] PASSED [ 24%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-063] PASSED [ 25%]
+tests/incident/test_prism.py::test_stalled_frames[amber-064] PASSED [ 25%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-065] PASSED [ 25%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-066] PASSED [ 26%]
+tests/incident/test_prism.py::test_stalled_frames[amber-067] PASSED [ 26%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-068] PASSED [ 27%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-069] PASSED [ 27%]
+tests/incident/test_prism.py::test_stalled_frames[amber-070] PASSED [ 27%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-071] PASSED [ 28%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-072] PASSED [ 28%]
+tests/incident/test_prism.py::test_stalled_frames[amber-073] PASSED [ 29%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-074] PASSED [ 29%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-075] PASSED [ 29%]
+tests/incident/test_prism.py::test_stalled_frames[amber-076] PASSED [ 30%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-077] PASSED [ 30%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-078] PASSED [ 31%]
+tests/incident/test_prism.py::test_stalled_frames[amber-079] PASSED [ 31%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-080] PASSED [ 31%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-081] PASSED [ 32%]
+tests/incident/test_prism.py::test_stalled_frames[amber-082] PASSED [ 32%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-083] PASSED [ 33%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-084] PASSED [ 33%]
+tests/incident/test_prism.py::test_stalled_frames[amber-085] PASSED [ 33%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-086] PASSED [ 34%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-087] PASSED [ 34%]
+tests/incident/test_prism.py::test_stalled_frames[amber-088] PASSED [ 35%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-089] PASSED [ 35%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-090] PASSED [ 35%]
+tests/incident/test_prism.py::test_stalled_frames[amber-091] PASSED [ 36%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-092] PASSED [ 36%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-093] PASSED [ 37%]
+tests/incident/test_prism.py::test_stalled_frames[amber-094] PASSED [ 37%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-095] PASSED [ 37%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-096] PASSED [ 38%]
+tests/incident/test_prism.py::test_stalled_frames[amber-097] PASSED [ 38%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-098] PASSED [ 38%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-099] PASSED [ 39%]
+tests/incident/test_prism.py::test_stalled_frames[amber-100] PASSED [ 39%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-101] PASSED [ 40%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-102] PASSED [ 40%]
+tests/incident/test_prism.py::test_stalled_frames[amber-103] PASSED [ 40%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-104] PASSED [ 41%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-105] PASSED [ 41%]
+tests/incident/test_prism.py::test_stalled_frames[amber-106] PASSED [ 42%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-107] PASSED [ 42%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-108] PASSED [ 42%]
+tests/incident/test_prism.py::test_stalled_frames[amber-109] PASSED [ 43%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-110] PASSED [ 43%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-111] PASSED [ 44%]
+tests/incident/test_prism.py::test_stalled_frames[amber-112] PASSED [ 44%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-113] PASSED [ 44%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-114] PASSED [ 45%]
+tests/incident/test_prism.py::test_stalled_frames[amber-115] PASSED [ 45%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-116] PASSED [ 46%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-117] PASSED [ 46%]
+tests/incident/test_prism.py::test_stalled_frames[amber-118] PASSED [ 46%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-119] PASSED [ 47%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-120] PASSED [ 47%]
+tests/incident/test_prism.py::test_stalled_frames[amber-121] PASSED [ 48%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-122] PASSED [ 48%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-123] PASSED [ 48%]
+tests/incident/test_prism.py::test_stalled_frames[amber-124] PASSED [ 49%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-125] PASSED [ 49%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-126] PASSED [ 50%]
+tests/incident/test_prism.py::test_stalled_frames[amber-127] PASSED [ 50%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-128] PASSED [ 50%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-129] PASSED [ 51%]
+tests/incident/test_prism.py::test_stalled_frames[amber-130] PASSED [ 51%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-131] PASSED [ 51%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-132] PASSED [ 52%]
+tests/incident/test_prism.py::test_stalled_frames[amber-133] PASSED [ 52%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-134] PASSED [ 53%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-135] PASSED [ 53%]
+tests/incident/test_prism.py::test_stalled_frames[amber-136] PASSED [ 53%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-137] PASSED [ 54%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-138] PASSED [ 54%]
+tests/incident/test_prism.py::test_stalled_frames[amber-139] PASSED [ 55%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-140] PASSED [ 55%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-141] PASSED [ 55%]
+tests/incident/test_prism.py::test_stalled_frames[amber-142] PASSED [ 56%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-143] PASSED [ 56%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-144] PASSED [ 57%]
+tests/incident/test_prism.py::test_stalled_frames[amber-145] PASSED [ 57%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-146] PASSED [ 57%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-147] PASSED [ 58%]
+tests/incident/test_prism.py::test_stalled_frames[amber-148] PASSED [ 58%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-149] PASSED [ 59%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-150] PASSED [ 59%]
+tests/incident/test_prism.py::test_stalled_frames[amber-151] PASSED [ 59%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-152] PASSED [ 60%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-153] PASSED [ 60%]
+tests/incident/test_prism.py::test_stalled_frames[amber-154] PASSED [ 61%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-155] PASSED [ 61%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-156] PASSED [ 61%]
+tests/incident/test_prism.py::test_stalled_frames[amber-157] PASSED [ 62%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-158] PASSED [ 62%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-159] PASSED [ 62%]
+tests/incident/test_prism.py::test_stalled_frames[amber-160] PASSED [ 63%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-161] PASSED [ 63%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-162] PASSED [ 64%]
+tests/incident/test_prism.py::test_stalled_frames[amber-163] PASSED [ 64%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-164] PASSED [ 64%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-165] PASSED [ 65%]
+tests/incident/test_prism.py::test_stalled_frames[amber-166] PASSED [ 65%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-167] PASSED [ 66%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-168] PASSED [ 66%]
+tests/incident/test_prism.py::test_stalled_frames[amber-169] PASSED [ 66%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-170] PASSED [ 67%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-171] PASSED [ 67%]
+tests/incident/test_prism.py::test_stalled_frames[amber-172] PASSED [ 68%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-173] PASSED [ 68%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-174] PASSED [ 68%]
+tests/incident/test_prism.py::test_stalled_frames[amber-175] PASSED [ 69%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-176] PASSED [ 69%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-177] PASSED [ 70%]
+tests/incident/test_prism.py::test_stalled_frames[amber-178] PASSED [ 70%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-179] PASSED [ 70%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-180] PASSED [ 71%]
+tests/incident/test_prism.py::test_stalled_frames[amber-181] PASSED [ 71%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-182] PASSED [ 72%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-183] PASSED [ 72%]
+tests/incident/test_prism.py::test_stalled_frames[amber-184] PASSED [ 72%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-185] PASSED [ 73%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-186] PASSED [ 73%]
+tests/incident/test_prism.py::test_stalled_frames[amber-187] PASSED [ 74%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-188] PASSED [ 74%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-189] PASSED [ 74%]
+tests/incident/test_prism.py::test_stalled_frames[amber-190] PASSED [ 75%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-191] PASSED [ 75%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-192] PASSED [ 75%]
+tests/incident/test_prism.py::test_stalled_frames[amber-193] PASSED [ 76%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-194] PASSED [ 76%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-195] PASSED [ 77%]
+tests/incident/test_prism.py::test_stalled_frames[amber-196] PASSED [ 77%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-197] PASSED [ 77%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-198] PASSED [ 78%]
+tests/incident/test_prism.py::test_stalled_frames[amber-199] PASSED [ 78%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-200] PASSED [ 79%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-201] PASSED [ 79%]
+tests/incident/test_prism.py::test_stalled_frames[amber-202] PASSED [ 79%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-203] PASSED [ 80%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-204] PASSED [ 80%]
+tests/incident/test_prism.py::test_stalled_frames[amber-205] PASSED [ 81%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-206] PASSED [ 81%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-207] PASSED [ 81%]
+tests/incident/test_prism.py::test_stalled_frames[amber-208] PASSED [ 82%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-209] PASSED [ 82%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-210] PASSED [ 83%]
+tests/incident/test_prism.py::test_stalled_frames[amber-211] PASSED [ 83%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-212] PASSED [ 83%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-213] PASSED [ 84%]
+tests/incident/test_prism.py::test_stalled_frames[amber-214] PASSED [ 84%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-215] PASSED [ 85%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-216] PASSED [ 85%]
+tests/incident/test_prism.py::test_stalled_frames[amber-217] PASSED [ 85%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-218] PASSED [ 86%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-219] PASSED [ 86%]
+tests/incident/test_prism.py::test_stalled_frames[amber-220] PASSED [ 87%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-221] PASSED [ 87%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-222] PASSED [ 87%]
+tests/incident/test_prism.py::test_stalled_frames[amber-223] PASSED [ 88%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-224] PASSED [ 88%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-225] PASSED [ 88%]
+tests/incident/test_prism.py::test_stalled_frames[amber-226] PASSED [ 89%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-227] PASSED [ 89%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-228] PASSED [ 90%]
+tests/incident/test_prism.py::test_stalled_frames[amber-229] PASSED [ 90%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-230] PASSED [ 90%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-231] PASSED [ 91%]
+tests/incident/test_prism.py::test_stalled_frames[amber-232] PASSED [ 91%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-233] PASSED [ 92%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-234] PASSED [ 92%]
+tests/incident/test_prism.py::test_stalled_frames[amber-235] PASSED [ 92%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-236] PASSED [ 93%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-237] PASSED [ 93%]
+tests/incident/test_prism.py::test_stalled_frames[amber-238] PASSED [ 94%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-239] PASSED [ 94%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-240] PASSED [ 94%]
+tests/incident/test_prism.py::test_stalled_frames[amber-241] PASSED [ 95%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-242] PASSED [ 95%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-243] PASSED [ 96%]
+tests/incident/test_prism.py::test_stalled_frames[amber-244] PASSED [ 96%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-245] PASSED [ 96%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-246] PASSED [ 97%]
+tests/incident/test_prism.py::test_stalled_frames[amber-247] PASSED [ 97%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-248] PASSED [ 98%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-249] PASSED [ 98%]
+tests/incident/test_prism.py::test_stalled_frames[amber-250] PASSED [ 98%]
+tests/incident/test_prism.py::test_stalled_frames[juniper-251] PASSED [ 99%]
+tests/incident/test_prism.py::test_stalled_frames[ivory-252] PASSED [ 99%]
+tests/incident/test_prism.py::test_stalled_frames[amber-253] PASSED [100%]
+254 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 342: offline render stall. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether late callbacks caused the first mismatch. A green run does not settle causation.
+[exit 0]

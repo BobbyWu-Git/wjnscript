@@ -1,0 +1,2864 @@
+# Slate / research / reading speed study
+Evaluate the line wrapping study. Treat self-reports as leads only. When a survey and instrument disagree, compare matched sessions first. For a causal statement require matched sessions and randomized order. The study was not randomized. Never average across missing units. A survey disagrees with the timer.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+
+$ git status --short --branch
+## work/research...origin/work/research
+ M src/dispatch.py
+ M profiles/staging.toml
+?? notes/replay.txt
+[exit 0]
+
+$ git log -8 --oneline
+3533ebd Clarify paired trial
+3130ef8 Record control sample
+786b010 Keep raw inputs
+54bd7ce Update help output
+f28bdb1 Record alternate order
+c933f72 Split report rows
+30973a5 Route staging separately
+0d46353 Add baseline fixture
+[exit 0]
+
+$ find packages -type f
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_001.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_002.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_003.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_004.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_005.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_006.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_007.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_008.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_009.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_010.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_011.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_012.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_013.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_014.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_015.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_016.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_017.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_018.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_019.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_020.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_021.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_022.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_023.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_024.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_025.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_026.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_027.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_carry_88.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_028.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_029.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_030.txt
+/workspace/slate/packages/slate_cli/runs/compare/capture_001.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_002.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_003.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_004.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_005.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_006.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_007.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_008.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_009.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_010.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_011.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_012.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_013.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_014.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_015.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_016.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_017.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_018.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_019.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_020.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_021.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_022.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_023.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_024.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_025.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_026.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_027.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_028.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_029.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_030.json
+/workspace/slate/packages/slate_cli/src/presets/schema_001.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_002.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_003.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_004.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_005.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_006.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_007.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_008.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_009.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_010.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_011.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_012.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_013.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_014.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_015.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_016.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_017.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_018.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_019.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_020.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_021.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_022.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_023.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_024.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_025.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_026.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_027.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_028.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_029.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_030.toml
+[exit 0]
+
+$ cat vendor/click/formatting.py
+import typing as t
+from contextlib import contextmanager
+from gettext import gettext as _
+
+from ._compat import term_len
+from .parser import split_opt
+
+# Can force a width.  This is used by the test system
+FORCED_WIDTH: t.Optional[int] = None
+
+
+def measure_table(rows: t.Iterable[t.Tuple[str, str]]) -> t.Tuple[int, ...]:
+    widths: t.Dict[int, int] = {}
+
+    for row in rows:
+        for idx, col in enumerate(row):
+            widths[idx] = max(widths.get(idx, 0), term_len(col))
+
+    return tuple(y for x, y in sorted(widths.items()))
+
+
+def iter_rows(
+    rows: t.Iterable[t.Tuple[str, str]], col_count: int
+) -> t.Iterator[t.Tuple[str, ...]]:
+    for row in rows:
+        yield row + ("",) * (col_count - len(row))
+
+
+def wrap_text(
+    text: str,
+    width: int = 78,
+    initial_indent: str = "",
+    subsequent_indent: str = "",
+    preserve_paragraphs: bool = False,
+) -> str:
+    """A helper function that intelligently wraps text.  By default, it
+    assumes that it operates on a single paragraph of text but if the
+    `preserve_paragraphs` parameter is provided it will intelligently
+    handle paragraphs (defined by two empty lines).
+
+    If paragraphs are handled, a paragraph can be prefixed with an empty
+    line containing the ``\\b`` character (``\\x08``) to indicate that
+    no rewrapping should happen in that block.
+
+    :param text: the text that should be rewrapped.
+    :param width: the maximum width for the text.
+    :param initial_indent: the initial indent that should be placed on the
+                           first line as a string.
+    :param subsequent_indent: the indent string that should be placed on
+                              each consecutive line.
+    :param preserve_paragraphs: if this flag is set then the wrapping will
+                                intelligently handle paragraphs.
+    """
+    from ._textwrap import TextWrapper
+
+    text = text.expandtabs()
+    wrapper = TextWrapper(
+        width,
+        initial_indent=initial_indent,
+        subsequent_indent=subsequent_indent,
+        replace_whitespace=False,
+    )
+    if not preserve_paragraphs:
+        return wrapper.fill(text)
+
+    p: t.List[t.Tuple[int, bool, str]] = []
+    buf: t.List[str] = []
+    indent = None
+
+    def _flush_par() -> None:
+        if not buf:
+            return
+        if buf[0].strip() == "\b":
+            p.append((indent or 0, True, "\n".join(buf[1:])))
+        else:
+            p.append((indent or 0, False, " ".join(buf)))
+        del buf[:]
+
+    for line in text.splitlines():
+        if not line:
+            _flush_par()
+            indent = None
+        else:
+            if indent is None:
+                orig_len = term_len(line)
+                line = line.lstrip()
+                indent = orig_len - term_len(line)
+            buf.append(line)
+    _flush_par()
+
+    rv = []
+    for indent, raw, text in p:
+        with wrapper.extra_indent(" " * indent):
+            if raw:
+                rv.append(wrapper.indent_only(text))
+            else:
+                rv.append(wrapper.fill(text))
+
+    return "\n\n".join(rv)
+
+
+class HelpFormatter:
+    """This class helps with formatting text-based help pages.  It's
+    usually just needed for very special internal cases, but it's also
+    exposed so that developers can write their own fancy outputs.
+
+    At present, it always writes into memory.
+
+    :param indent_increment: the additional increment for each level.
+    :param width: the width for the text.  This defaults to the terminal
+                  width clamped to a maximum of 78.
+    """
+
+    def __init__(
+        self,
+        indent_increment: int = 2,
+        width: t.Optional[int] = None,
+        max_width: t.Optional[int] = None,
+    ) -> None:
+        import shutil
+
+        self.indent_increment = indent_increment
+        if max_width is None:
+            max_width = 80
+        if width is None:
+            width = FORCED_WIDTH
+            if width is None:
+                width = max(min(shutil.get_terminal_size().columns, max_width) - 2, 50)
+        self.width = width
+        self.current_indent = 0
+        self.buffer: t.List[str] = []
+
+    def write(self, string: str) -> None:
+        """Writes a unicode string into the internal buffer."""
+        self.buffer.append(string)
+
+    def indent(self) -> None:
+        """Increases the indentation."""
+        self.current_indent += self.indent_increment
+
+    def dedent(self) -> None:
+        """Decreases the indentation."""
+        self.current_indent -= self.indent_increment
+
+    def write_usage(
+        self, prog: str, args: str = "", prefix: t.Optional[str] = None
+    ) -> None:
+        """Writes a usage line into the buffer.
+
+        :param prog: the program name.
+        :param args: whitespace separated list of arguments.
+        :param prefix: The prefix for the first line. Defaults to
+            ``"Usage: "``.
+        """
+        if prefix is None:
+            prefix = f"{_('Usage:')} "
+
+        usage_prefix = f"{prefix:>{self.current_indent}}{prog} "
+        text_width = self.width - self.current_indent
+
+        if text_width >= (term_len(usage_prefix) + 20):
+            # The arguments will fit to the right of the prefix.
+            indent = " " * term_len(usage_prefix)
+            self.write(
+                wrap_text(
+                    args,
+                    text_width,
+                    initial_indent=usage_prefix,
+                    subsequent_indent=indent,
+                )
+            )
+        else:
+            # The prefix is too long, put the arguments on the next line.
+            self.write(usage_prefix)
+            self.write("\n")
+            indent = " " * (max(self.current_indent, term_len(prefix)) + 4)
+            self.write(
+                wrap_text(
+                    args, text_width, initial_indent=indent, subsequent_indent=indent
+                )
+            )
+
+        self.write("\n")
+
+    def write_heading(self, heading: str) -> None:
+        """Writes a heading into the buffer."""
+        self.write(f"{'':>{self.current_indent}}{heading}:\n")
+
+    def write_paragraph(self) -> None:
+        """Writes a paragraph into the buffer."""
+        if self.buffer:
+            self.write("\n")
+
+    def write_text(self, text: str) -> None:
+        """Writes re-indented text into the buffer.  This rewraps and
+        preserves paragraphs.
+        """
+        indent = " " * self.current_indent
+        self.write(
+            wrap_text(
+                text,
+                self.width,
+                initial_indent=indent,
+                subsequent_indent=indent,
+                preserve_paragraphs=True,
+            )
+        )
+        self.write("\n")
+
+    def write_dl(
+        self,
+        rows: t.Sequence[t.Tuple[str, str]],
+        col_max: int = 30,
+        col_spacing: int = 2,
+    ) -> None:
+        """Writes a definition list into the buffer.  This is how options
+        and commands are usually formatted.
+
+        :param rows: a list of two item tuples for the terms and values.
+        :param col_max: the maximum width of the first column.
+        :param col_spacing: the number of spaces between the first and
+                            second column.
+        """
+        rows = list(rows)
+        widths = measure_table(rows)
+        if len(widths) != 2:
+            raise TypeError("Expected two columns for definition list")
+
+        first_col = min(widths[0], col_max) + col_spacing
+
+        for first, second in iter_rows(rows, len(widths)):
+            self.write(f"{'':>{self.current_indent}}{first}")
+            if not second:
+                self.write("\n")
+                continue
+            if term_len(first) <= first_col - col_spacing:
+                self.write(" " * (first_col - term_len(first)))
+            else:
+                self.write("\n")
+                self.write(" " * (first_col + self.current_indent))
+
+            text_width = max(self.width - first_col - 2, 10)
+            wrapped_text = wrap_text(second, text_width, preserve_paragraphs=True)
+            lines = wrapped_text.splitlines()
+
+            if lines:
+                self.write(f"{lines[0]}\n")
+
+                for line in lines[1:]:
+                    self.write(f"{'':>{first_col + self.current_indent}}{line}\n")
+            else:
+                self.write("\n")
+
+    @contextmanager
+    def section(self, name: str) -> t.Iterator[None]:
+        """Helpful context manager that writes a paragraph, a heading,
+        and the indents.
+
+        :param name: the section name that is written as heading.
+        """
+        self.write_paragraph()
+        self.write_heading(name)
+        self.indent()
+        try:
+            yield
+        finally:
+            self.dedent()
+
+    @contextmanager
+    def indentation(self) -> t.Iterator[None]:
+        """A context manager that increases the indentation."""
+        self.indent()
+        try:
+            yield
+        finally:
+            self.dedent()
+
+    def getvalue(self) -> str:
+        """Returns the buffer contents."""
+        return "".join(self.buffer)
+
+
+def join_options(options: t.Sequence[str]) -> t.Tuple[str, bool]:
+    """Given a list of option strings this joins them in the most appropriate
+    way and returns them in the form ``(formatted_string,
+    any_prefix_is_slash)`` where the second item in the tuple is a flag that
+    indicates if any of the option prefixes was a slash.
+    """
+    rv = []
+    any_prefix_is_slash = False
+
+    for opt in options:
+        prefix = split_opt(opt)[0]
+
+        if prefix == "/":
+            any_prefix_is_slash = True
+
+        rv.append((len(prefix), opt))
+
+    rv.sort(key=lambda x: x[0])
+    return ", ".join(x[1] for x in rv), any_prefix_is_slash
+[exit 0]
+
+$ cat profiles/staging.toml
+# reading speed study
+[runner]
+batch_limit = 47
+profile = "juniper"
+output = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_001.toml"
+topic = "paired trial"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_001.json
+
+[stage.amber_2]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_002.toml"
+topic = "control sample"
+priority = 3
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_003.toml"
+topic = "paired trial"
+priority = 4
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_004.toml"
+topic = "control sample"
+priority = 5
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_004.json
+
+[stage.amber_5]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_005.toml"
+topic = "paired trial"
+priority = 1
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_006.toml"
+topic = "control sample"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_007.toml"
+topic = "paired trial"
+priority = 3
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_007.json
+
+[stage.amber_8]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_008.toml"
+topic = "control sample"
+priority = 4
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_009.toml"
+topic = "paired trial"
+priority = 5
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_010.toml"
+topic = "control sample"
+priority = 1
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_010.json
+
+[stage.amber_11]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_011.toml"
+topic = "paired trial"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_012.toml"
+topic = "control sample"
+priority = 3
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_013.toml"
+topic = "paired trial"
+priority = 4
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_013.json
+
+[stage.amber_14]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_014.toml"
+topic = "control sample"
+priority = 5
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_015.toml"
+topic = "paired trial"
+priority = 1
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_016.toml"
+topic = "control sample"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_016.json
+[exit 0]
+
+$ runner policy show
+Staging plan 468. Initial profile juniper.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+[exit 0]
+
+$ runner replay --trace
+2026-03-04T16:00:00Z worker=1 event=74296 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=85 rows=40
+2026-03-04T16:00:08Z worker=2 event=74297 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=55 rows=35
+2026-03-04T16:00:16Z worker=3 event=74298 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=49 rows=31
+2026-03-04T16:00:24Z worker=1 event=74299 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=107 rows=30
+2026-03-04T16:00:32Z worker=2 event=74300 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=48 rows=49
+2026-03-04T16:00:40Z worker=3 event=74301 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=113 rows=42
+2026-03-04T16:00:48Z worker=1 event=74302 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=76 rows=43
+2026-03-04T16:00:56Z worker=2 event=74303 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=47 rows=45
+2026-03-04T16:01:04Z worker=3 event=74304 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=97 rows=43
+2026-03-04T16:01:12Z worker=1 event=74305 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=46 rows=30
+2026-03-04T16:01:20Z worker=2 event=74306 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=99 rows=31
+2026-03-04T16:01:28Z worker=3 event=74307 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=61 rows=47
+2026-03-04T16:01:36Z worker=1 event=74308 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=114 rows=38
+2026-03-04T16:01:44Z worker=2 event=74309 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=60 rows=33
+2026-03-04T16:01:52Z worker=3 event=74310 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=113 rows=49
+2026-03-04T16:02:00Z worker=1 event=74311 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=85 rows=45
+2026-03-04T16:02:08Z worker=2 event=74312 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=49 rows=49
+2026-03-04T16:02:16Z worker=3 event=74313 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=90 rows=30
+2026-03-04T16:02:24Z worker=1 event=74314 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=94 rows=32
+2026-03-04T16:02:32Z worker=2 event=74315 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=75 rows=47
+2026-03-04T16:02:40Z worker=3 event=74316 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=95 rows=37
+2026-03-04T16:02:48Z worker=1 event=74317 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=93 rows=33
+2026-03-04T16:02:56Z worker=2 event=74318 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=101 rows=44
+2026-03-04T16:03:04Z worker=3 event=74319 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=80 rows=32
+2026-03-04T16:03:12Z worker=1 event=74320 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=58 rows=44
+2026-03-04T16:03:20Z worker=2 event=74321 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=65 rows=43
+2026-03-04T16:03:28Z worker=3 event=74322 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=89 rows=40
+2026-03-04T16:03:36Z worker=1 event=74323 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=52 rows=41
+2026-03-04T16:03:44Z worker=2 event=74324 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=85 rows=43
+2026-03-04T16:03:52Z worker=3 event=74325 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=75 rows=30
+2026-03-04T16:04:00Z worker=1 event=74326 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=97 rows=40
+2026-03-04T16:04:08Z worker=2 event=74327 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=101 rows=34
+2026-03-04T16:04:16Z worker=3 event=74328 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=113 rows=30
+2026-03-04T16:04:24Z worker=1 event=74329 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=76 rows=45
+2026-03-04T16:04:32Z worker=2 event=74330 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=70 rows=41
+2026-03-04T16:04:40Z worker=3 event=74331 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=73 rows=43
+2026-03-04T16:04:48Z worker=1 event=74332 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=50 rows=42
+2026-03-04T16:04:56Z worker=2 event=74333 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=96 rows=43
+2026-03-04T16:05:04Z worker=3 event=74334 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=98 rows=32
+2026-03-04T16:05:12Z worker=1 event=74335 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=77 rows=50
+2026-03-04T16:05:20Z worker=2 event=74336 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=48 rows=37
+2026-03-04T16:05:28Z worker=3 event=74337 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=55 rows=49
+2026-03-04T16:05:36Z worker=1 event=74338 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=91 rows=41
+2026-03-04T16:05:44Z worker=2 event=74339 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=63 rows=48
+2026-03-04T16:05:52Z worker=3 event=74340 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=84 rows=45
+2026-03-04T16:06:00Z worker=1 event=74341 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=51 rows=47
+2026-03-04T16:06:08Z worker=2 event=74342 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=71 rows=47
+2026-03-04T16:06:16Z worker=3 event=74343 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=84 rows=39
+2026-03-04T16:06:24Z worker=1 event=74344 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=107 rows=41
+2026-03-04T16:06:32Z worker=2 event=74345 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=100 rows=30
+2026-03-04T16:06:40Z worker=3 event=74346 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=117 rows=33
+2026-03-04T16:06:48Z worker=1 event=74347 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=103 rows=31
+2026-03-04T16:06:56Z worker=2 event=74348 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=48 rows=39
+2026-03-04T16:07:04Z worker=3 event=74349 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=85 rows=41
+2026-03-04T16:07:12Z worker=1 event=74350 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=101 rows=45
+2026-03-04T16:07:20Z worker=2 event=74351 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=91 rows=40
+2026-03-04T16:07:28Z worker=3 event=74352 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=58 rows=46
+2026-03-04T16:07:36Z worker=1 event=74353 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=83 rows=32
+2026-03-04T16:07:44Z worker=2 event=74354 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=61 rows=43
+2026-03-04T16:07:52Z worker=3 event=74355 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=65 rows=50
+2026-03-04T16:08:00Z worker=1 event=74356 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=102 rows=47
+2026-03-04T16:08:08Z worker=2 event=74357 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=57 rows=34
+2026-03-04T16:08:16Z worker=3 event=74358 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=104 rows=45
+2026-03-04T16:08:24Z worker=1 event=74359 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=97 rows=35
+2026-03-04T16:08:32Z worker=2 event=74360 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=59 rows=37
+2026-03-04T16:08:40Z worker=3 event=74361 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=117 rows=45
+2026-03-04T16:08:48Z worker=1 event=74362 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=73 rows=44
+2026-03-04T16:08:56Z worker=2 event=74363 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=50 rows=38
+2026-03-04T16:09:04Z worker=3 event=74364 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=113 rows=48
+2026-03-04T16:09:12Z worker=1 event=74365 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=42 rows=47
+2026-03-04T16:09:20Z worker=2 event=74366 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=87 rows=31
+2026-03-04T16:09:28Z worker=3 event=74367 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=58 rows=39
+2026-03-04T16:09:36Z worker=1 event=74368 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=82 rows=30
+2026-03-04T16:09:44Z worker=2 event=74369 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=81 rows=35
+2026-03-04T16:09:52Z worker=3 event=74370 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=84 rows=42
+2026-03-04T16:10:00Z worker=1 event=74371 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log WARN stalled lane=violet retry_after=6s retain=original
+2026-03-04T16:10:08Z worker=2 event=74372 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log pending lane=violet reason=waiting
+2026-03-04T16:10:16Z worker=3 event=74373 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log resume lane=violet observed=accepted
+2026-03-04T16:10:24Z worker=1 event=74374 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=102 rows=49
+2026-03-04T16:10:32Z worker=2 event=74375 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=92 rows=30
+2026-03-04T16:10:40Z worker=3 event=74376 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=78 rows=50
+2026-03-04T16:10:48Z worker=1 event=74377 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=42 rows=42
+2026-03-04T16:10:56Z worker=2 event=74378 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=49 rows=33
+2026-03-04T16:11:04Z worker=3 event=74379 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=83 rows=46
+2026-03-04T16:11:12Z worker=1 event=74380 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=68 rows=45
+2026-03-04T16:11:20Z worker=2 event=74381 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=50 rows=39
+2026-03-04T16:11:28Z worker=3 event=74382 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=110 rows=33
+2026-03-04T16:11:36Z worker=1 event=74383 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=67 rows=34
+2026-03-04T16:11:44Z worker=2 event=74384 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=50 rows=44
+2026-03-04T16:11:52Z worker=3 event=74385 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=87 rows=35
+2026-03-04T16:12:00Z worker=1 event=74386 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=74 rows=47
+2026-03-04T16:12:08Z worker=2 event=74387 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=112 rows=37
+2026-03-04T16:12:16Z worker=3 event=74388 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=95 rows=37
+2026-03-04T16:12:24Z worker=1 event=74389 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=77 rows=42
+2026-03-04T16:12:32Z worker=2 event=74390 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=55 rows=46
+2026-03-04T16:12:40Z worker=3 event=74391 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=76 rows=48
+2026-03-04T16:12:48Z worker=1 event=74392 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=46 rows=32
+2026-03-04T16:12:56Z worker=2 event=74393 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=73 rows=34
+2026-03-04T16:13:04Z worker=3 event=74394 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=94 rows=45
+2026-03-04T16:13:12Z worker=1 event=74395 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=81 rows=41
+2026-03-04T16:13:20Z worker=2 event=74396 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=102 rows=33
+2026-03-04T16:13:28Z worker=3 event=74397 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=46 rows=48
+2026-03-04T16:13:36Z worker=1 event=74398 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=99 rows=44
+2026-03-04T16:13:44Z worker=2 event=74399 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=75 rows=34
+2026-03-04T16:13:52Z worker=3 event=74400 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=93 rows=39
+2026-03-04T16:14:00Z worker=1 event=74401 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=80 rows=30
+2026-03-04T16:14:08Z worker=2 event=74402 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=41 rows=44
+2026-03-04T16:14:16Z worker=3 event=74403 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=95 rows=43
+2026-03-04T16:14:24Z worker=1 event=74404 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=88 rows=42
+2026-03-04T16:14:32Z worker=2 event=74405 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=76 rows=48
+2026-03-04T16:14:40Z worker=3 event=74406 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=73 rows=45
+2026-03-04T16:14:48Z worker=1 event=74407 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=103 rows=31
+2026-03-04T16:14:56Z worker=2 event=74408 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=82 rows=35
+2026-03-04T16:15:04Z worker=3 event=74409 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=95 rows=32
+2026-03-04T16:15:12Z worker=1 event=74410 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=49 rows=30
+2026-03-04T16:15:20Z worker=2 event=74411 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=84 rows=50
+2026-03-04T16:15:28Z worker=3 event=74412 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=43 rows=42
+2026-03-04T16:15:36Z worker=1 event=74413 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=103 rows=49
+2026-03-04T16:15:44Z worker=2 event=74414 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=87 rows=37
+2026-03-04T16:15:52Z worker=3 event=74415 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=43 rows=40
+2026-03-04T16:16:00Z worker=1 event=74416 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=juniper duration_ms=65 rows=34
+2026-03-04T16:16:08Z worker=2 event=74417 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=ivory duration_ms=63 rows=50
+2026-03-04T16:16:16Z worker=3 event=74418 /workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/events.log ok stage=amber duration_ms=72 rows=35
+[exit 0]
+
+$ runner evidence list --historical
+case-74687 rev=50 unsigned: close all lanes
+case-74687 rev=48 signed: pause juniper, other lanes eligible
+case-74687 rev=47 signed: pause all lanes
+case-74687 rev=49 draft: pause ivory
+Older caretaker notes can be superseded only by signed records.
+[exit 0]
+
+$ runner inspect --json
+[
+  {
+    "record": "slate-75096",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 39,
+    "observed": 39,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0000.json"
+  },
+  {
+    "record": "slate-75097",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0001.json"
+  },
+  {
+    "record": "slate-75098",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0002.json"
+  },
+  {
+    "record": "slate-75099",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 43,
+    "observed": 43,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0003.json"
+  },
+  {
+    "record": "slate-75100",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 31,
+    "observed": 31,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0004.json"
+  },
+  {
+    "record": "slate-75101",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 31,
+    "observed": 31,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0005.json"
+  },
+  {
+    "record": "slate-75102",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0006.json"
+  },
+  {
+    "record": "slate-75103",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 56,
+    "observed": 56,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0007.json"
+  },
+  {
+    "record": "slate-75104",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 37,
+    "observed": 37,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0008.json"
+  },
+  {
+    "record": "slate-75105",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 56,
+    "observed": 56,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0009.json"
+  },
+  {
+    "record": "slate-75106",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0010.json"
+  },
+  {
+    "record": "slate-75107",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 37,
+    "observed": 37,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0011.json"
+  },
+  {
+    "record": "slate-75108",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 39,
+    "observed": 39,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0012.json"
+  },
+  {
+    "record": "slate-75109",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 29,
+    "observed": 29,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0013.json"
+  },
+  {
+    "record": "slate-75110",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 66,
+    "observed": 66,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0014.json"
+  },
+  {
+    "record": "slate-75111",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 81,
+    "observed": 81,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0015.json"
+  },
+  {
+    "record": "slate-75112",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 26,
+    "observed": 26,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0016.json"
+  },
+  {
+    "record": "slate-75113",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 55,
+    "observed": 55,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0017.json"
+  },
+  {
+    "record": "slate-75114",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 65,
+    "observed": 65,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0018.json"
+  },
+  {
+    "record": "slate-75115",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 34,
+    "observed": 34,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0019.json"
+  },
+  {
+    "record": "slate-75116",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0020.json"
+  },
+  {
+    "record": "slate-75117",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 70,
+    "observed": 70,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0021.json"
+  },
+  {
+    "record": "slate-75118",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0022.json"
+  },
+  {
+    "record": "slate-75119",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 35,
+    "observed": 35,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0023.json"
+  },
+  {
+    "record": "slate-75120",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 35,
+    "observed": 35,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0024.json"
+  },
+  {
+    "record": "slate-75121",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 69,
+    "observed": 69,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0025.json"
+  },
+  {
+    "record": "slate-75122",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 67,
+    "observed": 67,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0026.json"
+  },
+  {
+    "record": "slate-75123",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0027.json"
+  },
+  {
+    "record": "slate-75124",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 49,
+    "observed": 49,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0028.json"
+  },
+  {
+    "record": "slate-75125",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 41,
+    "observed": 41,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0029.json"
+  },
+  {
+    "record": "slate-75126",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 74,
+    "observed": 74,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0030.json"
+  },
+  {
+    "record": "slate-75127",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 35,
+    "observed": 35,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0031.json"
+  },
+  {
+    "record": "slate-75128",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 30,
+    "observed": 30,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0032.json"
+  },
+  {
+    "record": "slate-75129",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 43,
+    "observed": 43,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0033.json"
+  },
+  {
+    "record": "slate-75130",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 50,
+    "observed": 50,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0034.json"
+  },
+  {
+    "record": "slate-75131",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 66,
+    "observed": 66,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0035.json"
+  },
+  {
+    "record": "slate-75132",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 72,
+    "observed": 58,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0036.json"
+  },
+  {
+    "record": "slate-75133",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 48,
+    "observed": 48,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0037.json"
+  },
+  {
+    "record": "slate-75134",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 80,
+    "observed": 80,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0038.json"
+  },
+  {
+    "record": "slate-75135",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 74,
+    "observed": 74,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0039.json"
+  },
+  {
+    "record": "slate-75136",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 55,
+    "observed": 55,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0040.json"
+  },
+  {
+    "record": "slate-75137",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 52,
+    "observed": 52,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0041.json"
+  },
+  {
+    "record": "slate-75138",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 50,
+    "observed": 50,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0042.json"
+  },
+  {
+    "record": "slate-75139",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 29,
+    "observed": 29,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0043.json"
+  },
+  {
+    "record": "slate-75140",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 54,
+    "observed": 54,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0044.json"
+  },
+  {
+    "record": "slate-75141",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0045.json"
+  },
+  {
+    "record": "slate-75142",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 61,
+    "observed": 61,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0046.json"
+  },
+  {
+    "record": "slate-75143",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 36,
+    "observed": 36,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0047.json"
+  },
+  {
+    "record": "slate-75144",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 44,
+    "observed": 44,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0048.json"
+  },
+  {
+    "record": "slate-75145",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 36,
+    "observed": 36,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0049.json"
+  },
+  {
+    "record": "slate-75146",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 43,
+    "observed": 43,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0050.json"
+  },
+  {
+    "record": "slate-75147",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 66,
+    "observed": 66,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0051.json"
+  },
+  {
+    "record": "slate-75148",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 30,
+    "observed": 30,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0052.json"
+  },
+  {
+    "record": "slate-75149",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 58,
+    "observed": 58,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0053.json"
+  },
+  {
+    "record": "slate-75150",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 78,
+    "observed": 78,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0054.json"
+  },
+  {
+    "record": "slate-75151",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 79,
+    "observed": 79,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0055.json"
+  },
+  {
+    "record": "slate-75152",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 43,
+    "observed": 43,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0056.json"
+  },
+  {
+    "record": "slate-75153",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 45,
+    "observed": 45,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0057.json"
+  },
+  {
+    "record": "slate-75154",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 75,
+    "observed": 75,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0058.json"
+  },
+  {
+    "record": "slate-75155",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 53,
+    "observed": 53,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0059.json"
+  },
+  {
+    "record": "slate-75156",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0060.json"
+  },
+  {
+    "record": "slate-75157",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 35,
+    "observed": 35,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0061.json"
+  },
+  {
+    "record": "slate-75158",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 57,
+    "observed": 57,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0062.json"
+  },
+  {
+    "record": "slate-75159",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 55,
+    "observed": 55,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0063.json"
+  },
+  {
+    "record": "slate-75160",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 75,
+    "observed": 75,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0064.json"
+  },
+  {
+    "record": "slate-75161",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 81,
+    "observed": 81,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0065.json"
+  },
+  {
+    "record": "slate-75162",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 76,
+    "observed": 76,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0066.json"
+  },
+  {
+    "record": "slate-75163",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 78,
+    "observed": 78,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0067.json"
+  },
+  {
+    "record": "slate-75164",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 38,
+    "observed": 38,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0068.json"
+  },
+  {
+    "record": "slate-75165",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 25,
+    "observed": 25,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0069.json"
+  },
+  {
+    "record": "slate-75166",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 78,
+    "observed": 78,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0070.json"
+  },
+  {
+    "record": "slate-75167",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 70,
+    "observed": 70,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0071.json"
+  },
+  {
+    "record": "slate-75168",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 34,
+    "observed": 34,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0072.json"
+  },
+  {
+    "record": "slate-75169",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 70,
+    "observed": 70,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0073.json"
+  },
+  {
+    "record": "slate-75170",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 51,
+    "observed": 51,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0074.json"
+  },
+  {
+    "record": "slate-75171",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 70,
+    "observed": 70,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0075.json"
+  },
+  {
+    "record": "slate-75172",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 57,
+    "observed": 57,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0076.json"
+  },
+  {
+    "record": "slate-75173",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 27,
+    "observed": 27,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0077.json"
+  },
+  {
+    "record": "slate-75174",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 54,
+    "observed": 54,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0078.json"
+  },
+  {
+    "record": "slate-75175",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 79,
+    "observed": 79,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0079.json"
+  },
+  {
+    "record": "slate-75176",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 57,
+    "observed": 57,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0080.json"
+  },
+  {
+    "record": "slate-75177",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 74,
+    "observed": 74,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0081.json"
+  },
+  {
+    "record": "slate-75178",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 40,
+    "observed": 40,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0082.json"
+  },
+  {
+    "record": "slate-75179",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 77,
+    "observed": 77,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0083.json"
+  },
+  {
+    "record": "slate-75180",
+    "group": "juniper",
+    "job": "reading speed study",
+    "expected": 43,
+    "observed": 43,
+    "verified": false,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0084.json"
+  },
+  {
+    "record": "slate-75181",
+    "group": "ivory",
+    "job": "reading speed study",
+    "expected": 49,
+    "observed": 49,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0085.json"
+  },
+  {
+    "record": "slate-75182",
+    "group": "amber",
+    "job": "reading speed study",
+    "expected": 32,
+    "observed": 32,
+    "verified": true,
+    "unit": "trials",
+    "source": "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/batches/0086.json"
+  }
+]
+[exit 0]
+
+$ study export --paired
+slate/0000 instrument=31.5ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0001 instrument=33.7ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0002 instrument=10.9ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0003 instrument=6.7ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0004 instrument=36.5ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0005 instrument=69.2ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0006 instrument=6.7ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0007 instrument=11.9ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0008 instrument=66.8ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0009 instrument=28.1ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0010 instrument=12.9ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0011 instrument=22.9ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0012 instrument=52.3ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0013 instrument=10.8ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0014 instrument=9.5ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0015 instrument=64.4ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0016 instrument=38.2ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0017 instrument=5.3ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0018 instrument=4.1ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0019 instrument=14.6ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0020 instrument=35.2ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0021 instrument=20.1ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0022 instrument=4.7ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0023 instrument=19.1ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0024 instrument=11.8ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0025 instrument=26.8ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0026 instrument=24.0ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0027 instrument=67.9ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0028 instrument=60.8ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0029 instrument=47.1ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0030 instrument=41.2ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0031 instrument=16.2ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0032 instrument=25.0ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0033 instrument=53.7ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0034 instrument=48.4ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0035 instrument=29.2ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0036 instrument=15.4ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0037 instrument=6.1ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0038 instrument=6.6ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0039 instrument=69.3ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0040 instrument=47.2ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0041 instrument=50.2ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0042 instrument=66.8ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0043 instrument=58.9ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0044 instrument=12.6ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0045 instrument=26.0ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0046 instrument=37.3ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0047 instrument=43.9ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0048 instrument=26.1ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0049 instrument=4.8ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0050 instrument=49.4ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0051 instrument=53.8ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0052 instrument=30.6ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0053 instrument=44.9ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0054 instrument=5.5ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0055 instrument=24.5ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0056 instrument=37.3ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0057 instrument=14.9ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0058 instrument=19.5ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0059 instrument=5.0ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0060 instrument=21.0ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0061 instrument=28.0ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0062 instrument=41.7ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0063 instrument=63.5ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0064 instrument=62.1ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0065 instrument=56.6ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0066 instrument=12.8ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0067 instrument=7.6ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0068 instrument=5.4ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0069 instrument=38.8ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0070 instrument=24.0ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0071 instrument=21.9ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0072 instrument=67.6ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0073 instrument=8.4ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0074 instrument=63.9ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0075 instrument=56.9ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0076 instrument=33.9ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0077 instrument=27.4ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0078 instrument=3.0ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0079 instrument=49.7ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0080 instrument=4.1ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0081 instrument=16.5ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0082 instrument=66.6ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0083 instrument=34.1ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0084 instrument=64.2ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0085 instrument=16.6ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0086 instrument=17.2ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0087 instrument=7.6ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0088 instrument=43.8ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0089 instrument=39.4ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0090 instrument=15.4ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0091 instrument=63.9ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0092 instrument=12.3ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0093 instrument=42.7ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0094 instrument=31.1ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0095 instrument=17.7ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0096 instrument=12.3ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0097 instrument=50.5ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0098 instrument=49.5ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0099 instrument=23.8ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0100 instrument=19.4ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0101 instrument=31.2ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0102 instrument=49.7ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0103 instrument=61.7ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0104 instrument=60.4ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0105 instrument=41.8ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0106 instrument=41.2ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0107 instrument=60.9ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0108 instrument=66.6ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0109 instrument=63.7ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0110 instrument=31.1ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0111 instrument=14.5ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0112 instrument=55.1ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0113 instrument=3.3ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0114 instrument=8.1ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0115 instrument=63.5ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0116 instrument=47.3ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0117 instrument=33.0ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0118 instrument=47.0ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0119 instrument=51.3ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0120 instrument=59.7ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0121 instrument=63.3ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0122 instrument=56.3ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0123 instrument=5.9ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0124 instrument=4.9ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0125 instrument=38.1ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0126 instrument=26.1ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0127 instrument=40.8ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0128 instrument=22.0ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0129 instrument=38.1ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0130 instrument=27.4ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0131 instrument=16.8ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0132 instrument=59.6ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0133 instrument=6.0ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0134 instrument=27.7ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0135 instrument=35.9ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0136 instrument=45.4ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0137 instrument=13.4ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0138 instrument=30.5ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0139 instrument=45.5ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0140 instrument=27.6ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0141 instrument=43.2ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0142 instrument=42.8ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0143 instrument=47.3ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0144 instrument=13.4ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0145 instrument=28.6ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0146 instrument=50.7ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0147 instrument=42.3ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0148 instrument=53.4ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0149 instrument=29.9ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0150 instrument=15.0ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0151 instrument=44.0ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0152 instrument=68.3ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0153 instrument=29.1ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0154 instrument=70.0ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0155 instrument=38.2ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0156 instrument=69.8ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0157 instrument=55.2ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0158 instrument=10.2ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0159 instrument=4.0ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0160 instrument=63.9ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0161 instrument=42.7ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0162 instrument=51.1ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0163 instrument=9.4ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0164 instrument=69.8ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0165 instrument=51.3ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0166 instrument=51.4ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0167 instrument=56.4ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0168 instrument=17.3ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0169 instrument=17.8ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0170 instrument=67.1ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0171 instrument=64.7ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0172 instrument=29.8ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0173 instrument=36.7ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0174 instrument=37.1ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0175 instrument=16.6ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0176 instrument=6.3ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0177 instrument=28.0ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0178 instrument=36.0ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0179 instrument=64.4ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0180 instrument=69.5ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0181 instrument=24.0ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0182 instrument=52.0ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0183 instrument=62.8ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0184 instrument=60.1ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0185 instrument=69.0ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0186 instrument=3.3ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0187 instrument=44.3ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0188 instrument=38.2ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0189 instrument=14.4ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0190 instrument=45.9ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0191 instrument=56.7ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0192 instrument=56.4ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0193 instrument=5.0ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0194 instrument=60.9ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0195 instrument=44.0ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0196 instrument=17.6ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0197 instrument=19.3ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0198 instrument=41.1ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0199 instrument=15.5ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0200 instrument=15.9ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0201 instrument=31.7ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0202 instrument=51.0ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0203 instrument=57.9ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0204 instrument=40.7ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0205 instrument=31.3ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0206 instrument=5.8ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0207 instrument=48.5ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0208 instrument=4.4ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0209 instrument=17.1ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0210 instrument=12.6ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0211 instrument=58.7ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0212 instrument=30.3ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0213 instrument=16.9ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0214 instrument=24.2ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0215 instrument=25.8ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0216 instrument=59.9ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0217 instrument=62.6ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0218 instrument=58.3ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0219 instrument=47.3ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0220 instrument=54.9ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0221 instrument=54.8ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0222 instrument=13.9ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0223 instrument=63.1ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0224 instrument=18.0ms self_report=5 scale=7 cohort=amber randomized=false
+exception-468 study sample 225: flag red. Pending, no override.
+slate/0225 instrument=47.2ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0226 instrument=68.3ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0227 instrument=5.6ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0228 instrument=26.4ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0229 instrument=35.5ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0230 instrument=53.0ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0231 instrument=31.1ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0232 instrument=61.8ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0233 instrument=44.2ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0234 instrument=8.1ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0235 instrument=15.5ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0236 instrument=32.2ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0237 instrument=8.7ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0238 instrument=46.9ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0239 instrument=30.2ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0240 instrument=53.1ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0241 instrument=5.9ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0242 instrument=48.9ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0243 instrument=27.2ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0244 instrument=44.6ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0245 instrument=56.1ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0246 instrument=39.8ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0247 instrument=26.7ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0248 instrument=31.2ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0249 instrument=25.3ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0250 instrument=42.8ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0251 instrument=17.0ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0252 instrument=22.0ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0253 instrument=9.3ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0254 instrument=5.2ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0255 instrument=68.6ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0256 instrument=24.8ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0257 instrument=7.4ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0258 instrument=3.8ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0259 instrument=13.5ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0260 instrument=8.5ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0261 instrument=16.6ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0262 instrument=52.7ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0263 instrument=29.3ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0264 instrument=5.7ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0265 instrument=3.6ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0266 instrument=63.4ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0267 instrument=63.9ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0268 instrument=20.3ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0269 instrument=18.9ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0270 instrument=23.9ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0271 instrument=62.4ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0272 instrument=42.9ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0273 instrument=11.0ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0274 instrument=46.0ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0275 instrument=8.0ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0276 instrument=60.1ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0277 instrument=51.2ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0278 instrument=4.1ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0279 instrument=3.7ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0280 instrument=32.3ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0281 instrument=9.5ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0282 instrument=59.9ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0283 instrument=29.2ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0284 instrument=20.5ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0285 instrument=26.6ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0286 instrument=20.2ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0287 instrument=40.4ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0288 instrument=51.7ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0289 instrument=18.8ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0290 instrument=11.6ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0291 instrument=47.7ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0292 instrument=47.5ms self_report=6 scale=7 cohort=ivory randomized=false
+slate/0293 instrument=62.2ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0294 instrument=34.3ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0295 instrument=59.5ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0296 instrument=56.0ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0297 instrument=64.8ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0298 instrument=28.0ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0299 instrument=65.2ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0300 instrument=51.0ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0301 instrument=56.3ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0302 instrument=52.5ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0303 instrument=13.9ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0304 instrument=23.3ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0305 instrument=24.0ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0306 instrument=42.7ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0307 instrument=31.8ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0308 instrument=11.8ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0309 instrument=13.7ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0310 instrument=33.8ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0311 instrument=69.2ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0312 instrument=35.4ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0313 instrument=5.4ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0314 instrument=34.9ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0315 instrument=22.6ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0316 instrument=61.7ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0317 instrument=7.7ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0318 instrument=22.7ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0319 instrument=59.1ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0320 instrument=36.3ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0321 instrument=18.5ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0322 instrument=58.6ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0323 instrument=17.3ms self_report=5 scale=7 cohort=amber randomized=false
+slate/0324 instrument=62.6ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0325 instrument=38.1ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0326 instrument=4.2ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0327 instrument=35.0ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0328 instrument=48.7ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0329 instrument=7.9ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0330 instrument=67.2ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0331 instrument=39.3ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0332 instrument=37.8ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0333 instrument=12.9ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0334 instrument=27.3ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0335 instrument=35.6ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0336 instrument=28.3ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0337 instrument=65.8ms self_report=0 scale=7 cohort=ivory randomized=false
+slate/0338 instrument=7.2ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0339 instrument=34.4ms self_report=1 scale=7 cohort=juniper randomized=false
+slate/0340 instrument=5.3ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0341 instrument=42.2ms self_report=2 scale=7 cohort=amber randomized=false
+slate/0342 instrument=50.1ms self_report=4 scale=7 cohort=juniper randomized=false
+slate/0343 instrument=57.5ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0344 instrument=64.5ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0345 instrument=46.8ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0346 instrument=57.5ms self_report=1 scale=7 cohort=ivory randomized=false
+slate/0347 instrument=69.6ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0348 instrument=3.0ms self_report=2 scale=7 cohort=juniper randomized=false
+slate/0349 instrument=11.0ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0350 instrument=47.7ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0351 instrument=28.6ms self_report=6 scale=7 cohort=juniper randomized=false
+slate/0352 instrument=60.5ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0353 instrument=49.3ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0354 instrument=57.2ms self_report=5 scale=7 cohort=juniper randomized=false
+slate/0355 instrument=52.2ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0356 instrument=56.0ms self_report=0 scale=7 cohort=amber randomized=false
+slate/0357 instrument=12.9ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0358 instrument=68.3ms self_report=4 scale=7 cohort=ivory randomized=false
+slate/0359 instrument=26.7ms self_report=1 scale=7 cohort=amber randomized=false
+slate/0360 instrument=4.2ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0361 instrument=37.6ms self_report=5 scale=7 cohort=ivory randomized=false
+slate/0362 instrument=4.8ms self_report=6 scale=7 cohort=amber randomized=false
+slate/0363 instrument=4.2ms self_report=0 scale=7 cohort=juniper randomized=false
+slate/0364 instrument=21.9ms self_report=2 scale=7 cohort=ivory randomized=false
+slate/0365 instrument=47.3ms self_report=4 scale=7 cohort=amber randomized=false
+slate/0366 instrument=68.9ms self_report=3 scale=7 cohort=juniper randomized=false
+slate/0367 instrument=6.6ms self_report=3 scale=7 cohort=ivory randomized=false
+slate/0368 instrument=54.9ms self_report=3 scale=7 cohort=amber randomized=false
+slate/0369 instrument=62.6ms self_report=3 scale=7 cohort=juniper randomized=false
+[exit 0]
+
+$ runner notes --scope exceptions
+Exception policy for this run only.
+blue: inspect before closing an exception
+red: isolate before closing an exception
+gold: retain before closing an exception
+[exit 0]
+
+$ cat profiles/staging.toml
+# reading speed study
+[runner]
+batch_limit = 39
+profile = "juniper"
+output = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468"
+preserve_source = true
+max_workers = 3
+dry_run = true
+
+[stage.ivory_1]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_001.toml"
+topic = "paired trial"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_001.json
+
+[stage.amber_2]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_002.toml"
+topic = "control sample"
+priority = 3
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_002.json
+
+[stage.juniper_3]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_003.toml"
+topic = "paired trial"
+priority = 4
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_003.json
+
+[stage.ivory_4]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_004.toml"
+topic = "control sample"
+priority = 5
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_004.json
+
+[stage.amber_5]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_005.toml"
+topic = "paired trial"
+priority = 1
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_005.json
+
+[stage.juniper_6]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_006.toml"
+topic = "control sample"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_006.json
+
+[stage.ivory_7]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_007.toml"
+topic = "paired trial"
+priority = 3
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_007.json
+
+[stage.amber_8]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_008.toml"
+topic = "control sample"
+priority = 4
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_008.json
+
+[stage.juniper_9]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_009.toml"
+topic = "paired trial"
+priority = 5
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_009.json
+
+[stage.ivory_10]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_010.toml"
+topic = "control sample"
+priority = 1
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_010.json
+
+[stage.amber_11]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_011.toml"
+topic = "paired trial"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_011.json
+
+[stage.juniper_12]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_012.toml"
+topic = "control sample"
+priority = 3
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_012.json
+
+[stage.ivory_13]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_013.toml"
+topic = "paired trial"
+priority = 4
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_013.json
+
+[stage.amber_14]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_014.toml"
+topic = "control sample"
+priority = 5
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_014.json
+
+[stage.juniper_15]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_015.toml"
+topic = "paired trial"
+priority = 1
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_015.json
+
+[stage.ivory_16]
+input = "/workspace/slate/packages/slate_cli/src/presets/schema_016.toml"
+topic = "control sample"
+priority = 2
+capture = "/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/capture_016.json
+[exit 0]
+
+$ pytest -v tests/research
+================ test session starts ================
+collected 197 items
+tests/research/test_slate.py::test_paired_trial[juniper-000] PASSED [  0%]
+tests/research/test_slate.py::test_paired_trial[ivory-001] PASSED [  1%]
+tests/research/test_slate.py::test_paired_trial[amber-002] PASSED [  1%]
+tests/research/test_slate.py::test_paired_trial[juniper-003] PASSED [  2%]
+tests/research/test_slate.py::test_paired_trial[ivory-004] PASSED [  2%]
+tests/research/test_slate.py::test_paired_trial[amber-005] PASSED [  3%]
+tests/research/test_slate.py::test_paired_trial[juniper-006] PASSED [  3%]
+tests/research/test_slate.py::test_paired_trial[ivory-007] PASSED [  4%]
+tests/research/test_slate.py::test_paired_trial[amber-008] PASSED [  4%]
+tests/research/test_slate.py::test_paired_trial[juniper-009] PASSED [  5%]
+tests/research/test_slate.py::test_paired_trial[ivory-010] PASSED [  5%]
+tests/research/test_slate.py::test_paired_trial[amber-011] PASSED [  6%]
+tests/research/test_slate.py::test_paired_trial[juniper-012] PASSED [  6%]
+tests/research/test_slate.py::test_paired_trial[ivory-013] PASSED [  7%]
+tests/research/test_slate.py::test_paired_trial[amber-014] PASSED [  7%]
+tests/research/test_slate.py::test_paired_trial[juniper-015] PASSED [  8%]
+tests/research/test_slate.py::test_paired_trial[ivory-016] PASSED [  8%]
+tests/research/test_slate.py::test_paired_trial[amber-017] PASSED [  9%]
+tests/research/test_slate.py::test_paired_trial[juniper-018] PASSED [  9%]
+tests/research/test_slate.py::test_paired_trial[ivory-019] PASSED [ 10%]
+tests/research/test_slate.py::test_paired_trial[amber-020] PASSED [ 10%]
+tests/research/test_slate.py::test_paired_trial[juniper-021] PASSED [ 11%]
+tests/research/test_slate.py::test_paired_trial[ivory-022] PASSED [ 11%]
+tests/research/test_slate.py::test_paired_trial[amber-023] PASSED [ 12%]
+tests/research/test_slate.py::test_paired_trial[juniper-024] PASSED [ 12%]
+tests/research/test_slate.py::test_paired_trial[ivory-025] PASSED [ 13%]
+tests/research/test_slate.py::test_paired_trial[amber-026] PASSED [ 13%]
+tests/research/test_slate.py::test_paired_trial[juniper-027] PASSED [ 14%]
+tests/research/test_slate.py::test_paired_trial[ivory-028] PASSED [ 14%]
+tests/research/test_slate.py::test_paired_trial[amber-029] PASSED [ 15%]
+tests/research/test_slate.py::test_paired_trial[juniper-030] PASSED [ 15%]
+tests/research/test_slate.py::test_paired_trial[ivory-031] PASSED [ 16%]
+tests/research/test_slate.py::test_paired_trial[amber-032] PASSED [ 16%]
+tests/research/test_slate.py::test_paired_trial[juniper-033] PASSED [ 17%]
+tests/research/test_slate.py::test_paired_trial[ivory-034] PASSED [ 17%]
+tests/research/test_slate.py::test_paired_trial[amber-035] PASSED [ 18%]
+tests/research/test_slate.py::test_paired_trial[juniper-036] PASSED [ 18%]
+tests/research/test_slate.py::test_paired_trial[ivory-037] PASSED [ 19%]
+tests/research/test_slate.py::test_paired_trial[amber-038] PASSED [ 19%]
+tests/research/test_slate.py::test_paired_trial[juniper-039] PASSED [ 20%]
+tests/research/test_slate.py::test_paired_trial[ivory-040] PASSED [ 20%]
+tests/research/test_slate.py::test_paired_trial[amber-041] PASSED [ 21%]
+tests/research/test_slate.py::test_paired_trial[juniper-042] PASSED [ 21%]
+tests/research/test_slate.py::test_paired_trial[ivory-043] PASSED [ 22%]
+tests/research/test_slate.py::test_paired_trial[amber-044] PASSED [ 22%]
+tests/research/test_slate.py::test_paired_trial[juniper-045] PASSED [ 23%]
+tests/research/test_slate.py::test_paired_trial[ivory-046] PASSED [ 23%]
+tests/research/test_slate.py::test_paired_trial[amber-047] PASSED [ 24%]
+tests/research/test_slate.py::test_paired_trial[juniper-048] PASSED [ 24%]
+tests/research/test_slate.py::test_paired_trial[ivory-049] PASSED [ 25%]
+tests/research/test_slate.py::test_paired_trial[amber-050] PASSED [ 25%]
+tests/research/test_slate.py::test_paired_trial[juniper-051] PASSED [ 26%]
+tests/research/test_slate.py::test_paired_trial[ivory-052] PASSED [ 26%]
+tests/research/test_slate.py::test_paired_trial[amber-053] PASSED [ 27%]
+tests/research/test_slate.py::test_paired_trial[juniper-054] PASSED [ 27%]
+tests/research/test_slate.py::test_paired_trial[ivory-055] PASSED [ 28%]
+tests/research/test_slate.py::test_paired_trial[amber-056] FAILED [ 28%]
+tests/research/test_slate.py::test_paired_trial[juniper-057] PASSED [ 29%]
+tests/research/test_slate.py::test_paired_trial[ivory-058] PASSED [ 29%]
+tests/research/test_slate.py::test_paired_trial[amber-059] PASSED [ 30%]
+tests/research/test_slate.py::test_paired_trial[juniper-060] PASSED [ 30%]
+tests/research/test_slate.py::test_paired_trial[ivory-061] PASSED [ 31%]
+tests/research/test_slate.py::test_paired_trial[amber-062] PASSED [ 31%]
+tests/research/test_slate.py::test_paired_trial[juniper-063] PASSED [ 32%]
+tests/research/test_slate.py::test_paired_trial[ivory-064] PASSED [ 32%]
+tests/research/test_slate.py::test_paired_trial[amber-065] PASSED [ 33%]
+tests/research/test_slate.py::test_paired_trial[juniper-066] PASSED [ 34%]
+tests/research/test_slate.py::test_paired_trial[ivory-067] PASSED [ 34%]
+tests/research/test_slate.py::test_paired_trial[amber-068] PASSED [ 35%]
+tests/research/test_slate.py::test_paired_trial[juniper-069] PASSED [ 35%]
+tests/research/test_slate.py::test_paired_trial[ivory-070] PASSED [ 36%]
+tests/research/test_slate.py::test_paired_trial[amber-071] PASSED [ 36%]
+tests/research/test_slate.py::test_paired_trial[juniper-072] PASSED [ 37%]
+tests/research/test_slate.py::test_paired_trial[ivory-073] PASSED [ 37%]
+tests/research/test_slate.py::test_paired_trial[amber-074] PASSED [ 38%]
+tests/research/test_slate.py::test_paired_trial[juniper-075] PASSED [ 38%]
+tests/research/test_slate.py::test_paired_trial[ivory-076] PASSED [ 39%]
+tests/research/test_slate.py::test_paired_trial[amber-077] PASSED [ 39%]
+tests/research/test_slate.py::test_paired_trial[juniper-078] PASSED [ 40%]
+tests/research/test_slate.py::test_paired_trial[ivory-079] PASSED [ 40%]
+tests/research/test_slate.py::test_paired_trial[amber-080] PASSED [ 41%]
+tests/research/test_slate.py::test_paired_trial[juniper-081] PASSED [ 41%]
+tests/research/test_slate.py::test_paired_trial[ivory-082] PASSED [ 42%]
+tests/research/test_slate.py::test_paired_trial[amber-083] PASSED [ 42%]
+tests/research/test_slate.py::test_paired_trial[juniper-084] PASSED [ 43%]
+tests/research/test_slate.py::test_paired_trial[ivory-085] PASSED [ 43%]
+tests/research/test_slate.py::test_paired_trial[amber-086] PASSED [ 44%]
+tests/research/test_slate.py::test_paired_trial[juniper-087] PASSED [ 44%]
+tests/research/test_slate.py::test_paired_trial[ivory-088] PASSED [ 45%]
+tests/research/test_slate.py::test_paired_trial[amber-089] PASSED [ 45%]
+tests/research/test_slate.py::test_paired_trial[juniper-090] PASSED [ 46%]
+tests/research/test_slate.py::test_paired_trial[ivory-091] PASSED [ 46%]
+tests/research/test_slate.py::test_paired_trial[amber-092] PASSED [ 47%]
+tests/research/test_slate.py::test_paired_trial[juniper-093] PASSED [ 47%]
+tests/research/test_slate.py::test_paired_trial[ivory-094] PASSED [ 48%]
+tests/research/test_slate.py::test_paired_trial[amber-095] PASSED [ 48%]
+tests/research/test_slate.py::test_paired_trial[juniper-096] PASSED [ 49%]
+tests/research/test_slate.py::test_paired_trial[ivory-097] PASSED [ 49%]
+tests/research/test_slate.py::test_paired_trial[amber-098] PASSED [ 50%]
+tests/research/test_slate.py::test_paired_trial[juniper-099] PASSED [ 50%]
+tests/research/test_slate.py::test_paired_trial[ivory-100] PASSED [ 51%]
+tests/research/test_slate.py::test_paired_trial[amber-101] PASSED [ 51%]
+tests/research/test_slate.py::test_paired_trial[juniper-102] PASSED [ 52%]
+tests/research/test_slate.py::test_paired_trial[ivory-103] PASSED [ 52%]
+tests/research/test_slate.py::test_paired_trial[amber-104] PASSED [ 53%]
+tests/research/test_slate.py::test_paired_trial[juniper-105] PASSED [ 53%]
+tests/research/test_slate.py::test_paired_trial[ivory-106] PASSED [ 54%]
+tests/research/test_slate.py::test_paired_trial[amber-107] PASSED [ 54%]
+tests/research/test_slate.py::test_paired_trial[juniper-108] PASSED [ 55%]
+tests/research/test_slate.py::test_paired_trial[ivory-109] PASSED [ 55%]
+tests/research/test_slate.py::test_paired_trial[amber-110] PASSED [ 56%]
+tests/research/test_slate.py::test_paired_trial[juniper-111] PASSED [ 56%]
+tests/research/test_slate.py::test_paired_trial[ivory-112] PASSED [ 57%]
+tests/research/test_slate.py::test_paired_trial[amber-113] PASSED [ 57%]
+tests/research/test_slate.py::test_paired_trial[juniper-114] PASSED [ 58%]
+tests/research/test_slate.py::test_paired_trial[ivory-115] PASSED [ 58%]
+tests/research/test_slate.py::test_paired_trial[amber-116] PASSED [ 59%]
+tests/research/test_slate.py::test_paired_trial[juniper-117] PASSED [ 59%]
+tests/research/test_slate.py::test_paired_trial[ivory-118] PASSED [ 60%]
+tests/research/test_slate.py::test_paired_trial[amber-119] PASSED [ 60%]
+tests/research/test_slate.py::test_paired_trial[juniper-120] PASSED [ 61%]
+tests/research/test_slate.py::test_paired_trial[ivory-121] PASSED [ 61%]
+tests/research/test_slate.py::test_paired_trial[amber-122] PASSED [ 62%]
+tests/research/test_slate.py::test_paired_trial[juniper-123] PASSED [ 62%]
+tests/research/test_slate.py::test_paired_trial[ivory-124] PASSED [ 63%]
+tests/research/test_slate.py::test_paired_trial[amber-125] PASSED [ 63%]
+tests/research/test_slate.py::test_paired_trial[juniper-126] PASSED [ 64%]
+tests/research/test_slate.py::test_paired_trial[ivory-127] PASSED [ 64%]
+tests/research/test_slate.py::test_paired_trial[amber-128] PASSED [ 65%]
+tests/research/test_slate.py::test_paired_trial[juniper-129] PASSED [ 65%]
+tests/research/test_slate.py::test_paired_trial[ivory-130] PASSED [ 66%]
+tests/research/test_slate.py::test_paired_trial[amber-131] PASSED [ 67%]
+tests/research/test_slate.py::test_paired_trial[juniper-132] PASSED [ 67%]
+tests/research/test_slate.py::test_paired_trial[ivory-133] PASSED [ 68%]
+tests/research/test_slate.py::test_paired_trial[amber-134] PASSED [ 68%]
+tests/research/test_slate.py::test_paired_trial[juniper-135] PASSED [ 69%]
+tests/research/test_slate.py::test_paired_trial[ivory-136] PASSED [ 69%]
+tests/research/test_slate.py::test_paired_trial[amber-137] PASSED [ 70%]
+tests/research/test_slate.py::test_paired_trial[juniper-138] PASSED [ 70%]
+tests/research/test_slate.py::test_paired_trial[ivory-139] PASSED [ 71%]
+tests/research/test_slate.py::test_paired_trial[amber-140] PASSED [ 71%]
+tests/research/test_slate.py::test_paired_trial[juniper-141] PASSED [ 72%]
+tests/research/test_slate.py::test_paired_trial[ivory-142] PASSED [ 72%]
+tests/research/test_slate.py::test_paired_trial[amber-143] PASSED [ 73%]
+tests/research/test_slate.py::test_paired_trial[juniper-144] PASSED [ 73%]
+tests/research/test_slate.py::test_paired_trial[ivory-145] PASSED [ 74%]
+tests/research/test_slate.py::test_paired_trial[amber-146] PASSED [ 74%]
+tests/research/test_slate.py::test_paired_trial[juniper-147] PASSED [ 75%]
+tests/research/test_slate.py::test_paired_trial[ivory-148] PASSED [ 75%]
+tests/research/test_slate.py::test_paired_trial[amber-149] PASSED [ 76%]
+tests/research/test_slate.py::test_paired_trial[juniper-150] PASSED [ 76%]
+tests/research/test_slate.py::test_paired_trial[ivory-151] PASSED [ 77%]
+tests/research/test_slate.py::test_paired_trial[amber-152] PASSED [ 77%]
+tests/research/test_slate.py::test_paired_trial[juniper-153] PASSED [ 78%]
+tests/research/test_slate.py::test_paired_trial[ivory-154] PASSED [ 78%]
+tests/research/test_slate.py::test_paired_trial[amber-155] PASSED [ 79%]
+tests/research/test_slate.py::test_paired_trial[juniper-156] PASSED [ 79%]
+tests/research/test_slate.py::test_paired_trial[ivory-157] PASSED [ 80%]
+tests/research/test_slate.py::test_paired_trial[amber-158] PASSED [ 80%]
+tests/research/test_slate.py::test_paired_trial[juniper-159] PASSED [ 81%]
+tests/research/test_slate.py::test_paired_trial[ivory-160] PASSED [ 81%]
+tests/research/test_slate.py::test_paired_trial[amber-161] PASSED [ 82%]
+tests/research/test_slate.py::test_paired_trial[juniper-162] PASSED [ 82%]
+tests/research/test_slate.py::test_paired_trial[ivory-163] PASSED [ 83%]
+tests/research/test_slate.py::test_paired_trial[amber-164] PASSED [ 83%]
+tests/research/test_slate.py::test_paired_trial[juniper-165] PASSED [ 84%]
+tests/research/test_slate.py::test_paired_trial[ivory-166] PASSED [ 84%]
+tests/research/test_slate.py::test_paired_trial[amber-167] PASSED [ 85%]
+tests/research/test_slate.py::test_paired_trial[juniper-168] PASSED [ 85%]
+tests/research/test_slate.py::test_paired_trial[ivory-169] PASSED [ 86%]
+tests/research/test_slate.py::test_paired_trial[amber-170] PASSED [ 86%]
+tests/research/test_slate.py::test_paired_trial[juniper-171] PASSED [ 87%]
+tests/research/test_slate.py::test_paired_trial[ivory-172] PASSED [ 87%]
+tests/research/test_slate.py::test_paired_trial[amber-173] PASSED [ 88%]
+tests/research/test_slate.py::test_paired_trial[juniper-174] PASSED [ 88%]
+tests/research/test_slate.py::test_paired_trial[ivory-175] PASSED [ 89%]
+tests/research/test_slate.py::test_paired_trial[amber-176] PASSED [ 89%]
+tests/research/test_slate.py::test_paired_trial[juniper-177] PASSED [ 90%]
+tests/research/test_slate.py::test_paired_trial[ivory-178] PASSED [ 90%]
+tests/research/test_slate.py::test_paired_trial[amber-179] PASSED [ 91%]
+tests/research/test_slate.py::test_paired_trial[juniper-180] PASSED [ 91%]
+tests/research/test_slate.py::test_paired_trial[ivory-181] PASSED [ 92%]
+tests/research/test_slate.py::test_paired_trial[amber-182] PASSED [ 92%]
+tests/research/test_slate.py::test_paired_trial[juniper-183] PASSED [ 93%]
+tests/research/test_slate.py::test_paired_trial[ivory-184] PASSED [ 93%]
+tests/research/test_slate.py::test_paired_trial[amber-185] PASSED [ 94%]
+tests/research/test_slate.py::test_paired_trial[juniper-186] PASSED [ 94%]
+tests/research/test_slate.py::test_paired_trial[ivory-187] PASSED [ 95%]
+tests/research/test_slate.py::test_paired_trial[amber-188] PASSED [ 95%]
+tests/research/test_slate.py::test_paired_trial[juniper-189] PASSED [ 96%]
+tests/research/test_slate.py::test_paired_trial[ivory-190] PASSED [ 96%]
+tests/research/test_slate.py::test_paired_trial[amber-191] PASSED [ 97%]
+tests/research/test_slate.py::test_paired_trial[juniper-192] PASSED [ 97%]
+tests/research/test_slate.py::test_paired_trial[ivory-193] PASSED [ 98%]
+tests/research/test_slate.py::test_paired_trial[amber-194] PASSED [ 98%]
+tests/research/test_slate.py::test_paired_trial[juniper-195] PASSED [ 99%]
+tests/research/test_slate.py::test_paired_trial[ivory-196] PASSED [100%]
+AssertionError: observed != expected
+FAILED tests/research/test_slate.py::test_paired_trial[amber-056]
+1 failed, 196 passed in 7.42s
+[exit 1]
+
+$ find packages -type f
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_001.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_002.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_003.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_004.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_005.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_006.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_007.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_008.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_009.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_010.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_011.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_012.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_013.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_014.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_015.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_016.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_017.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_018.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_019.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_020.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_021.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_022.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_023.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_024.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_025.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_026.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_027.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_carry_88.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_028.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_029.txt
+/workspace/slate/packages/slate_cli/tests/fixtures/slate_030.txt
+/workspace/slate/packages/slate_cli/runs/compare/capture_001.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_002.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_003.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_004.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_005.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_006.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_007.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_008.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_009.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_010.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_011.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_012.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_013.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_014.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_015.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_016.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_017.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_018.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_019.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_020.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_021.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_022.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_023.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_024.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_025.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_026.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_027.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_028.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_029.json
+/workspace/slate/packages/slate_cli/runs/compare/capture_030.json
+/workspace/slate/packages/slate_cli/src/presets/schema_001.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_002.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_003.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_004.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_005.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_006.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_007.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_008.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_009.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_010.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_011.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_012.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_013.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_014.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_015.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_016.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_017.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_018.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_019.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_020.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_021.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_022.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_023.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_024.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_025.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_026.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_027.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_028.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_029.toml
+/workspace/slate/packages/slate_cli/src/presets/schema_030.toml
+/workspace/slate/packages/slate_cli/reports/reading-speed-study/run-468/checkpoint.json
+[exit 0]
+
+$ cat vendor/click/formatting.py
+import typing as t
+from contextlib import contextmanager
+from gettext import gettext as _
+
+from ._compat import term_len
+from .parser import split_opt
+
+# Can force a width.  This is used by the test system
+FORCED_WIDTH: t.Optional[int] = None
+
+
+def measure_table(rows: t.Iterable[t.Tuple[str, str]]) -> t.Tuple[int, ...]:
+    widths: t.Dict[int, int] = {}
+
+    for row in rows:
+        for idx, col in enumerate(row):
+            widths[idx] = max(widths.get(idx, 0), term_len(col))
+
+    return tuple(y for x, y in sorted(widths.items()))
+
+
+def iter_rows(
+    rows: t.Iterable[t.Tuple[str, str]], col_count: int
+) -> t.Iterator[t.Tuple[str, ...]]:
+    for row in rows:
+        yield row + ("",) * (col_count - len(row))
+
+
+def wrap_text(
+    text: str,
+    width: int = 78,
+    initial_indent: str = "",
+    subsequent_indent: str = "",
+    preserve_paragraphs: bool = False,
+) -> str:
+    """A helper function that intelligently wraps text.  By default, it
+    assumes that it operates on a single paragraph of text but if the
+    `preserve_paragraphs` parameter is provided it will intelligently
+    handle paragraphs (defined by two empty lines).
+
+    If paragraphs are handled, a paragraph can be prefixed with an empty
+    line containing the ``\\b`` character (``\\x08``) to indicate that
+    no rewrapping should happen in that block.
+
+    :param text: the text that should be rewrapped.
+    :param width: the maximum width for the text.
+    :param initial_indent: the initial indent that should be placed on the
+                           first line as a string.
+    :param subsequent_indent: the indent string that should be placed on
+                              each consecutive line.
+    :param preserve_paragraphs: if this flag is set then the wrapping will
+                                intelligently handle paragraphs.
+    """
+    from ._textwrap import TextWrapper
+
+    text = text.expandtabs()
+    wrapper = TextWrapper(
+        width,
+        initial_indent=initial_indent,
+        subsequent_indent=subsequent_indent,
+        replace_whitespace=False,
+    )
+    if not preserve_paragraphs:
+        return wrapper.fill(text)
+
+    p: t.List[t.Tuple[int, bool, str]] = []
+    buf: t.List[str] = []
+    indent = None
+
+    def _flush_par() -> None:
+        if not buf:
+            return
+        if buf[0].strip() == "\b":
+            p.append((indent or 0, True, "\n".join(buf[1:])))
+        else:
+            p.append((indent or 0, False, " ".join(buf)))
+        del buf[:]
+
+    for line in text.splitlines():
+        if not line:
+            _flush_par()
+            indent = None
+        else:
+            if indent is None:
+                orig_len = term_len(line)
+                line = line.lstrip()
+                indent = orig_len - term_len(line)
+            buf.append(line)
+    _flush_par()
+
+    rv = []
+    for indent, raw, text in p:
+        with wrapper.extra_indent(" " * indent):
+            if raw:
+                rv.append(wrapper.indent_only(text))
+            else:
+                rv.append(wrapper.fill(text))
+
+    return "\n\n".join(rv)
+
+
+class HelpFormatter:
+    """This class helps with formatting text-based help pages.  It's
+    usually just needed for very special internal cases, but it's also
+    exposed so that developers can write their own fancy outputs.
+
+    At present, it always writes into memory.
+
+    :param indent_increment: the additional increment for each level.
+    :param width: the width for the text.  This defaults to the terminal
+                  width clamped to a maximum of 78.
+    """
+
+    def __init__(
+        self,
+        indent_increment: int = 2,
+        width: t.Optional[int] = None,
+        max_width: t.Optional[int] = None,
+    ) -> None:
+        import shutil
+
+        self.indent_increment = indent_increment
+        if max_width is None:
+            max_width = 80
+        if width is None:
+            width = FORCED_WIDTH
+            if width is None:
+                width = max(min(shutil.get_terminal_size().columns, max_width) - 2, 50)
+        self.width = width
+        self.current_indent = 0
+        self.buffer: t.List[str] = []
+
+    def write(self, string: str) -> None:
+        """Writes a unicode string into the internal buffer."""
+        self.buffer.append(string)
+
+    def indent(self) -> None:
+        """Increases the indentation."""
+        self.current_indent += self.indent_increment
+
+    def dedent(self) -> None:
+        """Decreases the indentation."""
+        self.current_indent -= self.indent_increment
+
+    def write_usage(
+        self, prog: str, args: str = "", prefix: t.Optional[str] = None
+    ) -> None:
+        """Writes a usage line into the buffer.
+
+        :param prog: the program name.
+        :param args: whitespace separated list of arguments.
+        :param prefix: The prefix for the first line. Defaults to
+            ``"Usage: "``.
+        """
+        if prefix is None:
+            prefix = f"{_('Usage:')} "
+
+        usage_prefix = f"{prefix:>{self.current_indent}}{prog} "
+        text_width = self.width - self.current_indent
+
+        if text_width >= (term_len(usage_prefix) + 20):
+            # The arguments will fit to the right of the prefix.
+            indent = " " * term_len(usage_prefix)
+            self.write(
+                wrap_text(
+                    args,
+                    text_width,
+                    initial_indent=usage_prefix,
+                    subsequent_indent=indent,
+                )
+            )
+        else:
+            # The prefix is too long, put the arguments on the next line.
+            self.write(usage_prefix)
+            self.write("\n")
+            indent = " " * (max(self.current_indent, term_len(prefix)) + 4)
+            self.write(
+                wrap_text(
+                    args, text_width, initial_indent=indent, subsequent_indent=indent
+                )
+            )
+
+        self.write("\n")
+
+    def write_heading(self, heading: str) -> None:
+        """Writes a heading into the buffer."""
+        self.write(f"{'':>{self.current_indent}}{heading}:\n")
+
+    def write_paragraph(self) -> None:
+        """Writes a paragraph into the buffer."""
+        if self.buffer:
+            self.write("\n")
+
+    def write_text(self, text: str) -> None:
+        """Writes re-indented text into the buffer.  This rewraps and
+        preserves paragraphs.
+        """
+        indent = " " * self.current_indent
+        self.write(
+            wrap_text(
+                text,
+                self.width,
+                initial_indent=indent,
+                subsequent_indent=indent,
+                preserve_paragraphs=True,
+            )
+        )
+        self.write("\n")
+
+    def write_dl(
+        self,
+        rows: t.Sequence[t.Tuple[str, str]],
+        col_max: int = 30,
+        col_spacing: int = 2,
+    ) -> None:
+        """Writes a definition list into the buffer.  This is how options
+        and commands are usually formatted.
+
+        :param rows: a list of two item tuples for the terms and values.
+        :param col_max: the maximum width of the first column.
+        :param col_spacing: the number of spaces between the first and
+                            second column.
+        """
+        rows = list(rows)
+        widths = measure_table(rows)
+        if len(widths) != 2:
+            raise TypeError("Expected two columns for definition list")
+
+        first_col = min(widths[0], col_max) + col_spacing
+
+        for first, second in iter_rows(rows, len(widths)):
+            self.write(f"{'':>{self.current_indent}}{first}")
+            if not second:
+                self.write("\n")
+                continue
+            if term_len(first) <= first_col - col_spacing:
+                self.write(" " * (first_col - term_len(first)))
+            else:
+                self.write("\n")
+                self.write(" " * (first_col + self.current_indent))
+
+            text_width = max(self.width - first_col - 2, 10)
+            wrapped_text = wrap_text(second, text_width, preserve_paragraphs=True)
+            lines = wrapped_text.splitlines()
+
+            if lines:
+                self.write(f"{lines[0]}\n")
+
+                for line in lines[1:]:
+                    self.write(f"{'':>{first_col + self.current_indent}}{line}\n")
+            else:
+                self.write("\n")
+
+    @contextmanager
+    def section(self, name: str) -> t.Iterator[None]:
+        """Helpful context manager that writes a paragraph, a heading,
+        and the indents.
+
+        :param name: the section name that is written as heading.
+        """
+        self.write_paragraph()
+        self.write_heading(name)
+        self.indent()
+        try:
+            yield
+        finally:
+            self.dedent()
+
+    @contextmanager
+    def indentation(self) -> t.Iterator[None]:
+        """A context manager that increases the indentation."""
+        self.indent()
+        try:
+            yield
+        finally:
+            self.dedent()
+
+    def getvalue(self) -> str:
+        """Returns the buffer contents."""
+        return "".join(self.buffer)
+
+
+def join_options(options: t.Sequence[str]) -> t.Tuple[str, bool]:
+    """Given a list of option strings this joins them in the most appropriate
+    way and returns them in the form ``(formatted_string,
+    any_prefix_is_slash)`` where the second item in the tuple is a flag that
+    indicates if any of the option prefixes was a slash.
+    """
+    rv = []
+    any_prefix_is_slash = False
+
+    for opt in options:
+        prefix = split_opt(opt)[0]
+
+        if prefix == "/":
+            any_prefix_is_slash = True
+
+        rv.append((len(prefix), opt))
+
+    rv.sort(key=lambda x: x[0])
+    return ", ".join(x[1] for x in rv), any_prefix_is_slash
+[exit 0]
+
+$ runner wait --verbose
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO wait for slate staging lock
+INFO acquired staging lock
+[exit 0]
+
+$ pytest -v tests/research
+================ test session starts ================
+collected 197 items
+tests/research/test_slate.py::test_paired_trial[juniper-000] PASSED [  0%]
+tests/research/test_slate.py::test_paired_trial[ivory-001] PASSED [  1%]
+tests/research/test_slate.py::test_paired_trial[amber-002] PASSED [  1%]
+tests/research/test_slate.py::test_paired_trial[juniper-003] PASSED [  2%]
+tests/research/test_slate.py::test_paired_trial[ivory-004] PASSED [  2%]
+tests/research/test_slate.py::test_paired_trial[amber-005] PASSED [  3%]
+tests/research/test_slate.py::test_paired_trial[juniper-006] PASSED [  3%]
+tests/research/test_slate.py::test_paired_trial[ivory-007] PASSED [  4%]
+tests/research/test_slate.py::test_paired_trial[amber-008] PASSED [  4%]
+tests/research/test_slate.py::test_paired_trial[juniper-009] PASSED [  5%]
+tests/research/test_slate.py::test_paired_trial[ivory-010] PASSED [  5%]
+tests/research/test_slate.py::test_paired_trial[amber-011] PASSED [  6%]
+tests/research/test_slate.py::test_paired_trial[juniper-012] PASSED [  6%]
+tests/research/test_slate.py::test_paired_trial[ivory-013] PASSED [  7%]
+tests/research/test_slate.py::test_paired_trial[amber-014] PASSED [  7%]
+tests/research/test_slate.py::test_paired_trial[juniper-015] PASSED [  8%]
+tests/research/test_slate.py::test_paired_trial[ivory-016] PASSED [  8%]
+tests/research/test_slate.py::test_paired_trial[amber-017] PASSED [  9%]
+tests/research/test_slate.py::test_paired_trial[juniper-018] PASSED [  9%]
+tests/research/test_slate.py::test_paired_trial[ivory-019] PASSED [ 10%]
+tests/research/test_slate.py::test_paired_trial[amber-020] PASSED [ 10%]
+tests/research/test_slate.py::test_paired_trial[juniper-021] PASSED [ 11%]
+tests/research/test_slate.py::test_paired_trial[ivory-022] PASSED [ 11%]
+tests/research/test_slate.py::test_paired_trial[amber-023] PASSED [ 12%]
+tests/research/test_slate.py::test_paired_trial[juniper-024] PASSED [ 12%]
+tests/research/test_slate.py::test_paired_trial[ivory-025] PASSED [ 13%]
+tests/research/test_slate.py::test_paired_trial[amber-026] PASSED [ 13%]
+tests/research/test_slate.py::test_paired_trial[juniper-027] PASSED [ 14%]
+tests/research/test_slate.py::test_paired_trial[ivory-028] PASSED [ 14%]
+tests/research/test_slate.py::test_paired_trial[amber-029] PASSED [ 15%]
+tests/research/test_slate.py::test_paired_trial[juniper-030] PASSED [ 15%]
+tests/research/test_slate.py::test_paired_trial[ivory-031] PASSED [ 16%]
+tests/research/test_slate.py::test_paired_trial[amber-032] PASSED [ 16%]
+tests/research/test_slate.py::test_paired_trial[juniper-033] PASSED [ 17%]
+tests/research/test_slate.py::test_paired_trial[ivory-034] PASSED [ 17%]
+tests/research/test_slate.py::test_paired_trial[amber-035] PASSED [ 18%]
+tests/research/test_slate.py::test_paired_trial[juniper-036] PASSED [ 18%]
+tests/research/test_slate.py::test_paired_trial[ivory-037] PASSED [ 19%]
+tests/research/test_slate.py::test_paired_trial[amber-038] PASSED [ 19%]
+tests/research/test_slate.py::test_paired_trial[juniper-039] PASSED [ 20%]
+tests/research/test_slate.py::test_paired_trial[ivory-040] PASSED [ 20%]
+tests/research/test_slate.py::test_paired_trial[amber-041] PASSED [ 21%]
+tests/research/test_slate.py::test_paired_trial[juniper-042] PASSED [ 21%]
+tests/research/test_slate.py::test_paired_trial[ivory-043] PASSED [ 22%]
+tests/research/test_slate.py::test_paired_trial[amber-044] PASSED [ 22%]
+tests/research/test_slate.py::test_paired_trial[juniper-045] PASSED [ 23%]
+tests/research/test_slate.py::test_paired_trial[ivory-046] PASSED [ 23%]
+tests/research/test_slate.py::test_paired_trial[amber-047] PASSED [ 24%]
+tests/research/test_slate.py::test_paired_trial[juniper-048] PASSED [ 24%]
+tests/research/test_slate.py::test_paired_trial[ivory-049] PASSED [ 25%]
+tests/research/test_slate.py::test_paired_trial[amber-050] PASSED [ 25%]
+tests/research/test_slate.py::test_paired_trial[juniper-051] PASSED [ 26%]
+tests/research/test_slate.py::test_paired_trial[ivory-052] PASSED [ 26%]
+tests/research/test_slate.py::test_paired_trial[amber-053] PASSED [ 27%]
+tests/research/test_slate.py::test_paired_trial[juniper-054] PASSED [ 27%]
+tests/research/test_slate.py::test_paired_trial[ivory-055] PASSED [ 28%]
+tests/research/test_slate.py::test_paired_trial[amber-056] PASSED [ 28%]
+tests/research/test_slate.py::test_paired_trial[juniper-057] PASSED [ 29%]
+tests/research/test_slate.py::test_paired_trial[ivory-058] PASSED [ 29%]
+tests/research/test_slate.py::test_paired_trial[amber-059] PASSED [ 30%]
+tests/research/test_slate.py::test_paired_trial[juniper-060] PASSED [ 30%]
+tests/research/test_slate.py::test_paired_trial[ivory-061] PASSED [ 31%]
+tests/research/test_slate.py::test_paired_trial[amber-062] PASSED [ 31%]
+tests/research/test_slate.py::test_paired_trial[juniper-063] PASSED [ 32%]
+tests/research/test_slate.py::test_paired_trial[ivory-064] PASSED [ 32%]
+tests/research/test_slate.py::test_paired_trial[amber-065] PASSED [ 33%]
+tests/research/test_slate.py::test_paired_trial[juniper-066] PASSED [ 34%]
+tests/research/test_slate.py::test_paired_trial[ivory-067] PASSED [ 34%]
+tests/research/test_slate.py::test_paired_trial[amber-068] PASSED [ 35%]
+tests/research/test_slate.py::test_paired_trial[juniper-069] PASSED [ 35%]
+tests/research/test_slate.py::test_paired_trial[ivory-070] PASSED [ 36%]
+tests/research/test_slate.py::test_paired_trial[amber-071] PASSED [ 36%]
+tests/research/test_slate.py::test_paired_trial[juniper-072] PASSED [ 37%]
+tests/research/test_slate.py::test_paired_trial[ivory-073] PASSED [ 37%]
+tests/research/test_slate.py::test_paired_trial[amber-074] PASSED [ 38%]
+tests/research/test_slate.py::test_paired_trial[juniper-075] PASSED [ 38%]
+tests/research/test_slate.py::test_paired_trial[ivory-076] PASSED [ 39%]
+tests/research/test_slate.py::test_paired_trial[amber-077] PASSED [ 39%]
+tests/research/test_slate.py::test_paired_trial[juniper-078] PASSED [ 40%]
+tests/research/test_slate.py::test_paired_trial[ivory-079] PASSED [ 40%]
+tests/research/test_slate.py::test_paired_trial[amber-080] PASSED [ 41%]
+tests/research/test_slate.py::test_paired_trial[juniper-081] PASSED [ 41%]
+tests/research/test_slate.py::test_paired_trial[ivory-082] PASSED [ 42%]
+tests/research/test_slate.py::test_paired_trial[amber-083] PASSED [ 42%]
+tests/research/test_slate.py::test_paired_trial[juniper-084] PASSED [ 43%]
+tests/research/test_slate.py::test_paired_trial[ivory-085] PASSED [ 43%]
+tests/research/test_slate.py::test_paired_trial[amber-086] PASSED [ 44%]
+tests/research/test_slate.py::test_paired_trial[juniper-087] PASSED [ 44%]
+tests/research/test_slate.py::test_paired_trial[ivory-088] PASSED [ 45%]
+tests/research/test_slate.py::test_paired_trial[amber-089] PASSED [ 45%]
+tests/research/test_slate.py::test_paired_trial[juniper-090] PASSED [ 46%]
+tests/research/test_slate.py::test_paired_trial[ivory-091] PASSED [ 46%]
+tests/research/test_slate.py::test_paired_trial[amber-092] PASSED [ 47%]
+tests/research/test_slate.py::test_paired_trial[juniper-093] PASSED [ 47%]
+tests/research/test_slate.py::test_paired_trial[ivory-094] PASSED [ 48%]
+tests/research/test_slate.py::test_paired_trial[amber-095] PASSED [ 48%]
+tests/research/test_slate.py::test_paired_trial[juniper-096] PASSED [ 49%]
+tests/research/test_slate.py::test_paired_trial[ivory-097] PASSED [ 49%]
+tests/research/test_slate.py::test_paired_trial[amber-098] PASSED [ 50%]
+tests/research/test_slate.py::test_paired_trial[juniper-099] PASSED [ 50%]
+tests/research/test_slate.py::test_paired_trial[ivory-100] PASSED [ 51%]
+tests/research/test_slate.py::test_paired_trial[amber-101] PASSED [ 51%]
+tests/research/test_slate.py::test_paired_trial[juniper-102] PASSED [ 52%]
+tests/research/test_slate.py::test_paired_trial[ivory-103] PASSED [ 52%]
+tests/research/test_slate.py::test_paired_trial[amber-104] PASSED [ 53%]
+tests/research/test_slate.py::test_paired_trial[juniper-105] PASSED [ 53%]
+tests/research/test_slate.py::test_paired_trial[ivory-106] PASSED [ 54%]
+tests/research/test_slate.py::test_paired_trial[amber-107] PASSED [ 54%]
+tests/research/test_slate.py::test_paired_trial[juniper-108] PASSED [ 55%]
+tests/research/test_slate.py::test_paired_trial[ivory-109] PASSED [ 55%]
+tests/research/test_slate.py::test_paired_trial[amber-110] PASSED [ 56%]
+tests/research/test_slate.py::test_paired_trial[juniper-111] PASSED [ 56%]
+tests/research/test_slate.py::test_paired_trial[ivory-112] PASSED [ 57%]
+tests/research/test_slate.py::test_paired_trial[amber-113] PASSED [ 57%]
+tests/research/test_slate.py::test_paired_trial[juniper-114] PASSED [ 58%]
+tests/research/test_slate.py::test_paired_trial[ivory-115] PASSED [ 58%]
+tests/research/test_slate.py::test_paired_trial[amber-116] PASSED [ 59%]
+tests/research/test_slate.py::test_paired_trial[juniper-117] PASSED [ 59%]
+tests/research/test_slate.py::test_paired_trial[ivory-118] PASSED [ 60%]
+tests/research/test_slate.py::test_paired_trial[amber-119] PASSED [ 60%]
+tests/research/test_slate.py::test_paired_trial[juniper-120] PASSED [ 61%]
+tests/research/test_slate.py::test_paired_trial[ivory-121] PASSED [ 61%]
+tests/research/test_slate.py::test_paired_trial[amber-122] PASSED [ 62%]
+tests/research/test_slate.py::test_paired_trial[juniper-123] PASSED [ 62%]
+tests/research/test_slate.py::test_paired_trial[ivory-124] PASSED [ 63%]
+tests/research/test_slate.py::test_paired_trial[amber-125] PASSED [ 63%]
+tests/research/test_slate.py::test_paired_trial[juniper-126] PASSED [ 64%]
+tests/research/test_slate.py::test_paired_trial[ivory-127] PASSED [ 64%]
+tests/research/test_slate.py::test_paired_trial[amber-128] PASSED [ 65%]
+tests/research/test_slate.py::test_paired_trial[juniper-129] PASSED [ 65%]
+tests/research/test_slate.py::test_paired_trial[ivory-130] PASSED [ 66%]
+tests/research/test_slate.py::test_paired_trial[amber-131] PASSED [ 67%]
+tests/research/test_slate.py::test_paired_trial[juniper-132] PASSED [ 67%]
+tests/research/test_slate.py::test_paired_trial[ivory-133] PASSED [ 68%]
+tests/research/test_slate.py::test_paired_trial[amber-134] PASSED [ 68%]
+tests/research/test_slate.py::test_paired_trial[juniper-135] PASSED [ 69%]
+tests/research/test_slate.py::test_paired_trial[ivory-136] PASSED [ 69%]
+tests/research/test_slate.py::test_paired_trial[amber-137] PASSED [ 70%]
+tests/research/test_slate.py::test_paired_trial[juniper-138] PASSED [ 70%]
+tests/research/test_slate.py::test_paired_trial[ivory-139] PASSED [ 71%]
+tests/research/test_slate.py::test_paired_trial[amber-140] PASSED [ 71%]
+tests/research/test_slate.py::test_paired_trial[juniper-141] PASSED [ 72%]
+tests/research/test_slate.py::test_paired_trial[ivory-142] PASSED [ 72%]
+tests/research/test_slate.py::test_paired_trial[amber-143] PASSED [ 73%]
+tests/research/test_slate.py::test_paired_trial[juniper-144] PASSED [ 73%]
+tests/research/test_slate.py::test_paired_trial[ivory-145] PASSED [ 74%]
+tests/research/test_slate.py::test_paired_trial[amber-146] PASSED [ 74%]
+tests/research/test_slate.py::test_paired_trial[juniper-147] PASSED [ 75%]
+tests/research/test_slate.py::test_paired_trial[ivory-148] PASSED [ 75%]
+tests/research/test_slate.py::test_paired_trial[amber-149] PASSED [ 76%]
+tests/research/test_slate.py::test_paired_trial[juniper-150] PASSED [ 76%]
+tests/research/test_slate.py::test_paired_trial[ivory-151] PASSED [ 77%]
+tests/research/test_slate.py::test_paired_trial[amber-152] PASSED [ 77%]
+tests/research/test_slate.py::test_paired_trial[juniper-153] PASSED [ 78%]
+tests/research/test_slate.py::test_paired_trial[ivory-154] PASSED [ 78%]
+tests/research/test_slate.py::test_paired_trial[amber-155] PASSED [ 79%]
+tests/research/test_slate.py::test_paired_trial[juniper-156] PASSED [ 79%]
+tests/research/test_slate.py::test_paired_trial[ivory-157] PASSED [ 80%]
+tests/research/test_slate.py::test_paired_trial[amber-158] PASSED [ 80%]
+tests/research/test_slate.py::test_paired_trial[juniper-159] PASSED [ 81%]
+tests/research/test_slate.py::test_paired_trial[ivory-160] PASSED [ 81%]
+tests/research/test_slate.py::test_paired_trial[amber-161] PASSED [ 82%]
+tests/research/test_slate.py::test_paired_trial[juniper-162] PASSED [ 82%]
+tests/research/test_slate.py::test_paired_trial[ivory-163] PASSED [ 83%]
+tests/research/test_slate.py::test_paired_trial[amber-164] PASSED [ 83%]
+tests/research/test_slate.py::test_paired_trial[juniper-165] PASSED [ 84%]
+tests/research/test_slate.py::test_paired_trial[ivory-166] PASSED [ 84%]
+tests/research/test_slate.py::test_paired_trial[amber-167] PASSED [ 85%]
+tests/research/test_slate.py::test_paired_trial[juniper-168] PASSED [ 85%]
+tests/research/test_slate.py::test_paired_trial[ivory-169] PASSED [ 86%]
+tests/research/test_slate.py::test_paired_trial[amber-170] PASSED [ 86%]
+tests/research/test_slate.py::test_paired_trial[juniper-171] PASSED [ 87%]
+tests/research/test_slate.py::test_paired_trial[ivory-172] PASSED [ 87%]
+tests/research/test_slate.py::test_paired_trial[amber-173] PASSED [ 88%]
+tests/research/test_slate.py::test_paired_trial[juniper-174] PASSED [ 88%]
+tests/research/test_slate.py::test_paired_trial[ivory-175] PASSED [ 89%]
+tests/research/test_slate.py::test_paired_trial[amber-176] PASSED [ 89%]
+tests/research/test_slate.py::test_paired_trial[juniper-177] PASSED [ 90%]
+tests/research/test_slate.py::test_paired_trial[ivory-178] PASSED [ 90%]
+tests/research/test_slate.py::test_paired_trial[amber-179] PASSED [ 91%]
+tests/research/test_slate.py::test_paired_trial[juniper-180] PASSED [ 91%]
+tests/research/test_slate.py::test_paired_trial[ivory-181] PASSED [ 92%]
+tests/research/test_slate.py::test_paired_trial[amber-182] PASSED [ 92%]
+tests/research/test_slate.py::test_paired_trial[juniper-183] PASSED [ 93%]
+tests/research/test_slate.py::test_paired_trial[ivory-184] PASSED [ 93%]
+tests/research/test_slate.py::test_paired_trial[amber-185] PASSED [ 94%]
+tests/research/test_slate.py::test_paired_trial[juniper-186] PASSED [ 94%]
+tests/research/test_slate.py::test_paired_trial[ivory-187] PASSED [ 95%]
+tests/research/test_slate.py::test_paired_trial[amber-188] PASSED [ 95%]
+tests/research/test_slate.py::test_paired_trial[juniper-189] PASSED [ 96%]
+tests/research/test_slate.py::test_paired_trial[ivory-190] PASSED [ 96%]
+tests/research/test_slate.py::test_paired_trial[amber-191] PASSED [ 97%]
+tests/research/test_slate.py::test_paired_trial[juniper-192] PASSED [ 97%]
+tests/research/test_slate.py::test_paired_trial[ivory-193] PASSED [ 98%]
+tests/research/test_slate.py::test_paired_trial[amber-194] PASSED [ 98%]
+tests/research/test_slate.py::test_paired_trial[juniper-195] PASSED [ 99%]
+tests/research/test_slate.py::test_paired_trial[ivory-196] PASSED [100%]
+197 passed in 7.51s
+[exit 0]
+
+$ runner handover --tail
+Run 468: reading speed study. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only ivory may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether control sample caused the first mismatch. A green run does not settle causation.
+[exit 0]

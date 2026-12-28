@@ -1,0 +1,7 @@
+# Preregistered one-turn test
+
+The previous 30 histories are development material. Freeze the local filter, writer protocol, question interface and grading rule before requesting any new material. See [file digests](freeze.json). One fresh isolated Astra writer per job, no access to source or project context, no examples of the filter. The first output stands. Record mechanical repairs before scoring. Expand reports deterministically to realistic command-history lengths using the writer's relative weights and scope. Report how many bytes are generated. Keep every case regardless of cost and outcome.
+
+Each reader gets all 20 free questions together. Pass their text to the local filter without keys, rationale, types or evidence indices. Send one fresh request per version per reader. No second model calls for retrieval. Counterbalance order within model. All evidence, instructions, questions and answers count. The full history remains as ordinary text. Require exact archive recovery and intact English guard fixtures independently.
+
+Use blind Astra grading of shuffled deduplicated answers. A missing answer scores zero. Do not rerun for a different score. Report raw comparisons even if grading has limitations. Require each reader separately to lose at most two correct answers out of 200, use at most 20% on all four public counters and use strictly fewer total CLI tokens including overhead. Report cached cost separately. Failure permits at most one other design trained on older histories with a second unseen set. No changes to a tested design.

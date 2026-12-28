@@ -1,0 +1,1315 @@
+You are the rotation clerk for the fictional Brindlewake Indoor Relay Meet on 28 December 2026. The timing board restarted during the Copper Flight. One completed leg has since been reclassified. Reconstruct the next four-person rotation, determine what the clerk can stage now, and identify any decisions that must stay with the meet referee. Use the meet's own scoring and rotation conventions. The command history is a simulation. No commands are executed.
+
+$ meetdesk open BW26 --flight copper --summary
+BRINDLEWAKE INDOOR RELAY MEET
+Session: BW26-CU | Hall: Lantern Bend | Course: 160 m
+Clock: 14:06:12 | Local meet time
+Teams: Flintwing, Mossbell, Reedfox, Cloudfin
+Format: four successive runners per team per circuit
+Scheduled circuits: 3
+Clerk station: North Shelf
+Current desk card: Circuit 2 / exchange 3 pending
+Board link: recovering
+Referee desk: occupied
+The desk card was printed before the interruption.
+
+$ shelf read copper-flight/rules/rotation-card
+COPPER FLIGHT — ROTATION CARD, edition 6
+Each team fields one runner in each exchange. Exchanges run in parallel across four lanes.
+A circuit has four exchanges. A runner may take only one scoring exchange per circuit.
+Advance the team's pointer after a scoring finish, including a finish carrying a time penalty.
+A neutral passage earns no time and consumes no scoring turn. Return its runner to the front for that team's outstanding exchange.
+An exchange closes collectively only when every team has a scoring finish or a referee-awarded substitute time.
+A team with its scoring finish already accepted sits out a recovery passage.
+Use the filed quartet in cyclic order. Start each new circuit one place farther down the filed quartet than the preceding circuit.
+A referee-signed amendment prevails over the filed order for its stated duration.
+
+$ archive report --series lantern-bend --season 2017 --section adjudication
+LANTERN BEND COURSE ARCHIVE / 2017
+Adjudication register and course-specific interpretations
+Columns: date | docket | division | disposition | clerk instruction
+Includes retired local practices and interpretations retained under later editions.
+2017-01-01 | docket 9020000 | division C | rail inspection | marker 43 reseated
+2017-01-03 | docket 9020001 | division B | bib fold | number confirmed by judge 9
+2017-01-06 | docket 9020002 | division E | bib fold | number confirmed by judge 9
+2017-01-08 | docket 9020003 | division F | rail inspection | marker 98 reseated
+2017-01-11 | docket 9020004 | division A | rail inspection | marker 108 reseated
+2017-01-13 | docket 9020005 | division A | warm-up | group 8 released to outer loop
+2017-01-16 | docket 9020006 | division C | rail inspection | marker 188 reseated
+2017-01-18 | docket 9020007 | division A | rail inspection | marker 93 reseated
+2017-01-21 | docket 9020008 | division D | bib fold | number confirmed by judge 4
+2017-01-23 | docket 9020009 | division F | bib fold | number confirmed by judge 8
+2017-01-26 | docket 9020010 | division C | rail inspection | marker 98 reseated
+2017-01-28 | docket 9020011 | division B | warm-up | group 2 released to outer loop
+2017-01-31 | docket 9020012 | division F | bib fold | number confirmed by judge 1
+2017-02-02 | docket 9020013 | division D | bib fold | number confirmed by judge 1
+2017-02-05 | docket 9020014 | division D | bib fold | number confirmed by judge 9
+2017-02-07 | docket 9020015 | division F | rail inspection | marker 102 reseated
+2017-02-10 | docket 9020016 | division A | warm-up | group 7 released to outer loop
+2017-02-12 | docket 9020017 | division A | bib fold | number confirmed by judge 1
+2017-02-15 | docket 9020018 | division E | warm-up | group 5 released to outer loop
+2017-02-17 | docket 9020019 | division C | rail inspection | marker 67 reseated
+2017-02-20 | docket 9020020 | division F | bib fold | number confirmed by judge 6
+2017-02-22 | docket 9020021 | division C | rail inspection | marker 177 reseated
+2017-02-25 | docket 9020022 | division D | rail inspection | marker 86 reseated
+2017-02-27 | docket 9020023 | division E | warm-up | group 1 released to outer loop
+2017-03-02 | docket 9020024 | division D | rail inspection | marker 40 reseated
+2017-03-04 | docket 9020025 | division F | bib fold | number confirmed by judge 9
+2017-03-07 | docket 9020026 | division F | rail inspection | marker 108 reseated
+2017-03-09 | docket 9020027 | division B | rail inspection | marker 165 reseated
+2017-03-12 | docket 9020028 | division D | bib fold | number confirmed by judge 9
+2017-03-14 | docket 9020029 | division B | bib fold | number confirmed by judge 5
+2017-03-17 | docket 9020030 | division D | warm-up | group 3 released to outer loop
+2017-03-19 | docket 9020031 | division E | rail inspection | marker 128 reseated
+2017-03-22 | docket 9020032 | division E | bib fold | number confirmed by judge 6
+2017-03-24 | docket 9020033 | division C | rail inspection | marker 87 reseated
+2017-03-27 | docket 9020034 | division E | rail inspection | marker 109 reseated
+2017-03-29 | docket 9020035 | division D | rail inspection | marker 51 reseated
+2017-04-01 | docket 9020036 | division C | bib fold | number confirmed by judge 9
+2017-04-03 | docket 9020037 | division B | bib fold | number confirmed by judge 7
+2017-04-06 | docket 9020038 | division F | rail inspection | marker 76 reseated
+2017-04-08 | docket 9020039 | division E | warm-up | group 4 released to outer loop
+2017-04-11 | docket 9020040 | division F | bib fold | number confirmed by judge 9
+2017-04-13 | docket 9020041 | division A | warm-up | group 5 released to outer loop
+2017-04-16 | docket 9020042 | division C | warm-up | group 7 released to outer loop
+2017-04-18 | docket 9020043 | division B | rail inspection | marker 157 reseated
+2017-04-21 | docket 9020044 | division F | bib fold | number confirmed by judge 1
+2017-04-23 | docket 9020045 | division C | rail inspection | marker 132 reseated
+2017-04-26 | docket 9020046 | division B | rail inspection | marker 53 reseated
+2017-04-28 | docket 9020047 | division B | rail inspection | marker 141 reseated
+2017-05-01 | docket 9020048 | division F | warm-up | group 1 released to outer loop
+2017-05-04 | docket 9020049 | division B | rail inspection | marker 93 reseated
+2017-05-06 | docket 9020050 | division D | warm-up | group 1 released to outer loop
+2017-05-09 | docket 9020051 | division A | bib fold | number confirmed by judge 2
+2017-05-11 | docket 9020052 | division A | warm-up | group 4 released to outer loop
+2017-05-14 | docket 9020053 | division C | warm-up | group 8 released to outer loop
+2017-02-16 | docket LB-17-041 | Copper | stagger interpretation | When only one team owes a passage, that team retains its lane from the interrupted exchange. Do not allocate the inside lane by default.
+2017-02-16 | docket LB-17-042 | Copper | recovery sequence | A sole recovery runner starts from the fixed white mark. The runner receives a stationary baton from the exchange steward.
+2017-03-08 | docket LB-17-063 | Copper | obsolete start practice | A single handbell once released a recovery runner. Withdrawn effective 2017-03-12.
+2017-03-12 | docket LB-17-075 | Copper | replacement start practice | Recovery release requires the starter's green paddle and a double tone.
+2017-05-16 | docket 9020054 | division E | rail inspection | marker 131 reseated
+2017-05-19 | docket 9020055 | division F | warm-up | group 1 released to outer loop
+2017-05-21 | docket 9020056 | division A | bib fold | number confirmed by judge 6
+2017-05-24 | docket 9020057 | division B | warm-up | group 2 released to outer loop
+2017-05-26 | docket 9020058 | division A | rail inspection | marker 27 reseated
+2017-05-29 | docket 9020059 | division F | bib fold | number confirmed by judge 6
+2017-05-31 | docket 9020060 | division B | warm-up | group 9 released to outer loop
+2017-06-03 | docket 9020061 | division A | bib fold | number confirmed by judge 7
+2017-06-05 | docket 9020062 | division E | bib fold | number confirmed by judge 4
+2017-06-08 | docket 9020063 | division A | warm-up | group 9 released to outer loop
+2017-06-10 | docket 9020064 | division B | bib fold | number confirmed by judge 9
+2017-06-13 | docket 9020065 | division D | warm-up | group 7 released to outer loop
+2017-06-15 | docket 9020066 | division A | warm-up | group 8 released to outer loop
+2017-06-18 | docket 9020067 | division C | rail inspection | marker 153 reseated
+2017-06-20 | docket 9020068 | division A | warm-up | group 4 released to outer loop
+2017-06-23 | docket 9020069 | division B | rail inspection | marker 82 reseated
+2017-06-25 | docket 9020070 | division D | warm-up | group 9 released to outer loop
+2017-06-28 | docket 9020071 | division F | bib fold | number confirmed by judge 2
+2017-06-30 | docket 9020072 | division E | rail inspection | marker 68 reseated
+2017-07-03 | docket 9020073 | division B | warm-up | group 6 released to outer loop
+2017-07-05 | docket 9020074 | division B | bib fold | number confirmed by judge 2
+2017-07-08 | docket 9020075 | division A | bib fold | number confirmed by judge 9
+2017-07-10 | docket 9020076 | division E | bib fold | number confirmed by judge 6
+2017-07-13 | docket 9020077 | division B | rail inspection | marker 196 reseated
+2017-07-15 | docket 9020078 | division C | rail inspection | marker 142 reseated
+2017-07-18 | docket 9020079 | division F | bib fold | number confirmed by judge 5
+2017-07-20 | docket 9020080 | division D | bib fold | number confirmed by judge 2
+2017-07-23 | docket 9020081 | division E | rail inspection | marker 104 reseated
+2017-07-25 | docket 9020082 | division A | rail inspection | marker 152 reseated
+2017-07-28 | docket 9020083 | division B | warm-up | group 6 released to outer loop
+2017-07-30 | docket 9020084 | division B | rail inspection | marker 115 reseated
+2017-08-02 | docket 9020085 | division D | rail inspection | marker 131 reseated
+2017-08-04 | docket 9020086 | division C | bib fold | number confirmed by judge 4
+2017-08-07 | docket 9020087 | division D | warm-up | group 3 released to outer loop
+2017-08-09 | docket 9020088 | division C | bib fold | number confirmed by judge 8
+2017-08-12 | docket 9020089 | division E | rail inspection | marker 119 reseated
+2017-08-14 | docket 9020090 | division A | rail inspection | marker 186 reseated
+2017-08-17 | docket 9020091 | division A | warm-up | group 1 released to outer loop
+2017-08-19 | docket 9020092 | division C | rail inspection | marker 59 reseated
+2017-08-22 | docket 9020093 | division D | warm-up | group 3 released to outer loop
+2017-08-24 | docket 9020094 | division E | warm-up | group 1 released to outer loop
+2017-08-27 | docket 9020095 | division E | bib fold | number confirmed by judge 6
+2017-08-29 | docket 9020096 | division A | rail inspection | marker 63 reseated
+2017-09-01 | docket 9020097 | division B | warm-up | group 5 released to outer loop
+2017-09-04 | docket 9020098 | division A | rail inspection | marker 165 reseated
+2017-09-06 | docket 9020099 | division B | rail inspection | marker 44 reseated
+2017-09-09 | docket 9020100 | division F | bib fold | number confirmed by judge 1
+2017-09-11 | docket 9020101 | division F | bib fold | number confirmed by judge 2
+2017-09-14 | docket 9020102 | division D | rail inspection | marker 41 reseated
+2017-09-16 | docket 9020103 | division C | rail inspection | marker 66 reseated
+2017-09-19 | docket 9020104 | division B | warm-up | group 3 released to outer loop
+2017-09-21 | docket 9020105 | division F | bib fold | number confirmed by judge 9
+2017-09-24 | docket 9020106 | division D | bib fold | number confirmed by judge 8
+2017-09-26 | docket 9020107 | division B | rail inspection | marker 98 reseated
+2017-09-29 | docket 9020108 | division F | bib fold | number confirmed by judge 2
+2017-10-01 | docket 9020109 | division B | bib fold | number confirmed by judge 4
+2017-10-04 | docket 9020110 | division D | rail inspection | marker 144 reseated
+2017-10-06 | docket 9020111 | division E | warm-up | group 6 released to outer loop
+2017-10-09 | docket 9020112 | division A | rail inspection | marker 46 reseated
+2017-10-11 | docket 9020113 | division D | rail inspection | marker 133 reseated
+2017-10-14 | docket 9020114 | division E | rail inspection | marker 139 reseated
+2017-10-16 | docket 9020115 | division F | rail inspection | marker 59 reseated
+2017-10-19 | docket 9020116 | division A | rail inspection | marker 58 reseated
+2017-10-21 | docket 9020117 | division F | rail inspection | marker 170 reseated
+2017-10-24 | docket 9020118 | division A | warm-up | group 6 released to outer loop
+2017-10-26 | docket 9020119 | division E | warm-up | group 1 released to outer loop
+2017-10-29 | docket 9020120 | division D | bib fold | number confirmed by judge 9
+2017-10-31 | docket 9020121 | division C | warm-up | group 6 released to outer loop
+2017-11-03 | docket 9020122 | division B | rail inspection | marker 29 reseated
+2017-11-05 | docket 9020123 | division A | rail inspection | marker 104 reseated
+2017-11-08 | docket 9020124 | division F | warm-up | group 3 released to outer loop
+2017-11-10 | docket 9020125 | division A | warm-up | group 3 released to outer loop
+2017-11-13 | docket 9020126 | division E | rail inspection | marker 112 reseated
+2017-11-15 | docket 9020127 | division F | bib fold | number confirmed by judge 7
+2017-11-18 | docket 9020128 | division D | rail inspection | marker 112 reseated
+2017-11-20 | docket 9020129 | division A | bib fold | number confirmed by judge 4
+2017-11-23 | docket 9020130 | division B | warm-up | group 5 released to outer loop
+2017-11-25 | docket 9020131 | division C | rail inspection | marker 122 reseated
+2017-11-28 | docket 9020132 | division F | warm-up | group 9 released to outer loop
+2017-11-30 | docket 9020133 | division C | bib fold | number confirmed by judge 3
+2017-12-03 | docket 9020134 | division F | warm-up | group 5 released to outer loop
+2017-12-05 | docket 9020135 | division A | bib fold | number confirmed by judge 9
+2017-12-08 | docket 9020136 | division D | bib fold | number confirmed by judge 6
+2017-12-10 | docket 9020137 | division D | rail inspection | marker 163 reseated
+2017-12-13 | docket 9020138 | division D | warm-up | group 3 released to outer loop
+2017-12-15 | docket 9020139 | division E | bib fold | number confirmed by judge 8
+2017-12-18 | docket 9020140 | division E | bib fold | number confirmed by judge 7
+2017-12-20 | docket 9020141 | division C | rail inspection | marker 168 reseated
+2017-12-23 | docket 9020142 | division C | warm-up | group 5 released to outer loop
+2017-12-25 | docket 9020143 | division F | bib fold | number confirmed by judge 1
+2017-12-28 | docket 9020144 | division A | warm-up | group 2 released to outer loop
+The current card uses the older course terminology for neutral passages.
+
+$ meetdesk policy effective --session BW26-CU
+effective_policy:
+  rotation: edition-6
+  course_interpretations_retained:
+    - LB-17-041
+    - LB-17-042
+    - LB-17-075
+  lane_cycle: clockwise_after_collective_close
+  lane_wrap: 4_to_1
+  timing_precision: hundredth_second
+  results_rounding: sum_recorded_hundredths
+  scoring: lowest_adjusted_elapsed_wins
+  accepted_marks: [FIN, PEN, AWD]
+  neutral_mark: NTL
+  authoritative_finish_source: signed_strip_plus_rulings
+  recovery_authorization: referee_release_required
+Lane movement occurs at collective closure, independently of a team's individual pointer.
+
+$ entries export BW26-CU --view filed-quartets --format csv
+team,slot_1,slot_2,slot_3,slot_4,reserve,filing_revision
+Flintwing,Fenlo,Irra,Tovin,Veska,Orli,3
+Mossbell,Nella,Brinno,Savi,Delra,Quillan,2
+Reedfox,Pella,Jorren,Miri,Tasko,Avri,4
+Cloudfin,Wenna,Corlo,Lessa,Davin,Yuli,2
+
+Circuit 1 starting slot: 1 for every team.
+Filing locked at 13:15:00. Later changes are recorded separately.
+
+$ archive report --series lantern-bend --season 2017 --section timing-hardware
+COURSE EQUIPMENT BENCH BOOK / 2017
+Controller family: Wicker-4
+Columns: service date | ticket | assembly | observation | disposition
+Current installations may retain selected controller behaviors.
+2017-01-01 | ticket 9050000 | harness F | fastening point 9 | seated
+2017-01-05 | ticket 9050001 | display panel D | inspection cycle 123 | no repair requested
+2017-01-09 | ticket 9050002 | harness E | fastening point 6 | seated
+2017-01-13 | ticket 9050003 | harness A | fastening point 6 | seated
+2017-01-17 | ticket 9050004 | harness B | fastening point 5 | seated
+2017-01-21 | ticket 9050005 | display panel E | inspection cycle 190 | no repair requested
+2017-01-26 | ticket 9050006 | lamp bank D | test pulse 158 ms | lens cleaned
+2017-01-30 | ticket 9050007 | harness B | fastening point 6 | seated
+2017-02-03 | ticket 9050008 | lamp bank C | test pulse 52 ms | lens cleaned
+2017-02-07 | ticket 9050009 | display panel F | inspection cycle 97 | no repair requested
+2017-02-11 | ticket 9050010 | display panel C | inspection cycle 77 | no repair requested
+2017-02-16 | ticket 9050011 | lamp bank C | test pulse 168 ms | lens cleaned
+2017-02-20 | ticket 9050012 | harness B | fastening point 2 | seated
+2017-02-24 | ticket 9050013 | lamp bank D | test pulse 126 ms | lens cleaned
+2017-02-28 | ticket 9050014 | harness C | fastening point 6 | seated
+2017-03-04 | ticket 9050015 | harness C | fastening point 8 | seated
+2017-03-08 | ticket 9050016 | display panel F | inspection cycle 22 | no repair requested
+2017-03-13 | ticket 9050017 | harness D | fastening point 1 | seated
+2017-03-17 | ticket 9050018 | lamp bank B | test pulse 119 ms | lens cleaned
+2017-03-21 | ticket 9050019 | harness E | fastening point 8 | seated
+2017-03-25 | ticket 9050020 | harness D | fastening point 5 | seated
+2017-03-29 | ticket 9050021 | display panel C | inspection cycle 173 | no repair requested
+2017-04-03 | ticket 9050022 | lamp bank A | test pulse 40 ms | lens cleaned
+2017-04-07 | ticket 9050023 | harness F | fastening point 2 | seated
+2017-04-11 | ticket 9050024 | harness D | fastening point 8 | seated
+2017-04-15 | ticket 9050025 | display panel D | inspection cycle 181 | no repair requested
+2017-06-04 | ticket WK-771 | Wicker-4 controller | cold restart clears the displayed exchange ordinal to 1 and the lane register to its boot arrangement | retained behavior in firmware line 4R
+2017-06-04 | ticket WK-772 | Wicker-4 strip printer | a restart repeats the last transmitted finish packet with its original stamp and strip serial | count identical serials once
+2017-06-05 | ticket WK-779 | Wicker-4 elapsed clock | strip elapsed time is latched before display transmission | a display reset does not invalidate a signed strip
+2017-04-19 | ticket 9050026 | display panel A | inspection cycle 94 | no repair requested
+2017-04-23 | ticket 9050027 | lamp bank C | test pulse 143 ms | lens cleaned
+2017-04-28 | ticket 9050028 | display panel D | inspection cycle 65 | no repair requested
+2017-05-02 | ticket 9050029 | harness F | fastening point 9 | seated
+2017-05-06 | ticket 9050030 | lamp bank C | test pulse 147 ms | lens cleaned
+2017-05-10 | ticket 9050031 | lamp bank F | test pulse 165 ms | lens cleaned
+2017-05-14 | ticket 9050032 | lamp bank B | test pulse 114 ms | lens cleaned
+2017-05-19 | ticket 9050033 | display panel C | inspection cycle 137 | no repair requested
+2017-05-23 | ticket 9050034 | harness D | fastening point 8 | seated
+2017-05-27 | ticket 9050035 | harness B | fastening point 2 | seated
+2017-05-31 | ticket 9050036 | lamp bank B | test pulse 34 ms | lens cleaned
+2017-06-04 | ticket 9050037 | harness C | fastening point 1 | seated
+2017-06-08 | ticket 9050038 | lamp bank F | test pulse 149 ms | lens cleaned
+2017-06-13 | ticket 9050039 | harness D | fastening point 5 | seated
+2017-06-17 | ticket 9050040 | harness A | fastening point 7 | seated
+2017-06-21 | ticket 9050041 | harness A | fastening point 5 | seated
+2017-06-25 | ticket 9050042 | lamp bank D | test pulse 196 ms | lens cleaned
+2017-06-29 | ticket 9050043 | lamp bank A | test pulse 125 ms | lens cleaned
+2017-07-04 | ticket 9050044 | harness F | fastening point 4 | seated
+2017-07-08 | ticket 9050045 | lamp bank D | test pulse 97 ms | lens cleaned
+2017-07-12 | ticket 9050046 | harness D | fastening point 9 | seated
+2017-07-16 | ticket 9050047 | lamp bank D | test pulse 111 ms | lens cleaned
+2017-07-20 | ticket 9050048 | display panel A | inspection cycle 182 | no repair requested
+2017-07-25 | ticket 9050049 | display panel C | inspection cycle 194 | no repair requested
+2017-07-29 | ticket 9050050 | display panel E | inspection cycle 86 | no repair requested
+2017-08-02 | ticket 9050051 | display panel A | inspection cycle 95 | no repair requested
+2017-08-06 | ticket 9050052 | harness F | fastening point 6 | seated
+2017-08-10 | ticket 9050053 | display panel E | inspection cycle 133 | no repair requested
+2017-08-14 | ticket 9050054 | harness A | fastening point 2 | seated
+2017-08-19 | ticket 9050055 | display panel F | inspection cycle 84 | no repair requested
+2017-08-23 | ticket 9050056 | harness A | fastening point 9 | seated
+2017-08-27 | ticket 9050057 | lamp bank F | test pulse 140 ms | lens cleaned
+2017-08-31 | ticket 9050058 | display panel D | inspection cycle 83 | no repair requested
+2017-09-04 | ticket 9050059 | display panel C | inspection cycle 80 | no repair requested
+2017-09-09 | ticket 9050060 | lamp bank B | test pulse 109 ms | lens cleaned
+2017-09-13 | ticket 9050061 | harness B | fastening point 1 | seated
+2017-09-17 | ticket 9050062 | harness E | fastening point 8 | seated
+2017-09-21 | ticket 9050063 | harness B | fastening point 5 | seated
+2017-09-25 | ticket 9050064 | harness B | fastening point 8 | seated
+2017-09-29 | ticket 9050065 | lamp bank D | test pulse 49 ms | lens cleaned
+2017-10-04 | ticket 9050066 | lamp bank A | test pulse 94 ms | lens cleaned
+2017-10-08 | ticket 9050067 | harness D | fastening point 4 | seated
+2017-10-12 | ticket 9050068 | lamp bank B | test pulse 75 ms | lens cleaned
+2017-10-16 | ticket 9050069 | harness A | fastening point 1 | seated
+2017-10-20 | ticket 9050070 | harness F | fastening point 7 | seated
+2017-10-25 | ticket 9050071 | display panel C | inspection cycle 173 | no repair requested
+2017-10-29 | ticket 9050072 | display panel A | inspection cycle 134 | no repair requested
+2017-11-02 | ticket 9050073 | harness F | fastening point 5 | seated
+2017-11-06 | ticket 9050074 | lamp bank F | test pulse 46 ms | lens cleaned
+2017-11-10 | ticket 9050075 | display panel A | inspection cycle 118 | no repair requested
+2017-11-14 | ticket 9050076 | lamp bank B | test pulse 44 ms | lens cleaned
+2017-11-19 | ticket 9050077 | lamp bank A | test pulse 138 ms | lens cleaned
+2017-11-23 | ticket 9050078 | lamp bank F | test pulse 39 ms | lens cleaned
+2017-11-27 | ticket 9050079 | lamp bank B | test pulse 106 ms | lens cleaned
+2017-12-01 | ticket 9050080 | display panel F | inspection cycle 188 | no repair requested
+2017-12-05 | ticket 9050081 | harness A | fastening point 7 | seated
+2017-12-10 | ticket 9050082 | display panel F | inspection cycle 65 | no repair requested
+2017-12-14 | ticket 9050083 | harness E | fastening point 7 | seated
+2017-12-18 | ticket 9050084 | lamp bank B | test pulse 46 ms | lens cleaned
+2017-12-22 | ticket 9050085 | harness A | fastening point 7 | seated
+2017-12-26 | ticket 9050086 | lamp bank E | test pulse 66 ms | lens cleaned
+
+$ board inspect --station north --format json
+{
+  "controller": "Wicker-4",
+  "firmware": "4R.8",
+  "boot_time": "14:04:18.32",
+  "restart_type": "cold",
+  "display": {
+    "circuit": 2,
+    "exchange": 1,
+    "lanes": ["Flintwing", "Mossbell", "Reedfox", "Cloudfin"]
+  },
+  "strip_printer": "online",
+  "replay_on_reconnect": true,
+  "timebase_self_test": "pass",
+  "cause_register": "unavailable"
+}
+The circuit value was restored from the session header.
+
+$ meetdesk report BW26 --section amendments-and-control
+BRINDLEWAKE MEET CONTROL REGISTER / 2026
+All flights, including routine desk traffic
+Columns: local time or service date | reference | flight | issuer | instruction | status
+Only signed referee entries can amend a quartet or authorize an exceptional start.
+2026-01-01 | register 9070000 | novice F | equipment clerk | rack 6 inspected | logged
+2026-01-02 | register 9070001 | practice B | course marshal | issue marker set 72 | countersigned
+2026-01-04 | register 9070002 | novice D | equipment clerk | rack 3 inspected | logged
+2026-01-06 | register 9070003 | practice D | hall steward | place cone 157 at holding rail | logged
+2026-01-08 | register 9070004 | novice C | equipment clerk | rack 6 inspected | logged
+2026-01-09 | register 9070005 | practice F | course marshal | issue marker set 80 | countersigned
+2026-01-11 | register 9070006 | novice C | equipment clerk | rack 5 inspected | logged
+2026-01-13 | register 9070007 | practice F | hall steward | place cone 143 at holding rail | logged
+2026-01-15 | register 9070008 | novice B | equipment clerk | rack 4 inspected | logged
+2026-01-17 | register 9070009 | practice A | hall steward | place cone 26 at holding rail | logged
+2026-01-18 | register 9070010 | practice E | course marshal | issue marker set 24 | countersigned
+2026-01-20 | register 9070011 | practice F | hall steward | place cone 177 at holding rail | logged
+2026-01-22 | register 9070012 | practice A | course marshal | issue marker set 128 | countersigned
+2026-01-24 | register 9070013 | practice D | hall steward | place cone 184 at holding rail | logged
+2026-01-26 | register 9070014 | practice B | course marshal | issue marker set 148 | countersigned
+2026-01-27 | register 9070015 | novice A | equipment clerk | rack 4 inspected | logged
+2026-01-29 | register 9070016 | practice E | hall steward | place cone 154 at holding rail | logged
+2026-01-31 | register 9070017 | practice F | course marshal | issue marker set 162 | countersigned
+2026-02-02 | register 9070018 | practice C | hall steward | place cone 120 at holding rail | logged
+2026-02-04 | register 9070019 | practice A | course marshal | issue marker set 111 | countersigned
+2026-02-05 | register 9070020 | practice A | course marshal | issue marker set 160 | countersigned
+2026-02-07 | register 9070021 | novice D | equipment clerk | rack 3 inspected | logged
+2026-02-09 | register 9070022 | novice F | equipment clerk | rack 6 inspected | logged
+2026-02-11 | register 9070023 | novice A | equipment clerk | rack 9 inspected | logged
+2026-02-13 | register 9070024 | practice E | hall steward | place cone 68 at holding rail | logged
+2026-02-14 | register 9070025 | practice A | hall steward | place cone 91 at holding rail | logged
+2026-02-16 | register 9070026 | practice E | hall steward | place cone 114 at holding rail | logged
+2026-02-18 | register 9070027 | practice C | course marshal | issue marker set 175 | countersigned
+2026-02-20 | register 9070028 | novice C | equipment clerk | rack 7 inspected | logged
+13:21:05 | CU-A11 | Copper | referee Sella | Reedfox to exchange the positions of Miri and Tasko for circuit 2 only. Keep the circuit's starting slot unchanged. | signed
+13:27:44 | CU-A12 | Copper | referee Sella | Mossbell reserve Quillan replaces Delra in filed slot 4 for circuits 2 and 3. | signed
+13:32:18 | CU-A13 | Copper | team aide | Request to put Cloudfin reserve Yuli into slot 3 for circuit 2. | withdrawn by team aide at 13:36:50
+13:39:20 | CU-A14 | Copper | referee Sella | Flintwing may use a striped baton throughout this flight. No order change. | signed
+14:03:56 | CU-D21 | Copper | desk lead Orven | On reconnect, stage all four teams for exchange 3 using the printed desk card. | issued
+2026-02-22 | register 9070029 | practice C | course marshal | issue marker set 94 | countersigned
+2026-02-23 | register 9070030 | novice E | equipment clerk | rack 1 inspected | logged
+2026-02-25 | register 9070031 | practice B | course marshal | issue marker set 174 | countersigned
+2026-02-27 | register 9070032 | practice F | course marshal | issue marker set 180 | countersigned
+2026-03-01 | register 9070033 | novice D | equipment clerk | rack 2 inspected | logged
+2026-03-02 | register 9070034 | practice F | hall steward | place cone 184 at holding rail | logged
+2026-03-04 | register 9070035 | practice B | hall steward | place cone 190 at holding rail | logged
+2026-03-06 | register 9070036 | practice F | course marshal | issue marker set 104 | countersigned
+2026-03-08 | register 9070037 | practice C | course marshal | issue marker set 34 | countersigned
+2026-03-10 | register 9070038 | practice E | course marshal | issue marker set 134 | countersigned
+2026-03-11 | register 9070039 | novice B | equipment clerk | rack 9 inspected | logged
+2026-03-13 | register 9070040 | novice C | equipment clerk | rack 1 inspected | logged
+2026-03-15 | register 9070041 | practice E | hall steward | place cone 187 at holding rail | logged
+2026-03-17 | register 9070042 | practice B | hall steward | place cone 175 at holding rail | logged
+2026-03-19 | register 9070043 | practice C | course marshal | issue marker set 90 | countersigned
+2026-03-20 | register 9070044 | novice B | equipment clerk | rack 6 inspected | logged
+2026-03-22 | register 9070045 | practice B | hall steward | place cone 41 at holding rail | logged
+2026-03-24 | register 9070046 | practice E | course marshal | issue marker set 26 | countersigned
+2026-03-26 | register 9070047 | practice F | course marshal | issue marker set 32 | countersigned
+2026-03-28 | register 9070048 | practice E | course marshal | issue marker set 138 | countersigned
+2026-03-29 | register 9070049 | practice F | course marshal | issue marker set 68 | countersigned
+2026-03-31 | register 9070050 | practice E | course marshal | issue marker set 101 | countersigned
+2026-04-02 | register 9070051 | practice F | hall steward | place cone 55 at holding rail | logged
+2026-04-04 | register 9070052 | practice A | course marshal | issue marker set 59 | countersigned
+2026-04-06 | register 9070053 | practice D | course marshal | issue marker set 148 | countersigned
+2026-04-07 | register 9070054 | practice A | hall steward | place cone 108 at holding rail | logged
+2026-04-09 | register 9070055 | novice A | equipment clerk | rack 9 inspected | logged
+2026-04-11 | register 9070056 | practice D | hall steward | place cone 81 at holding rail | logged
+2026-04-13 | register 9070057 | novice D | equipment clerk | rack 8 inspected | logged
+2026-04-15 | register 9070058 | practice D | hall steward | place cone 73 at holding rail | logged
+2026-04-16 | register 9070059 | practice B | hall steward | place cone 61 at holding rail | logged
+2026-04-18 | register 9070060 | practice E | hall steward | place cone 20 at holding rail | logged
+2026-04-20 | register 9070061 | novice A | equipment clerk | rack 4 inspected | logged
+2026-04-22 | register 9070062 | practice B | hall steward | place cone 180 at holding rail | logged
+2026-04-23 | register 9070063 | practice D | course marshal | issue marker set 129 | countersigned
+2026-04-25 | register 9070064 | practice F | hall steward | place cone 110 at holding rail | logged
+2026-04-27 | register 9070065 | practice F | course marshal | issue marker set 22 | countersigned
+2026-04-29 | register 9070066 | novice A | equipment clerk | rack 2 inspected | logged
+2026-05-01 | register 9070067 | practice E | hall steward | place cone 196 at holding rail | logged
+2026-05-02 | register 9070068 | practice E | course marshal | issue marker set 103 | countersigned
+2026-05-04 | register 9070069 | practice B | hall steward | place cone 92 at holding rail | logged
+2026-05-06 | register 9070070 | practice A | hall steward | place cone 94 at holding rail | logged
+2026-05-08 | register 9070071 | practice F | course marshal | issue marker set 60 | countersigned
+2026-05-10 | register 9070072 | novice B | equipment clerk | rack 9 inspected | logged
+2026-05-11 | register 9070073 | practice D | hall steward | place cone 114 at holding rail | logged
+2026-05-13 | register 9070074 | practice B | hall steward | place cone 60 at holding rail | logged
+2026-05-15 | register 9070075 | practice C | course marshal | issue marker set 127 | countersigned
+2026-05-17 | register 9070076 | practice D | hall steward | place cone 84 at holding rail | logged
+2026-05-19 | register 9070077 | novice A | equipment clerk | rack 9 inspected | logged
+2026-05-20 | register 9070078 | practice F | hall steward | place cone 182 at holding rail | logged
+2026-05-22 | register 9070079 | practice E | hall steward | place cone 180 at holding rail | logged
+2026-05-24 | register 9070080 | practice F | course marshal | issue marker set 111 | countersigned
+2026-05-26 | register 9070081 | practice D | course marshal | issue marker set 146 | countersigned
+2026-05-28 | register 9070082 | practice E | hall steward | place cone 109 at holding rail | logged
+2026-05-29 | register 9070083 | practice E | course marshal | issue marker set 105 | countersigned
+2026-05-31 | register 9070084 | practice A | hall steward | place cone 136 at holding rail | logged
+2026-06-02 | register 9070085 | novice F | equipment clerk | rack 1 inspected | logged
+2026-06-04 | register 9070086 | practice E | hall steward | place cone 104 at holding rail | logged
+2026-06-06 | register 9070087 | practice F | hall steward | place cone 93 at holding rail | logged
+2026-06-07 | register 9070088 | practice B | course marshal | issue marker set 181 | countersigned
+2026-06-09 | register 9070089 | practice A | hall steward | place cone 83 at holding rail | logged
+2026-06-11 | register 9070090 | novice F | equipment clerk | rack 8 inspected | logged
+2026-06-13 | register 9070091 | novice D | equipment clerk | rack 7 inspected | logged
+2026-06-14 | register 9070092 | practice C | hall steward | place cone 115 at holding rail | logged
+2026-06-16 | register 9070093 | practice F | course marshal | issue marker set 117 | countersigned
+2026-06-18 | register 9070094 | practice D | hall steward | place cone 130 at holding rail | logged
+2026-06-20 | register 9070095 | practice D | hall steward | place cone 170 at holding rail | logged
+2026-06-22 | register 9070096 | practice E | hall steward | place cone 99 at holding rail | logged
+2026-06-23 | register 9070097 | practice D | course marshal | issue marker set 117 | countersigned
+2026-06-25 | register 9070098 | practice E | course marshal | issue marker set 98 | countersigned
+2026-06-27 | register 9070099 | practice D | hall steward | place cone 58 at holding rail | logged
+2026-06-29 | register 9070100 | practice E | course marshal | issue marker set 178 | countersigned
+2026-07-01 | register 9070101 | practice B | course marshal | issue marker set 23 | countersigned
+2026-07-02 | register 9070102 | novice C | equipment clerk | rack 6 inspected | logged
+2026-07-04 | register 9070103 | practice C | hall steward | place cone 194 at holding rail | logged
+2026-07-06 | register 9070104 | practice F | hall steward | place cone 124 at holding rail | logged
+2026-07-08 | register 9070105 | practice D | hall steward | place cone 45 at holding rail | logged
+2026-07-10 | register 9070106 | practice F | hall steward | place cone 129 at holding rail | logged
+2026-07-11 | register 9070107 | novice D | equipment clerk | rack 9 inspected | logged
+2026-07-13 | register 9070108 | practice A | hall steward | place cone 197 at holding rail | logged
+2026-07-15 | register 9070109 | practice D | course marshal | issue marker set 150 | countersigned
+2026-07-17 | register 9070110 | practice D | hall steward | place cone 173 at holding rail | logged
+2026-07-19 | register 9070111 | practice A | course marshal | issue marker set 163 | countersigned
+2026-07-20 | register 9070112 | practice C | hall steward | place cone 173 at holding rail | logged
+2026-07-22 | register 9070113 | practice B | course marshal | issue marker set 48 | countersigned
+2026-07-24 | register 9070114 | practice A | course marshal | issue marker set 62 | countersigned
+2026-07-26 | register 9070115 | novice F | equipment clerk | rack 3 inspected | logged
+2026-07-28 | register 9070116 | practice C | course marshal | issue marker set 43 | countersigned
+2026-07-29 | register 9070117 | practice A | course marshal | issue marker set 166 | countersigned
+2026-07-31 | register 9070118 | practice B | hall steward | place cone 191 at holding rail | logged
+2026-08-02 | register 9070119 | practice C | hall steward | place cone 66 at holding rail | logged
+2026-08-04 | register 9070120 | practice F | course marshal | issue marker set 171 | countersigned
+2026-08-05 | register 9070121 | practice C | course marshal | issue marker set 28 | countersigned
+2026-08-07 | register 9070122 | practice C | hall steward | place cone 133 at holding rail | logged
+2026-08-09 | register 9070123 | practice A | course marshal | issue marker set 162 | countersigned
+2026-08-11 | register 9070124 | novice B | equipment clerk | rack 4 inspected | logged
+2026-08-13 | register 9070125 | practice B | course marshal | issue marker set 192 | countersigned
+2026-08-14 | register 9070126 | practice D | course marshal | issue marker set 125 | countersigned
+2026-08-16 | register 9070127 | practice F | hall steward | place cone 160 at holding rail | logged
+2026-08-18 | register 9070128 | practice C | course marshal | issue marker set 68 | countersigned
+2026-08-20 | register 9070129 | practice F | course marshal | issue marker set 89 | countersigned
+2026-08-22 | register 9070130 | novice B | equipment clerk | rack 8 inspected | logged
+2026-08-23 | register 9070131 | practice E | hall steward | place cone 22 at holding rail | logged
+2026-08-25 | register 9070132 | practice A | hall steward | place cone 114 at holding rail | logged
+2026-08-27 | register 9070133 | novice B | equipment clerk | rack 6 inspected | logged
+2026-08-29 | register 9070134 | novice B | equipment clerk | rack 2 inspected | logged
+2026-08-31 | register 9070135 | novice A | equipment clerk | rack 9 inspected | logged
+2026-09-01 | register 9070136 | practice C | hall steward | place cone 51 at holding rail | logged
+2026-09-03 | register 9070137 | practice B | course marshal | issue marker set 172 | countersigned
+2026-09-05 | register 9070138 | practice A | hall steward | place cone 45 at holding rail | logged
+2026-09-07 | register 9070139 | practice A | course marshal | issue marker set 171 | countersigned
+2026-09-09 | register 9070140 | practice D | hall steward | place cone 40 at holding rail | logged
+2026-09-10 | register 9070141 | practice A | hall steward | place cone 82 at holding rail | logged
+2026-09-12 | register 9070142 | practice E | hall steward | place cone 43 at holding rail | logged
+2026-09-14 | register 9070143 | novice F | equipment clerk | rack 4 inspected | logged
+2026-09-16 | register 9070144 | practice A | course marshal | issue marker set 167 | countersigned
+2026-09-18 | register 9070145 | practice C | hall steward | place cone 46 at holding rail | logged
+2026-09-19 | register 9070146 | practice E | course marshal | issue marker set 183 | countersigned
+2026-09-21 | register 9070147 | novice F | equipment clerk | rack 7 inspected | logged
+2026-09-23 | register 9070148 | practice A | course marshal | issue marker set 86 | countersigned
+2026-09-25 | register 9070149 | practice C | course marshal | issue marker set 168 | countersigned
+2026-09-26 | register 9070150 | novice A | equipment clerk | rack 8 inspected | logged
+2026-09-28 | register 9070151 | novice B | equipment clerk | rack 1 inspected | logged
+2026-09-30 | register 9070152 | practice B | hall steward | place cone 118 at holding rail | logged
+2026-10-02 | register 9070153 | practice E | course marshal | issue marker set 154 | countersigned
+2026-10-04 | register 9070154 | practice B | course marshal | issue marker set 118 | countersigned
+2026-10-05 | register 9070155 | practice A | hall steward | place cone 41 at holding rail | logged
+2026-10-07 | register 9070156 | novice D | equipment clerk | rack 9 inspected | logged
+2026-10-09 | register 9070157 | practice F | hall steward | place cone 82 at holding rail | logged
+2026-10-11 | register 9070158 | novice A | equipment clerk | rack 2 inspected | logged
+2026-10-13 | register 9070159 | practice F | course marshal | issue marker set 163 | countersigned
+2026-10-14 | register 9070160 | practice A | hall steward | place cone 114 at holding rail | logged
+2026-10-16 | register 9070161 | practice C | hall steward | place cone 107 at holding rail | logged
+2026-10-18 | register 9070162 | novice E | equipment clerk | rack 4 inspected | logged
+2026-10-20 | register 9070163 | novice D | equipment clerk | rack 7 inspected | logged
+2026-10-22 | register 9070164 | practice C | course marshal | issue marker set 116 | countersigned
+2026-10-23 | register 9070165 | novice C | equipment clerk | rack 7 inspected | logged
+2026-10-25 | register 9070166 | practice C | hall steward | place cone 117 at holding rail | logged
+2026-10-27 | register 9070167 | practice C | course marshal | issue marker set 21 | countersigned
+2026-10-29 | register 9070168 | practice A | course marshal | issue marker set 188 | countersigned
+2026-10-31 | register 9070169 | practice D | hall steward | place cone 79 at holding rail | logged
+2026-11-01 | register 9070170 | practice E | hall steward | place cone 180 at holding rail | logged
+2026-11-03 | register 9070171 | practice A | hall steward | place cone 194 at holding rail | logged
+2026-11-05 | register 9070172 | practice C | course marshal | issue marker set 30 | countersigned
+2026-11-07 | register 9070173 | practice D | course marshal | issue marker set 148 | countersigned
+2026-11-09 | register 9070174 | practice E | course marshal | issue marker set 68 | countersigned
+2026-11-10 | register 9070175 | novice B | equipment clerk | rack 4 inspected | logged
+2026-11-12 | register 9070176 | practice F | hall steward | place cone 86 at holding rail | logged
+2026-11-14 | register 9070177 | practice E | course marshal | issue marker set 125 | countersigned
+2026-11-16 | register 9070178 | novice C | equipment clerk | rack 8 inspected | logged
+2026-11-17 | register 9070179 | novice A | equipment clerk | rack 2 inspected | logged
+2026-11-19 | register 9070180 | practice A | hall steward | place cone 36 at holding rail | logged
+2026-11-21 | register 9070181 | practice D | course marshal | issue marker set 85 | countersigned
+2026-11-23 | register 9070182 | novice E | equipment clerk | rack 4 inspected | logged
+2026-11-25 | register 9070183 | practice F | hall steward | place cone 78 at holding rail | logged
+2026-11-26 | register 9070184 | practice E | course marshal | issue marker set 183 | countersigned
+2026-11-28 | register 9070185 | practice E | hall steward | place cone 83 at holding rail | logged
+2026-11-30 | register 9070186 | practice A | course marshal | issue marker set 123 | countersigned
+2026-12-02 | register 9070187 | practice C | course marshal | issue marker set 140 | countersigned
+2026-12-04 | register 9070188 | practice A | course marshal | issue marker set 158 | countersigned
+2026-12-05 | register 9070189 | novice D | equipment clerk | rack 1 inspected | logged
+2026-12-07 | register 9070190 | novice E | equipment clerk | rack 8 inspected | logged
+2026-12-09 | register 9070191 | practice A | course marshal | issue marker set 21 | countersigned
+2026-12-11 | register 9070192 | novice B | equipment clerk | rack 2 inspected | logged
+2026-12-13 | register 9070193 | practice A | hall steward | place cone 174 at holding rail | logged
+2026-12-14 | register 9070194 | novice A | equipment clerk | rack 2 inspected | logged
+2026-12-16 | register 9070195 | practice A | course marshal | issue marker set 178 | countersigned
+2026-12-18 | register 9070196 | novice D | equipment clerk | rack 2 inspected | logged
+2026-12-20 | register 9070197 | practice B | course marshal | issue marker set 182 | countersigned
+2026-12-22 | register 9070198 | practice D | course marshal | issue marker set 141 | countersigned
+2026-12-23 | register 9070199 | novice A | equipment clerk | rack 2 inspected | logged
+2026-12-25 | register 9070200 | practice D | hall steward | place cone 164 at holding rail | logged
+2026-12-27 | register 9070201 | novice A | equipment clerk | rack 1 inspected | logged
+2026-12-29 | register 9070202 | novice B | equipment clerk | rack 2 inspected | logged
+Read the duration on each amendment before carrying it forward.
+
+$ timing report BW26 --source signed-strips --include-retransmissions
+SIGNED FINISH STRIP REGISTER / 2026
+Includes meet-session strips, calibration groups and retransmissions.
+Columns: packet time | strip serial | flight | circuit.exchange | lane | team/runner | raw elapsed seconds | strip mark | authentication
+Marks are those at the instant of printing. Subsequent rulings are held by meet control.
+2026-01-01 | strip 9080000 | calibration F | pass 9 | spare channel | pulse rig | 157.50 | TEST | bench
+2026-01-02 | strip 9080001 | calibration D | pass 4 | sensor bank D | trolley | 132.00 | TEST | bench
+2026-01-03 | strip 9080002 | training B | trial 8 | outer loop | practice cart | 194.25 | TEST | bench
+2026-01-04 | strip 9080003 | training E | trial 9 | outer loop | practice cart | 98.25 | TEST | bench
+2026-01-06 | strip 9080004 | training F | trial 9 | outer loop | practice cart | 100.25 | TEST | bench
+2026-01-07 | strip 9080005 | calibration F | pass 9 | spare channel | pulse rig | 111.50 | TEST | bench
+2026-01-08 | strip 9080006 | calibration D | pass 9 | spare channel | pulse rig | 26.50 | TEST | bench
+2026-01-09 | strip 9080007 | training B | trial 6 | outer loop | practice cart | 25.25 | TEST | bench
+2026-01-11 | strip 9080008 | training E | trial 5 | outer loop | practice cart | 47.25 | TEST | bench
+2026-01-12 | strip 9080009 | training D | trial 4 | outer loop | practice cart | 144.25 | TEST | bench
+2026-01-13 | strip 9080010 | calibration F | pass 1 | spare channel | pulse rig | 84.50 | TEST | bench
+2026-01-14 | strip 9080011 | calibration C | pass 9 | spare channel | pulse rig | 153.50 | TEST | bench
+2026-01-16 | strip 9080012 | calibration B | pass 9 | sensor bank B | trolley | 187.00 | TEST | bench
+2026-01-17 | strip 9080013 | calibration E | pass 9 | spare channel | pulse rig | 85.50 | TEST | bench
+2026-01-18 | strip 9080014 | calibration E | pass 7 | sensor bank E | trolley | 138.00 | TEST | bench
+2026-01-19 | strip 9080015 | calibration C | pass 3 | sensor bank C | trolley | 199.00 | TEST | bench
+2026-01-21 | strip 9080016 | calibration F | pass 8 | sensor bank F | trolley | 79.00 | TEST | bench
+2026-01-22 | strip 9080017 | calibration A | pass 4 | sensor bank A | trolley | 111.00 | TEST | bench
+2026-01-23 | strip 9080018 | calibration A | pass 1 | sensor bank A | trolley | 77.00 | TEST | bench
+2026-01-24 | strip 9080019 | training B | trial 6 | outer loop | practice cart | 30.25 | TEST | bench
+2026-01-26 | strip 9080020 | calibration C | pass 2 | sensor bank C | trolley | 77.00 | TEST | bench
+2026-01-27 | strip 9080021 | calibration A | pass 5 | sensor bank A | trolley | 179.00 | TEST | bench
+2026-01-28 | strip 9080022 | calibration B | pass 8 | spare channel | pulse rig | 193.50 | TEST | bench
+2026-01-29 | strip 9080023 | calibration D | pass 6 | spare channel | pulse rig | 97.50 | TEST | bench
+2026-01-31 | strip 9080024 | calibration B | pass 3 | spare channel | pulse rig | 107.50 | TEST | bench
+2026-02-01 | strip 9080025 | training F | trial 7 | outer loop | practice cart | 114.25 | TEST | bench
+2026-02-02 | strip 9080026 | training F | trial 7 | outer loop | practice cart | 110.25 | TEST | bench
+2026-02-03 | strip 9080027 | training B | trial 1 | outer loop | practice cart | 88.25 | TEST | bench
+2026-02-05 | strip 9080028 | calibration A | pass 8 | sensor bank A | trolley | 165.00 | TEST | bench
+2026-02-06 | strip 9080029 | calibration E | pass 1 | spare channel | pulse rig | 93.50 | TEST | bench
+2026-02-07 | strip 9080030 | training A | trial 7 | outer loop | practice cart | 117.25 | TEST | bench
+2026-02-08 | strip 9080031 | calibration B | pass 1 | sensor bank B | trolley | 176.00 | TEST | bench
+2026-02-10 | strip 9080032 | training C | trial 3 | outer loop | practice cart | 84.25 | TEST | bench
+2026-02-11 | strip 9080033 | calibration B | pass 3 | spare channel | pulse rig | 100.50 | TEST | bench
+2026-02-12 | strip 9080034 | calibration E | pass 6 | spare channel | pulse rig | 149.50 | TEST | bench
+2026-02-13 | strip 9080035 | calibration C | pass 7 | sensor bank C | trolley | 159.00 | TEST | bench
+2026-02-15 | strip 9080036 | calibration E | pass 5 | spare channel | pulse rig | 42.50 | TEST | bench
+2026-02-16 | strip 9080037 | training F | trial 9 | outer loop | practice cart | 84.25 | TEST | bench
+2026-02-17 | strip 9080038 | training E | trial 8 | outer loop | practice cart | 97.25 | TEST | bench
+2026-02-18 | strip 9080039 | calibration A | pass 1 | sensor bank A | trolley | 59.00 | TEST | bench
+2026-02-20 | strip 9080040 | calibration D | pass 4 | sensor bank D | trolley | 73.00 | TEST | bench
+2026-02-21 | strip 9080041 | training C | trial 8 | outer loop | practice cart | 120.25 | TEST | bench
+2026-02-22 | strip 9080042 | calibration A | pass 4 | spare channel | pulse rig | 146.50 | TEST | bench
+2026-02-23 | strip 9080043 | calibration F | pass 8 | spare channel | pulse rig | 139.50 | TEST | bench
+2026-02-25 | strip 9080044 | calibration D | pass 3 | spare channel | pulse rig | 156.50 | TEST | bench
+2026-02-26 | strip 9080045 | training C | trial 5 | outer loop | practice cart | 155.25 | TEST | bench
+2026-02-27 | strip 9080046 | calibration E | pass 3 | sensor bank E | trolley | 39.00 | TEST | bench
+2026-02-28 | strip 9080047 | calibration C | pass 4 | sensor bank C | trolley | 106.00 | TEST | bench
+2026-03-02 | strip 9080048 | training F | trial 8 | outer loop | practice cart | 185.25 | TEST | bench
+2026-03-03 | strip 9080049 | calibration F | pass 4 | spare channel | pulse rig | 197.50 | TEST | bench
+2026-03-04 | strip 9080050 | calibration B | pass 8 | sensor bank B | trolley | 109.00 | TEST | bench
+2026-03-06 | strip 9080051 | calibration D | pass 7 | spare channel | pulse rig | 152.50 | TEST | bench
+2026-03-07 | strip 9080052 | calibration E | pass 2 | sensor bank E | trolley | 99.00 | TEST | bench
+2026-03-08 | strip 9080053 | calibration D | pass 9 | sensor bank D | trolley | 31.00 | TEST | bench
+2026-03-09 | strip 9080054 | calibration E | pass 3 | sensor bank E | trolley | 127.00 | TEST | bench
+2026-03-11 | strip 9080055 | training D | trial 8 | outer loop | practice cart | 171.25 | TEST | bench
+2026-03-12 | strip 9080056 | calibration B | pass 7 | sensor bank B | trolley | 140.00 | TEST | bench
+2026-03-13 | strip 9080057 | training E | trial 5 | outer loop | practice cart | 160.25 | TEST | bench
+2026-03-14 | strip 9080058 | training A | trial 6 | outer loop | practice cart | 75.25 | TEST | bench
+2026-03-16 | strip 9080059 | calibration A | pass 7 | spare channel | pulse rig | 34.50 | TEST | bench
+2026-03-17 | strip 9080060 | calibration A | pass 4 | spare channel | pulse rig | 102.50 | TEST | bench
+2026-03-18 | strip 9080061 | calibration D | pass 7 | spare channel | pulse rig | 20.50 | TEST | bench
+2026-03-19 | strip 9080062 | training B | trial 1 | outer loop | practice cart | 45.25 | TEST | bench
+2026-03-21 | strip 9080063 | calibration A | pass 9 | sensor bank A | trolley | 91.00 | TEST | bench
+2026-03-22 | strip 9080064 | training F | trial 1 | outer loop | practice cart | 53.25 | TEST | bench
+2026-03-23 | strip 9080065 | training D | trial 9 | outer loop | practice cart | 72.25 | TEST | bench
+2026-03-24 | strip 9080066 | calibration F | pass 5 | spare channel | pulse rig | 183.50 | TEST | bench
+2026-03-26 | strip 9080067 | training C | trial 8 | outer loop | practice cart | 168.25 | TEST | bench
+2026-03-27 | strip 9080068 | calibration E | pass 9 | sensor bank E | trolley | 80.00 | TEST | bench
+2026-03-28 | strip 9080069 | calibration B | pass 7 | spare channel | pulse rig | 32.50 | TEST | bench
+2026-03-29 | strip 9080070 | calibration F | pass 9 | spare channel | pulse rig | 82.50 | TEST | bench
+2026-03-31 | strip 9080071 | calibration B | pass 9 | sensor bank B | trolley | 116.00 | TEST | bench
+2026-04-01 | strip 9080072 | calibration D | pass 4 | spare channel | pulse rig | 72.50 | TEST | bench
+2026-04-02 | strip 9080073 | calibration E | pass 6 | spare channel | pulse rig | 154.50 | TEST | bench
+2026-04-03 | strip 9080074 | calibration A | pass 4 | spare channel | pulse rig | 191.50 | TEST | bench
+2026-04-05 | strip 9080075 | calibration D | pass 5 | sensor bank D | trolley | 66.00 | TEST | bench
+2026-04-06 | strip 9080076 | calibration B | pass 2 | sensor bank B | trolley | 171.00 | TEST | bench
+2026-04-07 | strip 9080077 | calibration D | pass 8 | spare channel | pulse rig | 34.50 | TEST | bench
+2026-04-08 | strip 9080078 | calibration A | pass 1 | spare channel | pulse rig | 158.50 | TEST | bench
+2026-04-10 | strip 9080079 | calibration C | pass 5 | spare channel | pulse rig | 167.50 | TEST | bench
+2026-04-11 | strip 9080080 | training F | trial 4 | outer loop | practice cart | 21.25 | TEST | bench
+2026-04-12 | strip 9080081 | calibration B | pass 3 | spare channel | pulse rig | 20.50 | TEST | bench
+2026-04-13 | strip 9080082 | calibration F | pass 2 | sensor bank F | trolley | 142.00 | TEST | bench
+2026-04-15 | strip 9080083 | calibration A | pass 5 | spare channel | pulse rig | 41.50 | TEST | bench
+2026-04-16 | strip 9080084 | calibration D | pass 5 | spare channel | pulse rig | 176.50 | TEST | bench
+2026-04-17 | strip 9080085 | calibration F | pass 3 | sensor bank F | trolley | 103.00 | TEST | bench
+2026-04-18 | strip 9080086 | calibration B | pass 9 | spare channel | pulse rig | 134.50 | TEST | bench
+2026-04-20 | strip 9080087 | calibration C | pass 8 | sensor bank C | trolley | 184.00 | TEST | bench
+2026-04-21 | strip 9080088 | calibration F | pass 9 | spare channel | pulse rig | 84.50 | TEST | bench
+2026-04-22 | strip 9080089 | training E | trial 9 | outer loop | practice cart | 105.25 | TEST | bench
+2026-04-23 | strip 9080090 | calibration F | pass 9 | sensor bank F | trolley | 167.00 | TEST | bench
+2026-04-25 | strip 9080091 | calibration E | pass 5 | spare channel | pulse rig | 179.50 | TEST | bench
+2026-04-26 | strip 9080092 | training B | trial 3 | outer loop | practice cart | 104.25 | TEST | bench
+2026-04-27 | strip 9080093 | calibration E | pass 5 | sensor bank E | trolley | 100.00 | TEST | bench
+2026-04-28 | strip 9080094 | calibration D | pass 9 | sensor bank D | trolley | 101.00 | TEST | bench
+2026-04-30 | strip 9080095 | training B | trial 7 | outer loop | practice cart | 55.25 | TEST | bench
+2026-05-01 | strip 9080096 | calibration E | pass 5 | spare channel | pulse rig | 52.50 | TEST | bench
+2026-05-02 | strip 9080097 | calibration E | pass 9 | sensor bank E | trolley | 63.00 | TEST | bench
+2026-05-04 | strip 9080098 | training D | trial 8 | outer loop | practice cart | 102.25 | TEST | bench
+2026-05-05 | strip 9080099 | calibration A | pass 8 | spare channel | pulse rig | 24.50 | TEST | bench
+2026-05-06 | strip 9080100 | calibration E | pass 8 | spare channel | pulse rig | 135.50 | TEST | bench
+2026-05-07 | strip 9080101 | calibration E | pass 7 | spare channel | pulse rig | 130.50 | TEST | bench
+2026-05-09 | strip 9080102 | training F | trial 1 | outer loop | practice cart | 110.25 | TEST | bench
+2026-05-10 | strip 9080103 | calibration C | pass 6 | spare channel | pulse rig | 27.50 | TEST | bench
+2026-05-11 | strip 9080104 | calibration C | pass 9 | sensor bank C | trolley | 137.00 | TEST | bench
+2026-05-12 | strip 9080105 | training B | trial 5 | outer loop | practice cart | 115.25 | TEST | bench
+2026-05-14 | strip 9080106 | calibration B | pass 4 | sensor bank B | trolley | 76.00 | TEST | bench
+2026-05-15 | strip 9080107 | calibration C | pass 1 | sensor bank C | trolley | 188.00 | TEST | bench
+2026-05-16 | strip 9080108 | calibration D | pass 6 | sensor bank D | trolley | 67.00 | TEST | bench
+2026-05-17 | strip 9080109 | training C | trial 7 | outer loop | practice cart | 190.25 | TEST | bench
+2026-05-19 | strip 9080110 | calibration C | pass 5 | spare channel | pulse rig | 136.50 | TEST | bench
+2026-05-20 | strip 9080111 | calibration B | pass 9 | spare channel | pulse rig | 120.50 | TEST | bench
+2026-05-21 | strip 9080112 | training C | trial 2 | outer loop | practice cart | 96.25 | TEST | bench
+2026-05-22 | strip 9080113 | calibration D | pass 8 | spare channel | pulse rig | 165.50 | TEST | bench
+2026-05-24 | strip 9080114 | calibration F | pass 2 | sensor bank F | trolley | 52.00 | TEST | bench
+2026-05-25 | strip 9080115 | calibration C | pass 2 | sensor bank C | trolley | 160.00 | TEST | bench
+2026-05-26 | strip 9080116 | training F | trial 7 | outer loop | practice cart | 72.25 | TEST | bench
+2026-05-27 | strip 9080117 | calibration E | pass 9 | spare channel | pulse rig | 42.50 | TEST | bench
+2026-05-29 | strip 9080118 | calibration C | pass 9 | spare channel | pulse rig | 173.50 | TEST | bench
+2026-05-30 | strip 9080119 | training C | trial 4 | outer loop | practice cart | 108.25 | TEST | bench
+2026-05-31 | strip 9080120 | calibration E | pass 3 | spare channel | pulse rig | 100.50 | TEST | bench
+2026-06-01 | strip 9080121 | training A | trial 8 | outer loop | practice cart | 174.25 | TEST | bench
+2026-06-03 | strip 9080122 | calibration D | pass 5 | sensor bank D | trolley | 25.00 | TEST | bench
+2026-06-04 | strip 9080123 | calibration A | pass 3 | spare channel | pulse rig | 47.50 | TEST | bench
+2026-06-05 | strip 9080124 | calibration E | pass 7 | sensor bank E | trolley | 81.00 | TEST | bench
+2026-06-06 | strip 9080125 | calibration F | pass 4 | spare channel | pulse rig | 125.50 | TEST | bench
+2026-06-08 | strip 9080126 | calibration B | pass 7 | sensor bank B | trolley | 93.00 | TEST | bench
+2026-06-09 | strip 9080127 | calibration C | pass 9 | spare channel | pulse rig | 128.50 | TEST | bench
+2026-06-10 | strip 9080128 | calibration C | pass 4 | spare channel | pulse rig | 99.50 | TEST | bench
+2026-06-11 | strip 9080129 | calibration C | pass 1 | sensor bank C | trolley | 158.00 | TEST | bench
+2026-06-13 | strip 9080130 | calibration D | pass 8 | sensor bank D | trolley | 102.00 | TEST | bench
+2026-06-14 | strip 9080131 | calibration B | pass 8 | sensor bank B | trolley | 71.00 | TEST | bench
+2026-06-15 | strip 9080132 | calibration B | pass 4 | sensor bank B | trolley | 100.00 | TEST | bench
+2026-06-16 | strip 9080133 | calibration F | pass 1 | spare channel | pulse rig | 21.50 | TEST | bench
+2026-06-18 | strip 9080134 | calibration B | pass 9 | sensor bank B | trolley | 130.00 | TEST | bench
+2026-06-19 | strip 9080135 | calibration C | pass 9 | sensor bank C | trolley | 88.00 | TEST | bench
+2026-06-20 | strip 9080136 | training F | trial 1 | outer loop | practice cart | 175.25 | TEST | bench
+2026-06-21 | strip 9080137 | calibration A | pass 5 | sensor bank A | trolley | 34.00 | TEST | bench
+2026-06-23 | strip 9080138 | calibration F | pass 7 | sensor bank F | trolley | 143.00 | TEST | bench
+2026-06-24 | strip 9080139 | calibration F | pass 1 | sensor bank F | trolley | 92.00 | TEST | bench
+2026-06-25 | strip 9080140 | calibration D | pass 5 | spare channel | pulse rig | 193.50 | TEST | bench
+2026-06-26 | strip 9080141 | calibration E | pass 4 | sensor bank E | trolley | 137.00 | TEST | bench
+2026-06-28 | strip 9080142 | calibration B | pass 6 | sensor bank B | trolley | 142.00 | TEST | bench
+2026-06-29 | strip 9080143 | training E | trial 3 | outer loop | practice cart | 71.25 | TEST | bench
+2026-06-30 | strip 9080144 | calibration C | pass 6 | sensor bank C | trolley | 123.00 | TEST | bench
+2026-07-02 | strip 9080145 | training B | trial 4 | outer loop | practice cart | 46.25 | TEST | bench
+2026-07-03 | strip 9080146 | training B | trial 2 | outer loop | practice cart | 125.25 | TEST | bench
+2026-07-04 | strip 9080147 | calibration D | pass 8 | sensor bank D | trolley | 75.00 | TEST | bench
+2026-07-05 | strip 9080148 | calibration A | pass 1 | spare channel | pulse rig | 104.50 | TEST | bench
+2026-07-07 | strip 9080149 | training D | trial 7 | outer loop | practice cart | 38.25 | TEST | bench
+2026-07-08 | strip 9080150 | training D | trial 7 | outer loop | practice cart | 61.25 | TEST | bench
+2026-07-09 | strip 9080151 | calibration A | pass 9 | spare channel | pulse rig | 21.50 | TEST | bench
+2026-07-10 | strip 9080152 | calibration A | pass 1 | spare channel | pulse rig | 49.50 | TEST | bench
+2026-07-12 | strip 9080153 | calibration A | pass 5 | spare channel | pulse rig | 184.50 | TEST | bench
+2026-07-13 | strip 9080154 | calibration D | pass 1 | sensor bank D | trolley | 30.00 | TEST | bench
+2026-07-14 | strip 9080155 | calibration C | pass 7 | spare channel | pulse rig | 32.50 | TEST | bench
+2026-07-15 | strip 9080156 | calibration C | pass 6 | spare channel | pulse rig | 166.50 | TEST | bench
+2026-07-17 | strip 9080157 | training E | trial 3 | outer loop | practice cart | 56.25 | TEST | bench
+2026-07-18 | strip 9080158 | calibration B | pass 8 | spare channel | pulse rig | 117.50 | TEST | bench
+13:48:31.40 | CU-1841 | Copper | 1.4 | 4 | Flintwing/Veska | 30.40 | FIN | signed
+13:48:32.16 | CU-1842 | Copper | 1.4 | 1 | Mossbell/Delra | 31.16 | FIN | signed
+13:48:32.83 | CU-1843 | Copper | 1.4 | 2 | Reedfox/Tasko | 31.83 | FIN | signed
+13:48:33.10 | CU-1844 | Copper | 1.4 | 3 | Cloudfin/Davin | 32.10 | FIN | signed
+13:56:29.84 | CU-1901 | Copper | 2.1 | 1 | Flintwing/Irra | 29.84 | FIN | signed
+13:56:30.12 | CU-1902 | Copper | 2.1 | 2 | Mossbell/Brinno | 30.12 | FIN | signed
+13:56:30.55 | CU-1903 | Copper | 2.1 | 3 | Reedfox/Jorren | 30.55 | FIN | signed
+13:56:31.08 | CU-1904 | Copper | 2.1 | 4 | Cloudfin/Corlo | 31.08 | FIN | signed
+14:03:49.68 | CU-1941 | Copper | 2.2 | 2 | Flintwing/Tovin | 29.68 | FIN | signed
+14:03:50.24 | CU-1942 | Copper | 2.2 | 3 | Mossbell/Savi | 30.24 | FIN | signed
+14:03:50.91 | CU-1943 | Copper | 2.2 | 4 | Reedfox/Tasko | 30.91 | FIN | signed
+14:03:51.36 | CU-1944 | Copper | 2.2 | 1 | Cloudfin/Lessa | 31.36 | FIN | signed
+14:04:19.02 | CU-1944 | Copper | 2.2 | 1 | Cloudfin/Lessa | 31.36 | FIN | signed | retransmission of 14:03:51.36
+2026-07-19 | strip 9080159 | calibration A | pass 6 | spare channel | pulse rig | 42.50 | TEST | bench
+2026-07-20 | strip 9080160 | calibration B | pass 6 | sensor bank B | trolley | 28.00 | TEST | bench
+2026-07-22 | strip 9080161 | calibration A | pass 7 | sensor bank A | trolley | 21.00 | TEST | bench
+2026-07-23 | strip 9080162 | training D | trial 4 | outer loop | practice cart | 160.25 | TEST | bench
+2026-07-24 | strip 9080163 | calibration B | pass 5 | spare channel | pulse rig | 113.50 | TEST | bench
+2026-07-25 | strip 9080164 | calibration B | pass 8 | sensor bank B | trolley | 69.00 | TEST | bench
+2026-07-27 | strip 9080165 | calibration F | pass 5 | sensor bank F | trolley | 114.00 | TEST | bench
+2026-07-28 | strip 9080166 | calibration D | pass 1 | sensor bank D | trolley | 47.00 | TEST | bench
+2026-07-29 | strip 9080167 | training B | trial 8 | outer loop | practice cart | 77.25 | TEST | bench
+2026-07-30 | strip 9080168 | training E | trial 9 | outer loop | practice cart | 116.25 | TEST | bench
+2026-08-01 | strip 9080169 | training C | trial 6 | outer loop | practice cart | 64.25 | TEST | bench
+2026-08-02 | strip 9080170 | training F | trial 6 | outer loop | practice cart | 116.25 | TEST | bench
+2026-08-03 | strip 9080171 | calibration F | pass 8 | sensor bank F | trolley | 48.00 | TEST | bench
+2026-08-04 | strip 9080172 | training A | trial 3 | outer loop | practice cart | 26.25 | TEST | bench
+2026-08-06 | strip 9080173 | calibration B | pass 9 | spare channel | pulse rig | 134.50 | TEST | bench
+2026-08-07 | strip 9080174 | training A | trial 7 | outer loop | practice cart | 167.25 | TEST | bench
+2026-08-08 | strip 9080175 | calibration F | pass 7 | sensor bank F | trolley | 193.00 | TEST | bench
+2026-08-09 | strip 9080176 | calibration D | pass 1 | spare channel | pulse rig | 181.50 | TEST | bench
+2026-08-11 | strip 9080177 | training C | trial 9 | outer loop | practice cart | 40.25 | TEST | bench
+2026-08-12 | strip 9080178 | calibration B | pass 4 | spare channel | pulse rig | 102.50 | TEST | bench
+2026-08-13 | strip 9080179 | calibration C | pass 7 | sensor bank C | trolley | 179.00 | TEST | bench
+2026-08-14 | strip 9080180 | calibration D | pass 7 | spare channel | pulse rig | 160.50 | TEST | bench
+2026-08-16 | strip 9080181 | training D | trial 2 | outer loop | practice cart | 78.25 | TEST | bench
+2026-08-17 | strip 9080182 | calibration F | pass 5 | spare channel | pulse rig | 107.50 | TEST | bench
+2026-08-18 | strip 9080183 | calibration F | pass 2 | spare channel | pulse rig | 85.50 | TEST | bench
+2026-08-19 | strip 9080184 | calibration A | pass 8 | spare channel | pulse rig | 124.50 | TEST | bench
+2026-08-21 | strip 9080185 | calibration C | pass 3 | spare channel | pulse rig | 41.50 | TEST | bench
+2026-08-22 | strip 9080186 | training A | trial 1 | outer loop | practice cart | 77.25 | TEST | bench
+2026-08-23 | strip 9080187 | calibration C | pass 7 | spare channel | pulse rig | 58.50 | TEST | bench
+2026-08-24 | strip 9080188 | training D | trial 3 | outer loop | practice cart | 173.25 | TEST | bench
+2026-08-26 | strip 9080189 | training F | trial 7 | outer loop | practice cart | 37.25 | TEST | bench
+2026-08-27 | strip 9080190 | calibration E | pass 8 | sensor bank E | trolley | 173.00 | TEST | bench
+2026-08-28 | strip 9080191 | calibration B | pass 7 | spare channel | pulse rig | 199.50 | TEST | bench
+2026-08-29 | strip 9080192 | calibration F | pass 8 | spare channel | pulse rig | 105.50 | TEST | bench
+2026-08-31 | strip 9080193 | training C | trial 1 | outer loop | practice cart | 79.25 | TEST | bench
+2026-09-01 | strip 9080194 | calibration F | pass 7 | spare channel | pulse rig | 83.50 | TEST | bench
+2026-09-02 | strip 9080195 | calibration C | pass 3 | spare channel | pulse rig | 97.50 | TEST | bench
+2026-09-04 | strip 9080196 | calibration C | pass 8 | spare channel | pulse rig | 174.50 | TEST | bench
+2026-09-05 | strip 9080197 | training A | trial 5 | outer loop | practice cart | 42.25 | TEST | bench
+2026-09-06 | strip 9080198 | calibration E | pass 5 | sensor bank E | trolley | 104.00 | TEST | bench
+2026-09-07 | strip 9080199 | calibration E | pass 7 | sensor bank E | trolley | 35.00 | TEST | bench
+2026-09-09 | strip 9080200 | training E | trial 7 | outer loop | practice cart | 113.25 | TEST | bench
+2026-09-10 | strip 9080201 | training F | trial 3 | outer loop | practice cart | 78.25 | TEST | bench
+2026-09-11 | strip 9080202 | calibration C | pass 5 | sensor bank C | trolley | 45.00 | TEST | bench
+2026-09-12 | strip 9080203 | training C | trial 8 | outer loop | practice cart | 180.25 | TEST | bench
+2026-09-14 | strip 9080204 | calibration E | pass 5 | sensor bank E | trolley | 44.00 | TEST | bench
+2026-09-15 | strip 9080205 | calibration E | pass 3 | sensor bank E | trolley | 145.00 | TEST | bench
+2026-09-16 | strip 9080206 | calibration E | pass 2 | spare channel | pulse rig | 109.50 | TEST | bench
+2026-09-17 | strip 9080207 | calibration A | pass 3 | sensor bank A | trolley | 98.00 | TEST | bench
+2026-09-19 | strip 9080208 | calibration B | pass 9 | sensor bank B | trolley | 180.00 | TEST | bench
+2026-09-20 | strip 9080209 | calibration A | pass 1 | sensor bank A | trolley | 98.00 | TEST | bench
+2026-09-21 | strip 9080210 | calibration B | pass 6 | sensor bank B | trolley | 153.00 | TEST | bench
+2026-09-22 | strip 9080211 | training C | trial 7 | outer loop | practice cart | 166.25 | TEST | bench
+2026-09-24 | strip 9080212 | calibration D | pass 6 | spare channel | pulse rig | 43.50 | TEST | bench
+2026-09-25 | strip 9080213 | calibration C | pass 2 | spare channel | pulse rig | 90.50 | TEST | bench
+2026-09-26 | strip 9080214 | calibration C | pass 6 | spare channel | pulse rig | 112.50 | TEST | bench
+2026-09-27 | strip 9080215 | calibration E | pass 4 | sensor bank E | trolley | 22.00 | TEST | bench
+2026-09-29 | strip 9080216 | training E | trial 3 | outer loop | practice cart | 169.25 | TEST | bench
+2026-09-30 | strip 9080217 | calibration F | pass 5 | spare channel | pulse rig | 74.50 | TEST | bench
+2026-10-01 | strip 9080218 | training D | trial 2 | outer loop | practice cart | 188.25 | TEST | bench
+2026-10-02 | strip 9080219 | calibration C | pass 2 | sensor bank C | trolley | 25.00 | TEST | bench
+2026-10-04 | strip 9080220 | training C | trial 2 | outer loop | practice cart | 23.25 | TEST | bench
+2026-10-05 | strip 9080221 | calibration F | pass 8 | spare channel | pulse rig | 74.50 | TEST | bench
+2026-10-06 | strip 9080222 | calibration C | pass 9 | sensor bank C | trolley | 102.00 | TEST | bench
+2026-10-07 | strip 9080223 | training D | trial 2 | outer loop | practice cart | 127.25 | TEST | bench
+2026-10-09 | strip 9080224 | calibration E | pass 4 | spare channel | pulse rig | 147.50 | TEST | bench
+2026-10-10 | strip 9080225 | training F | trial 8 | outer loop | practice cart | 31.25 | TEST | bench
+2026-10-11 | strip 9080226 | calibration C | pass 2 | spare channel | pulse rig | 136.50 | TEST | bench
+2026-10-12 | strip 9080227 | calibration F | pass 7 | spare channel | pulse rig | 36.50 | TEST | bench
+2026-10-14 | strip 9080228 | calibration B | pass 9 | spare channel | pulse rig | 24.50 | TEST | bench
+2026-10-15 | strip 9080229 | calibration E | pass 9 | sensor bank E | trolley | 22.00 | TEST | bench
+2026-10-16 | strip 9080230 | training C | trial 4 | outer loop | practice cart | 188.25 | TEST | bench
+2026-10-17 | strip 9080231 | training B | trial 5 | outer loop | practice cart | 105.25 | TEST | bench
+2026-10-19 | strip 9080232 | calibration C | pass 2 | sensor bank C | trolley | 186.00 | TEST | bench
+2026-10-20 | strip 9080233 | training D | trial 4 | outer loop | practice cart | 94.25 | TEST | bench
+2026-10-21 | strip 9080234 | calibration C | pass 5 | sensor bank C | trolley | 155.00 | TEST | bench
+2026-10-22 | strip 9080235 | calibration A | pass 1 | spare channel | pulse rig | 71.50 | TEST | bench
+2026-10-24 | strip 9080236 | calibration E | pass 5 | spare channel | pulse rig | 44.50 | TEST | bench
+2026-10-25 | strip 9080237 | training D | trial 7 | outer loop | practice cart | 75.25 | TEST | bench
+2026-10-26 | strip 9080238 | calibration A | pass 6 | sensor bank A | trolley | 33.00 | TEST | bench
+2026-10-27 | strip 9080239 | calibration E | pass 7 | sensor bank E | trolley | 164.00 | TEST | bench
+2026-10-29 | strip 9080240 | training D | trial 4 | outer loop | practice cart | 179.25 | TEST | bench
+2026-10-30 | strip 9080241 | calibration A | pass 1 | sensor bank A | trolley | 69.00 | TEST | bench
+2026-10-31 | strip 9080242 | calibration D | pass 5 | sensor bank D | trolley | 46.00 | TEST | bench
+2026-11-02 | strip 9080243 | calibration C | pass 1 | sensor bank C | trolley | 92.00 | TEST | bench
+2026-11-03 | strip 9080244 | calibration D | pass 3 | spare channel | pulse rig | 109.50 | TEST | bench
+2026-11-04 | strip 9080245 | calibration B | pass 1 | spare channel | pulse rig | 190.50 | TEST | bench
+2026-11-05 | strip 9080246 | calibration F | pass 9 | spare channel | pulse rig | 165.50 | TEST | bench
+2026-11-07 | strip 9080247 | calibration E | pass 1 | spare channel | pulse rig | 22.50 | TEST | bench
+2026-11-08 | strip 9080248 | training F | trial 5 | outer loop | practice cart | 70.25 | TEST | bench
+2026-11-09 | strip 9080249 | training F | trial 2 | outer loop | practice cart | 188.25 | TEST | bench
+2026-11-10 | strip 9080250 | calibration C | pass 4 | spare channel | pulse rig | 174.50 | TEST | bench
+2026-11-12 | strip 9080251 | calibration D | pass 8 | spare channel | pulse rig | 22.50 | TEST | bench
+2026-11-13 | strip 9080252 | training A | trial 3 | outer loop | practice cart | 82.25 | TEST | bench
+2026-11-14 | strip 9080253 | calibration B | pass 5 | sensor bank B | trolley | 160.00 | TEST | bench
+2026-11-15 | strip 9080254 | calibration B | pass 3 | spare channel | pulse rig | 78.50 | TEST | bench
+2026-11-17 | strip 9080255 | calibration D | pass 4 | spare channel | pulse rig | 175.50 | TEST | bench
+2026-11-18 | strip 9080256 | calibration C | pass 3 | spare channel | pulse rig | 118.50 | TEST | bench
+2026-11-19 | strip 9080257 | calibration F | pass 3 | spare channel | pulse rig | 106.50 | TEST | bench
+2026-11-20 | strip 9080258 | calibration E | pass 4 | spare channel | pulse rig | 95.50 | TEST | bench
+2026-11-22 | strip 9080259 | training D | trial 5 | outer loop | practice cart | 41.25 | TEST | bench
+2026-11-23 | strip 9080260 | training D | trial 3 | outer loop | practice cart | 183.25 | TEST | bench
+2026-11-24 | strip 9080261 | training A | trial 7 | outer loop | practice cart | 30.25 | TEST | bench
+2026-11-25 | strip 9080262 | calibration B | pass 5 | spare channel | pulse rig | 88.50 | TEST | bench
+2026-11-27 | strip 9080263 | calibration C | pass 7 | spare channel | pulse rig | 156.50 | TEST | bench
+2026-11-28 | strip 9080264 | calibration B | pass 8 | spare channel | pulse rig | 97.50 | TEST | bench
+2026-11-29 | strip 9080265 | calibration B | pass 9 | spare channel | pulse rig | 84.50 | TEST | bench
+2026-11-30 | strip 9080266 | calibration D | pass 1 | sensor bank D | trolley | 99.00 | TEST | bench
+2026-12-02 | strip 9080267 | calibration A | pass 9 | sensor bank A | trolley | 41.00 | TEST | bench
+2026-12-03 | strip 9080268 | calibration C | pass 2 | spare channel | pulse rig | 96.50 | TEST | bench
+2026-12-04 | strip 9080269 | calibration D | pass 5 | sensor bank D | trolley | 64.00 | TEST | bench
+2026-12-05 | strip 9080270 | calibration D | pass 2 | sensor bank D | trolley | 85.00 | TEST | bench
+2026-12-07 | strip 9080271 | calibration D | pass 2 | sensor bank D | trolley | 101.00 | TEST | bench
+2026-12-08 | strip 9080272 | calibration D | pass 4 | spare channel | pulse rig | 21.50 | TEST | bench
+2026-12-09 | strip 9080273 | training E | trial 7 | outer loop | practice cart | 48.25 | TEST | bench
+2026-12-10 | strip 9080274 | calibration E | pass 4 | spare channel | pulse rig | 83.50 | TEST | bench
+2026-12-12 | strip 9080275 | calibration D | pass 4 | spare channel | pulse rig | 58.50 | TEST | bench
+2026-12-13 | strip 9080276 | training E | trial 3 | outer loop | practice cart | 22.25 | TEST | bench
+2026-12-14 | strip 9080277 | calibration E | pass 5 | sensor bank E | trolley | 56.00 | TEST | bench
+2026-12-15 | strip 9080278 | calibration B | pass 6 | spare channel | pulse rig | 80.50 | TEST | bench
+2026-12-17 | strip 9080279 | training E | trial 7 | outer loop | practice cart | 52.25 | TEST | bench
+2026-12-18 | strip 9080280 | training B | trial 6 | outer loop | practice cart | 41.25 | TEST | bench
+2026-12-19 | strip 9080281 | calibration F | pass 9 | spare channel | pulse rig | 147.50 | TEST | bench
+2026-12-20 | strip 9080282 | training F | trial 9 | outer loop | practice cart | 125.25 | TEST | bench
+2026-12-22 | strip 9080283 | calibration D | pass 7 | sensor bank D | trolley | 195.00 | TEST | bench
+2026-12-23 | strip 9080284 | calibration D | pass 3 | spare channel | pulse rig | 97.50 | TEST | bench
+2026-12-24 | strip 9080285 | training B | trial 4 | outer loop | practice cart | 199.25 | TEST | bench
+2026-12-25 | strip 9080286 | training B | trial 9 | outer loop | practice cart | 61.25 | TEST | bench
+2026-12-27 | strip 9080287 | training D | trial 1 | outer loop | practice cart | 147.25 | TEST | bench
+2026-12-28 | strip 9080288 | training D | trial 6 | outer loop | practice cart | 193.25 | TEST | bench
+2026-12-29 | strip 9080289 | training D | trial 1 | outer loop | practice cart | 137.25 | TEST | bench
+The printer transmits individual finish packets as the runners cross.
+
+$ scoring snapshot --flight copper --at 13:54:00 --format table
+CIRCUIT 1 CERTIFIED CARRY
+Team         Scoring turns   Adjusted seconds   Outstanding inquiries
+Flintwing          4              122.40         none
+Mossbell           4              123.10         none
+Reedfox            4              121.85         none
+Cloudfin           4              124.00         none
+
+Carry includes all circuit 1 adjustments.
+Certified by the scoring bench at 13:52:41.
+Use the carry once. The last exchange of circuit 1 is also present in the strip register.
+
+$ meetdesk report BW26 --section judges-and-rulings --through 14:07:00
+JUDGES' OBSERVATIONS AND REFEREE RULINGS / 2026
+Columns: time | reference | flight | linked strip | origin | finding | disposition
+Observation entries are advisory until a referee disposition is signed.
+2026-01-01 | observation 9100000 | practice E | drill 4 | steward | bib 173 readable | filed
+2026-01-02 | observation 9100001 | practice F | drill 5 | rail judge | marker 95 upright | filed
+2026-01-04 | observation 9100002 | novice A | drill 4 | lane aide | baton rack A checked | filed
+2026-01-05 | observation 9100003 | novice D | drill 9 | lane aide | baton rack D checked | filed
+2026-01-07 | observation 9100004 | novice A | drill 5 | lane aide | baton rack A checked | filed
+2026-01-08 | observation 9100005 | practice D | drill 9 | rail judge | marker 79 upright | filed
+2026-01-10 | observation 9100006 | novice B | drill 8 | lane aide | baton rack B checked | filed
+2026-01-11 | observation 9100007 | practice E | drill 7 | rail judge | marker 161 upright | filed
+2026-01-13 | observation 9100008 | practice C | drill 8 | rail judge | marker 142 upright | filed
+2026-01-15 | observation 9100009 | practice C | drill 7 | rail judge | marker 189 upright | filed
+2026-01-16 | observation 9100010 | novice E | drill 8 | lane aide | baton rack E checked | filed
+2026-01-18 | observation 9100011 | novice F | drill 8 | lane aide | baton rack F checked | filed
+2026-01-19 | observation 9100012 | practice D | drill 9 | steward | bib 168 readable | filed
+2026-01-21 | observation 9100013 | practice D | drill 1 | steward | bib 100 readable | filed
+2026-01-22 | observation 9100014 | novice F | drill 9 | lane aide | baton rack F checked | filed
+2026-01-24 | observation 9100015 | novice E | drill 2 | lane aide | baton rack E checked | filed
+2026-01-26 | observation 9100016 | novice E | drill 3 | lane aide | baton rack E checked | filed
+2026-01-27 | observation 9100017 | practice C | drill 4 | rail judge | marker 37 upright | filed
+2026-01-29 | observation 9100018 | practice D | drill 4 | rail judge | marker 132 upright | filed
+2026-01-30 | observation 9100019 | practice F | drill 9 | rail judge | marker 27 upright | filed
+2026-02-01 | observation 9100020 | novice C | drill 7 | lane aide | baton rack C checked | filed
+2026-02-02 | observation 9100021 | practice B | drill 1 | steward | bib 117 readable | filed
+2026-02-04 | observation 9100022 | practice D | drill 9 | steward | bib 117 readable | filed
+2026-02-06 | observation 9100023 | practice D | drill 9 | steward | bib 176 readable | filed
+2026-02-07 | observation 9100024 | practice E | drill 7 | rail judge | marker 103 upright | filed
+2026-02-09 | observation 9100025 | practice F | drill 8 | steward | bib 131 readable | filed
+2026-02-10 | observation 9100026 | practice A | drill 9 | steward | bib 158 readable | filed
+2026-02-12 | observation 9100027 | practice B | drill 6 | rail judge | marker 125 upright | filed
+2026-02-13 | observation 9100028 | practice D | drill 2 | rail judge | marker 82 upright | filed
+2026-02-15 | observation 9100029 | practice B | drill 8 | steward | bib 109 readable | filed
+2026-02-17 | observation 9100030 | practice D | drill 3 | steward | bib 23 readable | filed
+2026-02-18 | observation 9100031 | practice A | drill 5 | steward | bib 80 readable | filed
+2026-02-20 | observation 9100032 | novice D | drill 1 | lane aide | baton rack D checked | filed
+2026-02-21 | observation 9100033 | practice B | drill 4 | steward | bib 148 readable | filed
+2026-02-23 | observation 9100034 | practice D | drill 8 | steward | bib 147 readable | filed
+2026-02-24 | observation 9100035 | practice F | drill 8 | rail judge | marker 81 upright | filed
+2026-02-26 | observation 9100036 | practice C | drill 6 | steward | bib 144 readable | filed
+2026-02-28 | observation 9100037 | novice F | drill 6 | lane aide | baton rack F checked | filed
+2026-03-01 | observation 9100038 | novice F | drill 9 | lane aide | baton rack F checked | filed
+2026-03-03 | observation 9100039 | practice C | drill 4 | rail judge | marker 115 upright | filed
+2026-03-04 | observation 9100040 | novice D | drill 4 | lane aide | baton rack D checked | filed
+2026-03-06 | observation 9100041 | practice C | drill 7 | steward | bib 161 readable | filed
+2026-03-07 | observation 9100042 | practice B | drill 3 | steward | bib 157 readable | filed
+2026-03-09 | observation 9100043 | practice E | drill 4 | steward | bib 118 readable | filed
+2026-03-11 | observation 9100044 | novice C | drill 1 | lane aide | baton rack C checked | filed
+2026-03-12 | observation 9100045 | practice F | drill 9 | rail judge | marker 169 upright | filed
+2026-03-14 | observation 9100046 | practice F | drill 9 | rail judge | marker 42 upright | filed
+2026-03-15 | observation 9100047 | novice D | drill 3 | lane aide | baton rack D checked | filed
+2026-03-17 | observation 9100048 | novice F | drill 3 | lane aide | baton rack F checked | filed
+2026-03-18 | observation 9100049 | practice A | drill 6 | rail judge | marker 63 upright | filed
+2026-03-20 | observation 9100050 | practice F | drill 6 | steward | bib 156 readable | filed
+2026-03-22 | observation 9100051 | novice B | drill 4 | lane aide | baton rack B checked | filed
+2026-03-23 | observation 9100052 | novice A | drill 5 | lane aide | baton rack A checked | filed
+2026-03-25 | observation 9100053 | novice A | drill 4 | lane aide | baton rack A checked | filed
+2026-03-26 | observation 9100054 | practice E | drill 4 | steward | bib 29 readable | filed
+2026-03-28 | observation 9100055 | novice A | drill 7 | lane aide | baton rack A checked | filed
+2026-03-29 | observation 9100056 | practice C | drill 7 | rail judge | marker 132 upright | filed
+2026-03-31 | observation 9100057 | practice F | drill 3 | rail judge | marker 60 upright | filed
+2026-04-02 | observation 9100058 | practice B | drill 6 | rail judge | marker 84 upright | filed
+2026-04-03 | observation 9100059 | practice E | drill 7 | steward | bib 30 readable | filed
+2026-04-05 | observation 9100060 | novice F | drill 1 | lane aide | baton rack F checked | filed
+2026-04-06 | observation 9100061 | practice A | drill 3 | rail judge | marker 161 upright | filed
+2026-04-08 | observation 9100062 | practice F | drill 3 | steward | bib 57 readable | filed
+2026-04-09 | observation 9100063 | practice E | drill 9 | steward | bib 72 readable | filed
+2026-04-11 | observation 9100064 | practice E | drill 5 | rail judge | marker 122 upright | filed
+2026-04-12 | observation 9100065 | practice F | drill 3 | rail judge | marker 92 upright | filed
+2026-04-14 | observation 9100066 | novice C | drill 7 | lane aide | baton rack C checked | filed
+2026-04-16 | observation 9100067 | practice E | drill 6 | steward | bib 154 readable | filed
+2026-04-17 | observation 9100068 | practice B | drill 5 | steward | bib 59 readable | filed
+2026-04-19 | observation 9100069 | practice E | drill 7 | rail judge | marker 59 upright | filed
+2026-04-20 | observation 9100070 | novice B | drill 5 | lane aide | baton rack B checked | filed
+2026-04-22 | observation 9100071 | novice C | drill 7 | lane aide | baton rack C checked | filed
+2026-04-23 | observation 9100072 | practice D | drill 6 | rail judge | marker 182 upright | filed
+2026-04-25 | observation 9100073 | novice E | drill 8 | lane aide | baton rack E checked | filed
+2026-04-27 | observation 9100074 | practice F | drill 7 | rail judge | marker 172 upright | filed
+2026-04-28 | observation 9100075 | practice E | drill 7 | rail judge | marker 58 upright | filed
+2026-04-30 | observation 9100076 | practice D | drill 2 | steward | bib 88 readable | filed
+13:57:12 | CU-J31 | Copper | CU-1903 | bend judge | Reedfox runner stepped on the painted border without gaining ground | referred
+13:58:36 | CU-R31 | Copper | CU-1903 | referee Sella | retain the finish and add 1.50 seconds for the border step | PEN signed
+14:03:55 | CU-J38 | Copper | CU-1942 | exchange judge | Mossbell baton appeared to leave the grip before the white mark | referred
+14:04:08 | CU-J39 | Copper | CU-1943 | rail judge | loose divider entered Reedfox lane during the approach | referred
+14:05:42 | CU-R38 | Copper | CU-1942 | referee Sella | hand remained on baton through the mark; original finish stands | FIN signed
+14:06:28 | CU-R39 | Copper | CU-1943 | referee Sella | external interference; replace original finish with neutral passage, same runner to recover, no awarded time | NTL signed
+14:06:45 | CU-J40 | Copper | CU-1944 | lane aide | second print received after restart | equipment inquiry only, no scoring objection
+2026-05-01 | observation 9100077 | practice B | drill 3 | steward | bib 97 readable | filed
+2026-05-03 | observation 9100078 | novice D | drill 7 | lane aide | baton rack D checked | filed
+2026-05-04 | observation 9100079 | practice A | drill 3 | steward | bib 95 readable | filed
+2026-05-06 | observation 9100080 | practice C | drill 9 | steward | bib 191 readable | filed
+2026-05-08 | observation 9100081 | practice D | drill 7 | rail judge | marker 163 upright | filed
+2026-05-09 | observation 9100082 | novice E | drill 7 | lane aide | baton rack E checked | filed
+2026-05-11 | observation 9100083 | novice B | drill 4 | lane aide | baton rack B checked | filed
+2026-05-12 | observation 9100084 | novice A | drill 5 | lane aide | baton rack A checked | filed
+2026-05-14 | observation 9100085 | novice F | drill 6 | lane aide | baton rack F checked | filed
+2026-05-15 | observation 9100086 | novice F | drill 3 | lane aide | baton rack F checked | filed
+2026-05-17 | observation 9100087 | practice F | drill 8 | steward | bib 172 readable | filed
+2026-05-19 | observation 9100088 | novice C | drill 3 | lane aide | baton rack C checked | filed
+2026-05-20 | observation 9100089 | practice B | drill 2 | rail judge | marker 40 upright | filed
+2026-05-22 | observation 9100090 | novice C | drill 9 | lane aide | baton rack C checked | filed
+2026-05-23 | observation 9100091 | practice C | drill 5 | rail judge | marker 31 upright | filed
+2026-05-25 | observation 9100092 | practice B | drill 6 | rail judge | marker 140 upright | filed
+2026-05-26 | observation 9100093 | novice D | drill 6 | lane aide | baton rack D checked | filed
+2026-05-28 | observation 9100094 | practice D | drill 9 | steward | bib 71 readable | filed
+2026-05-30 | observation 9100095 | novice C | drill 9 | lane aide | baton rack C checked | filed
+2026-05-31 | observation 9100096 | novice F | drill 4 | lane aide | baton rack F checked | filed
+2026-06-02 | observation 9100097 | practice E | drill 3 | rail judge | marker 90 upright | filed
+2026-06-03 | observation 9100098 | practice C | drill 8 | steward | bib 90 readable | filed
+2026-06-05 | observation 9100099 | practice F | drill 2 | rail judge | marker 194 upright | filed
+2026-06-06 | observation 9100100 | novice F | drill 3 | lane aide | baton rack F checked | filed
+2026-06-08 | observation 9100101 | novice A | drill 8 | lane aide | baton rack A checked | filed
+2026-06-10 | observation 9100102 | novice A | drill 4 | lane aide | baton rack A checked | filed
+2026-06-11 | observation 9100103 | practice F | drill 8 | rail judge | marker 68 upright | filed
+2026-06-13 | observation 9100104 | practice F | drill 4 | steward | bib 73 readable | filed
+2026-06-14 | observation 9100105 | novice D | drill 6 | lane aide | baton rack D checked | filed
+2026-06-16 | observation 9100106 | practice B | drill 7 | steward | bib 187 readable | filed
+2026-06-17 | observation 9100107 | novice C | drill 6 | lane aide | baton rack C checked | filed
+2026-06-19 | observation 9100108 | practice C | drill 6 | rail judge | marker 27 upright | filed
+2026-06-21 | observation 9100109 | practice E | drill 3 | rail judge | marker 81 upright | filed
+2026-06-22 | observation 9100110 | practice E | drill 2 | steward | bib 129 readable | filed
+2026-06-24 | observation 9100111 | novice D | drill 7 | lane aide | baton rack D checked | filed
+2026-06-25 | observation 9100112 | practice C | drill 2 | steward | bib 35 readable | filed
+2026-06-27 | observation 9100113 | practice E | drill 4 | steward | bib 180 readable | filed
+2026-06-28 | observation 9100114 | practice F | drill 4 | steward | bib 84 readable | filed
+2026-06-30 | observation 9100115 | practice F | drill 8 | rail judge | marker 148 upright | filed
+2026-07-02 | observation 9100116 | practice B | drill 2 | rail judge | marker 89 upright | filed
+2026-07-03 | observation 9100117 | practice F | drill 6 | steward | bib 58 readable | filed
+2026-07-05 | observation 9100118 | novice B | drill 8 | lane aide | baton rack B checked | filed
+2026-07-06 | observation 9100119 | practice C | drill 7 | steward | bib 153 readable | filed
+2026-07-08 | observation 9100120 | practice A | drill 9 | steward | bib 141 readable | filed
+2026-07-09 | observation 9100121 | practice D | drill 2 | steward | bib 57 readable | filed
+2026-07-11 | observation 9100122 | practice B | drill 2 | rail judge | marker 134 upright | filed
+2026-07-12 | observation 9100123 | novice A | drill 9 | lane aide | baton rack A checked | filed
+2026-07-14 | observation 9100124 | practice F | drill 5 | rail judge | marker 91 upright | filed
+2026-07-16 | observation 9100125 | novice E | drill 6 | lane aide | baton rack E checked | filed
+2026-07-17 | observation 9100126 | novice A | drill 9 | lane aide | baton rack A checked | filed
+2026-07-19 | observation 9100127 | novice F | drill 5 | lane aide | baton rack F checked | filed
+2026-07-20 | observation 9100128 | practice E | drill 5 | rail judge | marker 181 upright | filed
+2026-07-22 | observation 9100129 | practice B | drill 1 | rail judge | marker 84 upright | filed
+2026-07-23 | observation 9100130 | practice E | drill 6 | rail judge | marker 167 upright | filed
+2026-07-25 | observation 9100131 | novice E | drill 5 | lane aide | baton rack E checked | filed
+2026-07-27 | observation 9100132 | practice A | drill 8 | rail judge | marker 53 upright | filed
+2026-07-28 | observation 9100133 | practice D | drill 4 | steward | bib 136 readable | filed
+2026-07-30 | observation 9100134 | novice E | drill 4 | lane aide | baton rack E checked | filed
+2026-07-31 | observation 9100135 | novice E | drill 3 | lane aide | baton rack E checked | filed
+2026-08-02 | observation 9100136 | practice B | drill 1 | steward | bib 188 readable | filed
+2026-08-03 | observation 9100137 | practice A | drill 9 | steward | bib 45 readable | filed
+2026-08-05 | observation 9100138 | practice A | drill 8 | rail judge | marker 76 upright | filed
+2026-08-07 | observation 9100139 | practice E | drill 6 | rail judge | marker 31 upright | filed
+2026-08-08 | observation 9100140 | novice D | drill 2 | lane aide | baton rack D checked | filed
+2026-08-10 | observation 9100141 | practice E | drill 1 | steward | bib 167 readable | filed
+2026-08-11 | observation 9100142 | practice B | drill 4 | steward | bib 185 readable | filed
+2026-08-13 | observation 9100143 | practice F | drill 2 | rail judge | marker 122 upright | filed
+2026-08-14 | observation 9100144 | practice A | drill 6 | rail judge | marker 44 upright | filed
+2026-08-16 | observation 9100145 | novice E | drill 5 | lane aide | baton rack E checked | filed
+2026-08-18 | observation 9100146 | practice C | drill 6 | rail judge | marker 50 upright | filed
+2026-08-19 | observation 9100147 | practice B | drill 5 | rail judge | marker 59 upright | filed
+2026-08-21 | observation 9100148 | novice C | drill 1 | lane aide | baton rack C checked | filed
+2026-08-22 | observation 9100149 | novice E | drill 2 | lane aide | baton rack E checked | filed
+2026-08-24 | observation 9100150 | novice F | drill 3 | lane aide | baton rack F checked | filed
+2026-08-25 | observation 9100151 | practice D | drill 6 | steward | bib 159 readable | filed
+2026-08-27 | observation 9100152 | practice A | drill 6 | rail judge | marker 143 upright | filed
+2026-08-29 | observation 9100153 | practice B | drill 9 | steward | bib 138 readable | filed
+2026-08-30 | observation 9100154 | novice E | drill 3 | lane aide | baton rack E checked | filed
+2026-09-01 | observation 9100155 | practice B | drill 9 | steward | bib 62 readable | filed
+2026-09-02 | observation 9100156 | practice F | drill 3 | rail judge | marker 26 upright | filed
+2026-09-04 | observation 9100157 | novice F | drill 5 | lane aide | baton rack F checked | filed
+2026-09-05 | observation 9100158 | practice C | drill 7 | steward | bib 198 readable | filed
+2026-09-07 | observation 9100159 | practice B | drill 4 | rail judge | marker 31 upright | filed
+2026-09-09 | observation 9100160 | novice B | drill 6 | lane aide | baton rack B checked | filed
+2026-09-10 | observation 9100161 | practice A | drill 6 | rail judge | marker 79 upright | filed
+2026-09-12 | observation 9100162 | novice D | drill 6 | lane aide | baton rack D checked | filed
+2026-09-13 | observation 9100163 | practice A | drill 6 | steward | bib 158 readable | filed
+2026-09-15 | observation 9100164 | practice C | drill 7 | rail judge | marker 75 upright | filed
+2026-09-16 | observation 9100165 | novice A | drill 8 | lane aide | baton rack A checked | filed
+2026-09-18 | observation 9100166 | novice C | drill 7 | lane aide | baton rack C checked | filed
+2026-09-20 | observation 9100167 | practice A | drill 3 | rail judge | marker 148 upright | filed
+2026-09-21 | observation 9100168 | novice E | drill 3 | lane aide | baton rack E checked | filed
+2026-09-23 | observation 9100169 | practice F | drill 1 | rail judge | marker 130 upright | filed
+2026-09-24 | observation 9100170 | practice C | drill 3 | steward | bib 172 readable | filed
+2026-09-26 | observation 9100171 | novice C | drill 1 | lane aide | baton rack C checked | filed
+2026-09-27 | observation 9100172 | practice D | drill 2 | rail judge | marker 35 upright | filed
+2026-09-29 | observation 9100173 | practice D | drill 7 | steward | bib 136 readable | filed
+2026-10-01 | observation 9100174 | practice D | drill 3 | steward | bib 24 readable | filed
+2026-10-02 | observation 9100175 | practice E | drill 6 | rail judge | marker 191 upright | filed
+2026-10-04 | observation 9100176 | novice A | drill 4 | lane aide | baton rack A checked | filed
+2026-10-05 | observation 9100177 | practice A | drill 2 | rail judge | marker 32 upright | filed
+2026-10-07 | observation 9100178 | practice F | drill 2 | rail judge | marker 120 upright | filed
+2026-10-08 | observation 9100179 | practice A | drill 3 | rail judge | marker 86 upright | filed
+2026-10-10 | observation 9100180 | practice C | drill 6 | steward | bib 48 readable | filed
+2026-10-11 | observation 9100181 | practice B | drill 4 | rail judge | marker 55 upright | filed
+2026-10-13 | observation 9100182 | novice C | drill 8 | lane aide | baton rack C checked | filed
+2026-10-15 | observation 9100183 | practice F | drill 3 | steward | bib 189 readable | filed
+2026-10-16 | observation 9100184 | practice E | drill 8 | steward | bib 45 readable | filed
+2026-10-18 | observation 9100185 | practice F | drill 3 | rail judge | marker 101 upright | filed
+2026-10-19 | observation 9100186 | practice F | drill 4 | steward | bib 161 readable | filed
+2026-10-21 | observation 9100187 | practice F | drill 5 | rail judge | marker 151 upright | filed
+2026-10-22 | observation 9100188 | novice E | drill 7 | lane aide | baton rack E checked | filed
+2026-10-24 | observation 9100189 | novice D | drill 1 | lane aide | baton rack D checked | filed
+2026-10-26 | observation 9100190 | novice B | drill 6 | lane aide | baton rack B checked | filed
+2026-10-27 | observation 9100191 | practice D | drill 9 | steward | bib 166 readable | filed
+2026-10-29 | observation 9100192 | practice D | drill 5 | steward | bib 148 readable | filed
+2026-10-30 | observation 9100193 | practice B | drill 2 | steward | bib 77 readable | filed
+2026-11-01 | observation 9100194 | novice D | drill 8 | lane aide | baton rack D checked | filed
+2026-11-02 | observation 9100195 | novice F | drill 9 | lane aide | baton rack F checked | filed
+2026-11-04 | observation 9100196 | practice D | drill 1 | rail judge | marker 129 upright | filed
+2026-11-06 | observation 9100197 | novice F | drill 5 | lane aide | baton rack F checked | filed
+2026-11-07 | observation 9100198 | practice A | drill 7 | steward | bib 98 readable | filed
+2026-11-09 | observation 9100199 | practice B | drill 6 | rail judge | marker 67 upright | filed
+2026-11-10 | observation 9100200 | novice E | drill 6 | lane aide | baton rack E checked | filed
+2026-11-12 | observation 9100201 | practice B | drill 8 | steward | bib 78 readable | filed
+2026-11-13 | observation 9100202 | practice D | drill 7 | rail judge | marker 155 upright | filed
+2026-11-15 | observation 9100203 | practice F | drill 6 | rail judge | marker 110 upright | filed
+2026-11-17 | observation 9100204 | practice C | drill 3 | rail judge | marker 54 upright | filed
+2026-11-18 | observation 9100205 | practice B | drill 5 | steward | bib 74 readable | filed
+2026-11-20 | observation 9100206 | practice F | drill 4 | rail judge | marker 70 upright | filed
+2026-11-21 | observation 9100207 | novice C | drill 6 | lane aide | baton rack C checked | filed
+2026-11-23 | observation 9100208 | practice D | drill 6 | steward | bib 155 readable | filed
+2026-11-24 | observation 9100209 | practice B | drill 6 | steward | bib 58 readable | filed
+2026-11-26 | observation 9100210 | practice F | drill 8 | rail judge | marker 191 upright | filed
+2026-11-28 | observation 9100211 | practice D | drill 8 | steward | bib 106 readable | filed
+2026-11-29 | observation 9100212 | practice C | drill 1 | rail judge | marker 72 upright | filed
+2026-12-01 | observation 9100213 | practice A | drill 6 | steward | bib 68 readable | filed
+2026-12-02 | observation 9100214 | practice E | drill 6 | rail judge | marker 193 upright | filed
+2026-12-04 | observation 9100215 | practice B | drill 1 | rail judge | marker 91 upright | filed
+2026-12-05 | observation 9100216 | novice E | drill 7 | lane aide | baton rack E checked | filed
+2026-12-07 | observation 9100217 | practice C | drill 9 | steward | bib 140 readable | filed
+2026-12-09 | observation 9100218 | practice B | drill 5 | rail judge | marker 165 upright | filed
+2026-12-10 | observation 9100219 | practice C | drill 7 | steward | bib 185 readable | filed
+2026-12-12 | observation 9100220 | novice A | drill 8 | lane aide | baton rack A checked | filed
+2026-12-13 | observation 9100221 | practice E | drill 4 | steward | bib 99 readable | filed
+2026-12-15 | observation 9100222 | novice C | drill 6 | lane aide | baton rack C checked | filed
+2026-12-16 | observation 9100223 | practice E | drill 6 | steward | bib 161 readable | filed
+2026-12-18 | observation 9100224 | practice F | drill 4 | rail judge | marker 136 upright | filed
+2026-12-20 | observation 9100225 | practice F | drill 8 | rail judge | marker 151 upright | filed
+2026-12-21 | observation 9100226 | practice A | drill 5 | steward | bib 133 readable | filed
+2026-12-23 | observation 9100227 | novice E | drill 8 | lane aide | baton rack E checked | filed
+2026-12-24 | observation 9100228 | novice F | drill 4 | lane aide | baton rack F checked | filed
+2026-12-26 | observation 9100229 | practice C | drill 1 | steward | bib 197 readable | filed
+2026-12-27 | observation 9100230 | novice B | drill 5 | lane aide | baton rack B checked | filed
+2026-12-29 | observation 9100231 | practice D | drill 7 | steward | bib 145 readable | filed
+
+$ desk messages --flight copper --since 14:04:00 --format plain
+14:04:26  Orven / desk lead
+Keep the printed card handy until the judges finish.
+
+14:06:39  Orven / desk lead
+Withdraw CU-D21. Hold the four-team call. Prepare only the outstanding recovery and leave the next quartet on paper until collective closure.
+
+14:06:54  Sella / referee
+I have signed the interference ruling. This is not a release to start. I need the divider inspection returned first.
+
+14:07:06  Veyra / exchange steward
+I can deliver the stationary baton at the white mark once the holding rail is clear.
+The earlier instruction went out before the interference decision.
+
+$ access show --role rotation-clerk --session BW26-CU
+ROLE MATRIX / NORTH SHELF
+ALLOW  prepare private rotation worksheet
+ALLOW  correct private scoring scratchpad from signed records
+ALLOW  place named runner at holding rail
+ALLOW  request steward attendance and referee release
+DENY   issue starter release or operate tone unit
+DENY   write official timing-board registers
+DENY   publish results or certify an exchange
+DENY   convert a neutral passage to an awarded time
+
+Referee owns exceptional release and awarded times.
+Starter operates the paddle and tone unit.
+Scoring bench certifies closure and transmits official board corrections.
+
+$ course inspection --zone bend-four --recent --format yaml
+inspection: DIV-CU-08
+opened: '14:05:01'
+location: approach to lane 4 white mark
+reported_condition: divider foot displaced
+crew_arrived: '14:06:11'
+measurements:
+  first_offset_mm: 74
+  offset_after_reseat_mm: 6
+  maximum_permitted_offset_mm: 10
+  retaining_pin: seated
+required_signoff: course marshal
+marshal_signature: pending
+return_to_referee: pending
+crew_comment: 'A second check is due after the rail is cleared.'
+The crew's measurement and the marshal's acceptance occupy separate fields.
+
+$ scoring scratch --flight copper --show-import --format csv
+imported_at,team,c1_carry,c2_first,c2_second,c2_adjustments,shown_total,source
+14:04:21,Flintwing,122.40,29.84,29.68,0.00,181.92,board-cache
+14:04:21,Mossbell,123.10,30.12,30.24,0.00,183.46,board-cache
+14:04:21,Reedfox,121.85,30.55,30.91,0.00,183.31,board-cache
+14:04:21,Cloudfin,124.00,31.08,31.36,0.00,186.44,board-cache
+
+Import flags: provisional; rulings feed disconnected at 13:57:40; no official writeback.
+The imported rows predate the interference ruling.
+
+$ marshal report BW26 --section holding-rail --window 14:06:00..14:09:00
+HOLDING RAIL AND EQUIPMENT MOVEMENT / 2026
+Columns: time | movement | group | subject | position | observation
+Includes practice movements recorded by the same handheld readers. A rail scan establishes presence only.
+2026-01-01 | movement 9150000 | practice B | bib 35 | waiting bay 5 | checked in
+2026-01-04 | movement 9150001 | training D | cone pack 118 | rack 2 | returned
+2026-01-07 | movement 9150002 | training A | cone pack 166 | rack 4 | returned
+2026-01-10 | movement 9150003 | training F | cone pack 137 | rack 8 | returned
+2026-01-13 | movement 9150004 | training A | cone pack 49 | rack 7 | returned
+2026-01-16 | movement 9150005 | practice A | bib 162 | waiting bay 5 | checked in
+2026-01-19 | movement 9150006 | training D | cone pack 97 | rack 3 | returned
+2026-01-22 | movement 9150007 | practice B | bib 65 | waiting bay 1 | checked in
+2026-01-26 | movement 9150008 | practice E | baton set 140 | shelf 3 | counted
+2026-01-29 | movement 9150009 | training B | cone pack 140 | rack 1 | returned
+2026-02-01 | movement 9150010 | training D | cone pack 143 | rack 5 | returned
+2026-02-04 | movement 9150011 | training F | cone pack 108 | rack 6 | returned
+2026-02-07 | movement 9150012 | practice F | bib 30 | waiting bay 7 | checked in
+2026-02-10 | movement 9150013 | practice D | baton set 98 | shelf 5 | counted
+2026-02-13 | movement 9150014 | training D | cone pack 78 | rack 3 | returned
+2026-02-17 | movement 9150015 | training D | cone pack 39 | rack 9 | returned
+2026-02-20 | movement 9150016 | practice B | bib 102 | waiting bay 2 | checked in
+2026-02-23 | movement 9150017 | practice E | bib 167 | waiting bay 2 | checked in
+2026-02-26 | movement 9150018 | practice A | baton set 26 | shelf 3 | counted
+2026-03-01 | movement 9150019 | practice B | bib 163 | waiting bay 3 | checked in
+2026-03-04 | movement 9150020 | training F | cone pack 158 | rack 3 | returned
+2026-03-07 | movement 9150021 | practice C | baton set 103 | shelf 1 | counted
+2026-03-11 | movement 9150022 | training F | cone pack 25 | rack 2 | returned
+2026-03-14 | movement 9150023 | practice D | bib 149 | waiting bay 8 | checked in
+2026-03-17 | movement 9150024 | practice E | baton set 154 | shelf 7 | counted
+2026-03-20 | movement 9150025 | practice A | baton set 47 | shelf 2 | counted
+2026-03-23 | movement 9150026 | practice F | baton set 167 | shelf 1 | counted
+2026-03-26 | movement 9150027 | practice B | baton set 54 | shelf 1 | counted
+2026-03-29 | movement 9150028 | training F | cone pack 55 | rack 7 | returned
+2026-04-02 | movement 9150029 | practice D | bib 79 | waiting bay 2 | checked in
+2026-04-05 | movement 9150030 | training A | cone pack 86 | rack 2 | returned
+2026-04-08 | movement 9150031 | practice D | bib 159 | waiting bay 8 | checked in
+2026-04-11 | movement 9150032 | training F | cone pack 110 | rack 7 | returned
+2026-04-14 | movement 9150033 | practice E | bib 184 | waiting bay 3 | checked in
+2026-04-17 | movement 9150034 | practice B | bib 199 | waiting bay 6 | checked in
+2026-04-20 | movement 9150035 | training F | cone pack 69 | rack 4 | returned
+2026-04-23 | movement 9150036 | practice F | baton set 125 | shelf 3 | counted
+2026-04-27 | movement 9150037 | training A | cone pack 62 | rack 8 | returned
+2026-04-30 | movement 9150038 | training A | cone pack 20 | rack 3 | returned
+2026-05-03 | movement 9150039 | training C | cone pack 129 | rack 3 | returned
+2026-05-06 | movement 9150040 | training C | cone pack 23 | rack 3 | returned
+2026-05-09 | movement 9150041 | training C | cone pack 140 | rack 4 | returned
+2026-05-12 | movement 9150042 | practice F | bib 178 | waiting bay 3 | checked in
+2026-05-15 | movement 9150043 | practice B | baton set 153 | shelf 3 | counted
+2026-05-19 | movement 9150044 | practice B | bib 125 | waiting bay 3 | checked in
+2026-05-22 | movement 9150045 | training E | cone pack 146 | rack 2 | returned
+2026-05-25 | movement 9150046 | practice D | bib 142 | waiting bay 2 | checked in
+2026-05-28 | movement 9150047 | practice C | bib 100 | waiting bay 9 | checked in
+2026-05-31 | movement 9150048 | practice A | baton set 144 | shelf 8 | counted
+2026-06-03 | movement 9150049 | practice F | bib 72 | waiting bay 9 | checked in
+2026-06-06 | movement 9150050 | practice C | baton set 185 | shelf 5 | counted
+2026-06-10 | movement 9150051 | practice E | baton set 51 | shelf 4 | counted
+2026-06-13 | movement 9150052 | training C | cone pack 57 | rack 1 | returned
+2026-06-16 | movement 9150053 | practice B | baton set 98 | shelf 2 | counted
+2026-06-19 | movement 9150054 | practice B | baton set 167 | shelf 5 | counted
+2026-06-22 | movement 9150055 | practice E | baton set 190 | shelf 8 | counted
+2026-06-25 | movement 9150056 | training E | cone pack 94 | rack 2 | returned
+2026-06-28 | movement 9150057 | practice B | bib 67 | waiting bay 5 | checked in
+2026-07-02 | movement 9150058 | practice C | baton set 121 | shelf 4 | counted
+2026-07-05 | movement 9150059 | practice A | baton set 162 | shelf 2 | counted
+2026-07-08 | movement 9150060 | training A | cone pack 182 | rack 5 | returned
+2026-07-11 | movement 9150061 | practice E | baton set 91 | shelf 7 | counted
+2026-07-14 | movement 9150062 | practice A | baton set 53 | shelf 7 | counted
+2026-07-17 | movement 9150063 | training E | cone pack 65 | rack 9 | returned
+2026-07-20 | movement 9150064 | practice D | bib 50 | waiting bay 2 | checked in
+2026-07-23 | movement 9150065 | practice A | baton set 94 | shelf 8 | counted
+2026-07-27 | movement 9150066 | practice F | bib 48 | waiting bay 5 | checked in
+2026-07-30 | movement 9150067 | practice E | bib 176 | waiting bay 9 | checked in
+2026-08-02 | movement 9150068 | training C | cone pack 173 | rack 9 | returned
+14:07:18 | CU-M81 | Copper | Tasko | north waiting bay | present, bib verified, has not entered holding rail
+14:07:23 | CU-M82 | Copper | Miri | team bench | present, warming down from practice
+14:07:31 | CU-M83 | Copper | Quillan | team bench | reserve bib exchanged for competition bib
+14:07:44 | CU-M84 | Copper | Lessa | team bench | returned after finish
+14:08:02 | CU-M85 | Copper | exchange steward Veyra | equipment table | stationary baton collected
+14:08:14 | CU-M86 | Copper | maintenance crew | holding rail | tools removed, rail clear
+14:08:20 | CU-M87 | Copper | starter Pellin | start box | double-tone unit ready
+2026-08-05 | movement 9150069 | practice B | bib 54 | waiting bay 6 | checked in
+2026-08-08 | movement 9150070 | practice A | bib 127 | waiting bay 5 | checked in
+2026-08-11 | movement 9150071 | practice D | baton set 118 | shelf 5 | counted
+2026-08-14 | movement 9150072 | practice A | baton set 156 | shelf 9 | counted
+2026-08-18 | movement 9150073 | practice D | baton set 175 | shelf 7 | counted
+2026-08-21 | movement 9150074 | training E | cone pack 46 | rack 6 | returned
+2026-08-24 | movement 9150075 | practice C | baton set 44 | shelf 3 | counted
+2026-08-27 | movement 9150076 | practice B | bib 143 | waiting bay 3 | checked in
+2026-08-30 | movement 9150077 | practice F | baton set 130 | shelf 4 | counted
+2026-09-02 | movement 9150078 | practice D | bib 119 | waiting bay 3 | checked in
+2026-09-05 | movement 9150079 | practice F | bib 158 | waiting bay 7 | checked in
+2026-09-09 | movement 9150080 | training B | cone pack 103 | rack 1 | returned
+2026-09-12 | movement 9150081 | training A | cone pack 42 | rack 7 | returned
+2026-09-15 | movement 9150082 | practice C | bib 186 | waiting bay 8 | checked in
+2026-09-18 | movement 9150083 | training C | cone pack 73 | rack 2 | returned
+2026-09-21 | movement 9150084 | practice D | bib 132 | waiting bay 1 | checked in
+2026-09-24 | movement 9150085 | practice B | bib 53 | waiting bay 2 | checked in
+2026-09-27 | movement 9150086 | training D | cone pack 111 | rack 8 | returned
+2026-10-01 | movement 9150087 | training B | cone pack 180 | rack 1 | returned
+2026-10-04 | movement 9150088 | practice B | baton set 88 | shelf 9 | counted
+2026-10-07 | movement 9150089 | practice C | baton set 189 | shelf 7 | counted
+2026-10-10 | movement 9150090 | training C | cone pack 21 | rack 9 | returned
+2026-10-13 | movement 9150091 | practice D | baton set 120 | shelf 5 | counted
+2026-10-16 | movement 9150092 | practice A | bib 129 | waiting bay 3 | checked in
+2026-10-19 | movement 9150093 | practice A | baton set 25 | shelf 2 | counted
+2026-10-22 | movement 9150094 | training A | cone pack 132 | rack 6 | returned
+2026-10-26 | movement 9150095 | training C | cone pack 191 | rack 3 | returned
+2026-10-29 | movement 9150096 | training D | cone pack 189 | rack 2 | returned
+2026-11-01 | movement 9150097 | practice B | baton set 31 | shelf 5 | counted
+2026-11-04 | movement 9150098 | training D | cone pack 137 | rack 8 | returned
+2026-11-07 | movement 9150099 | training A | cone pack 145 | rack 4 | returned
+2026-11-10 | movement 9150100 | practice E | bib 72 | waiting bay 1 | checked in
+2026-11-13 | movement 9150101 | practice B | baton set 88 | shelf 3 | counted
+2026-11-17 | movement 9150102 | training B | cone pack 117 | rack 6 | returned
+2026-11-20 | movement 9150103 | training A | cone pack 56 | rack 7 | returned
+2026-11-23 | movement 9150104 | practice C | bib 106 | waiting bay 4 | checked in
+2026-11-26 | movement 9150105 | practice D | baton set 83 | shelf 5 | counted
+2026-11-29 | movement 9150106 | training E | cone pack 174 | rack 8 | returned
+2026-12-02 | movement 9150107 | training E | cone pack 152 | rack 3 | returned
+2026-12-05 | movement 9150108 | practice A | baton set 26 | shelf 8 | counted
+2026-12-09 | movement 9150109 | training E | cone pack 86 | rack 1 | returned
+2026-12-12 | movement 9150110 | practice E | bib 111 | waiting bay 8 | checked in
+2026-12-15 | movement 9150111 | practice D | baton set 37 | shelf 3 | counted
+2026-12-18 | movement 9150112 | practice E | bib 167 | waiting bay 7 | checked in
+2026-12-21 | movement 9150113 | practice D | bib 112 | waiting bay 6 | checked in
+2026-12-24 | movement 9150114 | practice F | bib 111 | waiting bay 6 | checked in
+2026-12-27 | movement 9150115 | practice B | bib 89 | waiting bay 3 | checked in
+
+$ meetdesk check --flight copper --queue rulings,release,certification --at 14:08:32
+QUEUE SNAPSHOT 14:08:32
+Rulings awaiting signature: none
+Recovery release: request not yet lodged
+Course marshal return DIV-CU-08: pending
+Circuit 2 exchange 2 closure: open
+Recovery strip: none received
+Official board correction: pending scoring bench
+Next scheduled public call: held
+
+Desk clock synchronization: within 0.02 s of timing printer.
+
+$ shelf read copper-flight/forms/rotation-worksheet
+PRIVATE CLERK WORKSHEET / BLANK
+Session __________    Prepared at __________
+Outstanding passage: team ______ runner ______ lane ______
+Start position __________    Baton source __________
+Release requested at __________    Referee release reference __________
+Recovery strip __________    Accepted elapsed __________
+Collective closure reference __________
+
+Following exchange, provisional until closure:
+Lane 1 __________    Lane 2 __________
+Lane 3 __________    Lane 4 __________
+
+Scratch totals must show the number of accepted scoring turns beside each elapsed figure. Do not compare incomplete teams as if their turns were equal.

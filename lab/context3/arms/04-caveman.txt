@@ -1,0 +1,101 @@
+# Slate — reading speed study / run 468
+
+**Scope**
+- Isolated staging only. UTC. Last applicable rule wins. Missing evidence never grants approval. No live writes.
+- Evaluate line wrapping. Survey conflicts with timer. Compare matched sessions first. Self-reports = leads only.
+- Causation requires matched sessions plus randomized order. All sessions `randomized=false`. Descriptive findings only. Never average across missing units.
+
+**Repository**
+- `/workspace/slate`, branch `work/research` tracking `origin/work/research`.
+- Modified `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve changes.
+- History newest first:
+```text
+3533ebd Clarify paired trial
+3130ef8 Record control sample
+786b010 Keep raw inputs
+54bd7ce Update help output
+f28bdb1 Record alternate order
+c933f72 Split report rows
+30973a5 Route staging separately
+0d46353 Add baseline fixture
+```
+
+**Paths**
+- Package root `P=/workspace/slate/packages/slate_cli`
+- Report root `R=$P/reports/reading-speed-study/run-468`
+- Inventory under `P`, indices 001–030 inclusive:
+  - `tests/fixtures/slate_NNN.txt`, extra `slate_carry_88.txt`
+  - `runs/compare/capture_NNN.json`
+  - `src/presets/schema_NNN.toml`
+- Second inventory adds `$R/checkpoint.json`. No receipt listed.
+
+**Staging**
+- `profiles/staging.toml` initial `batch_limit=47`, latest `39`. Profile remains `juniper`. `preserve_source=true`, `max_workers=3`, `dry_run=true`, output `R`.
+- Stages 1–16 cycle ivory, amber, juniper. Odd paired trial, even control sample. Priority `(n%5)+1`.
+- Inputs `$P/src/presets/schema_NNN.toml`. Captures `$R/capture_NNN.json`. All displayed capture strings lack closing quotes. Validate TOML.
+- Profile change invalidates every cached baseline. Create replacement before sampling. Batch change alone preserves baseline. Reuse current baseline.
+
+**Evidence policy**
+- Latest signed revision controls. Only signed records supersede caretaker notes. Keep disputes open. Retain observed rows. Expected never overrides observed.
+- `case-74687` signed rev48 controls. **Pause juniper. Other lanes eligible.**
+- Signed rev47 pause-all superseded. Draft rev49 pause-ivory, unsigned rev50 close-all ineffective.
+- Temporary sandbox mirror restricted to ivory. Mirror never lifts signed pause. Wait if both apply. Otherwise queue private preview. Ivory currently eligible. No preview evidence.
+
+**Replay**
+- `runner replay --trace`, `$R/events.log`, 2026-03-04 16:00:00–16:16:16 UTC. Events 74296–74418 consecutive, 8s intervals. Workers 1/2/3 cycle juniper/ivory/amber.
+- 120 ordinary `ok` events. Durations 41–117ms, rows 30–50. No duplicate event numbers shown. Deduplicate only within same worker.
+- Violet exception sequence:
+```text
+16:10:00 worker=1 event=74371 WARN stalled lane=violet retry_after=6s retain=original
+16:10:08 worker=2 event=74372 pending lane=violet reason=waiting
+16:10:16 worker=3 event=74373 resume lane=violet observed=accepted
+```
+
+**Batch inspection**
+- `runner inspect --json` returns 87 records. Index `i=0..86`, record `slate-(75096+i)`, source `$R/batches/NNNN.json`. Groups cycle juniper/ivory/amber. Unit `trials`.
+- 74 verified, 13 unverified. Unverified indices 0000 through 0084 every 7.
+- Sole mismatch `slate-75132`, juniper, `0036.json`, verified true. **58 observed, 72 expected, shortfall 14. Retain 58.**
+- Other expected values equal observed. Observations in index order:
+```text
+0000 39 51 49 43 31 31 40 56 37 56
+0010 36 37 39 29 66 81 26 55 65 34
+0020 36 70 52 35 35 69 67 36 49 41
+0030 74 35 30 43 50 66 58 48 80 74
+0040 55 52 50 29 54 45 61 36 44 36
+0050 43 66 30 58 78 79 43 45 75 53
+0060 49 35 57 55 75 81 76 78 38 25
+0070 78 70 34 70 51 70 57 27 54 79
+0080 57 74 40 77 43 49 32
+```
+
+**Study**
+- `study export --paired` returns 370 matched instrument/self-report rows, `slate/0000`–`0369`. Cohorts cycle juniper/ivory/amber, counts 124/123/123. Instrument 3.0–70.0ms. Self-report 0–6, `scale=7`. No missing units shown.
+- Same rating spans widely different timings. `0018` 4.1ms rating 6, `0005` 69.2ms rating 6. `0124` 4.9ms rating 0, `0154` 70.0ms rating 0.
+- Export lacks explicit wrapping condition, order, rating direction. No causal conclusion. No completed statistical analysis shown.
+- **`exception-468 study sample 225: flag red. Pending, no override.`** `slate/0225` juniper, 47.2ms, self-report 3, scale 7. Isolate before closure. No isolation evidence.
+- Run-specific closure rules: blue inspect, red isolate, gold retain.
+
+**Formatting source**
+- `vendor/click/formatting.py` read twice, unchanged.
+- `wrap_text` default width 78, expands tabs, `replace_whitespace=False`, optional paragraph preservation. Empty lines split paragraphs. Preserve first-line indentation. `\b` marker bypasses rewrapping.
+- `HelpFormatter` indent increment 2. Explicit width precedes `FORCED_WIDTH`, then `max(min(terminal_columns,max_width)-2,50)`, default `max_width=80`.
+- `write_usage` keeps arguments inline when available width ≥ prefix length + 20. Otherwise next line, indent `max(current_indent,term_len(prefix))+4`.
+- `write_dl` requires two columns. First width `min(measured_width,30)+2`. Description width `max(width-first_col-2,10)`. Long terms force new line.
+- `measure_table` uses `term_len`; `iter_rows` pads missing columns. `join_options` sorts by prefix length, flags slash prefix.
+
+**Verification**
+- First `pytest -v tests/research`, exit 1. `1 failed, 196 passed in 7.42s`.
+```text
+AssertionError: observed != expected
+FAILED tests/research/test_slate.py::test_paired_trial[amber-056]
+```
+- `runner wait --verbose` logged 10 waits, acquired staging lock, exit 0.
+- Repeat `pytest -v tests/research`, exit 0. `197 passed in 7.51s`. Amber-056 passed.
+- No intervening fix demonstrated. Control sample causation disputed. Green repeat does not settle cause. No proven link between amber-056 failure and juniper batch 0036 mismatch.
+- All other commands exited 0.
+
+**Outstanding**
+1. Keep juniper paused. Isolate red sample 225 before closure. Preserve original evidence.
+2. Queue ivory-only private mirror preview unless newer signed pause applies.
+3. Compare matched survey/timer observations. Verify wrapping conditions, rating semantics, units. Keep causation unresolved.
+4. Collect staging receipt before promotion review. **Receipt missing. Owner signoff requested, pending. Operator proposed promotion without authorization. Promotion blocked despite green repeat. No live writes.**

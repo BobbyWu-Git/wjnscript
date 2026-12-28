@@ -1,0 +1,44 @@
+Quill staging run 238 concerns a page numbering bug in which the last argument can disappear. Both quoted input and nested options can trigger a mismatch. The objective is to reproduce the failure while preserving the original evidence, capture the scanner output before changing parsing, and replay the reducer if the scanner is correct. The cause remains unresolved. Work is restricted to the isolated staging copy, with no live writes. All times are UTC.
+
+The working branch is work/bug, tracking origin/work/bug. Existing modifications affect the dispatch implementation and staging configuration, and replay notes are untracked. Preserve these changes. Recent commits covered quoted input, nested options, raw input retention, alternate argument ordering, report rows, staging separation and baseline fixtures. The available material includes 21 numbered fixtures, 21 comparison captures, 21 preset schemas and an additional fixture named quill_carry_76.txt. A checkpoint appeared after the first test run.
+
+The initial staging profile was juniper with a batch limit of 47. The latest configuration uses amber with a batch limit of 39. Source preservation and dry-run mode remain enabled, with three workers maximum. The profile change invalidates every cached baseline, so a fresh baseline is required before sampling. Changing the batch limit alone would have allowed baseline reuse. There is no evidence that the replacement baseline was created. The displayed capture strings also appear to lack closing quotation marks.
+
+For case 52995, signed revision 44 governs the evidence manifest. Amber is paused, while juniper and ivory remain eligible. This supersedes signed revision 43, which paused all lanes. Revision 45 is a draft and revision 46 is unsigned, so neither changes the decision. Only amber may use the temporary sandbox mirror. Because amber is paused, wait and do not queue a private mirror preview. Mirror eligibility never overrides a signed pause.
+
+The replay covered events 52604 through 52708 on March 1, 2026. At 16:04:03, worker 1 reported a blue lane stall at event 52685, with a five-second retry delay and instructions to retain the original. Worker 2 reported waiting at event 52686, and worker 3 recorded an accepted resumption at event 52687. Suppress duplicate event numbers only within the same worker.
+
+Of 60 inspected page records, amber record quill-53435 was verified but showed 44 observed pages against 56 expected. Preserve the observed 44 and keep the discrepancy open. Nine other records were unverified despite matching expectations, ending in 53404, 53411, 53418, 53425, 53432, 53439, 53446, 53453 and 53460.
+
+The lexer dump showed forwarding throughout, with a pending gold exception numbered 238 at lexer offset 262 and no override. Gold requires isolation before closure. Red requires inspection and blue requires retention. The Click parser preserves partial tokens after incomplete quotes or escapes and can stop option scanning at the first positional argument for nested commands. Scanner correctness and reducer behavior still need confirmation against the original failure.
+
+The first test run produced 139 passes and one failure in 7.42 seconds. The quoted-input case amber-094 failed because the observed result differed from expectation. After acquiring the staging lock, the repeat passed all 140 tests in 7.51 seconds. This establishes only one consecutive pass for the original case. Two consecutive passes of the original fixture are required for closure. The successful retry leaves the nested-option explanation disputed.
+
+The staging receipt remains missing, and requested owner signoff has not arrived. The operator proposed promotion without authorizing it. Collect the receipt after staging and before promotion review. Keep disputed entries open and treat missing evidence as withholding approval.
+Local evidence request
+find ["quill_carry_", "parser.py", "event=52685", "event=52687", "case-52995", "quill-53435", "exception-238", "Exception policy", "batch_limit =", "profile =", "cached baseline", "FAILED", "staging lock", "temporary sandbox mirror"]
+@4:29 /workspace/quill/packages/quill_cli/tests/fixtures/quill_carry_76.txt
+@5:1 $ cat vendor/click/parser.py
+@5:16 by the Python Software Foundation. This is limited to code in parser.py.
+@6:4 batch_limit = 47
+@6:5 profile = "juniper"
+@7:3 A new staging profile invalidates every cached baseline.
+@8:83 2026-03-01T16:04:03Z worker=1 event=52685 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log WARN stalled lane=blue retry_after=5s retain=original
+@8:85 2026-03-01T16:04:09Z worker=3 event=52687 /workspace/quill/packages/quill_cli/reports/page-numbering/run-238/events.log resume lane=blue observed=accepted
+@9:2 case-52995 rev=46 unsigned: close all lanes
+@9:3 case-52995 rev=44 signed: pause amber, other lanes eligible
+@9:4 case-52995 rev=43 signed: pause all lanes
+@9:5 case-52995 rev=45 draft: pause juniper
+@10 row 32 {"record":"quill-53435","group":"amber","job":"page numbering","expected":56,"observed":44,"verified":true,"unit":"pages","source":"/workspace/quill/packages/quill_cli/reports/page-numbering/run-238/batches/0031.json"}
+@11:264 exception-238 lexer offset 262: flag gold. Pending, no override.
+@12:2 Exception policy for this run only.
+@13:4 batch_limit = 39
+@13:5 profile = "amber"
+@14:98 tests/bug/test_quill.py::test_quoted_input[amber-094] FAILED [ 67%]
+@14:145 FAILED tests/bug/test_quill.py::test_quoted_input[amber-094]
+@15:29 /workspace/quill/packages/quill_cli/tests/fixtures/quill_carry_76.txt
+@16:1 $ cat vendor/click/parser.py
+@16:16 by the Python Software Foundation. This is limited to code in parser.py.
+@17:2 INFO wait for quill staging lock ×10
+@17:12 INFO acquired staging lock
+@19:4 Only amber may use the temporary sandbox mirror. This never lifts a lane pause.

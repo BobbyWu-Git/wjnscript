@@ -1,0 +1,70 @@
+$p0=/workspace/birch/packages/birch_cli/reports/offline-help-review/
+$p1=/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/
+Folded evidence. Fetch by @block or find a literal in the local store. Ranges are 1-based. × counts repeated lines.
+@1 text
+# Birch / review / offline help review
+Review help output before the beta. Broken commands block approval. Spelling defects do not. Verify command failures before copy edits. An old capture suggests a command fails, but a current replay is mandatory. A waiver cannot close a current command failure. No approval while a blocker remains.
+Work on the isolated staging copy only. All times UTC. Use the last applicable rule. Missing evidence is not approval.
+@2 git status --short --branch
+@3 git log -8 --oneline
+@4 find packages -type f
+@5 cat vendor/click/exceptions.py
+exports _join_param_hints,ClickException,UsageError
+@6 cat profiles/staging.toml
+batch_limit = 44
+profile = "ivory"
+output = "$p0run-402"
+preserve_source = true
+max_workers = 3
+@7 runner policy show
+Staging plan 402. Initial profile ivory.
+A new staging profile invalidates every cached baseline.
+A batch_limit change alone does not invalidate the baseline.
+After a profile change create the new baseline before sampling. Otherwise reuse the current baseline.
+For the evidence manifest the latest signed revision wins. Keep disputed entries open.
+Retain observed rows. An expected value never overrides an observation.
+For replay, suppress duplicate event numbers only within the same worker.
+A missing receipt blocks promotion even after green checks.
+@8 runner replay --trace
+2026-03-05T11:04:18Z worker=2 event=74116 $p1events.log WARN stalled lane=pearl retry_after=17s retain=original
+2026-03-05T11:04:24Z worker=3 event=74117 $p1events.log pending lane=pearl reason=waiting
+@9 runner evidence list --historical
+case-74464 rev=40 unsigned: close all lanes
+case-74464 rev=38 signed: pause juniper, other lanes eligible
+case-74464 rev=37 signed: pause all lanes
+case-74464 rev=39 draft: pause ivory
+Older caretaker notes can be superseded only by signed records.
+@10 runner inspect --json
+96 rows record,group,job,expected,observed,verified,unit,source
+@11 git diff -- examples
+exception-402 patch hunk 48: flag blue. Pending, no override.
+@12 runner notes --scope exceptions
+Exception policy for this run only.
+gold: inspect before closing an exception
+blue: isolate before closing an exception
+red: retain before closing an exception
+@13 cat profiles/staging.toml Δ@6 L3 -1 +1
+batch_limit = 36
+@14 pytest -v tests/review
+tests/review/test_birch.py::test_usage_errors[ivory-045] FAILED [ 21%]
+FAILED tests/review/test_birch.py::test_usage_errors[ivory-045]
+1 failed, 215 passed in 7.42s
+@15 find packages -type f Δ@4 L101 -0 +1
+@16 runner wait --verbose
+@17 pytest -v tests/review Δ@14 L48 -174 +172
+216 passed in 7.51s
+@18 runner handover --tail
+Run 402: offline help review. Repeat completed. Staging receipt still missing.
+Owner signoff requested, not yet received. The operator proposed a promotion but did not authorize it.
+Only amber may use the temporary sandbox mirror. This never lifts a lane pause.
+If mirror access and a signed pause coincide, wait. Otherwise queue a private mirror preview.
+After staging collect the receipt before promotion review. No live writes.
+Open disagreement: whether missing examples caused the first mismatch. A green run does not settle causation.
+Requested evidence
+@4:29 /workspace/birch/packages/birch_cli/tests/fixtures/birch_carry_66.txt
+@6:5 profile = "ivory"
+@8:47 2026-03-05T11:04:30Z worker=1 event=74118 /workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/events.log resume lane=pearl observed=accepted
+@10 row 13 {"record":"birch-74885","group":"ivory","job":"offline help review","expected":29,"observed":21,"verified":true,"unit":"commands","source":"/workspace/birch/packages/birch_cli/reports/offline-help-review/run-402/batches/0012.json"}
+@13:5 profile = "ivory"
+@15:29 /workspace/birch/packages/birch_cli/tests/fixtures/birch_carry_66.txt
+@16:1-30 invalid range

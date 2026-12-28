@@ -1,0 +1,77 @@
+# Lyric — menu translations, run 644
+
+**Status:** Repeat green. Validation incomplete. Promotion blocked. Isolated staging only. No live writes. All times UTC. Last applicable rule wins. Missing evidence never grants approval.
+
+## Next actions
+1. Resolve duplicate access keys within each menu first. File menu has two identical keys. Cross-menu matches allowed.
+2. Preserve quoted command names verbatim, even against glossary.
+3. Keep amber paused. Wait on mirror preview. Other lanes eligible.
+4. Retain blue exception before closure. Keep disputed evidence open.
+5. Obtain translator review before screenshot approval.
+6. Collect staging receipt before promotion review. Owner signoff pending. Operator proposed promotion without authorization.
+
+## Policy
+- `case-75866` signed rev53 controls. Pause amber only. Supersedes signed rev52 pause-all. Ignore rev54 draft pause-juniper, rev55 unsigned close-all. Only signed records supersede caretaker notes.
+- Temporary sandbox mirror available only to amber. Access never lifts pause. Signed pause plus mirror access requires waiting. Otherwise queue private mirror preview.
+- Profile change invalidates every cached baseline. Create new baseline before sampling. `batch_limit` change alone preserves baseline.
+- Retain observed rows. Expected values never override observations. Deduplicate replay events only within same worker.
+- Missing receipt blocks promotion even after green checks.
+
+## Workspace
+Branch `work/localization` tracks `origin/work/localization`. No divergence shown. Existing unstaged changes `src/dispatch.py`, `profiles/staging.toml`. Untracked `notes/replay.txt`. Preserve all.
+
+Recent commits, newest first:
+```text
+82f5435 Clarify plural forms
+1335f46 Record mnemonic collisions
+86cbc05 Keep raw inputs
+b18fde3 Update help output
+f50df2c Record alternate order
+0f4198d Split report rows
+ade6d55 Route staging separately
+c3d75c4 Add baseline fixture
+```
+
+Package root `/workspace/lyric/packages/lyric_cli`. Output `reports/menu-translations/run-644` relative to package root.
+
+Both inventories contain numbered `001–042` sets:
+- `tests/fixtures/lyric_NNN.txt`, plus `lyric_carry_81.txt`
+- `runs/compare/capture_NNN.json`
+- `src/presets/schema_NNN.toml`
+
+Second inventory adds output `checkpoint.json`. No receipt listed. `vendor/click/test_utils.py` inspected. Generic Click tests, no menu-specific evidence.
+
+## Staging configuration
+`profiles/staging.toml` initially `batch_limit=39`, latest `34`. Profile unchanged `juniper`. **Reuse current baseline.** `preserve_source=true`, `max_workers=3`, `dry_run=true`.
+
+Stages 1–16 cycle amber, ivory, juniper. Odd stages plural forms, even mnemonic collisions. Priority cycles 2,3,4,5,1. Matching numbered schema inputs and output captures. All displayed `capture` strings lack closing quotes in both reads. Verify TOML syntax.
+
+## Evidence
+`runner inspect --json` returned 123 records `lyric-76275–76397`, batches `0000–0122.json` under output `batches/`. Groups cycle juniper, amber, ivory. Unit strings.
+
+- Sole mismatch `lyric-76315`, amber, `0040.json`, `verified=true`. Expected 69, **observed 63**, shortfall 6. Preserve 63.
+- 18 unverified records. Batch indexes 0 through 119 inclusive, step 7. Record number equals 76275 plus batch index. All unverified counts match expectations.
+- Remaining 104 verified records match expectations.
+- `locale/es.po` contains 450 numbered references `item0.py–item449.py`, translating `"Show item N"` as `"Mostrar elemento N"`. Repeated labels exist. No explicit access-key markers shown.
+- Exact embedded note `exception-644 menu item 274: flag blue. Pending, no override.` Adjacent `ui/menus/item274.py:7` translates `"Show item 443"` as `"Mostrar elemento 443"`.
+- Run-only exception rules before closure: red inspect, gold isolate, blue retain.
+
+## Replay
+`runner replay --trace` exited 0. Output `events.log`, 2026-03-08 09:00:00–09:07:18, events 75475–75621 every 3s. Workers cycle 1 juniper, 2 amber, 3 ivory. 144 normal events, 30–50 rows, 40–118 ms. No duplicate event numbers shown.
+
+Violet sequence:
+```text
+09:01:48 worker=1 event=75511 WARN stalled lane=violet retry_after=16s retain=original
+09:01:51 worker=2 event=75512 pending lane=violet reason=waiting
+09:01:54 worker=3 event=75513 resume lane=violet observed=accepted
+```
+
+## Tests
+`pytest -v tests/localization`, 273 plural-form cases across three lanes.
+- First run exit 1. `1 failed, 272 passed in 7.42s`
+- `FAILED tests/localization/test_lyric.py::test_plural_forms[amber-049]`
+- `AssertionError: observed != expected`
+- `runner wait --verbose` acquired staging lock after 16 waits, exit 0.
+- Repeat exit 0. `273 passed in 7.51s`, including amber-049.
+
+**Open disagreement:** Whether mnemonic collisions caused first mismatch. Green repeat establishes neither cause nor collision resolution. No translator review, screenshot approval, staging receipt or owner signoff evidenced.
