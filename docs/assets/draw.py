@@ -22,14 +22,13 @@ from wjnscript.audit import render  # noqa: E402
 
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
-MODES = {
-    "light": dict(card="#ffffff", edge="#d1d9e0", ink="#1f2328", soft="#59636e", faint="#8c959f",
-                  mark="#ffe58a", short="#e0a100", full="#aab2bb", bad="#cf222e", panel="#f6f8fa"),
-    "dark": dict(card="#0d1117", edge="#3d444d", ink="#f0f6fc", soft="#9198a1", faint="#6e7681",
-                 mark="#5c4a00", short="#ffd84d", full="#59636e", bad="#ff7b72", panel="#151b23"),
-}
+# One set of pictures for light and dark pages. Each brings its own dark ground,
+# because GitHub picks light or dark files by the system, not by the page.
+C = dict(card="#0d1117", edge="#3d444d", ink="#f0f6fc", soft="#9198a1", faint="#6e7681",
+         mark="#5c4a00", short="#ffd84d", full="#59636e", bad="#ff7b72", panel="#151b23")
 MODELS = {"Sol": "GPT-6.2 Sol", "Astra": "GPT-6.3 Astra"}
 ALLOWED_LOSS, ALLOWED_SHARE = 2, 20
+LINE = "Short messages between AI agents. Short views of long logs."
 TRIED = {"Fold": "Fold repeats", "Notes": "Keep all prose", "Focus": "Search first",
          "Ledger": "Keep odd rows", "Audit": "Name the gaps"}
 
@@ -41,6 +40,7 @@ def num(n):
 class Svg:
     def __init__(self, width, height, title, colors):
         self.w, self.h, self.title, self.c, self.parts = width, height, title, colors, []
+        self.pad = 0
 
     def add(self, s):
         self.parts.append(s)
@@ -67,9 +67,12 @@ class Svg:
             self.add(f'<path d="M{x2-6:g} {y2-5:g}L{x2:g} {y2:g}L{x2-6:g} {y2+5:g}" stroke="{color}" stroke-width="2" fill="none"/>')
 
     def out(self):
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" '
+        p, w, h = self.pad, self.w + 2 * self.pad, self.h + 2 * self.pad
+        ground = (f'<rect x="{.5 - p}" y="{.5 - p}" width="{w - 1:g}" height="{h - 1:g}" rx="10" '
+                  f'fill="{self.c["card"]}" stroke="{self.c["edge"]}"/>\n') if p else ""
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{h:g}" viewBox="{-p} {-p} {w:g} {h:g}" '
                 f'role="img" aria-label="{escape(self.title)}" font-family="{SANS}">\n<title>{escape(self.title)}</title>\n'
-                + "\n".join(self.parts) + "\n</svg>\n")
+                + ground + "\n".join(self.parts) + "\n</svg>\n")
 
 
 # ---------------------------------------------------------------- the data
@@ -126,10 +129,18 @@ def mark(svg, x, y, s, ink, hot, faint):
         svg.rect(x, top, s * w, s * 0.15, color, s * 0.05)
 
 
-def logo(c, wide):
-    svg = Svg(840, 150, "WJNscript", c)
-    mark(svg, 216, 40, 78, c["ink"], c["short"], c["full"])
-    svg.text(318, 98, "WJNscript", 64, weight=700, extra=' letter-spacing="-1.5"')
+def banner(c, wide):
+    svg = Svg(*((840, 230) if wide else (400, 196)), "WJNscript. " + LINE, c)
+    svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["panel"], 10, c["edge"])
+    if wide:
+        mark(svg, 82, 62, 112, c["ink"], c["short"], c["full"])
+        svg.text(232, 126, "WJNscript", 80, weight=700, extra=' letter-spacing="-2"')
+        svg.text(236, 168, LINE, 19, c["soft"])
+    else:
+        mark(svg, 62, 48, 62, c["ink"], c["short"], c["full"])
+        svg.text(142, 94, "WJNscript", 46, weight=700, extra=' letter-spacing="-1"')
+        for i, part in enumerate(LINE.split(". ")):
+            svg.text(200, 136 + i * 23, part.rstrip(".") + ".", 16, c["soft"], anchor="middle")
     return svg
 
 
@@ -141,6 +152,7 @@ def hero(c, wide):
     title = (f"The same log twice. Left: {len(raw)} lines, {num(count['full'])} tokens. Right: the {len(view)} lines "
              f"WJNscript prints, {num(count['short'])} tokens. The failed test and the warning are still there.")
     svg = Svg(*((840, 432) if wide else (400, 728)), title, c)
+    svg.pad = 16
     hit = next(i for i, s in enumerate(raw) if "FAILED" in s)
     before = raw[:5 if wide else 2] + ["⋮"] + raw[hit - (2 if wide else 1):hit + 3]
     before += raw[hit + 3:hit + (5 if wide else 4)] + ["⋮"] + raw[-5:]
@@ -150,7 +162,7 @@ def hero(c, wide):
 
     def card(x, y, w, rows, head, sub, tokens, tone, short):
         h = 40 + len(rows) * 17 + 64
-        svg.rect(x + .5, y + .5, w - 1, h - 1, c["card"], 10, c["edge"])
+        svg.rect(x + .5, y + .5, w - 1, h - 1, c["panel"], 10, c["edge"])
         svg.text(x + 16, y + 25, head, 14, weight=600)
         svg.text(x + w - 16, y + 25, sub, 13, c["soft"], anchor="end")
         svg.line(x, y + 38, x + w, y + 38, c["edge"])
@@ -286,7 +298,7 @@ def history(c, wide):
     rows = rounds()
     title = ("Every work-log round. Goal: at most 20% of the tokens and at most 2 answers lost per reader. "
              + " ".join(f"Round {r['label']} {r['name']}: " + ", ".join(
-                 f"{m} {share(r[m]):.0f}% and {lost(r[m])} lost" for m in MODELS) + "." for r in rows))
+                 f"{m} {share(r[m]):.0f}% and " + (f"{lost(r[m])} lost" if lost(r[m]) >= 0 else f"{-lost(r[m])} gained") for m in MODELS) + "." for r in rows))
     step = 58
     svg = Svg(840 if wide else 400, 92 + step * len(rows) + 8, title, c)
     svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
@@ -338,6 +350,7 @@ STEPS = [("Read the log", "Your file stays", "as it is on disk"),
 def how(c, wide):
     title = "How it works: " + ". ".join(" ".join(s) for s in STEPS) + ". If the model needs a hidden line, it opens the original."
     svg = Svg(*((840, 176) if wide else (400, 424)), title, c)
+    svg.pad = 16
     for i, (head, a, b) in enumerate(STEPS):
         x, y, w, h = (i * 216, 0, 192, 112) if wide else (0, i * 90, 400, 70)
         svg.rect(x + .5, y + .5, w - 1, h - 1, c["panel"], 10, c["edge"])
@@ -368,7 +381,7 @@ def terminal(_, wide):
     """The known miss, as the command prints it."""
     name = "examples/missed-value.log.txt"
     view = render((ROOT / name).read_bytes().decode("utf-8")).splitlines()
-    c = MODES["dark"]
+    c = C
     rows = []
     for s in [f"Full text: {name}"] + view:
         kind = "hot" if s.startswith("[gaps") or "limit" in s and "ms" in s else "note" if s.startswith(("[", "Full", "SHORT")) else ""
@@ -394,7 +407,7 @@ def terminal(_, wide):
 
 def social(_, wide):
     raw, view, count = example()
-    c = MODES["dark"]
+    c = C
     svg = Svg(1280, 640, "WJNscript. Short messages between agents. Short views of long logs.", c)
     svg.rect(0, 0, 1280, 640, c["card"])
     mark(svg, 84, 84, 84, c["ink"], c["short"], c["full"])
@@ -422,27 +435,20 @@ def badge(left, right, color):
 
 # ---------------------------------------------------------------- files
 
-def picture(name, alt, phone=True):
-    rows = ["<p>", "<picture>"]
-    if phone:
-        rows += [f'  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/{name}-phone-dark.svg">',
-                 f'  <source media="(max-width: 600px)" srcset="docs/assets/{name}-phone-light.svg">']
-    rows += [f'  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/{name}-dark.svg">',
-             f'  <img src="docs/assets/{name}-light.svg" width="100%" alt="{escape(alt)}">', "</picture>", "</p>"]
-    return "\n".join(rows)
+def picture(name, alt):
+    return "\n".join(["<p>", "<picture>",
+                      f'  <source media="(max-width: 600px)" srcset="docs/assets/{name}-phone.svg">',
+                      f'  <img src="docs/assets/{name}.svg" width="100%" alt="{escape(alt)}">', "</picture>", "</p>"])
 
 
 def build():
     files = {}
     alts = {}
-    for name, make in (("talk", talk), ("hero", hero), ("numbers", numbers), ("rounds", history), ("how", how)):
-        for mode, colors in MODES.items():
-            svg = make(colors, True)
-            alts[name] = svg.title
-            files[f"{name}-{mode}.svg"] = svg.out()
-            files[f"{name}-phone-{mode}.svg"] = make(colors, False).out()
-    for mode, colors in MODES.items():
-        files[f"logo-{mode}.svg"] = logo(colors, True).out()
+    for name, make in (("banner", banner), ("talk", talk), ("hero", hero), ("numbers", numbers), ("rounds", history), ("how", how)):
+        svg = make(C, True)
+        alts[name] = svg.title
+        files[f"{name}.svg"] = svg.out()
+        files[f"{name}-phone.svg"] = make(C, False).out()
     files["terminal.svg"] = terminal(None, True).out()
     files["terminal-phone.svg"] = terminal(None, False).out()
     files["social.svg"] = social(None, True).out()

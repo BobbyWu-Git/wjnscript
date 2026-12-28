@@ -1,11 +1,13 @@
 <div align="center">
 
+<!-- banner:start -->
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-  <img src="docs/assets/logo-light.svg" width="620" alt="WJNscript">
+  <source media="(max-width: 600px)" srcset="docs/assets/banner-phone.svg">
+  <img src="docs/assets/banner.svg" width="100%" alt="WJNscript. Short messages between AI agents. Short views of long logs.">
 </picture>
-
-**Short messages between AI agents. Short views of long logs.**
+</p>
+<!-- banner:end -->
 
 [![Release 0.5.0](docs/assets/badge-release.svg)](CHANGELOG.md)
 [![Python 3.10 or newer](docs/assets/badge-python.svg)](pyproject.toml)
@@ -19,10 +21,8 @@
 <!-- talk:start -->
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/talk-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="docs/assets/talk-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/talk-dark.svg">
-  <img src="docs/assets/talk-light.svg" width="100%" alt="Round 2, messages between agents. Messages, tokens for 30 messages: Normal 6,614, Short English 5,438 with 442 of 450 right answers, Caveman ultra 5,180 with 439 of 450 right answers, WJNscript 4,778 with 439 of 450 right answers. A whole job, new tokens both agents read: Repeat it all 1,114,180, Plain changes 139,075, WJNscript 132,530.">
+  <source media="(max-width: 600px)" srcset="docs/assets/talk-phone.svg">
+  <img src="docs/assets/talk.svg" width="100%" alt="Round 2, messages between agents. Messages, tokens for 30 messages: Normal 6,614, Short English 5,438 with 442 of 450 right answers, Caveman ultra 5,180 with 439 of 450 right answers, WJNscript 4,778 with 439 of 450 right answers. A whole job, new tokens both agents read: Repeat it all 1,114,180, Plain changes 139,075, WJNscript 132,530.">
 </picture>
 </p>
 <!-- talk:end -->
@@ -52,10 +52,8 @@ That is what the simple version builds on. [More about Talk](talk/README.md)
 <!-- hero:start -->
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/hero-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="docs/assets/hero-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-  <img src="docs/assets/hero-light.svg" width="100%" alt="The same log twice. Left: 248 lines, 2,763 tokens. Right: the 15 lines WJNscript prints, 183 tokens. The failed test and the warning are still there.">
+  <source media="(max-width: 600px)" srcset="docs/assets/hero-phone.svg">
+  <img src="docs/assets/hero.svg" width="100%" alt="The same log twice. Left: 248 lines, 2,763 tokens. Right: the 15 lines WJNscript prints, 183 tokens. The failed test and the warning are still there.">
 </picture>
 </p>
 <!-- hero:end -->
@@ -86,10 +84,8 @@ The goal is at most 20% of the tokens and at most two lost answers per reader. *
 <!-- numbers:start -->
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/numbers-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="docs/assets/numbers-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers-dark.svg">
-  <img src="docs/assets/numbers-light.svg" width="100%" alt="Round 6, full log to short view. Sol 418,884 to 60,607 tokens and 195 to 194 right answers of 200, 1 lost; Astra 417,956 to 58,794 tokens and 198 to 193 right answers of 200, 5 lost, 2 allowed.">
+  <source media="(max-width: 600px)" srcset="docs/assets/numbers-phone.svg">
+  <img src="docs/assets/numbers.svg" width="100%" alt="Round 6, full log to short view. Sol 418,884 to 60,607 tokens and 195 to 194 right answers of 200, 1 lost; Astra 417,956 to 58,794 tokens and 198 to 193 right answers of 200, 5 lost, 2 allowed.">
 </picture>
 </p>
 <!-- numbers:end -->
@@ -118,10 +114,8 @@ The slow request is hidden. The note says some number went up to 262, but not wh
 <!-- how:start -->
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/how-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="docs/assets/how-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-dark.svg">
-  <img src="docs/assets/how-light.svg" width="100%" alt="How it works: Read the log Your file stays as it is on disk. Spot the routine Rows with the same shape, over and over. Keep the rest Odd rows, warnings, stated limits. Name the gaps How many lines went, which values they had. If the model needs a hidden line, it opens the original.">
+  <source media="(max-width: 600px)" srcset="docs/assets/how-phone.svg">
+  <img src="docs/assets/how.svg" width="100%" alt="How it works: Read the log Your file stays as it is on disk. Spot the routine Rows with the same shape, over and over. Keep the rest Odd rows, warnings, stated limits. Name the gaps How many lines went, which values they had. If the model needs a hidden line, it opens the original.">
 </picture>
 </p>
 <!-- how:end -->
@@ -150,10 +144,8 @@ To make it a habit, add a line to your `AGENTS.md` or `CLAUDE.md`. There is one 
 <!-- rounds:start -->
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/rounds-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="docs/assets/rounds-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rounds-dark.svg">
-  <img src="docs/assets/rounds-light.svg" width="100%" alt="Every work-log round. Goal: at most 20% of the tokens and at most 2 answers lost per reader. Round 3 Fold: Sol 21% and 24 lost, Astra 13% and 7 lost. Round 4 Notes: Sol 78% and 3 lost, Astra 76% and -1 lost. Round 5a Focus: Sol 12% and 8 lost, Astra 12% and 23 lost. Round 5b Ledger: Sol 10% and 11 lost, Astra 10% and 7 lost. Round 6 Audit: Sol 14% and 1 lost, Astra 14% and 5 lost.">
+  <source media="(max-width: 600px)" srcset="docs/assets/rounds-phone.svg">
+  <img src="docs/assets/rounds.svg" width="100%" alt="Every work-log round. Goal: at most 20% of the tokens and at most 2 answers lost per reader. Round 3 Fold: Sol 21% and 24 lost, Astra 13% and 7 lost. Round 4 Notes: Sol 78% and 3 lost, Astra 76% and 1 gained. Round 5a Focus: Sol 12% and 8 lost, Astra 12% and 23 lost. Round 5b Ledger: Sol 10% and 11 lost, Astra 10% and 7 lost. Round 6 Audit: Sol 14% and 1 lost, Astra 14% and 5 lost.">
 </picture>
 </p>
 <!-- rounds:end -->
