@@ -9,7 +9,7 @@
 </p>
 <!-- banner:end -->
 
-[![Release 0.7.0](docs/assets/badge-release.svg)](CHANGELOG.md)
+[![Release 0.8.0](docs/assets/badge-release.svg)](CHANGELOG.md)
 [![Python 3.10 or newer](docs/assets/badge-python.svg)](pyproject.toml)
 [![No dependencies](docs/assets/badge-dependencies.svg)](pyproject.toml)
 [![MIT license](docs/assets/badge-license.svg)](LICENSE)
