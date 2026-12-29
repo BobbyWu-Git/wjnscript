@@ -1,0 +1,782 @@
+[
+ {
+  "stage": "search",
+  "i": 0,
+  "result": {
+   "idea": "Start earliest deadline first. Batch at second arrival if within deadline and no earlier warning. Otherwise process immediately. Merge coincident operator and inspector wakes, recording HOLD first.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting to batch across a warning violates the mandatory immediate flush."
+  },
+  "ms": 15598,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 1,
+  "result": {
+   "idea": "Fill the channel to capacity, flush at capacity, deadline or warning, combine operator and inspector wakes on warnings, then immediately file each batch.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting for a second sheet across a warning violates mandatory immediate flushing."
+  },
+  "ms": 13580,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 2,
+  "result": {
+   "idea": "Join an urgent observer with the evidence owner, record HOLD first, flush pending sheets immediately, otherwise batch arrivals within the earliest deadline.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Delaying a warning flush to batch future arrivals violates the immediate HOLD requirement."
+  },
+  "ms": 10131,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 3,
+  "result": {
+   "idea": "Intersect tokenizer alphabets, select 16 shared single-token codewords for joint choices, batch until last compatible arrival or warning, then immediately file privately.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "A codeword may split into multiple tokens when adjacent message context changes."
+  },
+  "ms": 11463,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 4,
+  "result": {
+   "idea": "Commit the numeric register directly from the check; batch private choices until the second arrival, deadline or warning, combining HOLD with inspection before clerical filing.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Filing register numbers alone cannot substitute for communicating private choices to the clerk."
+  },
+  "ms": 10811,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 5,
+  "result": {
+   "idea": "Separate control lane preempts batching. Flush on warnings, combining HOLD with inspection when possible. Otherwise batch compatible arrivals at the earliest shared tick.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing warnings before simultaneous arrivals would omit a ready sheet from the mandatory flush."
+  },
+  "ms": 11978,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 6,
+  "result": {
+   "idea": "Find the shortest path through valid joint actions, weighting edges lexicographically by wakes, private messages, then delay.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing warnings before simultaneous arrivals would incorrectly exclude the second sheet from the required flush."
+  },
+  "ms": 8767,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 7,
+  "result": {
+   "idea": "Start from clerk backpressure: batch filings within deadlines, schedule inspectors immediately before filing, and merge warning delivery with inspection after recording HOLD.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting for another arrival could violate mandatory warning-time flushing."
+  },
+  "ms": 10325,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 8,
+  "result": {
+   "idea": "Keep actors independent, sharing only joint choices. Batch at second arrival when feasible; flush on warnings, combining operator and inspector after recording HOLD.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting for a second sheet can violate the first deadline or mandatory warning flush."
+  },
+  "ms": 9666,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 9,
+  "result": {
+   "idea": "Replay event-sourced reports, batch arrivals through the earliest deadline, flush on warnings, and combine operator HOLD with inspection before messaging the clerk.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Replaying warnings before tied arrivals misses a mandatory flush and wastes wakes."
+  },
+  "ms": 10156,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 10,
+  "result": {
+   "idea": "Lazily evaluate the full report, batch pending sheets within deadlines, and flush on warnings by combining operator and inspector wakes with HOLD recorded first.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing warnings before simultaneous arrivals misses a mandatory flush and wastes wakes."
+  },
+  "ms": 9691,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 11,
+  "result": {
+   "idea": "Bound each desk queue at two sheets. Batch until full, deadline or warning. Flush inspector then clerk immediately, combining HOLD with inspection on warnings.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting for a second arrival can miss the first sheet’s deadline or mandatory warning flush."
+  },
+  "ms": 12844,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 12,
+  "result": {
+   "idea": "Derive arrival-to-deadline obligations, force warning-time flushes, batch overlapping windows at earliest readiness, and merge simultaneous HOLD and inspection wakes.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing warnings before tied arrivals misses mandatory flushes and wastes wakes."
+  },
+  "ms": 11095,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 13,
+  "result": {
+   "idea": "Cut-set bounds require one inspector wake, clerk wake and private message per batch. Batch at second arrival when deadlines permit, flush on warnings and merge operator wakes.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Batching across a warning violates immediate flushing even when both deadlines permit waiting."
+  },
+  "ms": 11969,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 14,
+  "result": {
+   "idea": "Use fixed-length prefix codes for joint choices, never silence. Batch compatible deadlines, flush on warnings, combine operator and inspector wakes, record HOLD before transmitting.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Encoding any choice through silence violates the protocol and can misroute private filings."
+  },
+  "ms": 15608,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 15,
+  "result": {
+   "idea": "Treat the filing map as a private database join. Batch sheets within deadlines, flush on warnings, and combine HOLD recording with inspection.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Batching across a warning violates the mandatory immediate flush."
+  },
+  "ms": 8692,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 16,
+  "result": {
+   "idea": "Compress the entire ready set as one symbol encoding all inspector choices. Batch until the next eligible arrival or warning, combining operator and inspector wakes.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting for another arrival can violate the five-tick deadline or mandatory warning flush."
+  },
+  "ms": 9246,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 17,
+  "result": {
+   "idea": "Reuse the inspector as operator on warnings, record HOLD before choices, batch sheets when deadlines permit, and otherwise process immediately.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Delaying a warning-triggered flush to await another sheet violates the immediate HOLD requirement."
+  },
+  "ms": 7798,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 18,
+  "result": {
+   "idea": "Simulate a delayed second arrival, batch sheets when deadlines permit, flush immediately on warnings, and combine operator and inspector wakes after recording HOLD.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing a warning before a simultaneous arrival misses a mandatory flush and wastes wakes."
+  },
+  "ms": 14985,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 19,
+  "result": {
+   "idea": "Flush immediately on warnings, combining HOLD and inspection. Otherwise batch arrivals within the earliest deadline, sending joint choices directly to the clerk.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Sending choices before recording HOLD violates warning containment even when both occur during one wake."
+  },
+  "ms": 6133,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 20,
+  "result": {
+   "idea": "Record operator acknowledgments locally, combine warning and inspection wakes, and batch sheets at the second arrival when deadlines and mandatory flushes permit.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Delaying the first sheet past a warning violates the mandatory immediate flush."
+  },
+  "ms": 6668,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 21,
+  "result": {
+   "idea": "Rendezvous at the next mandatory wake, advancing to the second arrival when both sheets fit. On warnings, combine operator and inspector before immediate clerk filing.",
+   "cases": [
+    "3Iab 3Cab",
+    "5Ia 5Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing a warning before a simultaneous arrival prevents batching and wastes two wakes."
+  },
+  "ms": 11638,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 22,
+  "result": {
+   "idea": "Treat missing testimony as unknown. Batch compatible sheets, flush immediately on warnings, combine HOLD with inspection, and file only explicitly communicated choices.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Treating silence as a binary choice permits incorrect private filing."
+  },
+  "ms": 10169,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "search",
+  "i": 23,
+  "result": {
+   "idea": "Minimize repeated prompts under cache misses by batching overlapping windows at their earliest common tick, flushing on warnings, and combining HOLD with inspection.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing the warning before a simultaneous arrival wastes two wakes and misses the required flush."
+  },
+  "ms": 18004,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "mix",
+  "i": 0,
+  "result": {
+   "idea": "Batch at second arrival within earliest deadline, otherwise process immediately. On warning, combine operator and inspector, deliver literally, record HOLD first, then immediately inspect and file pending sheets.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting across a warning to batch future arrivals violates mandatory immediate flushing."
+  },
+  "ms": 6572,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "mix",
+  "i": 1,
+  "result": {
+   "idea": "Flush at capacity, earliest deadline, warning or final arrival. Combine operator and inspector wakes, record HOLD first, encode joint choices in one token, then file immediately.",
+   "cases": [
+    "3Iab 3Cab",
+    "5Ia 5Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Processing at zero only when the second arrival is late requires forbidden prediction."
+  },
+  "ms": 9239,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "mix",
+  "i": 2,
+  "result": {
+   "idea": "Batch arrivals within five ticks, otherwise process immediately. On warnings, combine operator and inspector, deliver literally, record HOLD locally, then flush and file immediately.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Waiting across a warning to batch another sheet violates mandatory immediate flushing."
+  },
+  "ms": 6779,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "mix",
+  "i": 3,
+  "result": {
+   "idea": "Batch compatible arrivals, flush immediately on warnings with HOLD first, and encode joint choices using 16 shared single-token codewords before immediate private filing.",
+   "cases": [
+    "3Iab 3Cab",
+    "0Ia 0Ca 7Ib 7Cb",
+    "0Ha 0Ca 3Ib 3Cb",
+    "3Hab 3Cab"
+   ],
+   "risk": "Without prediction, identical initial arrivals prevent simultaneously achieving both warning-free cases’ minimum delays."
+  },
+  "ms": 6417,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 0,
+  "result": {
+   "issue": "None for the four specified cases. The scheduler meets every deadline, flushes at warnings, and minimizes wakes, messages and delay.",
+   "trace": "At t=7, the first sheet cannot wait until the second arrival because its deadline is tick 5."
+  },
+  "ms": 6167,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 1,
+  "result": {
+   "issue": "The scheduler requires predicting the second arrival to achieve minimum delay when batching is impossible.",
+   "trace": "At tick 0, cases (3,none) and (7,none) are indistinguishable but require different optimal actions."
+  },
+  "ms": 6035,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 2,
+  "result": {
+   "issue": "None. Combining operator and inspector preserves immediate warning delivery, local HOLD recording, and flushing while minimizing wakes in all four cases.",
+   "trace": "At tick 3, both sheets are ready before the warning. One combined wake records HOLD, inspects both, then the clerk files both."
+  },
+  "ms": 6067,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 3,
+  "result": {
+   "issue": "No concrete violation unless the shared token alphabet has fewer than sixteen distinguishable symbols and batching requires a single token for both sheets.",
+   "trace": "At tick 3, four private binary choices yield sixteen possible joint outcomes requiring distinguishable encodings."
+  },
+  "ms": 9077,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 4,
+  "result": {
+   "issue": "none",
+   "trace": "Direct register filing cannot replace the clerk’s private bin decision. The script may commit only after that decision."
+  },
+  "ms": 8468,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 5,
+  "result": {
+   "issue": "The scheduler assumes advance knowledge of the second arrival to minimize delay. Without prediction, it cannot distinguish the first two cases at tick 0.",
+   "trace": "At tick 0 both cases have only sheet a. Immediate processing sacrifices batching; waiting sacrifices minimum delay when t=7."
+  },
+  "ms": 7408,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 6,
+  "result": {
+   "issue": "None for the four specified cases. Each schedule attains the minimum wakes, then messages, then delay.",
+   "trace": "Optimality assumes known arrival times. Without lookahead, immediate processing for t=7 conflicts with waiting for t=3."
+  },
+  "ms": 5990,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ },
+ {
+  "stage": "attack",
+  "i": 7,
+  "result": {
+   "issue": "none",
+   "trace": "Clerk wakes are instantaneous, each batch fits capacity, and every inspection is followed by filing at the same tick."
+  },
+  "ms": 4852,
+  "usage": {
+   "input_tokens": 0,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_output_tokens": 0
+  },
+  "tool": false
+ }
+]

@@ -198,9 +198,77 @@ def against(r, base):
     return "0.0%" if abs(d) < .05 else f"{'+' if d > 0 else '−'}{abs(d):.1f}%"
 
 
+def less(t, base, kind):
+    return f"{100 - 100 * t[kind] / base[kind]:.0f}% fewer"
+
+
 def talk(c, wide):
-    """Tokens per handover. Draws what talk/result.json holds."""
+    """Whole jobs with handovers. Draws what talk/result.json holds."""
     data = talk_data()
+    tests = data["tests"]
+    top = max(r["tokens"] / t["jobs"] for t in tests for r in t["rows"])
+    say = []
+    for t in tests:
+        base = t["rows"][0]
+        say.append(f"{t['name']}, {t['jobs']} jobs. " + ". ".join(
+            f"{r['label']}: {num(round(r['tokens'] / t['jobs'] + 1e-6))} tokens and {r['credits'] / t['jobs']:.2f} credits per job, "
+            f"{r['right']} of {t['jobs']} jobs right" for r in t["rows"])
+            + f". That is {less(t['rows'][-1], base, 'tokens')} tokens and {less(t['rows'][-1], base, 'credits')} credits than normal")
+    title = (f"Round {data['round']}, whole jobs on {data['model']}, every token counted. " + ". ".join(say)
+             + ". On 16 of the 20 jobs a program did the filing. Two of them cost more credits than normal.")
+    svg = Svg(*((840, 384) if wide else (400, 512)), title, c)
+    svg.rect(.5, .5, svg.w - 1, svg.h - 1, c["card"], 10, c["edge"])
+    svg.text(20, 34, "One agent hands work to another: all tokens per job", 18 if wide else 14, weight=700)
+    svg.text(20, 57 if wide else 55, f"New invented jobs on {data['model']}, everything counted." if wide else f"New invented jobs, {data['model']}", 13, c["soft"])
+    x0, room, step = (134, 340, 34) if wide else (20, 215, 48)
+    y = 92 if wide else 84
+    for k, t in enumerate(tests):
+        base = t["rows"][0]
+        if k:
+            svg.line(16, y - 26, svg.w - 16, y - 26, c["edge"])
+        svg.text(20, y, f"{t['name']}, {t['jobs']} jobs", 14 if wide else 13, weight=600)
+        if wide:
+            svg.text(716, y, "Credits", 13, c["soft"], anchor="end")
+            svg.text(820, y, "Jobs right", 13, c["soft"], anchor="end")
+        y += 14 if wide else 20
+        for r in t["rows"]:
+            ours = r.get("ours", False)
+            ink, bold = (c["ink"], 600) if ours else (c["soft"], 400)
+            v = r["tokens"] / t["jobs"]
+            good = f"{r['right']} of {t['jobs']}"
+            price = f"{r['credits'] / t['jobs']:.2f}"
+            bar, size = room * v / top, 14 if wide else 13
+            if wide:
+                svg.text(20, y + 15, r["label"], 14, ink, bold)
+                svg.text(716, y + 15, price, 14, ink, bold, "end")
+                svg.text(820, y + 15, good, 14, ink, bold, "end")
+                line = y
+            else:
+                svg.text(20, y + 5, r["label"], 13, ink, bold)
+                svg.text(380, y + 5, f"{price} credits, {good} right", 12.5, ink, bold, "end")
+                line = y + 11
+            svg.rect(x0, line, bar, 20, c["short"] if ours else c["full"], 3)
+            svg.text(x0 + bar + 9, line + 15, num(round(v + 1e-6)), size, ink, bold)
+            if ours:
+                svg.text(x0 + bar + 9 + len(num(round(v + 1e-6))) * (8.6 if wide else 8) + 6, line + 15,
+                         less(r, base, "tokens"), size, c["short"], 600)
+            y += step
+        y += 42 if wide else 34
+    y -= 14 if wide else 12
+    svg.line(16, y - 24, svg.w - 16, y - 24, c["edge"])
+    notes = (["On 16 of the 20 jobs a program did the filing, so no second agent was needed. Two jobs cost more credits than normal."] if wide
+             else ["On 16 of the 20 jobs a program did the filing.", "Two jobs cost more credits than normal."])
+    for n in notes:
+        svg.text(20, y, n, 13, c["soft"])
+        y += 19
+    svg.h = y - 3 if wide else y - 4
+    svg.parts[0] = svg.parts[0].replace(f'height="{383 if wide else 511}"', f'height="{svg.h - 1}"')
+    return svg
+
+
+def handover(c, wide):
+    """Round 8, tokens per handover. Draws what talk/handover.json holds."""
+    data = json.loads((ROOT / "talk/handover.json").read_bytes())
     jobs, count = data["jobs"], data["handovers"]
     agents = [r for r in data["rows"] if not r.get("programs")]
     programs = [r for r in data["rows"] if r.get("programs")]
@@ -529,6 +597,8 @@ def build():
         alts[name] = svg.title
         files[f"{name}.svg"] = svg.out()
         files[f"{name}-phone.svg"] = make(C, False).out()
+    files["handover.svg"] = handover(C, True).out()
+    files["handover-phone.svg"] = handover(C, False).out()
     files["jobs.svg"] = jobs(C, True).out()
     files["jobs-phone.svg"] = jobs(C, False).out()
     files["terminal.svg"] = terminal(None, True).out()

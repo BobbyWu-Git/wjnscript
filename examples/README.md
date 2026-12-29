@@ -17,7 +17,7 @@ wjnscript audit examples/mosaic.log.txt --task "Which tile needs a replacement?"
 
 `wjnscript demo` shows the first one without any file.
 
-[relay.json](relay.json) and [form.json](form.json) are invented handovers for `wjnscript relay` and `wjnscript resolve`. [How to run them](../talk/README.md#try-the-program)
+[batch.json](batch.json) and [batch-map.json](batch-map.json) are seven invented review sheets, one agent's answer to them, and the list of places, for `wjnscript batch`. [relay.json](relay.json) and [form.json](form.json) are handovers for `wjnscript relay` and `wjnscript resolve`. [How to run them](../talk/README.md#try-the-program)
 
 ## A miss
 

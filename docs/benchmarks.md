@@ -1,5 +1,27 @@
 # Benchmarks
 
+## Round 10, whole jobs with handovers
+
+Twenty new invented jobs on GPT-6.3 Astra at low effort. Choices out of a list, with changes to tables:
+
+| | Normal | Caveman ultra | Round 9 rule | Round 10 |
+|---|---:|---:|---:|---:|
+| All tokens, everything counted | 3,996,622 | 4,317,952 | 1,697,391 | 760,204 |
+| Cached tokens in that total | 3,158,249 | 3,331,313 | 1,013,456 | 338,134 |
+| Estimated credits | 203.27 | 233.71 | 147.62 | 88.01 |
+| Requests | 182 | 182 | 80 | 36 |
+| Tokens per handover | 56.41 | 38.22 | 1.14 | 0.83 |
+| Jobs right of 20 | 18 | 19 | 20 | 20 |
+| Seconds per job, added up | 336 | 488 | 182 | 86 |
+
+**The goal:** at most half the tokens and half the credits of normal, a tenth of Caveman ultra's messages, and no fewer jobs right. Round 10 met all four. The older rule missed on credits.
+
+On 16 jobs a program did the filing. Two jobs cost more credits than normal. Each job ran once per column, and several ran at the same time, so the seconds are no speed test.
+
+**Code review, ten new jobs:** 638,405 to 429,859 tokens and 61.86 to 34.53 credits, 10 of 10 right in both. That is 33% and 44% less. The goal was half, so it missed.
+
+[Talk](../talk/README.md) explains it and has [round 9](../talk/README.md#round-9-two-sheets-together), with a weaker model. To check the numbers, [open the packed records](../lab/RECORDS.md) and count again. It needs no model.
+
 ## Round 8, tokens per handover
 
 Twenty new invented jobs on GPT-6.2 Sol, 40 handovers of three either-or decisions:

@@ -2,12 +2,131 @@
 
 How agents write to each other, with fewer tokens. There are two parts:
 
-- **[Handovers](#round-8-tokens-per-handover):** a program sits between the agents, and routine decisions travel as one digit.
+- **[Handovers](#round-10-the-whole-job):** a program sits between the agents, and routine choices travel as letters.
 - **[A text to paste](#the-text)** for ordinary messages. No program needed.
 
-Both are experiments. Neither makes the whole bill smaller yet when agents do the deciding.
+Both are experiments. The first makes the whole bill smaller for one kind of work. The second does not save anything yet.
+
+## Round 10: the whole job
+
+Twenty new invented jobs on GPT-6.3 Astra at low effort, in the Codex app. Each job has two to seven review sheets, 58 in all. A sheet brings a changed table and two either-or choices, and each choice has to be filed in the right place.
+
+| Way of working | Tokens per handover | All tokens per job | Estimated credits per job | Requests per job | Jobs right |
+|---|---:|---:|---:|---:|---:|
+| Normal | 56.41 | 199,831 | 10.16 | 9.1 | 18 of 20 |
+| Caveman ultra | 38.22 | 215,898 | 11.69 | 9.1 | 19 of 20 |
+| Round 9, two sheets together | 1.14 | 84,870 | 7.38 | 4.0 | 20 of 20 |
+| **Round 10** | 0.83 | 38,010 | 4.40 | 1.8 | 20 of 20 |
+
+**All four goals were met on these jobs:** at most half the tokens and half the credits of normal, a tenth of the messages of Caveman ultra, and no fewer jobs right. Two more jobs right than normal is too few to call it more accurate.
+
+### Where the saving comes from
+
+1. **Known facts need no agent.** A program checks each table and writes down what changed.
+2. **Choices wait and travel together.** One letter per sheet, up to seven sheets in one reply.
+3. **A program files the picks when it knows where they belong.** Then no second agent has to start.
+
+The third one decides whether the credits fall by half:
+
+| | Jobs | All tokens per job, normal → ours | Credits per job, normal → ours | Right, normal → ours |
+|---|---:|---:|---:|---:|
+| The program knows the places | 16 | 214,659 → 34,272 | 10.53 → 3.82 | 14 → 16 |
+| Only the second agent knows them | 4 | 140,519 → 52,962 | 8.71 → 6.72 | 4 → 4 |
+
+In the second row the tokens fell by 62%, but the credits by only 23%. We chose which jobs were which before the test. **Two jobs, numbers 7 and 11, cost more credits than normal**, because normal writing reused more cached tokens.
+
+### Code review
+
+Ten new jobs, two bugs each, two possible fixes per bug:
+
+| | All tokens per job | Estimated credits per job | Requests per job | Jobs right |
+|---|---:|---:|---:|---:|
+| Normal | 63,841 | 6.19 | 3.0 | 10 of 10 |
+| Round 10 | 42,986 | 3.45 | 2.0 | 10 of 10 |
+
+A third fewer tokens and 44% fewer credits. We wanted half and missed. A failed check has to wake an agent in both versions, so only one of three requests could go. Choosing between two ready fixes also says nothing about writing one.
+
+### Seven sheets in one token
+
+In practice runs, one agent answered seven sheets with a single word and was right 12 of 12 times. A program read the word. But the list of 16,384 words costs 25,832 tokens to load, so a reply of seven letters was cheaper over the whole job. That is what the 20 jobs used.
+
+### What it does not show
+
+- Free conversation or long prose. These are choices from a list.
+- Another model. The next section has a weaker one, with an earlier version.
+- Other prices for cached tokens.
+- A second model reading seven sheets at once. Only two of the 20 jobs had seven, and there a program read them.
+
+[In plain words](../lab/round10/PLAIN.md) · [Full report](../lab/round10/new/RESULTS.md) · [Code review](../lab/round10/review/RESULTS.md) · [What we fixed before the test](../lab/round10/PLAN.md) · [Every reply, packed](../lab/RECORDS.md)
+
+## Round 9: two sheets together
+
+The same kind of jobs, 20 new ones, at most two sheets per reply. GPT-6.2 Sol at low effort:
+
+| Way of working | Tokens per handover | All tokens per job | Estimated credits per job | Jobs right |
+|---|---:|---:|---:|---:|
+| Normal | 65.35 | 150,710 | 0.83 | 19 of 20 |
+| "Be brief" | 60.75 | 150,670 | 0.73 | 17 of 20 |
+| Caveman ultra | 54.70 | 162,033 | 0.99 | 15 of 20 |
+| WJNscript, two sheets together | 1.35 | 64,762 | 0.36 | 15 of 20 |
+| WJNscript, one sheet at a time | 1.75 | 101,603 | 0.52 | 20 of 20 |
+
+**57% fewer tokens, but four jobs fewer right, so it missed.** The right picks arrived every time. In five jobs the agent that files them wrote a wrong letter or an extra space.
+
+On 20 other new jobs with GPT-6.3 Astra it got 20 of 20, the same as normal writing. The service reported no usage there, so we don't know what those jobs cost. That is why round 10 ran on a client that does report it.
+
+[Full report on Sol](../lab/round9/new/RESULTS.md) · [On Astra](../lab/round9/astra/fresh/RESULTS.md) · [The five misses](../lab/round9/astra/diagnose/RESULTS.md) · [How we counted](../lab/round9/METHOD.md)
+
+## How low can it go?
+
+There are two proofs, each for one kind of message only.
+
+**[Waiting allowed](../lab/round9/finite/PROOF.md).** The conditions: every sheet has two either-or questions. Only the sender knows the answers, and every combination is possible. Both sides have the same list in the same order. A message is one token, no mistakes, and nothing else may carry a hint, not even silence. Then:
+
+1. Seven sheets have 16,384 possible answers, eight have 65,536. We found 55,622 texts that are one token on all four counters. So seven always fit, and eight don't.
+2. If all sheets may wait equally long, stay in order, and warnings go to a separate agent at once, no plan needs fewer agent starts than this: send when seven are ready, the oldest is due, a warning comes or the work ends.
+3. A search over all 8,403,829,949,774,376 cases of up to 14 time steps found no gap. A second program, written another way, gives the same totals.
+
+**[Sent at once](../lab/PROOF.md).** Three either-or choices, no waiting, warnings in full: each side needs at least one token. In round 8 that made 143 tokens for 40 handovers, 3.58 each.
+
+**Neither is the least that two agents need.** Change a condition and the number changes: a program that already knows the answer needs no message at all. The proofs also don't say whether an agent decides right.
+
+[Second reading](../lab/PROOF.md#second-reading)
+
+## Try the program
+
+```sh
+wjnscript batch examples/batch.json examples/batch-map.json --log review.json
+wjnscript bundle review.json --section 1
+```
+
+`batch` takes the sheets, the letters an agent sent, and the list of places. It files the picks and saves a full record. `bundle` prints one part of that record in sentences. A missing answer keeps the job open, a warning puts it on hold, and an unknown letter is refused.
+
+```sh
+wjnscript capacity old.csv new.csv 752
+wjnscript plan lab/round9/finite/events.json
+```
+
+`capacity` compares two tables and checks the total against a limit. `plan` shows when to send. The commands from round 8:
+
+```sh
+wjnscript relay examples/relay.json --log chain.json
+wjnscript explain chain.json
+wjnscript resolve examples/form.json --log work.json
+```
+
+`relay` checks a chain of handovers and prints what to deliver. `explain` writes the saved chain out in full sentences, for you. `resolve` settles one handover from local records alone.
+
+They only read and write files. None of them asks a model, approves anything or publishes anything. They can't notice a warning nobody gave them.
 
 ## Round 8: tokens per handover
+
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="../docs/assets/handover-phone.svg">
+  <img src="../docs/assets/handover.svg" width="100%" alt="Round 8, tokens per handover, with jobs right beside them. The table below has the numbers.">
+</picture>
+</p>
 
 Twenty new invented jobs, two handovers each, on GPT-6.2 Sol in the Codex app. In each handover one agent reads a long report, picks one of two records three times, and tells the other agent. Instructions are not in the first number, for any row.
 
@@ -39,29 +158,9 @@ If the decisions are already in a record on the machine, no agent has to pass th
 
 **No agent decided anything here.** The programs only read forms with fixed wording, and refuse everything else. "Signed" in these forms is just a word, it proves nothing about who wrote them.
 
-### The lower limit
+[In plain words](../lab/round8/PLAIN.md) · [Full report](../lab/round8/new/RESULTS.md) · [How we counted](../lab/round8/METHOD.md) · [Every reply](../lab/round8/new/runs)
 
-[The proof](../lab/PROOF.md) covers one kind of handover: three either-or choices, sent at once, warnings in full.
-
-1. Three either-or choices have eight possible answers, and the receiver needs a different message for each.
-2. A message can't be empty, so that is at least one token written and one read. Eight digits do it.
-3. The warnings in our 20 jobs add 63 tokens to read. That makes 143 tokens for 40 handovers, 3.58 each. A tenth of Caveman ultra would be 134.6.
-
-**It is not the least that two agents need.** It counts each decision by itself. If five decisions wait and go together, one token can carry all five, so the floor falls to about 0.2 per decision and side. We haven't tested that. The proof also says nothing about whether an agent decides right.
-
-[In plain words](../lab/round8/PLAIN.md) · [Second reading](../lab/PROOF.md#second-reading) · [Full report](../lab/round8/new/RESULTS.md) · [How we counted](../lab/round8/METHOD.md) · [Every reply](../lab/round8/new/runs)
-
-### Try the program
-
-```sh
-wjnscript relay examples/relay.json --log review.json
-wjnscript explain review.json
-wjnscript resolve examples/form.json --log work.json
-```
-
-`relay` checks a chain of handovers and prints what to deliver. `explain` writes the saved chain out in full sentences, for you. `resolve` settles one handover from local records alone. They only read and write files, and never approve anything.
-
-### What it does not show
+### What round 8 does not show
 
 - The jobs are choices from a list. Real reports are prose, and we haven't tested that.
 - One model, one run per job, all jobs made from one pattern.
@@ -170,4 +269,4 @@ Caveman is [a separate project by Julius Brussee](https://github.com/JuliusBruss
 
 ## For maintainers
 
-`result.json` holds the numbers in the picture on the front page, `jobs.json` those in the round 7 picture, `paste.txt` the text. After a change, run `python docs/assets/draw.py`.
+`result.json` holds the numbers in the picture on the front page, `handover.json` those in the round 8 picture, `jobs.json` those in the round 7 picture, `paste.txt` the text. After a change, run `python docs/assets/draw.py`.

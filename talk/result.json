@@ -1,37 +1,52 @@
 {
-  "round": "8",
-  "jobs": 20,
-  "handovers": 40,
-  "source": "lab/round8/new/result.json",
-  "programs": "lab/round8/new/local.json",
-  "rows": [
+  "round": "10",
+  "model": "GPT-6.3 Astra",
+  "tests": [
     {
-      "label": "Normal",
-      "tokens": 1654,
-      "right": 19
+      "name": "Picking from a list, with changes to tables",
+      "jobs": 20,
+      "source": "lab/round10/new/counts.json",
+      "rows": [
+        {
+          "label": "Normal",
+          "tokens": 3996622,
+          "credits": 203.26509,
+          "right": 18
+        },
+        {
+          "label": "Caveman ultra",
+          "tokens": 4317952,
+          "credits": 233.71213,
+          "right": 19
+        },
+        {
+          "label": "WJNscript",
+          "tokens": 760204,
+          "credits": 88.01294,
+          "right": 20,
+          "ours": true
+        }
+      ]
     },
     {
-      "label": "Be brief",
-      "tokens": 1266,
-      "right": 19
-    },
-    {
-      "label": "Caveman ultra",
-      "tokens": 1346,
-      "right": 19
-    },
-    {
-      "label": "WJNscript",
-      "tokens": 174,
-      "right": 18,
-      "ours": true
-    },
-    {
-      "label": "Programs",
-      "tokens": 63,
-      "right": 20,
-      "ours": true,
-      "programs": true
+      "name": "Code review",
+      "jobs": 10,
+      "source": "lab/round10/review/counts.json",
+      "rows": [
+        {
+          "label": "Normal",
+          "tokens": 638405,
+          "credits": 61.85764,
+          "right": 10
+        },
+        {
+          "label": "WJNscript",
+          "tokens": 429859,
+          "credits": 34.52572,
+          "right": 10,
+          "ours": true
+        }
+      ]
     }
   ]
 }

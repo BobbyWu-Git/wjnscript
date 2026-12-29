@@ -22,7 +22,7 @@ class Command(unittest.TestCase):
         for args in ([], ["-h"], ["--help"]):
             result = run(*args)
             self.assertEqual(result.returncode, 0)
-            for name in "demo audit read focus ledger fold view find fetch unfold talk relay explain resolve observe encode".split():
+            for name in "demo audit read focus ledger fold view find fetch unfold talk relay explain resolve observe batch bundle capacity plan encode".split():
                 self.assertIn(name, result.stdout.decode())
 
     def test_version_is_the_same_everywhere(self):
@@ -71,6 +71,30 @@ class Command(unittest.TestCase):
             self.assertFalse(refused.stdout)
             self.assertIn(b"Do not publish this revision.", refused.stderr)
 
+    def test_batch_example(self):
+        with tempfile.TemporaryDirectory() as work:
+            log = str(Path(work) / "review.json")
+            files = ["examples/batch.json", "examples/batch-map.json"]
+            done = run("batch", *files, "--log", log)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn(b"C, U, K, B, R, H, X, S, Y, N, V, D, M, Q", done.stdout)
+            self.assertIn(b"The reviewer selected Vale, Maple", run("bundle", log, "--section", "1").stdout)
+            sheets = json.loads((ROOT / files[0]).read_bytes())
+            self.assertEqual(sheets["codes"], ["CAABBAC"])
+            for codes, status in ((["CAABBAZ"], 2), ([], 1), ([None], 1)):
+                path = Path(work) / "changed.json"
+                path.write_text(json.dumps(dict(sheets, codes=codes)), encoding="utf-8")
+                result = run("batch", str(path), files[1], "--log", str(Path(work) / f"out{len(list(Path(work).iterdir()))}.json"))
+                self.assertEqual(result.returncode, status)
+                self.assertNotIn(b"filing bins", result.stdout)
+            result = run("plan", "lab/round9/finite/events.json")
+            self.assertEqual(result.returncode, 0)
+            self.assertIn(b"next 7 sheet(s) together", result.stdout)
+            for name, units in (("old", 3), ("new", 5)):
+                (Path(work) / f"{name}.csv").write_text(f"item,units\nA,{units}\nB,7\n")
+            tables = [str(Path(work) / f"{n}.csv") for n in ("old", "new")]
+            self.assertEqual([run("capacity", *tables, n).returncode for n in ("12", "11")], [0, 1])
+
     def test_demo_uses_the_published_example(self):
         example = (ROOT / "examples/release.log.txt").read_bytes()
         self.assertEqual((SRC / "example.log.txt").read_bytes(), example)
@@ -96,7 +120,7 @@ class SameProgram(unittest.TestCase):
 
     def test_against_lab(self):
         names = {name: f"wjn{name}.py" for name in ("audit", "ledger", "focus", "fold", "notes", "read", "talk")}
-        names.update(codec="wjnscript.py", logic="logic.py", relay="wjnrelay.py", resolve="wjnresolve.py", explain="wjnprint.py", channel="channel.py", delta="delta.py")
+        names.update(codec="wjnscript.py", logic="logic.py", relay="wjnrelay.py", resolve="wjnresolve.py", explain="wjnprint.py", bundle="wjnbundle.py", batch="wjngroup.py", plan="wjnplan.py", channel="channel.py", delta="delta.py")
         for ours, frozen in names.items():
             with self.subTest(ours):
                 self.assertEqual(self.body(SRC / f"{ours}.py"), self.body(ROOT / "lab" / frozen))

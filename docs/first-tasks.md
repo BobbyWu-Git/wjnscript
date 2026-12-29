@@ -22,9 +22,9 @@ Files: `src/wjnscript/focus.py`, `tests/test_focus.py`
 `[gaps within L1-244, 238 omitted: number 238 002..240, ...]` is exact but hard to read. Propose a form that people get at once and that costs no more tokens.
 Files: `src/wjnscript/audit.py`
 
-### 6. Send decisions together
-One digit carries three either-or decisions. Three digits like `527` carry nine, and are still one token in o200k_base. Extend `relay` so that several decisions can wait and go together, and check that a refused one doesn't block the others.
-Files: `src/wjnscript/relay.py`, `examples/`
+### 6. Seven sheets, read by a second model
+In round 10 a program read the seven letters. Give them to a second model instead, with its own list of places, and count how many of the seven it files right. Use new invented jobs.
+Files: `lab/round10/PLAN.md`, `examples/batch.json`, `results/`
 
 ### 7. A report written by a script
 Much of a report is known to the machine: which files changed, which tests ran. `wjnscript observe` covers one file and one test. Make it write that part for a whole job, so the agent adds only what the script can't know.
@@ -34,6 +34,10 @@ Files: `src/wjnscript/resolve.py`, `examples/`
 Take an invented job where agents report to each other in prose over many turns. Run it with and without the text to paste, and count everything.
 Files: `talk/`, `results/`
 
-### 9. Test another reader
+### 9. The handover on another model
+Run jobs like those of round 10 with a model we haven't used, with normal writing next to it, and count everything. [The records](../lab/RECORDS.md) hold the 20 jobs. They are public, so results on them are practice.
+Files: `lab/RECORDS.md`, `results/`
+
+### 10. Test another log reader
 Run the ten round 6 logs with a model we haven't used. [Contributing](../CONTRIBUTING.md#score-it-with-a-model) shows how.
 Files: `results/`

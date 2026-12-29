@@ -35,6 +35,10 @@ Short messages (experiment)
   encode, decode, check        Read a file or standard input
 
 Handovers (experiment)
+  batch SHEETS MAP --log OUT   File up to seven answers per reply, save a record
+  bundle RECORD --section N    Print one part of that record in sentences
+  capacity OLD NEW LIMIT       Compare two tables, check the total
+  plan EVENTS                  Show when to send waiting sheets
   relay PACKETS --log OUT      Check a chain of handovers, print what to deliver
   explain LOG                  Write a saved chain out in full sentences
   resolve FORM --log OUT       Settle one handover from local records alone
@@ -99,6 +103,18 @@ def main(argv=None):
         return submit(rest)
     if name == "explain":
         from .explain import cli
+        return cli(rest)
+    if name == "batch":
+        from .batch import cli
+        return cli(rest)
+    if name == "bundle":
+        from .bundle import cli
+        return cli(rest)
+    if name == "capacity":
+        from .bundle import capacity
+        return capacity(rest)
+    if name == "plan":
+        from .plan import cli
         return cli(rest)
     if name in ("resolve", "observe"):
         from .resolve import cli

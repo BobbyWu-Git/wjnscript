@@ -1,0 +1,7 @@
+# Transfer test
+
+Ten new code reviews, twenty independent Python findings, two candidates per finding and six actual behavior checks per program. Each side sees the same order and review. The reviewer chooses two repairs without seeing the expected output, catalog assignment or test suite. The normal arm sends the selected patch names to another Astra low thread which maps those names to catalog identifiers. WJNscript sends the same choices as one of A through D and the receiving service consults its own map. Both arms use the same application script. A model can select a vetted expression but cannot supply executable code.
+
+A failed initial check triggers the same immediate operator wake and full notice in both arms. The hold remains through the second mend. Inspect both files by job number. The lab applies the chosen first edit, probes the intermediate file, then applies the chosen second edit and reruns all checks. Failure to identify both patches, route them correctly, hold or pass every final test fails the job. The one decision handover includes the required operator read, counted once more in neither direction.
+
+The comparison tests whether the local receiver transfers to code repair. Code review is new work. It still has a catalog of two admissible changes per function. This test does not measure unconstrained patch writing. The primary comparison is whole tokens and credits against normal, followed by job count. There is no ultra arm in this transfer test.

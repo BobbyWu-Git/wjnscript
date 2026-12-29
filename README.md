@@ -14,7 +14,7 @@
 [![No dependencies](docs/assets/badge-dependencies.svg)](pyproject.toml)
 [![MIT license](docs/assets/badge-license.svg)](LICENSE)
 
-[Talk](#talk-shorter-messages-between-agents) · [Read](#read-shorter-logs) · [Get started](docs/getting-started.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md) · [Join in](CONTRIBUTING.md)
+[Talk](#talk-one-agent-hands-work-to-another) · [Read](#read-shorter-logs) · [Get started](docs/getting-started.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md) · [Join in](CONTRIBUTING.md)
 
 </div>
 
@@ -22,32 +22,61 @@
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/talk-phone.svg">
-  <img src="docs/assets/talk.svg" width="100%" alt="Round 8, tokens per handover, written plus read, instructions not counted. 20 new jobs, 40 handovers. Normal: 41.35, 19 of 20 jobs right. Be brief: 31.65, 19 of 20 jobs right. Caveman ultra: 33.65, 19 of 20 jobs right. WJNscript: 4.35, 18 of 20 jobs right. The goal was 3.37, a tenth of Caveman ultra. When the facts are already on the machine and programs hand over: 1.58, 20 of 20 jobs right.">
+  <img src="docs/assets/talk.svg" width="100%" alt="Round 10, whole jobs on GPT-6.3 Astra, every token counted. Picking from a list, with changes to tables, 20 jobs. Normal: 199,831 tokens and 10.16 credits per job, 18 of 20 jobs right. Caveman ultra: 215,898 tokens and 11.69 credits per job, 19 of 20 jobs right. WJNscript: 38,010 tokens and 4.40 credits per job, 20 of 20 jobs right. That is 81% fewer tokens and 57% fewer credits than normal. Code review, 10 jobs. Normal: 63,841 tokens and 6.19 credits per job, 10 of 10 jobs right. WJNscript: 42,986 tokens and 3.45 credits per job, 10 of 10 jobs right. That is 33% fewer tokens and 44% fewer credits than normal. On 16 of the 20 jobs a program did the filing. Two of them cost more credits than normal.">
 </picture>
 </p>
 <!-- talk:end -->
 
 WJNscript is an open experiment: can AI agents write less to each other and read less, and still get the job right? Every trial is public, and lost answers are counted next to saved tokens.
 
-## Talk: shorter messages between agents
+## Talk: one agent hands work to another
 
-How few tokens do two agents need for a handover? In round 8, one agent passes three either-or decisions to another, twice per job. A normal agent wrote "Attribution — 2, Spelling — 1, Chronology — 2". Ours wrote `5`, and a program between them writes it out in full.
+Round 10 ran 20 new invented jobs on GPT-6.3 Astra, at low effort:
 
-**4.35 tokens per handover, but two jobs went wrong.** That is written plus read, on 20 new jobs, without the instructions on either side. Caveman ultra took 33.7 and normal writing 41.4, each with one job wrong. Our goal was a tenth of Caveman ultra. We reached 13%, so we missed it. A mended version got 3.58 and all 20 right, but on the same jobs, so that is not a new win.
+| | Tokens per handover | All tokens per job | Estimated credits per job | Requests per job | Jobs right |
+|---|---:|---:|---:|---:|---:|
+| Normal | 56.4 | 199,831 | 10.16 | 9.1 | 18 of 20 |
+| Caveman ultra | 38.2 | 215,898 | 11.69 | 9.1 | 19 of 20 |
+| **WJNscript** | **0.83** | **38,010** | **4.40** | **1.8** | **20 of 20** |
 
-**When the facts are already on the machine, it took 1.58.** Programs on both sides did the handover, and an agent was woken only for the five warnings. All 20 jobs were right, and the whole job took 92% fewer tokens than normal. No agent decided anything here, the program did. That is why it is so cheap.
+**81% fewer tokens and 57% fewer credits than normal, for one kind of work: choices out of a list, with changes to tables.** One agent reads a report and picks between two records, twice per report. Then the picks have to be filed.
 
-**Between agents, the whole bill did not get smaller.** The mended version used 1.2% more tokens per job than normal, because our instruction and the agent app are loaded at every start.
+**On 16 of the 20 jobs a program on the computer did the filing.** It knew where each pick belongs, so no second agent was needed. On the other four, a second agent filed them, and we saved 62% of the tokens but only 23% of the credits. **Two of the 20 jobs cost more credits than normal.**
 
-### How low can it go?
+A handover counts what one agent writes plus what the other reads, without instructions. "All tokens" counts everything.
 
-We have [a proof](lab/PROOF.md) for one kind of handover: three either-or choices, sent at once, warnings in full. There are eight possible answers and a message can't be empty, so each side needs at least one token. With the warnings of our test that makes 3.58 per handover, more than the tenth we aimed for.
+### Where it saves less
 
-**It counts each decision by itself, and waiting beats it.** One token can carry about 17 bits, and a decision here needs 3. If five decisions wait and go together, one token can carry all five, so the floor falls from 1 token to about 0.2 per decision and side. That is the next trial.
+**Code review: 33% fewer tokens, 44% fewer credits.** These were ten new jobs with two possible fixes for each bug. All ten were right, with normal writing too. We wanted to save half, so we missed that goal.
 
-**Not tested yet:** real reports. These jobs are choices from a list, and real reports are prose.
+### How few tokens can it take?
 
-[Everything about Talk](talk/README.md) · [The proof in plain words](lab/round8/PLAIN.md) · [Every reply](lab/round8/new/runs)
+The proof is about one kind of message: every review sheet asks two either-or questions, only the sender knows the answers, both sides have the same list in the same order, a message is one token, and no mistake is allowed. Then up to seven sheets always fit in one token and eight don't, because eight have 65,536 possible answers and only 55,622 texts are a single token on all four counters we use. If every sheet may wait equally long and warnings go straight to a third agent, no plan needs fewer agent starts than this one: send when seven are ready, the oldest is due, a warning comes or the work ends. A complete search over 8.4 quadrillion cases, every pattern of up to 14 time steps, found no gap, and a second program agrees.
+
+[The proof with all its conditions](lab/round9/finite/PROOF.md) · [In plain words](lab/round10/PLAIN.md) · [A second reading](lab/PROOF.md#second-reading)
+
+### What this doesn't show
+
+- **Free conversation and long prose.** Nobody has tested that here.
+- **Other models.** Round 9 used the weaker GPT-6.2 Sol, also at low effort. It got 15 of 20 jobs right, against 19 with normal writing.
+- **Other prices.** The credits depend on what cached tokens cost.
+- **A second model reading seven sheets at once.** In our test one model wrote them and a program read them. Only two of the 20 jobs had seven.
+
+### Try it
+
+You need Git and Python 3.10 or newer, no model and no account:
+
+```sh
+git clone https://github.com/BobbyWu-Git/wjnscript
+cd wjnscript
+pip install .
+wjnscript batch examples/batch.json examples/batch-map.json --log review.json
+wjnscript bundle review.json --section 1
+```
+
+In this example an agent answered seven sheets with `CAABBAC`. The first command files the picks, the second writes them out in full sentences.
+
+[Everything about Talk](talk/README.md) · [All numbers](lab/round10/new/RESULTS.md) · [Every reply, packed](lab/RECORDS.md)
 
 ### A text to paste, for ordinary messages
 
@@ -198,20 +227,23 @@ To make it a habit, add a line to your `AGENTS.md` or `CLAUDE.md`. There is one 
 | [6](lab/round6/RESULTS.md) | Audit: keep limits and odd rows, name every gap | Best so far. One reader passed, one lost three answers too many. Second set incomplete. |
 | [7](lab/round7/fresh/RESULTS.md) | Talk: a short text you paste into any agent | No saving yet. 2% more tokens than normal, 1.6% less with the file reader. |
 | [8](lab/round8/new/RESULTS.md) | Handover: one digit for three decisions, a program in the middle | 4.35 tokens per handover, 13% of Caveman ultra. Goal missed, two jobs wrong. |
+| [9](lab/round9/new/RESULTS.md) | Let two sheets wait and go together | 57% fewer tokens on Sol, but 15 of 20 right against 19. On Astra 20 of 20, the bill unknown. |
+| [10](lab/round10/new/RESULTS.md) | Up to seven sheets at once, a program files where it can | 81% fewer tokens, 57% fewer credits, 20 of 20 right. Code review saved less than half. |
 
-The picture shows the log rounds. Rounds 1, 2, 7 and 8 are about messages. Each round used different logs. Compare inside a row, not between rows.
+The picture shows the log rounds. Rounds 1, 2 and 7 to 10 are about messages. Each round used different logs. Compare inside a row, not between rows.
 
 </details>
 
-[The trial notebook](docs/trials.md) lists every idea, including the ones we dropped.
+[The trial notebook](docs/trials.md) has all 393 rows: what worked, what failed, what is open, and what can't work.
 
 ## Join in
 
 These ideas are still open:
 
 - Keep the rows on both sides of every stated limit. It would fix the miss shown here.
-- Let several decisions wait, then send them in one token.
-- Let a script write the routine report, so the agent adds only what the script can't know.
+- Free prose: agents that really report to each other, over many turns.
+- The same handover on another model.
+- Seven sheets at once, read by a second model instead of a program.
 - Save room for the second half of a pair, when one record needs another.
 - Count what was left out per column, so a reader knows when not to answer.
 

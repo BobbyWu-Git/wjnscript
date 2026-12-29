@@ -74,4 +74,18 @@ Codex wrote the proof and Claude read it afterwards. The steps were checked agai
 
 A simpler form carries three already: any three digits from 0 to 7 written together, such as 527, are a single o200k_base token.
 
-So this is not the least that two agents need. It is the least for one kind of handover, sent one at a time. Waiting beats it, at the price of time, and the warnings still have to be read in full. No agent has been tested with batched decisions yet. That is the next trial.
+So this is not the least that two agents need. It is the least for one kind of handover, sent one at a time. Waiting beats it, at the price of time, and the warnings still have to be read in full.
+
+**Rounds 9 and 10 tried it.** With two choices per sheet, up to seven sheets fit in one token, and [a second proof](round9/finite/PROOF.md) says when to send them. It has its own conditions: only the sender knows the answers, both sides share the list and its order, one token per message, no mistakes, equal waiting time, and warnings to a separate agent.
+
+Claude read that one too, and counted time steps 1 to 5 again with a third program of its own, over every pattern of arrivals and warnings. The numbers are the same. They compare the older rule of two sheets with the best possible plan:
+
+| Time steps | Cases where the older rule needs more | Extra messages in all | The new rule needs more |
+|---:|---:|---:|---:|
+| 1 | 0 | 0 | 0 |
+| 2 | 120 | 120 | 0 |
+| 3 | 2,688 | 2,944 | 0 |
+| 4 | 44,608 | 53,056 | 0 |
+| 5 | 656,128 | 841,984 | 0 |
+
+Steps 6 to 14 were counted by [the two programs of round 9](round9/finite/RESULTS.md). An agent has written seven sheets in one token, 12 of 12 times. A second model reading them has not been tested.

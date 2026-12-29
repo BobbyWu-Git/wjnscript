@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0
+
+- Round 10 results, 20 new jobs with choices from a list: 81% fewer tokens and 57% fewer estimated credits than normal writing, 20 of 20 right against 18. Two jobs cost more credits.
+- Code review, 10 new jobs: 33% fewer tokens, 44% fewer credits, all right. The goal of half was missed.
+- Round 9 results: 57% fewer tokens on a weaker model, but 15 of 20 right against 19
+- New `wjnscript batch`, `bundle`, `plan` and `capacity`: up to seven review sheets in one short reply, filed by a program that knows where they belong. Experimental.
+- A second proof, for sheets that may wait and go together, with its conditions
+- The trial notebook now has all 393 rows, sorted by how they ended
+- The replies of rounds 9 and 10 are packed into two files. `python unpack.py` in `lab/` checks and opens them.
+
 ## 0.7.0
 
 - New `wjnscript relay`, `explain`, `resolve` and `observe`: a program between two agents that passes decisions on as one digit and warnings in full. Experimental.

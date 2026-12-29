@@ -38,24 +38,79 @@ class Pages(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr.decode())
 
     def test_handover_numbers_come_from_the_lab(self):
-        data = json.loads((ROOT / "talk/result.json").read_bytes())
+        data = json.loads((ROOT / "talk/handover.json").read_bytes())
         new = json.loads((ROOT / data["source"]).read_bytes())
         local = json.loads((ROOT / data["programs"]).read_bytes())["summary"]
         mended = json.loads((ROOT / "lab/round8/diagnostic/result.json").read_bytes())["summary"]
         totals = [*(new["summary"][a] for a in ("normal", "brief", "ultra", "relay")), local]
         self.assertEqual((data["handovers"], data["jobs"]), (new["planned"], len(new["jobs"])))
-        front, page = ((ROOT / p).read_text(encoding="utf-8") for p in ("README.md", "talk/README.md"))
+        page = (ROOT / "talk/README.md").read_text(encoding="utf-8")
         for r, t in zip(data["rows"], totals, strict=True):
             self.assertEqual((r["tokens"], r["right"]), (t["written"] + t["read"], t["done"]), r["label"])
         for t in [*totals, mended]:
             self.assertIn(f"{(t['written'] + t['read']) / new['planned'] + 1e-9:.2f} | {t['done']} of 20 | {t['cli']:,} |", page)
-        for t in (totals[3], local, mended):
-            self.assertIn(f"{(t['written'] + t['read']) / new['planned'] + 1e-9:.2f}", front)
         bound = new["comparison"]["o200k_base"]["bound"]
         self.assertEqual(bound["both"], 2 * new["planned"] + bound["mandatory"])
         proof = (ROOT / "lab/PROOF.md").read_text(encoding="utf-8")
         self.assertIn(f"= {bound['both']}", proof)
         self.assertIn("## Second reading", proof)
+
+    def test_whole_jobs_come_from_the_lab(self):
+        data = json.loads((ROOT / "talk/result.json").read_bytes())
+        for t, arms in zip(data["tests"], (("normal", "ultra", "wide"), ("normal", "wide")), strict=True):
+            lab = json.loads((ROOT / t["source"]).read_bytes())
+            self.assertEqual(t["jobs"], len({j["i"] for j in lab["jobs"]}))
+            for r, arm in zip(t["rows"], arms, strict=True):
+                x = lab["total"][arm]
+                self.assertEqual((r["tokens"], r["credits"], r["right"]), (x["cli"], round(x["credits"], 5), x["correct"]))
+        front, page, bench = ((ROOT / p).read_text(encoding="utf-8") for p in ("README.md", "talk/README.md", "docs/benchmarks.md"))
+        lab = json.loads((ROOT / "lab/round10/new/counts.json").read_bytes())
+        for arm in ("normal", "ultra", "bundle", "wide"):
+            x = lab["total"][arm]
+            each = x["o200k_base"] / (2 * x["sheets"])
+            cells = [f"{x['cli'] / 20:,.0f}", f"{x['credits'] / 20:.2f}", f"{x['wakes'] / 20:.1f}", f"{x['correct']} of 20"]
+            self.assertIn(" | ".join([f"{each:.2f}", *cells]), page)
+            self.assertIn(f"{x['cli']:,}", bench)
+            if arm != "bundle":
+                self.assertIn(" | ".join([f"{each:.2f}" if each < 1 else f"{each:.1f}", *cells]), front.replace("**", ""))
+        jobs = {(j["i"], j["arm"]): j["stats"] for j in lab["jobs"]}
+        dearer = [i for i in range(1, 21) if jobs[i, "wide"]["credits"] > jobs[i, "normal"]["credits"]]
+        self.assertEqual(dearer, [7, 11])
+        self.assertEqual(sum(jobs[i, "wide"]["map"] for i in range(1, 21)), 16)
+        total = lab["total"]
+        self.assertEqual([round(100 - 100 * total["wide"][k] / total["normal"][k]) for k in ("cli", "credits")], [81, 57])
+        review = json.loads((ROOT / "lab/round10/review/counts.json").read_bytes())["total"]
+        self.assertEqual([round(100 - 100 * review["wide"][k] / review["normal"][k]) for k in ("cli", "credits")], [33, 44])
+        for text in (front, page):
+            for word in ("16", "more credits than normal", "44% fewer credits", "Free conversation", "seven sheets at once"):
+                self.assertIn(word, text)
+
+    def test_round_9_numbers_come_from_the_lab(self):
+        page = (ROOT / "talk/README.md").read_text(encoding="utf-8")
+        total = json.loads((ROOT / "lab/round9/new/counts.json").read_bytes())["total"]
+        for arm in ("normal", "brief", "ultra", "bundle", "single"):
+            x = total[arm]
+            self.assertIn(f"{x['o200k_base'] / 80:.2f} | {x['cli'] / 20:,.0f} | {x['credits'] / 20:.2f} | {x['done']} of 20 |", page)
+
+    def test_proof_numbers(self):
+        rows = json.loads((ROOT / "lab/round9/finite/verification.json").read_bytes())
+        cases = f"{rows['totals']['cases']:,}"
+        self.assertEqual(cases, "8,403,829,949,774,376")
+        self.assertIn(cases, (ROOT / "talk/README.md").read_text(encoding="utf-8"))
+        proof = (ROOT / "lab/PROOF.md").read_text(encoding="utf-8")
+        for h in range(1, 6):
+            old = [r for r in rows["rows"] if r["horizon"] == h]
+            worse, extra = (sum(r[k] for r in old) for k in ("worse", "two"))
+            extra -= sum(r["minimum"] for r in old)
+            self.assertIn(f"| {h} | {worse:,} | {extra:,} | {sum(r['improved_gap'] for r in old)} |", proof)
+
+    def test_every_trial_is_listed(self):
+        page = (ROOT / "docs/trials.md").read_text(encoding="utf-8")
+        parts = dict(re.findall(r"^## (.+)\n\n(\d+) rows", page, re.M))
+        for name, body in re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", page, re.M | re.S):
+            if name in parts:
+                self.assertEqual(len(re.findall(r"^\| \d+ \|", body, re.M)), int(parts[name]), name)
+        self.assertEqual(sum(map(int, parts.values())), 393)
 
     def test_job_picture_comes_from_the_lab(self):
         data = json.loads((ROOT / "talk/jobs.json").read_bytes())

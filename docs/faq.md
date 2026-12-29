@@ -25,13 +25,22 @@ Use them when you know what to look for. This is for logs where you don't, and i
 [Caveman](https://github.com/JuliusBrussee/caveman) makes agents answer in fewer words and also shrinks what they read. [rtk](https://github.com/rtk-ai/rtk) shortens the output of common commands. Both are finished tools with many users. WJNscript is an experiment that publishes its misses. We compared Talk with an older version of Caveman. We have not compared the log reader with either.
 
 **How few tokens can a handover take?**
-In round 8, three either-or decisions took 4.35 tokens, written plus read, against 41.35 in normal writing. Two of 20 jobs went wrong. For decisions sent one at a time we have [a proof](../lab/PROOF.md) that each side needs at least one token. Several decisions sent together can take less.
+In round 10 it was 0.83 on average, written plus read, against 56.4 in normal writing. It can be less than one because many handovers needed no message at all: a program already knew the facts. When only the sender knows the answers, [there is a limit](../talk/README.md#how-low-can-it-go), and it depends on how long the answers may wait.
 
-**So can I use it for my agents' reports?**
-Not yet. It works for choices from a fixed list. We haven't tested it on reports in prose.
+**Will I save 81%?**
+Only if your work looks like our test: choices from a fixed list, tables that change, and a program that knows where each choice belongs. In code review it was 33%. In free conversation we don't know.
+
+**Why are credits down less than tokens?**
+Cached tokens are cheap, and normal writing reuses more of them. In two of 20 jobs our way cost more credits.
+
+**Does it work with real reports?**
+Not tested. All handover jobs so far are choices from a list. We'd like to see [reports in prose](first-tasks.md#8-talk-on-real-prose).
+
+**Does it work with any model?**
+We don't know. With the weaker GPT-6.2 Sol, round 9 got 15 of 20 jobs right, against 19 with normal writing. The picks were right, but the agent that filed them made slips. Try a few jobs and check the result.
 
 **Who decides, the agent or the program?**
-In the 4.35 result, the agents. The program only passes the choice on and keeps warnings in full. In the 1.58 result no agent decides anything, because the decisions are already in a record.
+The agent. The program checks tables, passes the choices on and files them. A missing or unknown answer never counts as a yes, and warnings go out in full sentences.
 
 **Does the text to paste save tokens?**
 Not yet. In 20 small jobs it cost 2% more than normal writing. With our file reader it cost 1.6% less. We don't know yet about long jobs. See [Talk](../talk/README.md).
