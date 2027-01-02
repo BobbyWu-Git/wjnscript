@@ -1,0 +1,28 @@
+{
+ "name": "write-mega-1",
+ "prompt": "2b4eee4d8d1c5df843b785a7408d4e9b9a2314f121cd6210307e663140b6a913",
+ "usage": {
+  "input_tokens": 20954,
+  "cached_input_tokens": 6016,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1641,
+  "reasoning_output_tokens": 0
+ },
+ "answer": [
+  "1. 察得 React 應用一組件有疵，父組件每渲染，子必復渲染。蓋行內書物件為 prop，每次皆傳新引用。宜以 `useMemo` 裹之。\n2. Orchard Ledger 資料庫月收穫報表查詢有疵。凡農戶有田場逾一者，查詢約需 40 秒，惟一場者立得。蓋報表所讀視圖循舊欄 `region_code` 再聯 `farms` 表，而此欄無索引。宜改循已有索引之 `region_id`。\n3. Ferry Board 時刻表頁黏附表頭已修。昔於 Safari 捲表，表頭隨行而去，今恆見。蓋滑入動畫雖撤，外層 `.board-shell` 猶留 `overflow: hidden`，遂為捲動容器。\n4. Trailmark Android 登山應用於背景更新位置，電量低於 15% 時，當續錄行跡乎，抑暫止乎？尚未決。山難救援志工賴所錄行跡尋人，然錄之亦可耗盡餘電。\n5. Pinwheel 桌面客戶端之 CI 每夜 Windows 建置受阻。自週二以來未產安裝程式，團隊無人能重啟建置。蓋簽署步驟待 USB 憑證權杖，權杖插於辦公室內之建置機，而其室因整修封閉。宜請大樓管理人准人入內，移權杖至備機。\n6. Balcony 售票服務緩存座位圖於 Redis 之議不納，雖數秒亦不可，仍讀自主資料庫。蓋引座員臨門手動釋出保留席，試行時緩存圖曾誤導兩家赴同一排。\n7. 請改 Lantern 校務入口之 `/auth/refresh` 端點，刷新權杖既用，仍容其再用 30 秒，勿即拒之。蓋教室平板常並開兩入口分頁，同時刷新，稍遲者遂使學生登出。\n8. Parcelwren 倉儲系統標籤列印佇列已定規，首印若敗，逕送作業入死信佇列 `print.failed`，不自動重試。蓋標籤既出，印表機猶常報錯，再印則地上有兩張。由包裝員查出紙盤，必要時以手持掃描器重送作業。\n9. Saltmarsh 河流水位資料管線每日匯入有疵。凡測站識別碼首字為零者，盡棄其讀數而不報。蓋新設 CSV 中間步驟，任程式庫推斷欄型，識別碼遂成數值，不復合於測站名錄。宜於 `schema.yaml` 定 `station_id` 欄為文字型。\n10. Quillgate 代理至後端之 `keepalive_timeout` 已自 75 秒降至 20 秒。蓋兩者間防火牆遇連線閒置 30 秒即斷之，不告任一方，故代理屢向已斷連線送請求。\n11. Copperleaf 設計系統建置時，惟 `npm run build:tokens` 寫 `dist/tokens.css`，常規建置不動此檔。蓋色值出自設計工具匯出檔，兩設計師親核之，不欲常規建置覆其已核之值。\n12. 請為用螢幕閱讀器者，改 Hearthside 活動報名表座位計數器之 `aria-live=\"assertive\"` 為 `aria-live=\"polite\"`。蓋每有人報名，計數即更，數字屢插播，測試者遂不得聞自身姓名欄之朗讀。\n13. Mosaic 診所預約服務之請求日誌已不錄完整請求 URL，今惟錄路由模式，如 `/visits/:id`。蓋診所搜尋頁置病人之姓於查詢字串，外部託管商亦得讀日誌。欲查單一請求，宜以 `X-Request-Id` 值索諸稽核庫。\n14. Tidepool 器材租賃結帳之退款步驟已修。連按按鈕兩次，今不能重退押金，次按即返首退之結果。蓋舊冪等鍵含按鍵時刻，精至毫秒，故每按皆似新退款。\n15. Rosterbee 每週寄發之排班提醒有疵。里斯本班次之提醒遲一小時至，惟春季調鐘後一週如此。蓋提前七日計算提醒時刻，循計算當日之時差存為 UTC。宜並存當地時刻與 `Europe/Lisbon`，臨發始換算。\n16. Inkwell 手跡檔案庫已定匯出格式，寫入 `.jsonl` 檔，每行一 JSON 物件，不復合為一大 JSON 陣列。蓋志工以圖書館舊電腦開匯出檔，曾因一頁損壞，遂不得讀全檔。\n17. Cinderpath 食譜站搜尋索引遇食材名拼誤，當逕示改正後之結果乎，抑先示空頁附改字之議乎？試時曾誤改罕見香草名 `\"lovage\"` 為 `\"cabbage\"`，而有過敏症之廚者信其結果清單。\n18. Fernhill 博物館目錄諸圖悉轉 AVIF 之議不納。惟預覽小圖可用之，大圖仍用 JPEG。蓋閱覽室終端所用瀏覽器不能顯示 AVIF，館約尚有兩年方滿，期滿前不得更新。\n19. Gantry 起重機儀表板自 `config.ini` 遷設定至環境變數，事有阻。十二項已遷十一，惟 `CRANE_LIMITS` 尚不可遷。蓋安全檢查員須於原檔該節之紙本簽署，易其式則須重簽。宜留該節於 `config.ini`，俟三月檢查。\n20. Glasshouse 溫室控制器之溫度感測器韌體，若測值較上次所送者變化不足 0.3 度，則不送讀數。蓋感測器以鈕扣電池供電，須足用一整季作物生長之期，而無線電耗電居多。感測器無報，惟每小時之心跳訊息亦缺，方可判為故障。"
+ ],
+ "other": [
+  "error Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."
+ ],
+ "errors": [],
+ "seconds": 38.1,
+ "clock": "2027-01-01T20:36:30",
+ "cli": "0.180.0",
+ "ran_as": [
+  [
+   "gpt-6.3-astra",
+   "medium",
+   "None"
+  ]
+ ]
+}

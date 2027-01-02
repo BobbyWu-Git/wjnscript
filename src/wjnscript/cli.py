@@ -32,6 +32,8 @@ Exact archive
 
 Short messages (experiment)
   talk                         Print the text you paste into each agent
+  open FILE                    Check one-sentence messages, one per line
+                               --rule prints the writing rule for an agent
   encode, decode, check        Read a file or standard input
 
 Handovers (experiment)
@@ -95,6 +97,9 @@ def main(argv=None):
         from .talk import TEXT
         print(TEXT)
         return 0
+    if name == "open":
+        from .openline import cli
+        return cli(rest)
     if name == "read":
         from .read import cli
         return cli(rest)

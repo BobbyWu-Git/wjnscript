@@ -22,7 +22,7 @@ class Command(unittest.TestCase):
         for args in ([], ["-h"], ["--help"]):
             result = run(*args)
             self.assertEqual(result.returncode, 0)
-            for name in "demo audit read focus ledger fold view find fetch unfold talk relay explain resolve observe batch bundle capacity plan encode".split():
+            for name in "demo audit read focus ledger fold view find fetch unfold talk open relay explain resolve observe batch bundle capacity plan encode".split():
                 self.assertIn(name, result.stdout.decode())
 
     def test_version_is_the_same_everywhere(self):

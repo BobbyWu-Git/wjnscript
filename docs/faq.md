@@ -28,7 +28,7 @@ Use them when you know what to look for. This is for logs where you don't, and i
 A little, so far. In round 35, 60 coding messages took 39% fewer tokens than with Caveman ultra, and every question about them was answered right. But ultra with the same help from a program was just as short, and a whole run got only about 2% shorter. It was one small invented repository. [The numbers](benchmarks.md#round-35-messages-between-coding-agents)
 
 **Can I use the round 35 program on my repository?**
-No. It only knows the invented one: a fixed pattern of test names, three tests per function, one changed function per fix. It is in `lab/` so that you can check our numbers.
+Not that one. `wjnscript open` works for any single sentence, but there [the saving is short English](benchmarks.md#round-37-the-open-line), not ours. The round 35 program only knows the invented one: a fixed pattern of test names, three tests per function, one changed function per fix. It is in `lab/` so that you can check our numbers.
 
 **How few tokens can a handover take?**
 In round 10 it was 0.83 on average, written plus read, against 56.4 in normal writing. It can be less than one because many handovers needed no message at all: a program already knew the facts. When only the sender knows the answers, [there is a limit](../talk/README.md#how-low-can-it-go), and it depends on how long the answers may wait.

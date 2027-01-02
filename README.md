@@ -9,7 +9,7 @@
 </p>
 <!-- banner:end -->
 
-[![Release 0.9.0](docs/assets/badge-release.svg)](CHANGELOG.md)
+[![Release 0.9.1](docs/assets/badge-release.svg)](CHANGELOG.md)
 [![Python 3.10 or newer](docs/assets/badge-python.svg)](pyproject.toml)
 [![No dependencies](docs/assets/badge-dependencies.svg)](pyproject.toml)
 [![MIT license](docs/assets/badge-license.svg)](LICENSE)
@@ -22,22 +22,45 @@ WJNscript is an open experiment: can AI agents write less to each other and read
 
 ## Messages between coding agents
 
-The newest rounds, 33 to 35, are aimed at coding agents: run these tests, this one failed, I fixed that function, please review. Round 35 had GPT-6.3 Astra write and read 60 such messages about one small invented repository:
+Rounds 33 to 36 are aimed at coding agents: run these tests, this one failed, I fixed that function, please review. Round 35 had GPT-6.3 Astra write and read 60 such messages about one small invented repository:
 
 | 60 messages, written and read | Tokens | Questions right |
 |---|---:|---:|
 | Normal English | 3,210 | 180 of 180 |
+| Caveman megacave, classical Chinese | 2,881 | 180 of 180 |
 | Caveman ultra | 2,387 | 180 of 180 |
+| Caveman megacave with the same help | 2,161 | 180 of 180 |
 | Caveman ultra with the same help | 1,508 | 180 of 180 |
 | **WJNscript** | **1,468** | **180 of 180** |
 
-**39% fewer tokens than Caveman ultra, and all 720 answers right. But the saving comes from the program, not from our language.** The program knows the files, functions and tests, and it adds the commit by itself. Give ultra the same help and it needs 1,508. That is no real difference.
+**39% fewer tokens than Caveman ultra, and all answers right. But the saving comes from the program, not from our language.** The program knows the files, functions and tests, and it adds the commit by itself. Give ultra the same help and it needs 1,508. That is no real difference. Megacave, added in round 36, costs more than ultra both ways.
 
 **A whole run got only about 2% shorter**, 43,538 tokens against 44,457 for ultra, because the Codex app adds about 18,400 tokens of its own to every run.
 
 An agent writes `tested clean_label fail tab newline, split_tag fail nested`. The program turns it into: "At c1681ca6 I ran the tests for clean_label, split_tag. Only test_clean_label_tab, test_clean_label_newline, test_split_tag_nested failed."
 
-### What this doesn't show
+### One sentence, without a shared repository
+
+The program above refuses anything outside its repository. For that there is now the open line: `bug: new ref, re-render. useMemo`. In round 37 Astra wrote and read 20 facts from 20 invented projects, rules included:
+
+| 20 facts | Tokens | Questions right |
+|---|---:|---:|
+| Caveman megacave | 3,286 | 80 of 80 |
+| **Open line** | **2,136** | **80 of 80** |
+| Caveman ultra | 2,070 | 40 of 40 |
+
+The short example is worded by hand. Astra wrote that fact in 29 tokens.
+
+**35% fewer tokens than megacave, but here the saving comes from short English, not from our program.** Ultra does the same. The program only checks the first word: bug, changed, fixed, blocked, reject, run, ask, review or note.
+
+```sh
+wjnscript open --rule        # the writing rule for your agent
+wjnscript open messages.txt  # check its lines
+```
+
+[All numbers](docs/benchmarks.md#round-37-the-open-line)
+
+### What the 60 messages don't show
 
 - **Real work.** The repository is small and invented, and the program only knows that one. No agent fixed a bug in this test.
 - **Hard questions.** Everyone got everything right, so we can't see which way of writing breaks first.
@@ -263,12 +286,14 @@ To make it a habit, add a line to your `AGENTS.md` or `CLAUDE.md`. There is one 
 | [33](lab/round15/README.md) | A grammar with a reader program, size only | 6% below ultra with its rules. Goal of 25% missed. |
 | [34](lab/round16/README.md) | Coding messages with numbered names from Git, size only | 24% below ultra. Goal of 25% missed by 24 tokens. |
 | [35](lab/round17/README.md) | Real names, short reads, the program adds the commit | 39% below ultra, all right. Ultra with the same help is as good. |
+| [36](lab/round18/README.md) | Caveman's classical Chinese on the same messages | Ours is 49% below it, 32% with the same help. It won the React example. |
+| [37](lab/round19/README.md) | One sentence without a shared repository | 35% below classical Chinese, all right. Ultra is as good. |
 
-The picture shows the log rounds. Rounds 1, 2 and 7 to 35 are about messages. Each round used different logs. Compare inside a row, not between rows.
+The picture shows the log rounds. Rounds 1, 2 and 7 to 37 are about messages. Each round used different logs. Compare inside a row, not between rows.
 
 </details>
 
-[The trial notebook](docs/trials.md) has all 1,101 rows: what worked, what failed, what is open, and what can't work.
+[The trial notebook](docs/trials.md) has all 1,104 rows: what worked, what failed, what is open, and what can't work.
 
 ## Join in
 

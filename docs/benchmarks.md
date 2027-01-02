@@ -1,5 +1,48 @@
 # Benchmarks
 
+## Round 37, the open line
+
+One sentence about anything, without a shared repository. 20 facts from 20 invented projects; number 1 is the React example of Caveman's page. A fresh AI helper wrote the other 19 and their questions without knowing what they were for. Each reader answered two questions per fact: what, and why.
+
+| | Megacave | Open line | Ultra |
+|---|---:|---:|---:|
+| Written | 1,609 | 1,035 | 1,002 |
+| Rule for writing | 68 | 66 | 66 |
+| Read, no legend | 1,609 | 1,035 | 1,002 |
+| **Together, o200k** | **3,286** | **2,136** | **2,070** |
+| Together, cl100k | 4,459 | 2,136 | 2,064 |
+| Together, Qwen | 3,117 | 2,174 | 2,098 |
+| Together, DeepSeek | 2,950 | 2,180 | 2,118 |
+| A whole run each way, with everything Codex adds | 46,067 | 44,909 | 44,842 |
+| Questions right | 80 of 80 | 80 of 80 | 40 of 40 |
+| Writing and reading runs | 2 and 2 | 2 and 2 | 1 and 1 |
+
+- **Against megacave: 35% fewer**, and shorter on every one of the 20 facts. In a whole run that is about 3%.
+- **Against ultra: 3% more, no real difference.** The saving comes from short English, not from our form. Without the first word our lines would be 36 tokens shorter each way, about the same as ultra.
+- **The program accepted all 40 lines.** It checks the first word and that it is one line, nothing else.
+- **The React example.** On Caveman's page megacave has the shortest answer, 13 tokens. The same facts are 10 as an open line and 10 in plain short English, worded by us by hand. When the model wrote the fact from our fuller record, it took 56 tokens in megacave, 29 as an open line and 28 in ultra.
+- **The questions were easy.** Everyone got everything right, and we did not test how many can be guessed without the messages.
+- The rules for megacave and ultra are short wordings of ours, not the whole skill text.
+
+[Plan, written first](../lab/round19/PLAN.md) · [The facts](../lab/round19/facts.json) · [Table](../lab/round19/table.json) · [Count it again](../lab/RECORDS.md#count-rounds-36-and-37-again)
+
+## Round 36, megacave on the 60 coding messages
+
+The same messages, questions and model as round 35, below. Three writing and three reading runs for each row that is new here.
+
+| | Written | Rules for writing | Read, with rules | Together | Right |
+|---|---:|---:|---:|---:|---:|
+| Megacave | 1,407 | 72 | 1,403 | 2,881 | 180 of 180 |
+| Megacave with the same help | 1,009 | 115 | 1,038 | 2,161 | 180 of 180 |
+| WJNscript, round 35 | 674 | 68 | 726 | 1,468 | 180 of 180 |
+
+- **Ours is 49% below megacave, and 32% below it with the same help.** In a whole run that is 3% and 2%.
+- **Megacave costs more than ultra** on these messages, with and without help.
+- **Our program refused the React example**, so megacave won that one. The open line came after it.
+- Each megacave reader got what its writer wrote. In round 35 the readers got one prepared text per form.
+
+[Plan, written first](../lab/round18/PLAN.md) · [More](../lab/round18/README.md) · [Table](../lab/round18/table.json)
+
 ## Round 35, messages between coding agents
 
 Sixty invented messages about one small invented Python repository, GPT-6.3 Astra at medium effort. In a reading run the model got all 60 messages and answered 60 questions with four choices each. In a writing run it got 60 facts and wrote 60 messages.

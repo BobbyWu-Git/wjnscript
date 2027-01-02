@@ -1,4 +1,4 @@
-# Records of rounds 9 to 35
+# Records of rounds 9 to 37
 
 The prompts' fingerprints, replies, receipts and invented jobs are in packed files. **From round 11 on, the folder names and the round numbers differ:**
 
@@ -13,6 +13,8 @@ The prompts' fingerprints, replies, receipts and invented jobs are in packed fil
 | 33 | [round15](round15/records.tar.xz) | 2 |
 | 34 | round16, nothing packed | 0 |
 | 35 | [round17](round17/records.tar.xz) | 23 |
+| 36 | [round18](round18/README.md), nothing packed | 0 |
+| 37 | [round19](round19/README.md), nothing packed | 0 |
 
 To check and open them, run this in `lab/`:
 
@@ -23,6 +25,20 @@ python unpack.py
 It compares every byte with [packs.json](packs.json), then puts the files where the reports expect them. `python unpack.py --check` only compares. Links in the reports that name a single reply, a job or the word list lead here.
 
 After that you can count everything again, without a model. Most of it needs the counters: `pip install tiktoken==0.14.0 tokenizers==0.23.1`. The first run downloads four public word lists.
+
+## Count rounds 36 and 37 again
+
+Run the steps for round 35 first, up to `r34_fixture.py`. Then:
+
+```sh
+python -m unittest test_open_line
+python -X utf8 r36_count.py
+python -X utf8 r36_table.py
+python -X utf8 r36_open.py
+python -X utf8 r37_table.py
+```
+
+`r36_test.py` and `r37_test.py` hold the prompts and sent the requests. `r36_test.py check` also needs Caveman's `skills/megacave/SKILL.md`, which is theirs and not here.
 
 ## Count round 35 again
 
@@ -69,5 +85,6 @@ python r10_review.py score
   In 554 receipts of rounds 27 to 31 we took that reading out and replaced the service's worker numbers with w001 to w095. Nothing else in them changed.
 - **The script that counted how often each kind of message occurs in our own work papers** (round 34). Its result is here, as [counts only](round16/mix.json). The papers are private.
 - **The programs that sent the requests in rounds 11 to 32.** `guard11.py`, `cloud11.py` and `run12.py` are stand-ins: they read saved replies and refuse new requests. The sender of round 35, `r35_test_run.py`, is here to read, but needs two of our helpers to run.
+- **The hard stop figures** in the plans of rounds 36 and 37, for the same reason. The place is marked.
 - **The second set of round 6.** It was stopped and has no score.
 - **The Blood and Rattle texts** read in round 35. The [revision](round17/sources/blood.sha) [numbers](round17/sources/rattle.sha) are here.

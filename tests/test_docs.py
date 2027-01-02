@@ -110,7 +110,7 @@ class Pages(unittest.TestCase):
         for name, body in re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", page, re.M | re.S):
             if name in parts:
                 self.assertEqual(len(re.findall(r"^\| \d+ \|", body, re.M)), int(parts[name]), name)
-        self.assertEqual(sum(map(int, parts.values())), 1101)
+        self.assertEqual(sum(map(int, parts.values())), 1104)
 
     def test_coding_messages_come_from_the_lab(self):
         table = json.loads((ROOT / "lab/round17/test/table.json").read_bytes())

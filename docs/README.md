@@ -3,7 +3,7 @@
 - [Getting started](getting-started.md): install, first log, use it with an agent
 - [How it works](how-it-works.md): what stays, what goes, what the note means
 - [Benchmarks](benchmarks.md): the numbers, how we count, how to check them
-- [Trial notebook](trials.md): all 1,101 rows, sorted by how they ended
+- [Trial notebook](trials.md): all 1,104 rows, sorted by how they ended
 - [Rounds 1 to 8](trials-by-round.md): the older notebook, with the reason for each decision
 - [FAQ](faq.md)
 - [First tasks](first-tasks.md): small things you can pick up

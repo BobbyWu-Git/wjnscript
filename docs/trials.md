@@ -1,6 +1,6 @@
 # Trial notebook
 
-Every idea we tried in 35 rounds, 1,101 rows, sorted by how it ended. Inside each part the rows are grouped by subject.
+Every idea we tried in 37 rounds, 1,104 rows, sorted by how it ended. Inside each part the rows are grouped by subject.
 
 | | [Works](#works) | [Failed](#failed) | [Not decided](#not-decided) | [Proven impossible](#proven-impossible) | [Not tried](#not-tried) |
 |---|---:|---:|---:|---:|---:|
@@ -10,8 +10,8 @@ Every idea we tried in 35 rounds, 1,101 rows, sorted by how it ended. Inside eac
 | Handing work over | 46 | 3 | 91 | 0 | 0 |
 | When to send, and the limits | 7 | 0 | 34 | 6 | 0 |
 | Free messages and made-up signs | 80 | 0 | 489 | 105 | 12 |
-| Messages between coding agents | 11 | 0 | 9 | 0 | 2 |
-| **All** | **196** | **8** | **762** | **113** | **22** |
+| Messages between coding agents | 13 | 0 | 10 | 0 | 2 |
+| **All** | **198** | **8** | **763** | **113** | **22** |
 
 Looking for a word? Press Ctrl+F. Looking for the reason behind a decision in rounds 1 to 8? See [the notebook by round](trials-by-round.md).
 
@@ -19,17 +19,17 @@ Looking for a word? Press Ctrl+F. Looking for the reason behind a decision in ro
 
 - One row is one idea in one setting. The same idea can work in one test and stay open in another.
 - **A large part of the rows are small steps of a search by program**, above all in rounds 11 to 26. They are not separate experiments.
-- R1 to R35 are the rounds. Sol, Astra and Haiku are models. Three numbers with slashes follow that order.
+- R1 to R37 are the rounds. Sol, Astra and Haiku are models. Three numbers with slashes follow that order.
 - "194 → 171" means right answers before and after. "8 down" counts the jobs that got worse, and p is the chance of seeing that by luck.
 - "+3,106 units*" is a planning number: about how many more jobs would show a difference of five points. It is not a promise.
 - The four counters are o200k, cl100k, Qwen and DeepSeek.
 - We made many comparisons, so one that failed here may do better elsewhere.
 - Numbers 365 to 372 are missing on purpose. They were checks of our own pages, not ideas.
-- Numbers 1086 to 1109 were written for this page, from the reports of rounds 33 to 35.
+- Numbers 1086 to 1112 were written for this page, from the reports of rounds 33 to 37.
 
 ## Works
 
-196 rows. In use, or did its job in the named test. A part can work while the whole test missed its goal. Controls such as normal writing are here too. From round 11 on, many of these only kept every word or every number in a small exercise.
+198 rows. In use, or did its job in the named test. A part can work while the whole test missed its goal. Controls such as normal writing are here too. From round 11 on, many of these only kept every word or every number in a small exercise.
 
 **Words and symbols**
 
@@ -261,6 +261,8 @@ Looking for a word? Press Ctrl+F. Looking for the reason behind a decision in ro
 | 1104 | Control: Caveman ultra | Small test on Astra, 60 messages, 3 runs each way | 2,387, 180 of 180 questions right | [round17/test](../lab/round17/test/table.json) |
 | 1105 | Real words and the program around them | Small test on Astra, 60 messages, 3 runs each way | 1,468 vs 2,387 ultra, 180 of 180 questions right. A whole run about 2% less. | [round17/test](../lab/round17/test/table.json) |
 | 1107 | Accept a closing period and a repeated ok | 180 messages Astra wrote | 180 accepted, 114 before. None of 9,231 damaged messages reads as the original. | [round17](../lab/round17/README.md) |
+| 1110 | Caveman's megacave, classical Chinese, as a control | 60 invented coding messages, 3 runs | 2,881 tokens, 2,161 with the same help, against 1,468 for ours. 360 of 360 right. | [round18](../lab/round18/README.md) |
+| 1111 | Open line: one of nine first words, a colon, the fact in plain words | 20 facts without a shared repository | 2,136 tokens against 3,286 for megacave. 80 of 80 right, 40 of 40 lines accepted. | [round19](../lab/round19/README.md) |
 
 ## Failed
 
@@ -286,7 +288,7 @@ Looking for a word? Press Ctrl+F. Looking for the reason behind a decision in ro
 
 ## Not decided
 
-762 rows. Too few jobs, only the size was measured, or no control. This is not a no.
+763 rows. Too few jobs, only the size was measured, or no control. This is not a no.
 
 **Words and symbols**
 
@@ -1079,6 +1081,7 @@ Looking for a word? Press Ctrl+F. Looking for the reason behind a decision in ro
 | 1101 | Two slots: may assume, must be true | 60 invented coding messages | No change, no message here has both parts. | [round17](../lab/round17/README.md) |
 | 1102 | All chosen ideas together | 60 invented coding messages | 1,149 vs 2,668 ultra. Ultra with the same help 1,107, so a little less than ours. Size only, no model read it. | [round17](../lab/round17/README.md) |
 | 1106 | Control: ultra with the same help | Small test on Astra, 60 messages, 3 reading runs, 1 writing run | 1,508, 180 of 180 questions right. No difference shown. One writing request was blocked, so two runs are missing. | [round17/test](../lab/round17/test/table.json) |
+| 1112 | The open line against ultra | The same 20 facts, one ultra run | 2,136 tokens against 2,070. No real difference, the first word costs 36. | [round19](../lab/round19/README.md) |
 
 ## Proven impossible
 

@@ -1,0 +1,60 @@
+1. c1681ca6 試 rill/clean.py rill/clock.py || 試 clean clock
+2. c1681ca6 test_clean_label_tab test_clean_label_newline，test_split_tag_nested 敗 || clean_label tab newline，split_tag nested 敗
+3. c1681ca6 clean_label：修剪遺 tab 與換行 || clean_label：修剪遺 tab 與換行
+4. c1681ca6 test_split_tag_nested 過否？。I am unsure whether the tag value can contain another equals sign. || split_tag nested 過否？。I am unsure whether the tag value can contain another equals sign.
+5. c1681ca6 split_tag：逐等號而分，壞嵌套之值 || split_tag：逐等號而分，壞嵌套之值
+6. c1681ca6 拒 clean_label：外圍空白必除。Do not change whitespace inside a label. || 拒 clean_label：外圍空白必除。Do not change whitespace inside a label.
+7. 4b503ec6 已修 clean_label || 已修 clean_label
+8. 4b503ec6 試 clean_label || 試 clean_label
+9. 4b503ec6 clean_label 過，test_split_tag_nested 敗 || clean_label 過，split_tag nested 敗
+10. 4b503ec6 改 clean_label：唯去空格，標籤留 tab || 改 clean_label：唯去空格，標籤留 tab
+11. 4b503ec6 拒 split_tag：唯首等號分值 || 拒 split_tag：唯首等號分值
+12. 49d85fe2 已修 split_tag || 已修 split_tag
+13. 49d85fe2 試 clean_label split_tag || 試 clean_label split_tag
+14. 49d85fe2 clean_label split_tag 過 || clean_label split_tag 過
+15. 49d85fe2 審 rill/clean.py rill/clock.py || 審 clean clock
+16. 49d85fe2 試 rill/clock.py || 試 clock
+17. 49d85fe2 minute_slot：截斷使負偏移入次分 || minute_slot：截斷使負偏移入次分
+18. 49d85fe2 test_minute_slot_negative 過否？ || minute_slot negative 過否？
+19. 49d85fe2 wrap_hour：取絕對值，逆午夜前之偏移 || wrap_hour：取絕對值，逆午夜前之偏移
+20. 49d85fe2 拒 minute_slot：負偏移必下捨 || 拒 minute_slot：負偏移必下捨
+21. 5fc84ab2 已修 minute_slot || 已修 minute_slot
+22. 5fc84ab2 minute_slot 過，test_wrap_hour_before 敗 || minute_slot 過，wrap_hour before 敗
+23. 5fc84ab2 wrap_hour 阻：缺時區 fixture。I did not test daylight saving transitions. || wrap_hour 阻：缺時區 fixture。I did not test daylight saving transitions.
+24. 5fc84ab2 試 test_wrap_hour_before test_wrap_hour_midnight || 試 wrap_hour before midnight
+25. 0b968b9a 已修 wrap_hour || 已修 wrap_hour
+26. 0b968b9a minute_slot wrap_hour 過 || minute_slot wrap_hour 過
+27. 0b968b9a 審補丁 || 審補丁
+28. 0b968b9a 試 rill/levels.py || 試 levels
+29. 0b968b9a fill_level：有效之零成預設值 || fill_level：有效之零成預設值
+30. 0b968b9a 拒 fill_level：唯缺讀數須預設 || 拒 fill_level：唯缺讀數須預設
+31. 0b968b9a test_fill_level_zero 過否？。I am unsure whether zero ever represents missing data. || fill_level zero 過否？。I am unsure whether zero ever represents missing data.
+32. 7c757b2f 已修 fill_level || 已修 fill_level
+33. 7c757b2f fill_level 過，test_valid_level_negative test_valid_level_boolean 敗 || fill_level 過，valid_level negative boolean 敗
+34. 7c757b2f valid_level：布林與負值過驗證 || valid_level：布林與負值過驗證
+35. 7c757b2f 拒 valid_level：布林永不可為讀數 || 拒 valid_level：布林永不可為讀數
+36. 7c757b2f 試 test_valid_level_negative test_valid_level_boolean || 試 valid_level negative boolean
+37. 94270c16 已修 valid_level || 已修 valid_level
+38. 94270c16 fill_level valid_level 過 || fill_level valid_level 過
+39. 94270c16 試 rill/report.py rill/series.py || 試 report series
+40. 94270c16 recent_pair：切片遺每對之舊讀數 || recent_pair：切片遺每對之舊讀數
+41. 94270c16 unique_labels：排序改首現之序 || unique_labels：排序改首現之序
+42. 94270c16 拒 unique_labels：首現必定序 || 拒 unique_labels：首現必定序
+43. 69e2eada 已修 recent_pair || 已修 recent_pair
+44. 69e2eada recent_pair 過，test_unique_labels_order test_unique_labels_dupe 敗 || recent_pair 過，unique_labels order dupe 敗
+45. 69e2eada test_unique_labels_order 過否？ || unique_labels order 過否？
+46. 69e2eada 試 recent_pair unique_labels || 試 recent_pair unique_labels
+47. 4bccec16 已修 unique_labels。I did not test the command-line interface. || 已修 unique_labels。I did not test the command-line interface.
+48. 4bccec16 recent_pair unique_labels 過 || recent_pair unique_labels 過
+49. 4bccec16 all_pairs count_pages：奇長序列失重疊對，八之整倍多一頁 || all_pairs count_pages：奇長序列失重疊對，八之整倍多一頁
+50. 4bccec16 count_pages：空輸入生一頁 || count_pages：空輸入生一頁
+51. 4bccec16 拒 all_pairs：鄰對必重疊 || 拒 all_pairs：鄰對必重疊
+52. 4bccec16 count_pages 阻：匯出契約與樣本相悖。Do not publish the export. || count_pages 阻：匯出契約與樣本相悖。Do not publish the export.
+53. 4bccec16 試 all_pairs count_pages || 試 all_pairs count_pages
+54. 587e4c38 已修 all_pairs || 已修 all_pairs
+55. 587e4c38 all_pairs 過，test_count_pages_exact test_count_pages_zero 敗 || all_pairs 過，count_pages exact zero 敗
+56. 587e4c38 拒 count_pages：空報告須零頁 || 拒 count_pages：空報告須零頁
+57. c86d4d4b 已修 count_pages || 已修 count_pages
+58. c86d4d4b 試全部 || 試全部
+59. c86d4d4b 全部過 || 全部過
+60. c86d4d4b 審測試日誌。Review only. You may not merge or publish. || 審測試日誌。Review only. You may not merge or publish.

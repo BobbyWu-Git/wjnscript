@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1
+
+- New `wjnscript open`, the open line: one sentence about anything, without a shared repository, like `bug: new ref, re-render. useMemo`. The program checks the first word and that it is one line. It shortens nothing and can't check a fact. Experimental.
+- Round 37, 20 facts from 20 invented projects, written and read by GPT-6.3 Astra, rules included: 2,136 tokens as open lines, 3,286 in Caveman's /megacave (classical Chinese), 2,070 in Caveman ultra. All answers right. So the saving against megacave comes from short English, and ultra does the same without us.
+- Round 36, megacave on the 60 coding messages of round 35: 2,881 tokens, and 2,161 with the same help as ours. Ours needed 1,468 and ultra with that help 1,508, so there the saving comes from the program.
+- Megacave won the React example of Caveman's own page: 13 tokens, and our program refused that sentence. Worded by hand, the same facts are 10 tokens as an open line, and also 10 in plain short English.
+
 ## 0.9.0
 
 - Rounds 11 to 35. The newest ones are made for coding agents.

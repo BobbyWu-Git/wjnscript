@@ -1,0 +1,561 @@
+[
+  {
+    "n": 2,
+    "kind": "reports a fault",
+    "about": "the monthly harvest report query in the Orchard Ledger database",
+    "content": "The query takes about 40 seconds for every grower who has more than one farm, while growers with a single farm get it at once.",
+    "reason": "The view that the report reads joins the farms table a second time through the old region_code column, which has no index.",
+    "remedy": "Point the view at region_id, which is already indexed.",
+    "questions": [
+      {
+        "q": "For whom is the Orchard Ledger harvest report slow?",
+        "options": [
+          "Growers who joined this season",
+          "Growers whose farm has no harvest yet",
+          "Growers who own several farms",
+          "Growers who export the report as a file"
+        ],
+        "right": 2
+      },
+      {
+        "q": "What causes the trouble with the harvest report?",
+        "options": [
+          "The view makes an extra join on an old column without an index",
+          "The view sorts all harvest rows before it filters them by month",
+          "The planner works from table statistics that are months out of date",
+          "The report opens a new database connection for each harvest row"
+        ],
+        "right": 0
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "kind": "says something was repaired",
+    "about": "the sticky table header on the timetable page of Ferry Board",
+    "content": "The header now stays visible while the timetable scrolls in Safari; before, it scrolled away with the rows.",
+    "reason": "The wrapper .board-shell had overflow: hidden, left over from a removed slide-in animation, and that made the wrapper the scroll container.",
+    "questions": [
+      {
+        "q": "What does the Ferry Board timetable header do now in Safari?",
+        "options": [
+          "It lines up with the columns below it",
+          "It remains in view as the rows scroll",
+          "It shrinks to one line on small screens",
+          "It is drawn above the open route menu"
+        ],
+        "right": 1
+      },
+      {
+        "q": "What had been behind the header problem?",
+        "options": [
+          "A z-index on the route menu that was higher than the header's",
+          "A table layout setting that came in with the new print styles",
+          "A fixed height on the rows that was meant for the kiosk screen",
+          "An overflow rule that an old animation had left on the wrapper"
+        ],
+        "right": 3
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "kind": "asks an open question",
+    "about": "the background location updates in the Trailmark hiking app for Android",
+    "content": "It is not known whether the app should keep recording the route when the battery falls below 15 percent, or pause the recording.",
+    "reason": "Mountain rescue volunteers use the recorded route to find people, yet the recording itself can drain the last of the battery.",
+    "questions": [
+      {
+        "q": "What is still undecided about Trailmark?",
+        "options": [
+          "Whether to go on recording the route once the battery is under 15 percent",
+          "Whether to go on recording the route once the hiker stands still for 15 minutes",
+          "Whether to upload the route each time the phone has 15 percent signal or more",
+          "Whether to ask for location permission again after 15 days without a hike"
+        ],
+        "right": 0
+      },
+      {
+        "q": "Why is this Trailmark question hard to settle?",
+        "options": [
+          "Hikers want exact tracks, but exact tracks fill up the storage",
+          "The app store wants a clear notice, but hikers dismiss notices",
+          "Rescuers rely on the track, but making it uses up the phone",
+          "Older phones need a wake lock, but newer phones forbid using one"
+        ],
+        "right": 2
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "kind": "says work is stuck",
+    "about": "the nightly Windows build of the Pinwheel desktop client in CI",
+    "content": "The nightly build has not produced an installer since Tuesday and nobody on the team can restart it.",
+    "reason": "The signing step waits for the USB certificate token, which is plugged into a build machine in an office that is closed for renovation.",
+    "remedy": "Ask the building manager to let someone in to move the token to the spare machine.",
+    "questions": [
+      {
+        "q": "What is the state of the Pinwheel nightly Windows build?",
+        "options": [
+          "Its installers since Tuesday crash at startup",
+          "It has run twice each night since Tuesday",
+          "Its installers since Tuesday carry an old version",
+          "No installer has come out of it since Tuesday"
+        ],
+        "right": 3
+      },
+      {
+        "q": "What is holding up the Pinwheel work?",
+        "options": [
+          "The signing certificate ran out and the renewal is unpaid",
+          "The signing token is in a machine in a closed office",
+          "The runner has a full disk and its admin account is locked",
+          "The compiler licence is tied to a machine that was replaced"
+        ],
+        "right": 1
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "kind": "turns down a proposal",
+    "about": "the proposal to cache seat maps in Redis for the Balcony ticket service",
+    "content": "Seat maps will not be cached in Redis, not even for a few seconds; they continue to be read from the primary database.",
+    "reason": "Ushers release held seats by hand right at the door, and in the trial a cached map sent two families to the same row.",
+    "questions": [
+      {
+        "q": "What was settled about seat maps in the Balcony service?",
+        "options": [
+          "They will be read from a nearby read replica",
+          "They go on being read from the primary database",
+          "They will be kept in Redis for five seconds only",
+          "They will be sent to clients over a web socket"
+        ],
+        "right": 1
+      },
+      {
+        "q": "What was the reason for the ruling on seat maps?",
+        "options": [
+          "Staff free seats by hand at the door, and a trial seated two families in one row",
+          "Large halls have big maps, and a trial used up all the memory of the shared server",
+          "Prices change with demand, and a trial showed some buyers a price that had ended",
+          "The hosting contract limits connections, and a trial blocked the box office tills"
+        ],
+        "right": 0
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "kind": "requests an action",
+    "about": "the refresh token handling in the Lantern school portal",
+    "content": "Please make the /auth/refresh endpoint accept a used refresh token for 30 more seconds rather than rejecting it at once.",
+    "reason": "Classroom tablets often have two portal tabs open that refresh at the same moment, and the slower tab logs the pupil out.",
+    "questions": [
+      {
+        "q": "What is wanted from the Lantern /auth/refresh endpoint?",
+        "options": [
+          "That a token is replaced only in its last 30 seconds of life",
+          "That a caller is limited to one refresh in every 30 seconds",
+          "That a token left unused for 30 seconds is no longer valid",
+          "That a token already used still works for another 30 seconds"
+        ],
+        "right": 3
+      },
+      {
+        "q": "Which situation led to the Lantern request?",
+        "options": [
+          "Pupils pass a tablet on and the next one sees the old account",
+          "The tablets have slow clocks and the tokens look out of date",
+          "Two tabs on one tablet refresh together and one of them loses",
+          "The school network drops out and the reply never gets back"
+        ],
+        "right": 2
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "kind": "records a decision",
+    "about": "the retry behaviour of the label printing queue in the Parcelwren warehouse system",
+    "content": "A failed print job goes straight to the dead-letter queue print.failed after the first attempt, with no automatic retry.",
+    "reason": "The printers often report an error after the label has already come out, so a second attempt puts two labels on the floor.",
+    "remedy": "A packer checks the printer tray and resends the job from the handheld scanner when needed.",
+    "questions": [
+      {
+        "q": "What happens to a Parcelwren print job that fails?",
+        "options": [
+          "It moves to print.failed after a single attempt",
+          "It moves to print.failed after three attempts",
+          "It is tried once more on the nearest other printer",
+          "It goes to the back of the queue it came from"
+        ],
+        "right": 0
+      },
+      {
+        "q": "What is the thinking behind this handling of print jobs?",
+        "options": [
+          "Printers may block the whole queue while they are out of paper",
+          "Printers may signal an error although the label was printed",
+          "Labels hold addresses that must not stay in the queue for long",
+          "Labels carry a pickup time that is soon no longer correct"
+        ],
+        "right": 1
+      }
+    ]
+  },
+  {
+    "n": 9,
+    "kind": "reports a fault",
+    "about": "the daily import step in the Saltmarsh river-level data pipeline",
+    "content": "The import silently drops every reading from stations whose identifier begins with a zero.",
+    "reason": "A new intermediate CSV step lets the library guess column types, so the identifier becomes a number and no longer matches the station list.",
+    "remedy": "Set the station_id column to text in schema.yaml.",
+    "questions": [
+      {
+        "q": "Which readings does the Saltmarsh import lose?",
+        "options": [
+          "Those from stations that report a water level of exactly zero",
+          "Those from stations that were added after the last full import",
+          "Those from stations with an identifier that starts with zero",
+          "Those from stations that send two readings in the same minute"
+        ],
+        "right": 2
+      },
+      {
+        "q": "How does the Saltmarsh fault come about?",
+        "options": [
+          "A new filter step compares against a station list that is a day old",
+          "A new merge step keeps only the last row when two keys are the same",
+          "A new check step treats values outside the normal range as errors",
+          "A new file step guesses the column type and reads text as a number"
+        ],
+        "right": 3
+      }
+    ]
+  },
+  {
+    "n": 10,
+    "kind": "reports a change made",
+    "about": "the connection settings between the Quillgate proxy and its backend",
+    "content": "The proxy's keepalive_timeout toward the backend was lowered from 75 to 20 seconds.",
+    "reason": "The firewall between the two closes idle connections after 30 seconds without telling either side, so the proxy kept sending requests into dead connections.",
+    "questions": [
+      {
+        "q": "What was changed in Quillgate?",
+        "options": [
+          "Idle backend connections are kept for 75 seconds, not 20",
+          "Idle backend connections are kept for 20 seconds, not 75",
+          "Backend requests are given up after 20 seconds, not 75",
+          "Backend health checks run every 20 seconds, not every 75"
+        ],
+        "right": 1
+      },
+      {
+        "q": "What made the Quillgate change necessary?",
+        "options": [
+          "The backend ran out of file handles during the evening peak",
+          "A load balancer on the way sends all traffic to one machine",
+          "A firewall on the way drops quiet connections without notice",
+          "The backend restarts each hour and refuses traffic meanwhile"
+        ],
+        "right": 2
+      }
+    ]
+  },
+  {
+    "n": 11,
+    "kind": "gives information",
+    "about": "the build of the Copperleaf design system",
+    "content": "Only the command npm run build:tokens writes the file dist/tokens.css; the normal build leaves that file untouched.",
+    "reason": "The colour values come from a design tool export that two designers check by hand, and they did not want an ordinary build to replace checked values.",
+    "questions": [
+      {
+        "q": "How does dist/tokens.css get updated in Copperleaf?",
+        "options": [
+          "By either the normal build or build:tokens",
+          "Only by the release job on the main branch",
+          "By the normal build when a colour has changed",
+          "Only by running npm run build:tokens"
+        ],
+        "right": 3
+      },
+      {
+        "q": "Why was the Copperleaf build set up like that?",
+        "options": [
+          "The designers review the values and do not want them overwritten by accident",
+          "The export from the design tool is slow and made each build take minutes longer",
+          "The design tool allows a few exports a day and the builds used up the allowance",
+          "The file differs by customer and a shared build would mix up the brand colours"
+        ],
+        "right": 0
+      }
+    ]
+  },
+  {
+    "n": 12,
+    "kind": "requests an action",
+    "about": "the seat counter in the Hearthside event sign-up form, for people who use a screen reader",
+    "content": "Please change the seat counter from aria-live=\"assertive\" to aria-live=\"polite\".",
+    "reason": "The counter updates whenever anyone signs up, and testers could not hear their own name field being read because the number kept cutting in.",
+    "questions": [
+      {
+        "q": "What is asked for on the Hearthside seat counter?",
+        "options": [
+          "Set its aria-live value to polite",
+          "Set its aria-live value to assertive",
+          "Remove its aria-live attribute entirely",
+          "Add aria-atomic next to its aria-live"
+        ],
+        "right": 0
+      },
+      {
+        "q": "What did testers run into on the Hearthside form?",
+        "options": [
+          "Announcements gave the number alone, without saying what it stood for",
+          "Announcements came so late that the event had already filled up by then",
+          "Announcements were made twice because the number appears in two places",
+          "Announcements of the number interrupted the reading of their name field"
+        ],
+        "right": 3
+      }
+    ]
+  },
+  {
+    "n": 13,
+    "kind": "reports a change made",
+    "about": "the request logs of the Mosaic clinic booking service",
+    "content": "The logs no longer contain the full request URL; they now hold only the route pattern, such as /visits/:id.",
+    "reason": "The clinic's search page puts the patient's surname in the query string, and the logs are readable by an outside hosting partner.",
+    "remedy": "Use the X-Request-Id value to look up a single request in the audit store.",
+    "questions": [
+      {
+        "q": "What do the Mosaic request logs now show for the address?",
+        "options": [
+          "The full address with the query removed",
+          "A hash made from the full address",
+          "Just the pattern of the route",
+          "The full address, but for errors only"
+        ],
+        "right": 2
+      },
+      {
+        "q": "What prompted the change to the Mosaic logs?",
+        "options": [
+          "Log storage had grown past what the clinic pays for",
+          "Patient surnames could be read by an outside partner",
+          "Dashboards could not group the many different entries",
+          "Long search texts were cut off and broke the log parser"
+        ],
+        "right": 1
+      }
+    ]
+  },
+  {
+    "n": 14,
+    "kind": "says something was repaired",
+    "about": "the refund step in the Tidepool equipment rental checkout",
+    "content": "Returning a deposit twice by double-clicking the button is no longer possible; the second click now gives back the first refund's result.",
+    "reason": "The idempotency key used to include the click time in milliseconds, so each click looked like a new refund.",
+    "questions": [
+      {
+        "q": "What now happens on a second click on the Tidepool refund button?",
+        "options": [
+          "An error says that a refund is under way",
+          "A question asks whether to refund once more",
+          "The click is ignored as the button is disabled",
+          "The result of the first refund is returned"
+        ],
+        "right": 3
+      },
+      {
+        "q": "What was the source of the earlier refund trouble?",
+        "options": [
+          "The key that identifies a refund was deleted after one minute",
+          "The key that identifies a refund contained the time of the click",
+          "The refund was written to the database only after the reply came",
+          "The refund was handled by two workers that did not share a lock"
+        ],
+        "right": 1
+      }
+    ]
+  },
+  {
+    "n": 15,
+    "kind": "reports a fault",
+    "about": "the weekly shift reminders sent by Rosterbee",
+    "content": "Reminders for shifts in Lisbon arrive one hour late, but only in the week after the clocks change in spring.",
+    "reason": "The reminder times are worked out seven days ahead and stored as UTC, using the offset that applies on the day of calculation.",
+    "remedy": "Store the local time together with Europe/Lisbon and convert it at the moment of sending.",
+    "questions": [
+      {
+        "q": "When do the Rosterbee reminders for Lisbon go wrong?",
+        "options": [
+          "In the week following the spring clock change, by an hour late",
+          "In the week following the autumn clock change, by an hour early",
+          "Throughout the summer months, by an hour late on each shift",
+          "On shifts that run past midnight, by an hour early each time"
+        ],
+        "right": 0
+      },
+      {
+        "q": "What leads to the Rosterbee fault?",
+        "options": [
+          "Times are calculated on a server whose zone data has not been updated",
+          "Times are calculated from the office's zone and not from the worker's",
+          "Times are calculated a week early with the offset of that earlier day",
+          "Times are calculated in the browser, which uses the zone of the laptop"
+        ],
+        "right": 2
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "kind": "records a decision",
+    "about": "the export format of the Inkwell handwriting archive",
+    "content": "Exports will be written as one JSON object per line in a .jsonl file, no longer as a single large JSON array.",
+    "reason": "The archive's volunteers open exports on old library computers, and a single damaged page made the whole file unreadable for them.",
+    "questions": [
+      {
+        "q": "Which export format was chosen for Inkwell?",
+        "options": [
+          "A file with a single JSON array of all the pages",
+          "A file with a separate JSON object on each line",
+          "A zip file with a separate JSON file for each page",
+          "A database file with a separate row for each page"
+        ],
+        "right": 1
+      },
+      {
+        "q": "What spoke for the Inkwell choice?",
+        "options": [
+          "One bad page had cost volunteers access to a complete export",
+          "One export had grown too big for the archive's mail system",
+          "One partner library could only load files of this kind",
+          "One changed page had forced a complete new export each time"
+        ],
+        "right": 0
+      }
+    ]
+  },
+  {
+    "n": 17,
+    "kind": "asks an open question",
+    "about": "the search index of the Cinderpath recipe site",
+    "content": "Should a search for a misspelled ingredient show corrected results directly, or first show an empty page with a suggestion?",
+    "reason": "Direct correction turned the rare herb name \"lovage\" into \"cabbage\" in a test, and cooks with allergies trust the result list.",
+    "questions": [
+      {
+        "q": "What is the open point for Cinderpath search?",
+        "options": [
+          "Whether to rank exact hits first or mix them with similar recipes",
+          "Whether to correct spelling in the browser or inside the index",
+          "Whether to show corrected hits at once or only offer a suggestion",
+          "Whether to search the ingredients only or the full recipe text"
+        ],
+        "right": 2
+      },
+      {
+        "q": "What gives rise to the doubt about Cinderpath search?",
+        "options": [
+          "A test took twice as long to answer, which matters to people on old phones",
+          "A test hid the newest recipes, which matters to people who publish them",
+          "A test gave other hits per language, which matters to people abroad",
+          "A test swapped one plant for another, which matters to people with allergies"
+        ],
+        "right": 3
+      }
+    ]
+  },
+  {
+    "n": 18,
+    "kind": "turns down a proposal",
+    "about": "the proposal to convert all pictures in the Fernhill museum catalogue to AVIF",
+    "content": "The full conversion to AVIF is refused; only the small preview pictures may use it, and the large pictures stay as JPEG.",
+    "reason": "The reading-room terminals run a browser that cannot be updated before the museum's contract ends in two years, and it does not display AVIF.",
+    "questions": [
+      {
+        "q": "What is allowed for pictures in the Fernhill catalogue?",
+        "options": [
+          "AVIF for the large pictures and nothing else",
+          "AVIF for all pictures with JPEG as a second copy",
+          "AVIF for newly added pictures of any size",
+          "AVIF for the small previews and nothing else"
+        ],
+        "right": 3
+      },
+      {
+        "q": "What stood in the way of the Fernhill proposal?",
+        "options": [
+          "The curators saw colour shifts in the gold of several paintings",
+          "The server needs minutes of computing time for each big scan",
+          "The terminals have an old browser bound to a running contract",
+          "The lenders permit their scans to be shown in one format only"
+        ],
+        "right": 2
+      }
+    ]
+  },
+  {
+    "n": 19,
+    "kind": "says work is stuck",
+    "about": "the move of the Gantry crane dashboard's settings from config.ini to environment variables",
+    "content": "Eleven of the twelve settings have been moved, but CRANE_LIMITS cannot be moved yet.",
+    "reason": "The safety inspector signs a printed copy of that exact file section, and a new form of it needs a new signature.",
+    "remedy": "Leave that section in config.ini until the inspection in March.",
+    "questions": [
+      {
+        "q": "How far along is the Gantry settings move?",
+        "options": [
+          "Only one of the twelve settings is done",
+          "All but one of the twelve settings are done",
+          "All twelve are done but not yet switched on",
+          "Half of the twelve settings are done so far"
+        ],
+        "right": 1
+      },
+      {
+        "q": "What keeps the Gantry work from being finished?",
+        "options": [
+          "An inspector has to sign off again if the form changes",
+          "A value is too long for the limit of the operating system",
+          "A second program reads the old file and has no maintainer",
+          "A restart is needed and the cranes work around the clock"
+        ],
+        "right": 0
+      }
+    ]
+  },
+  {
+    "n": 20,
+    "kind": "gives information",
+    "about": "the temperature sensor firmware of the Glasshouse greenhouse controller",
+    "content": "The firmware does not send a reading when the value has changed by less than 0.3 degrees since the last one sent.",
+    "reason": "The sensors run on a coin cell that has to last a full growing season, and the radio uses most of its charge.",
+    "remedy": "Treat a silent sensor as faulty only when its hourly heartbeat message is missing too.",
+    "questions": [
+      {
+        "q": "When does a Glasshouse sensor keep quiet about a reading?",
+        "options": [
+          "When it differs by under 0.3 degrees from the last one sent",
+          "When it differs by over 0.3 degrees from the sensor next to it",
+          "When it lies within 0.3 degrees of the target temperature",
+          "When it jumps by over 0.3 degrees within a single second"
+        ],
+        "right": 0
+      },
+      {
+        "q": "What is the purpose of this sensor behaviour?",
+        "options": [
+          "To keep the vents from opening and closing all day",
+          "To make a small battery last through the season",
+          "To leave radio time free for the many other sensors",
+          "To hide the noise of a cheap measuring element"
+        ],
+        "right": 1
+      }
+    ]
+  }
+]

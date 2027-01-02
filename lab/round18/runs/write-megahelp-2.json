@@ -1,0 +1,28 @@
+{
+ "name": "write-megahelp-2",
+ "prompt": "74c1f9d7f35eec27ca93ec69cad0d377ca0aa62e93cc2e5ede9b958914ff0e3d",
+ "usage": {
+  "input_tokens": 21547,
+  "cached_input_tokens": 6016,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1018,
+  "reasoning_output_tokens": 0
+ },
+ "answer": [
+  "1. 請試 rill/clean.py、rill/clock.py。\n2. 試 clean_label、split_tag，唯 clean_label tab、clean_label newline、split_tag nested 未過。\n3. 察 clean_label 有誤，裁後猶留製表符及換行符。\n4. split_tag nested 過乎？I am unsure whether the tag value can contain another equals sign.\n5. 察 split_tag 有誤，逢等號輒分，遂破巢狀值。\n6. clean_label 今法不可，須盡去首尾空白。Do not change whitespace inside a label.\n7. 已修 clean_label。\n8. 請試 clean_label。\n9. 試 clean_label、split_tag，唯 split_tag nested 未過。\n10. 改 clean_label 者，舊法僅去空格，標籤中猶留製表符也。\n11. split_tag 今法不可，唯首個等號可分出其值。\n12. 已修 split_tag。\n13. 請試 clean_label、split_tag。\n14. 試 clean_label、split_tag，皆過。\n15. 請接審 rill/clean.py、rill/clock.py。\n16. 請試 rill/clock.py。\n17. 察 minute_slot 有誤，截尾使負偏移量誤歸次一分鐘。\n18. minute_slot negative 過乎？\n19. 察 wrap_hour 有誤，取絕對值則反午夜前偏移量之向。\n20. minute_slot 今法不可，負偏移量須向下取整。\n21. 已修 minute_slot。\n22. 試 minute_slot、wrap_hour，唯 wrap_hour before 未過。\n23. 缺時區測試夾具，wrap_hour 之工不得續。I did not test daylight saving transitions.\n24. 請試 wrap_hour before、wrap_hour midnight。\n25. 已修 wrap_hour。\n26. 試 minute_slot、wrap_hour，皆過。\n27. 請接審補丁全篇。\n28. 請試 rill/levels.py。\n29. 察 fill_level 有誤，零值雖有效，猶易為預設等級。\n30. fill_level 今法不可，唯缺讀數時方須用預設值。\n31. fill_level zero 過乎？I am unsure whether zero ever represents missing data.\n32. 已修 fill_level。\n33. 試 fill_level、valid_level，唯 valid_level negative、valid_level boolean 未過。\n34. 察 valid_level 有誤，布林值及負值皆得通過驗證。\n35. valid_level 今法不可，布林值決不得視為讀數。\n36. 請試 valid_level negative、valid_level boolean。\n37. 已修 valid_level。\n38. 試 fill_level、valid_level，皆過。\n39. 請試 rill/report.py、rill/series.py。\n40. 察 recent_pair 有誤，切片時每對皆失其較早之讀數。\n41. 察 unique_labels 有誤，排序易各標籤初現之序。\n42. unique_labels 今法不可，須以各標籤初現之先後定序。\n43. 已修 recent_pair。\n44. 試 recent_pair、unique_labels，唯 unique_labels order、unique_labels dupe 未過。\n45. unique_labels order 過乎？\n46. 請試 recent_pair、unique_labels。\n47. 已修 unique_labels。I did not test the command-line interface.\n48. 試 recent_pair、unique_labels，皆過。\n49. 察 all_pairs、count_pages 皆有誤，前者於奇數長序列中漏取重疊之對，後者逢八之整倍數則多計一頁。\n50. 察 count_pages 有誤，輸入雖空，猶生一頁。\n51. all_pairs 今法不可，相鄰兩對須共一項。\n52. 匯出規約與樣例相悖，count_pages 之工不得續。Do not publish the export.\n53. 請試 all_pairs、count_pages。\n54. 已修 all_pairs。\n55. 試 all_pairs、count_pages，唯 count_pages exact、count_pages zero 未過。\n56. count_pages 今法不可，空報告須計零頁。\n57. 已修 count_pages。\n58. 請盡試之。\n59. 盡試之，皆過。\n60. 請接審測試全錄。Review only. You may not merge or publish."
+ ],
+ "other": [
+  "error Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."
+ ],
+ "errors": [],
+ "seconds": 24.5,
+ "clock": "2027-01-01T20:28:33",
+ "cli": "0.180.0",
+ "ran_as": [
+  [
+   "gpt-6.3-astra",
+   "medium",
+   "None"
+  ]
+ ]
+}
