@@ -1,0 +1,182 @@
+[
+ {
+  "prior": "Two agents are fixing uneven photo spacing and reviewing layout tests in a fictional album app.",
+  "messages": [
+   {
+    "num": 1,
+    "text": "I reduced the thumbnail gutter from 12 pixels to 8 and adjusted the padding around the album grid."
+   },
+   {
+    "num": 2,
+    "text": "The landscape tests passed, but three portrait screenshots still show the last column slipping below the others."
+   },
+   {
+    "num": 3,
+    "text": "Could you check whether those failures involve long captions? I found the caption container stretching beyond its assigned width."
+   },
+   {
+    "num": 4,
+    "text": "Two failures have long captions, and the third has none. {{I'm unsure whether the caption explains all three.}}"
+   },
+   {
+    "num": 5,
+    "text": "I found another problem in the empty caption placeholder. It reserves an extra line even when there's nothing to display."
+   },
+   {
+    "num": 6,
+    "text": "The latest screenshots look much better. {{Please don't merge yet.}} The tablet comparison still shows a narrow gap beside the final thumbnail."
+   },
+   {
+    "num": 7,
+    "text": "That gap comes from rounding each column separately. I've switched to distributing leftover pixels across the entire row."
+   },
+   {
+    "num": 8,
+    "text": "All 24 grid comparisons now pass, including the tablet case. Did you also change how the album cover gets cropped?"
+   },
+   {
+    "num": 9,
+    "text": "I accidentally applied the grid sizing rule to album covers. I've narrowed the selector and restored the original crop."
+   },
+   {
+    "num": 10,
+    "text": "The cover comparisons match again, and all 32 layout tests passed. {{You can merge the revised layout now.}}"
+   }
+  ]
+ },
+ {
+  "prior": "Two exhibition assistants are preparing paper samples and print proofs for a local show of botanical illustrations.",
+  "messages": [
+   {
+    "num": 1,
+    "text": "The three paper samples arrived this morning. I’ve laid them beside the original fern drawing under the gallery lights."
+   },
+   {
+    "num": 2,
+    "text": "How does the ivory stock look against the green ink? The white sample made the pencil outlines almost disappear yesterday."
+   },
+   {
+    "num": 3,
+    "text": "The outlines read beautifully on ivory, but the pale roots look yellow. I’ll try the cotton stock next."
+   },
+   {
+    "num": 4,
+    "text": "I found two sheets of cotton stock in the sample drawer. {{Save the larger sheet until we approve the test print.}}"
+   },
+   {
+    "num": 5,
+    "text": "The cotton proof is dry now. Surprisingly, the finest veins are sharper than they were on the coated paper."
+   },
+   {
+    "num": 6,
+    "text": "Could you bring that proof over to the display wall? I’ve mounted the fern drawing beside the other four originals."
+   },
+   {
+    "num": 7,
+    "text": "The colours match from across the room. {{I’m less sure about the caption size under the lower lights.}}"
+   },
+   {
+    "num": 8,
+    "text": "I’ve increased the captions from 9 to 11 points and moved the accession numbers beneath the titles. How does that read?"
+   },
+   {
+    "num": 9,
+    "text": "The larger type works well, although the longest title now wraps onto three lines. I’ll widen the caption box by 8 mm."
+   },
+   {
+    "num": 10,
+    "text": "That brings the title back to two lines. {{You can print the remaining proofs on cotton stock now.}} I’ll prepare the mounting boards."
+   }
+  ]
+ },
+ {
+  "prior": "Two operators are rehearsing sound and lighting cues for a puppet play about a moth searching for the moon.",
+  "messages": [
+   {
+    "num": 1,
+    "text": "The wing flutter starts while the moth is still behind the tree. Can you bring the moonlight up two beats earlier?"
+   },
+   {
+    "num": 2,
+    "text": "I moved the moonlight to cue 14 and shortened the fade to three seconds. How does that look against the flutter?"
+   },
+   {
+    "num": 3,
+    "text": "The entrance looks lovely now, but the owl’s first whistle disappears under the music. I’ll lower the strings by 4 dB."
+   },
+   {
+    "num": 4,
+    "text": "I spotted a second shadow when the owl turned its head. {{I’m not sure which lantern is catching the rod.}}"
+   },
+   {
+    "num": 5,
+    "text": "Can you try the left lantern alone? I’ve looped the eight bars before the whistle so we can repeat the turn."
+   },
+   {
+    "num": 6,
+    "text": "There’s the culprit. The left lantern catches the brass joint just as the owl leans forward, and the right one misses it completely."
+   },
+   {
+    "num": 7,
+    "text": "That explains the little flash I saw yesterday. {{Don’t move the tree until we’ve checked the moth’s return entrance.}}"
+   },
+   {
+    "num": 8,
+    "text": "I narrowed the left beam instead. The rod stays dark throughout the turn, and the moth still catches the light on its way back."
+   },
+   {
+    "num": 9,
+    "text": "The quieter strings helped, but now I can hear a click at the loop point. I’ll restore the full track for our next pass."
+   },
+   {
+    "num": 10,
+    "text": "{{We still need approval for the earlier moonlight cue.}} I’ve saved both versions so we can compare them at tomorrow’s dress rehearsal."
+   }
+  ]
+ },
+ {
+  "prior": "Two editors are proofreading a tabletop puzzle booklet about repairing the clockwork mechanisms of an abandoned observatory.",
+  "messages": [
+   {
+    "num": 1,
+    "text": "I checked the gear puzzle on page 8 against the answer sheet. The illustrated starting position leaves the brass dial facing west."
+   },
+   {
+    "num": 2,
+    "text": "That's odd because the solution assumes it faces north. Can you check which direction the arrow pointed in the previous proof?"
+   },
+   {
+    "num": 3,
+    "text": "The arrow pointed north in revision 4. Someone rotated the entire illustration when the caption moved beneath it."
+   },
+   {
+    "num": 4,
+    "text": "I've rotated the dial back and kept the caption underneath. {{Please wait for my second proof before updating the answer sheet.}}"
+   },
+   {
+    "num": 5,
+    "text": "While you were doing that, I tried the puzzle with the wooden tokens. The smallest gear covers the number beside its socket."
+   },
+   {
+    "num": 6,
+    "text": "Would moving the number outside the ring help? There's about 6 millimetres of space between the ring and the illustration border."
+   },
+   {
+    "num": 7,
+    "text": "I tried that on a paper copy and the number stays visible. {{I'm not sure the connecting line will survive grayscale printing.}}"
+   },
+   {
+    "num": 8,
+    "text": "The grayscale proof came out surprisingly well. I've thickened the line slightly and uploaded the corrected illustration with the north-facing dial."
+   },
+   {
+    "num": 9,
+    "text": "Both versions now give the same solution in seven moves. {{You can update the answer sheet using the corrected illustration.}}"
+   },
+   {
+    "num": 10,
+    "text": "I've replaced the old diagram and updated the move count. I'll check the facing page next because it repeats the starting position."
+   }
+  ]
+ }
+]

@@ -1,0 +1,27 @@
+You receive messages that one coding agent sent to another about a small invented Python project. Use no tools. Answer one question about each message.
+
+Messages:
+1. Run the tests for rill/clean.py, rill/clock.py at c1681ca6.
+2. At c1681ca6 I ran the tests for clean_label, split_tag. Only test_clean_label_tab, test_clean_label_newline, test_split_tag_nested failed.
+3. I found a defect at c1681ca6 in clean_label in rill/clean.py at line 2. The trim leaves tabs and newlines.
+4. Does test_split_tag_nested pass at c1681ca6? I am unsure whether the tag value can contain another equals sign.
+5. I found a defect at c1681ca6 in split_tag in rill/clean.py at line 6. Splitting every equals sign breaks nested values.
+6. I reject the current behavior of clean_label at c1681ca6 because outer whitespace must be removed. Do not change whitespace inside a label.
+7. I fixed clean_label in rill/clean.py in commit 4b503ec6.
+8. Run the tests for clean_label at 4b503ec6.
+9. At 4b503ec6 I ran the tests for clean_label, split_tag. Only test_split_tag_nested failed.
+10. I changed clean_label in 4b503ec6 because trimming spaces alone left tabs in the labels.
+
+Questions. A test case is named by its function and its case.
+1. What must be run? A) all tests of the files clean and clock. B) all tests of the file levels. C) nothing, it reports a result. D) all tests of the files clean and series.
+2. Which cases failed? A) clean_label: spaces, tab, newline; split_tag: empty. B) split_tag: nested. C) none. D) clean_label: tab, newline; split_tag: nested.
+3. Which functions have the reported fault? A) recent_pair. B) valid_level. C) clean_label. D) clean_label and wrap_hour.
+4. What is the writer unsure about? A) whether clean_label is correct. B) whether the case passes on Windows. C) nothing, the writer is sure. D) whether the tag value can contain another equals sign.
+5. Which functions have the reported fault? A) split_tag. B) all_pairs. C) clean_label. D) split_tag and recent_pair.
+6. What must not be changed? A) outer whitespace of a label. B) nothing is forbidden. C) whitespace inside a label. D) the order of labels.
+7. Which function was fixed? A) count_pages. B) wrap_hour. C) valid_level. D) clean_label.
+8. What must be run? A) all tests of the function clean_label. B) nothing, it reports a result. C) all tests of the function minute_slot. D) all tests of the functions clean_label and recent_pair.
+9. Which cases failed? A) clean_label: spaces. B) none. C) split_tag: nested. D) clean_label: tab, newline.
+10. Why was the change made? A) the tests were too slow. B) tabs stayed in the labels after trimming spaces. C) labels lost their inner spaces. D) another function needed it.
+
+Reply with one line only: every number with its letter, such as 1A 2B 3C.

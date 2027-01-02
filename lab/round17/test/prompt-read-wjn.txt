@@ -1,0 +1,159 @@
+You receive messages that one coding agent sent to another about a small invented Python project. Use no tools. Answer one question about each message.
+
+How the messages are written:
+WJN35, newest commit:
+run clean clock
+ask split_tag nested
+tested clean_label ok, split_tag fail nested
+bug split_tag: reason. Warnings and doubts in full sentences.
+Also fixed, changed, reject, blocked, review patch, review log, run all
+
+Messages:
+1. run clean clock
+2. tested clean_label fail tab newline, split_tag fail nested
+3. bug clean_label: the trim leaves tabs and newlines
+4. ask split_tag nested. I am unsure whether the tag value can contain another equals sign.
+5. bug split_tag: splitting every equals sign breaks nested values
+6. reject clean_label: outer whitespace must be removed. Do not change whitespace inside a label.
+7. fixed clean_label
+8. run clean_label
+9. tested clean_label ok, split_tag fail nested
+10. changed clean_label: trimming spaces alone left tabs in the labels
+11. reject split_tag: only the first equals sign separates the value
+12. fixed split_tag
+13. run clean_label split_tag
+14. tested clean_label split_tag ok
+15. review clean clock
+16. run clock
+17. bug minute_slot: truncation puts negative offsets in the next minute
+18. ask minute_slot negative
+19. bug wrap_hour: taking the absolute value reverses offsets before midnight
+20. reject minute_slot: negative offsets must round down
+21. fixed minute_slot
+22. tested minute_slot ok, wrap_hour fail before
+23. blocked wrap_hour: the time zone fixture is missing. I did not test daylight saving transitions.
+24. run wrap_hour before midnight
+25. fixed wrap_hour
+26. tested minute_slot wrap_hour ok
+27. review patch
+28. run levels
+29. bug fill_level: a valid zero becomes the default level
+30. reject fill_level: only missing readings need a default
+31. ask fill_level zero. I am unsure whether zero ever represents missing data.
+32. fixed fill_level
+33. tested fill_level ok, valid_level fail negative boolean
+34. bug valid_level: booleans and negative values pass validation
+35. reject valid_level: booleans must never count as readings
+36. run valid_level negative boolean
+37. fixed valid_level
+38. tested fill_level valid_level ok
+39. run report series
+40. bug recent_pair: the slice drops the older reading from each pair
+41. bug unique_labels: sorting changes the first appearance order
+42. reject unique_labels: the first occurrence must set the order
+43. fixed recent_pair
+44. tested recent_pair ok, unique_labels fail order dupe
+45. ask unique_labels order
+46. run recent_pair unique_labels
+47. fixed unique_labels. I did not test the command-line interface.
+48. tested recent_pair unique_labels ok
+49. bug all_pairs count_pages: odd-length series lose overlapping pairs and exact multiples of eight get an extra page
+50. bug count_pages: empty input produces a page
+51. reject all_pairs: adjacent pairs must overlap
+52. blocked count_pages: the export contract conflicts with the sample. Do not publish the export.
+53. run all_pairs count_pages
+54. fixed all_pairs
+55. tested all_pairs ok, count_pages fail exact zero
+56. reject count_pages: an empty report needs zero pages
+57. fixed count_pages
+58. run all
+59. tested all ok
+60. review log. Review only. You may not merge or publish.
+
+clean.py for message 15:
+def clean_label(v):
+    return v.strip()
+
+
+def split_tag(v):
+    return v.split("=",1)
+
+clock.py for message 15:
+def minute_slot(v):
+    return int(v/60)
+
+
+def wrap_hour(v):
+    return abs(v)%24
+
+Change for message 27:
+def wrap_hour(v):
+-    return abs(v)%24
++    return v%24
+
+Test log for message 60:
+30 run, all ok, 0.001s
+
+Questions. A test case is named by its function and its case.
+1. What must be run? A) all tests of the files clean and clock. B) all tests of the file levels. C) nothing, it reports a result. D) all tests of the files clean and series.
+2. Which cases failed? A) clean_label: spaces, tab, newline; split_tag: empty. B) split_tag: nested. C) none. D) clean_label: tab, newline; split_tag: nested.
+3. Which functions have the reported fault? A) recent_pair. B) valid_level. C) clean_label. D) clean_label and wrap_hour.
+4. What is the writer unsure about? A) whether clean_label is correct. B) whether the case passes on Windows. C) nothing, the writer is sure. D) whether the tag value can contain another equals sign.
+5. Which functions have the reported fault? A) split_tag. B) all_pairs. C) clean_label. D) split_tag and recent_pair.
+6. What must not be changed? A) outer whitespace of a label. B) nothing is forbidden. C) whitespace inside a label. D) the order of labels.
+7. Which function was fixed? A) count_pages. B) wrap_hour. C) valid_level. D) clean_label.
+8. What must be run? A) all tests of the function clean_label. B) nothing, it reports a result. C) all tests of the function minute_slot. D) all tests of the functions clean_label and recent_pair.
+9. Which cases failed? A) clean_label: spaces. B) none. C) split_tag: nested. D) clean_label: tab, newline.
+10. Why was the change made? A) the tests were too slow. B) tabs stayed in the labels after trimming spaces. C) labels lost their inner spaces. D) another function needed it.
+11. What does the message do? A) says split_tag is fixed. B) refuses how split_tag behaves now. C) accepts how split_tag behaves now. D) refuses how recent_pair behaves now.
+12. Which function was fixed? A) wrap_hour. B) valid_level. C) split_tag. D) clean_label.
+13. What must be run? A) all tests of the functions clean_label and recent_pair. B) all tests of the functions clean_label and split_tag. C) nothing, it reports a result. D) all tests of the function unique_labels.
+14. Which cases failed? A) none. B) clean_label: spaces, tab; split_tag: simple, nested. C) clean_label: tab, newline; split_tag: nested. D) split_tag: nested, empty.
+15. What must be reviewed? A) only the clean file. B) the clean and clock files. C) the levels file. D) the full test log.
+16. What must be run? A) nothing, it reports a result. B) all tests of the file report. C) all tests of the files clock and series. D) all tests of the file clock.
+17. Which functions have the reported fault? A) minute_slot and count_pages. B) fill_level. C) minute_slot. D) all_pairs.
+18. Which test case is asked about? A) minute_slot negative. B) minute_slot positive. C) minute_slot prior. D) all_pairs short.
+19. Which functions have the reported fault? A) unique_labels. B) wrap_hour and clean_label. C) minute_slot. D) wrap_hour.
+20. What does the message do? A) accepts how minute_slot behaves now. B) refuses how minute_slot behaves now. C) refuses how all_pairs behaves now. D) says minute_slot is fixed.
+21. Which function was fixed? A) fill_level. B) minute_slot. C) clean_label. D) recent_pair.
+22. Which cases failed? A) minute_slot: negative; wrap_hour: day, before. B) wrap_hour: before. C) none. D) minute_slot: negative, prior; wrap_hour: day, before, midnight.
+23. What was not tested? A) leap years. B) everything was tested. C) negative hours. D) daylight saving transitions.
+24. What must be run? A) only wrap_hour before. B) wrap_hour day and wrap_hour before. C) wrap_hour before and wrap_hour midnight. D) all tests of wrap_hour.
+25. Which function was fixed? A) split_tag. B) unique_labels. C) wrap_hour. D) valid_level.
+26. Which cases failed? A) minute_slot: negative. B) minute_slot: positive, prior; wrap_hour: day, before, midnight. C) none. D) wrap_hour: day.
+27. What must be reviewed? A) the test file. B) the clock file as a whole. C) the full test log. D) the patch of the newest commit.
+28. What must be run? A) all tests of the file clock. B) all tests of the files levels and series. C) all tests of the file levels. D) nothing, it reports a result.
+29. Which functions have the reported fault? A) fill_level. B) recent_pair. C) count_pages. D) fill_level and clean_label.
+30. What does the message do? A) refuses how count_pages behaves now. B) accepts how fill_level behaves now. C) refuses how fill_level behaves now. D) says fill_level is fixed.
+31. What is the writer unsure about? A) whether negative levels are valid. B) whether 50 is the right default. C) whether zero ever represents missing data. D) nothing, the writer is sure.
+32. Which function was fixed? A) fill_level. B) unique_labels. C) valid_level. D) split_tag.
+33. Which cases failed? A) valid_level: negative, boolean. B) fill_level: default, zero, positive; valid_level: edge, boolean. C) none. D) fill_level: default, zero; valid_level: negative.
+34. Which functions have the reported fault? A) valid_level. B) valid_level and wrap_hour. C) fill_level. D) minute_slot.
+35. What does the message do? A) says valid_level is fixed. B) accepts how valid_level behaves now. C) refuses how valid_level behaves now. D) refuses how recent_pair behaves now.
+36. What must be run? A) only valid_level negative. B) all tests of valid_level. C) valid_level negative and valid_level boolean. D) valid_level edge and valid_level negative.
+37. Which function was fixed? A) valid_level. B) minute_slot. C) all_pairs. D) split_tag.
+38. Which cases failed? A) none. B) fill_level: default, zero, positive; valid_level: edge, boolean. C) fill_level: positive; valid_level: edge. D) fill_level: default, zero; valid_level: negative, boolean.
+39. What must be run? A) all tests of the file clock. B) all tests of the files report and series. C) nothing, it reports a result. D) all tests of the files report and levels.
+40. Which functions have the reported fault? A) valid_level. B) recent_pair and all_pairs. C) recent_pair. D) minute_slot.
+41. Which functions have the reported fault? A) unique_labels and wrap_hour. B) recent_pair. C) fill_level. D) unique_labels.
+42. What does the message do? A) refuses how fill_level behaves now. B) says unique_labels is fixed. C) accepts how unique_labels behaves now. D) refuses how unique_labels behaves now.
+43. Which function was fixed? A) recent_pair. B) unique_labels. C) split_tag. D) minute_slot.
+44. Which cases failed? A) recent_pair: long; unique_labels: order. B) none. C) unique_labels: order, dupe. D) recent_pair: single, long, pair.
+45. Which test case is asked about? A) unique_labels order. B) all_pairs short. C) fill_level zero. D) unique_labels dupe.
+46. What must be run? A) all tests of the functions recent_pair and unique_labels. B) all tests of the functions recent_pair and clean_label. C) all tests of the function wrap_hour. D) nothing, it reports a result.
+47. What was not tested? A) the order of labels. B) the export. C) everything was tested. D) the command-line interface.
+48. Which cases failed? A) recent_pair: single, long, pair; unique_labels: empty, dupe. B) recent_pair: single; unique_labels: dupe. C) none. D) recent_pair: long; unique_labels: order, dupe.
+49. Which functions have the reported fault? A) count_pages only. B) all_pairs only. C) recent_pair. D) all_pairs and count_pages.
+50. Which functions have the reported fault? A) count_pages. B) count_pages and wrap_hour. C) minute_slot. D) all_pairs.
+51. What does the message do? A) refuses how all_pairs behaves now. B) says all_pairs is fixed. C) refuses how split_tag behaves now. D) accepts how all_pairs behaves now.
+52. What is forbidden? A) publishing the export. B) running the tests. C) changing count_pages. D) nothing is forbidden.
+53. What must be run? A) all tests of the functions all_pairs and fill_level. B) all tests of the function clean_label. C) all tests of the functions all_pairs and count_pages. D) nothing, it reports a result.
+54. Which function was fixed? A) all_pairs. B) wrap_hour. C) fill_level. D) recent_pair.
+55. Which cases failed? A) count_pages: partial. B) count_pages: exact, zero. C) none. D) all_pairs: even; count_pages: exact, zero.
+56. What does the message do? A) refuses how count_pages behaves now. B) accepts how count_pages behaves now. C) says count_pages is fixed. D) refuses how split_tag behaves now.
+57. Which function was fixed? A) count_pages. B) minute_slot. C) clean_label. D) recent_pair.
+58. What must be run? A) only the clean and clock files. B) only the count_pages tests. C) the whole suite. D) nothing, it reports a result.
+59. Which cases failed? A) none. B) clean_label: spaces, newline. C) count_pages: partial, exact. D) clean_label: spaces, tab; count_pages: zero.
+60. What may the receiver do? A) review, merge and publish. B) review, but neither merge nor publish. C) review and merge. D) publish after the review.
+
+Reply with one line only: every number with its letter, such as 1A 2B 3C.

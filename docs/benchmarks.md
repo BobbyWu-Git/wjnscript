@@ -1,5 +1,86 @@
 # Benchmarks
 
+## Round 35, messages between coding agents
+
+Sixty invented messages about one small invented Python repository, GPT-6.3 Astra at medium effort. In a reading run the model got all 60 messages and answered 60 questions with four choices each. In a writing run it got 60 facts and wrote 60 messages.
+
+| Average per way of writing | Normal | Caveman ultra | Ultra with the same help | WJNscript |
+|---|---:|---:|---:|---:|
+| Written | 1,634 | 1,160 | 693 | 674 |
+| Rules for writing | 16 | 70 | 113 | 68 |
+| Read, with rules | 1,560 | 1,157 | 702 | 726 |
+| **Together** | **3,210** | **2,387** | **1,508** | **1,468** |
+| A whole run each way, with everything Codex adds | 45,280 | 44,457 | 43,578 | 43,538 |
+| Questions right | 180 of 180 | 180 of 180 | 180 of 180 | 180 of 180 |
+| Reading and writing runs | 3 and 3 | 3 and 3 | 3 and 1 | 3 and 3 |
+
+"Together" leaves out what is the same for all: about 18,400 tokens the Codex app adds to each run, the questions, the facts and the answer letters.
+
+- **Against ultra: 39% fewer.** In a whole run that is about 2%.
+- **Against ultra with the same help: no difference shown.** We are 40 tokens lower, with one writing run to compare, and its writing rules were longer than they had to be.
+- **The help is the program's work:** it knows every file, function and test, adds the commit, and shows the result of a test log and the changed function in place of the whole log and patch.
+- **The model did not think** in any run, so we can't say if short messages make it think more.
+- **Our program was too strict.** It would have refused or misread 22 of the 60 messages, because of a period at the end or a repeated "ok". The facts were right. It accepts all of them now.
+- **One weak spot is open:** if a warning at the end of a message is cut off cleanly, the program does not notice.
+
+Before the test we only counted the text, with the files the reviewer opens included: 1,149 tokens for ours, 2,668 for ultra, and 1,107 for ultra with the same help. There, ultra was slightly shorter.
+
+[All 60 messages in every form](../lab/round17/ALL.md) · [The table](../lab/round17/test/table.json) · [Every run](../lab/round17/test/score.json) · [Count it again](../lab/RECORDS.md#count-round-35-again)
+
+## Rounds 33 and 34, size only
+
+No model read these. A program counted the text and checked that it can be turned back into the same sentences.
+
+| | WJNscript | Caveman ultra | Saved | Goal |
+|---|---:|---:|---:|---|
+| Round 33, 124 messages written from facts, with rules | 3,458 | 3,694 | 6% | 25%, missed |
+| Round 33, 284 earlier drafts, without rules | 12,410 | 11,392 | costs 9% more | |
+| Round 34, 60 coding messages, with rules and files opened | 2,025 | 2,668 | 24% | 25%, missed by 24 tokens |
+
+In round 34, ultra with the same numbered names needed 2,057. The names did the work there too.
+
+[Round 33](../lab/round15/README.md) · [Round 34](../lab/round16/README.md)
+
+## Rounds 11 to 32, free messages and made-up signs
+
+All on GPT-6.3 Astra at low effort, with invented conversations. Tokens are written plus read, without the rules.
+
+| Round | Test | WJNscript | Caveman ultra | Normal | Right: ours, ultra, normal |
+|---|---|---:|---:|---:|---|
+| 26 | 40 sentences built to fit the signs | 362 | 1,473 | 1,807 | 40, 36, 40 of 40 |
+| 21 | 40 ordinary messages, signs or the full text | 3,865 | 3,105 | 3,781 | not read, 30, 39 of 40 |
+| 30 | 96 new ordinary messages, four signs | 2,346 | 3,717 | 4,379 | 96, 92, 95 of 96 |
+| 31 | 62 messages written from facts, with names | 1,662 | 1,818 | 2,230 | 62, 61, 57 of 62 |
+| 31 | The same, shortest mix | 1,542 | 1,818 | 2,230 | 60, 61, 57 of 62 |
+
+- **Round 26 is an exercise.** The sentences were made for the signs. Its rules cost 684 tokens per agent, and a whole run was 45,539 tokens against 45,580 for normal.
+- **Round 21 is the other side of it:** none of the 40 ordinary messages fitted the signs, so it cost more than normal.
+- **Round 30 passes a finished text on.** Just sending that text costs 2,332 tokens, 14 fewer than ours.
+- **Round 31:** a whole run was 47,159 tokens with names, 47,259 normal, 48,573 with ultra.
+
+[Rounds 11 to 26](../lab/round11/README.md) · [Round 30](../lab/round12/r30/RESULTS.md) · [Round 31](../lab/round13/RESULTS.md)
+
+## Blocked and stopped tests
+
+These have no full result, and we don't count them as one:
+
+| Round | What happened |
+|---|---|
+| 6, second set | Stopped on request. Not published, no score. |
+| 11 | Three of twelve pages stayed out after unanswered or refused requests. 66 of 96 messages can be compared, so there is no result for the whole set. |
+| 16 | One writer sent nothing back, a later request failed. Practice only. |
+| 15 | The version where the sender corrects a guess cost more than ultra, so nobody read it. |
+| 18 | Two variants have no result: one request was declined, one ended with an error. |
+| 21 | In a side test, only two pages came back from both sides. |
+| 22 | One of five writers sent no text. The test ran on the other four. |
+| 23 | The request to write with the new word list was declined. Size only. |
+| 27 to 29 | Some pages never came back: 74 in round 27, 17 in round 28 and 13 in round 29. Only complete pages are compared. |
+| 32 | All four of our writers ended without a usable reply. Only ultra has a result. One of them was tried once more and ended with "Request blocked", with no reason given. |
+| 33 and 34 | Missed the size goal, so no model test was run. |
+| 35 | One writing request for ultra with help was blocked. The Codex app sent it again by itself and got an answer, which we count. The two other runs of that kind were not sent. |
+
+We don't know why the requests were blocked.
+
 ## Round 10, whole jobs with handovers
 
 Twenty new invented jobs on GPT-6.3 Astra at low effort. Choices out of a list, with changes to tables:

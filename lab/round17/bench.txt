@@ -1,0 +1,51 @@
+{'r34_codec.py': {'whole': 2685, 'signatures': 104, 'functions': 13, 'middle_function': 67}, 'r34_bench.py': {'whole': 2771, 'signatures': 74, 'functions': 10, 'middle_function': 329}, 'context_real.py': {'whole': 2091, 'signatures': 57, 'functions': 5, 'middle_function': 48}, 'r10_run.py': {'whole': 1929, 'signatures': 49, 'functions': 8, 'middle_function': 87}}
+normal                                     1440 1440 0 0 730 3610 [3610, 3596, 3842, 3822] 1.874
+ultra                                      969 969 0 0 730 2668 [2668, 2654, 2900, 2910] 1.309
+ultra, small reads                         969 969 0 0 77 2015 [2015, 2009, 2248, 2171] 1.178
+ultra, same names, stamp and small reads   478 498 54 0 77 1107 [1107, 1103, 1110, 1197] 0.604
+round 34                                   387 387 258 263 730 2025 [2025, 2008, 2088, 2142] 0.715
+signs, program shows words                 454 489 152 0 77 1172 [1172, 1168, 1177, 1266] 0.598
+signs read raw                             454 454 152 0 77 1137 [1137, 1131, 1140, 1221] 0.591
+words                                      469 489 114 0 77 1149 [1149, 1147, 1156, 1247] 0.605
+{
+"log digest": -588,
+"changed function instead of patch": -65,
+"signatures instead of the two files": -25,
+"real words instead of signs": 12,
+"commit stamped by the program": -178,
+"line number from the index": -34,
+"real names instead of the table": -56,
+"version in the rules": 8,
+"? on every open spot, echoed once": 108,
+"body or signature sign on each fix": 34
+}
+[('Round 34', 2025), ('First result, not the whole log', 1437), ('Changed function, not the patch', 1372), ('Commit stamped by the program', 1194), ('Real names, no table to look up', 1149), ('Real words, no signs', 1141), ('Version in the rules', 1149)]
+{'prose': (72, 73, 74, 73), 'examples': (57, 58, 59, 59), 'write_not': (94, 95, 96, 98), 'signs': (76, 77, 78, 79), 'round34': (129, 130, 132, 131), 'rival': (27, 27, 27, 27)}
+{'files': [47, 47, 49, 50], 'patch': (84, 84, 93, 87), 'log': (599, 591, 594, 683), 'small_patch': (19, 19, 21, 20), 'small_log': (11, 11, 14, 11), 'only_signatures': [22, 22, 22, 24]}
+{'show_file_and_line': 45, 'reasons_and_notices_once': 220} {'run': (1, 1, 1, 1), 'ask': (1, 1, 1, 1), 'fixed': (1, 1, 1, 1), 'blocked': (1, 1, 1, 2), 'tested': (1, 1, 1, 2), 'bug': (1, 1, 1, 1), 'changed': (1, 1, 1, 1), 'review': (1, 1, 1, 1), 'reject': (1, 1, 1, 2)}
+30 run, all ok, 0.001s 
+--
+def wrap_hour(v):
+-    return abs(v)%24
++    return v%24 
+--
+30 run, 13 ok, 17 failed, 0.004s
+clean_label tab: '\tx\t' != 'x'
+clean_label newline: 'b\n' != 'b'
+split_tag nested: Lists differ: ['k', 'a', 'b'] != ['k', 'a=b']
+minute_slot negative: 0 != -1
+minute_slot prior: -1 != -2
+wrap_hour before: 1 != 23
+fill_level zero: 50 != 0
+valid_level negative: True != False
+valid_level boolean: True != False
+recent_pair long: Lists differ: [3] != [2, 3]
+recent_pair pair: Lists differ: [6] != [5, 6]
+unique_labels order: Lists differ: ['a', 'z'] != ['z', 'a']
+unique_labels dupe: Lists differ: ['a', 'b'] != ['b', 'a']
+all_pairs odd: Lists differ: [(1, 2)] != [(1, 2), (2, 3)]
+all_pairs even: Lists differ: [(1, 2), (3, 4)] != [(1, 2), (2, 3), (3, 4)]
+count_pages exact: 3 != 2
+count_pages zero: 1 != 0
+{'P': (2498, 279, 17), 'Q': (2312, 255, 15), 'R': (2155, 231, 14), 'S': (1983, 211, 12), 'T': (1900, 201, 11), 'U': (1819, 191, 10), 'V': (1663, 175, 8), 'W': (1393, 141, 6), 'X': (1138, 100, 4), 'Y': (767, 36, 2), 'Z': (599, 11, 0)}
+{'Q': (78, 18), 'R': (85, 21), 'S': (80, 19), 'T': (84, 19), 'U': (84, 24), 'V': (96, 32), 'W': (73, 19), 'X': (78, 21), 'Y': (94, 32), 'Z': (85, 23)}

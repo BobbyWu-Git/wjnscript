@@ -24,17 +24,23 @@ Use them when you know what to look for. This is for logs where you don't, and i
 **How is this different from Caveman or rtk?**
 [Caveman](https://github.com/JuliusBrussee/caveman) makes agents answer in fewer words and also shrinks what they read. [rtk](https://github.com/rtk-ai/rtk) shortens the output of common commands. Both are finished tools with many users. WJNscript is an experiment that publishes its misses. We compared Talk with an older version of Caveman. We have not compared the log reader with either.
 
+**Does it help coding agents?**
+A little, so far. In round 35, 60 coding messages took 39% fewer tokens than with Caveman ultra, and every question about them was answered right. But ultra with the same help from a program was just as short, and a whole run got only about 2% shorter. It was one small invented repository. [The numbers](benchmarks.md#round-35-messages-between-coding-agents)
+
+**Can I use the round 35 program on my repository?**
+No. It only knows the invented one: a fixed pattern of test names, three tests per function, one changed function per fix. It is in `lab/` so that you can check our numbers.
+
 **How few tokens can a handover take?**
 In round 10 it was 0.83 on average, written plus read, against 56.4 in normal writing. It can be less than one because many handovers needed no message at all: a program already knew the facts. When only the sender knows the answers, [there is a limit](../talk/README.md#how-low-can-it-go), and it depends on how long the answers may wait.
 
 **Will I save 81%?**
-Only if your work looks like our test: choices from a fixed list, tables that change, and a program that knows where each choice belongs. In code review it was 33%. In free conversation we don't know.
+Only if your work looks like our test: choices from a fixed list, tables that change, and a program that knows where each choice belongs. In code review it was 33%. In free messages we found no saving we can stand behind.
 
 **Why are credits down less than tokens?**
 Cached tokens are cheap, and normal writing reuses more of them. In two of 20 jobs our way cost more credits.
 
 **Does it work with real reports?**
-Not tested. All handover jobs so far are choices from a list. We'd like to see [reports in prose](first-tasks.md#8-talk-on-real-prose).
+Not tested. The whole jobs so far are choices from a list, and the coding messages are invented. We'd like to see [reports in prose](first-tasks.md#8-talk-on-real-prose).
 
 **Does it work with any model?**
 We don't know. With the weaker GPT-6.2 Sol, round 9 got 15 of 20 jobs right, against 19 with normal writing. The picks were right, but the agent that filed them made slips. Try a few jobs and check the result.

@@ -9,14 +9,44 @@
 </p>
 <!-- banner:end -->
 
-[![Release 0.8.0](docs/assets/badge-release.svg)](CHANGELOG.md)
+[![Release 0.9.0](docs/assets/badge-release.svg)](CHANGELOG.md)
 [![Python 3.10 or newer](docs/assets/badge-python.svg)](pyproject.toml)
 [![No dependencies](docs/assets/badge-dependencies.svg)](pyproject.toml)
 [![MIT license](docs/assets/badge-license.svg)](LICENSE)
 
-[Talk](#talk-one-agent-hands-work-to-another) · [Read](#read-shorter-logs) · [Get started](docs/getting-started.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md) · [Join in](CONTRIBUTING.md)
+[Coding agents](#messages-between-coding-agents) · [Talk](#talk-one-agent-hands-work-to-another) · [Read](#read-shorter-logs) · [Get started](docs/getting-started.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md) · [Join in](CONTRIBUTING.md)
 
 </div>
+
+WJNscript is an open experiment: can AI agents write less to each other and read less, and still get the job right? Every trial is public, and lost answers are counted next to saved tokens.
+
+## Messages between coding agents
+
+The newest rounds, 33 to 35, are aimed at coding agents: run these tests, this one failed, I fixed that function, please review. Round 35 had GPT-6.3 Astra write and read 60 such messages about one small invented repository:
+
+| 60 messages, written and read | Tokens | Questions right |
+|---|---:|---:|
+| Normal English | 3,210 | 180 of 180 |
+| Caveman ultra | 2,387 | 180 of 180 |
+| Caveman ultra with the same help | 1,508 | 180 of 180 |
+| **WJNscript** | **1,468** | **180 of 180** |
+
+**39% fewer tokens than Caveman ultra, and all 720 answers right. But the saving comes from the program, not from our language.** The program knows the files, functions and tests, and it adds the commit by itself. Give ultra the same help and it needs 1,508. That is no real difference.
+
+**A whole run got only about 2% shorter**, 43,538 tokens against 44,457 for ultra, because the Codex app adds about 18,400 tokens of its own to every run.
+
+An agent writes `tested clean_label fail tab newline, split_tag fail nested`. The program turns it into: "At c1681ca6 I ran the tests for clean_label, split_tag. Only test_clean_label_tab, test_clean_label_newline, test_split_tag_nested failed."
+
+### What this doesn't show
+
+- **Real work.** The repository is small and invented, and the program only knows that one. No agent fixed a bug in this test.
+- **Hard questions.** Everyone got everything right, so we can't see which way of writing breaks first.
+- **A fair second look at ultra with help.** One of its requests was blocked, so it has one writing run and the others have three.
+- **A perfect reader.** Our program would have refused or misread 22 of the 60 messages. We fixed that afterwards. It still can't see when a warning was cut off cleanly.
+
+[All numbers](docs/benchmarks.md#round-35-messages-between-coding-agents) · [All 60 messages](lab/round17/ALL.md) · [Tests that were blocked or stopped](docs/benchmarks.md#blocked-and-stopped-tests) · [Count it again](lab/RECORDS.md#count-round-35-again)
+
+## Talk: one agent hands work to another
 
 <!-- talk:start -->
 <p>
@@ -26,10 +56,6 @@
 </picture>
 </p>
 <!-- talk:end -->
-
-WJNscript is an open experiment: can AI agents write less to each other and read less, and still get the job right? Every trial is public, and lost answers are counted next to saved tokens.
-
-## Talk: one agent hands work to another
 
 Round 10 ran 20 new invented jobs on GPT-6.3 Astra, at low effort:
 
@@ -55,9 +81,9 @@ The proof is about one kind of message: every review sheet asks two either-or qu
 
 [The proof with all its conditions](lab/round9/finite/PROOF.md) · [In plain words](lab/round10/PLAIN.md) · [A second reading](lab/PROOF.md#second-reading)
 
-### What this doesn't show
+### What the 20 jobs don't show
 
-- **Free conversation and long prose.** Nobody has tested that here.
+- **Free conversation and long prose.** These jobs are choices from a list. Rounds 11 to 32 tried free messages and [found no saving we can stand behind](docs/benchmarks.md#rounds-11-to-32-free-messages-and-made-up-signs).
 - **Other models.** Round 9 used the weaker GPT-6.2 Sol, also at low effort. It got 15 of 20 jobs right, against 19 with normal writing.
 - **Other prices.** The credits depend on what cached tokens cost.
 - **A second model reading seven sheets at once.** In our test one model wrote them and a program read them. Only two of the 20 jobs had seven.
@@ -229,19 +255,29 @@ To make it a habit, add a line to your `AGENTS.md` or `CLAUDE.md`. There is one 
 | [8](lab/round8/new/RESULTS.md) | Handover: one digit for three decisions, a program in the middle | 4.35 tokens per handover, 13% of Caveman ultra. Goal missed, two jobs wrong. |
 | [9](lab/round9/new/RESULTS.md) | Let two sheets wait and go together | 57% fewer tokens on Sol, but 15 of 20 right against 19. On Astra 20 of 20, the bill unknown. |
 | [10](lab/round10/new/RESULTS.md) | Up to seven sheets at once, a program files where it can | 81% fewer tokens, 57% fewer credits, 20 of 20 right. Code review saved less than half. |
+| [11 to 16](lab/round11/README.md) | Free messages: rules found by search, guesses, a shared plan | No saving we can count. Rounds 11 and 16 incomplete. |
+| [17 to 26](lab/round11/r26/RESULTS.md) | Made-up signs, up to three facts in a few characters | 75% below ultra on sentences built for it. None of 40 ordinary messages fitted. |
+| [27 to 30](lab/round12/r30/RESULTS.md) | Four signs in front of ordinary messages | 37% below ultra, 96 of 96 right, but 14 tokens more than just passing the text on. |
+| [31](lab/round13/RESULTS.md) | Letters for the parts of a job, written from facts | 8.6% below ultra, 62 of 62 right. The shortest mix saved 15% and lost two. |
+| [32](lab/round14/RESULTS.md) | Words from other languages, names for events | Stopped. A request was blocked, only ultra has a result. |
+| [33](lab/round15/README.md) | A grammar with a reader program, size only | 6% below ultra with its rules. Goal of 25% missed. |
+| [34](lab/round16/README.md) | Coding messages with numbered names from Git, size only | 24% below ultra. Goal of 25% missed by 24 tokens. |
+| [35](lab/round17/README.md) | Real names, short reads, the program adds the commit | 39% below ultra, all right. Ultra with the same help is as good. |
 
-The picture shows the log rounds. Rounds 1, 2 and 7 to 10 are about messages. Each round used different logs. Compare inside a row, not between rows.
+The picture shows the log rounds. Rounds 1, 2 and 7 to 35 are about messages. Each round used different logs. Compare inside a row, not between rows.
 
 </details>
 
-[The trial notebook](docs/trials.md) has all 393 rows: what worked, what failed, what is open, and what can't work.
+[The trial notebook](docs/trials.md) has all 1,101 rows: what worked, what failed, what is open, and what can't work.
 
 ## Join in
 
 These ideas are still open:
 
 - Keep the rows on both sides of every stated limit. It would fix the miss shown here.
-- Free prose: agents that really report to each other, over many turns.
+- A real repository: the same coding messages where names, files and tests don't follow one pattern.
+- A whole bug fix with two agents, every token counted.
+- Record outside the message that a warning belongs to it, so a lost one is noticed.
 - The same handover on another model.
 - Seven sheets at once, read by a second model instead of a program.
 - Save room for the second half of a pair, when one record needs another.

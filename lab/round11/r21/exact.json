@@ -1,0 +1,263 @@
+{
+ "covered": 0,
+ "write": [
+  1842,
+  1876,
+  1939,
+  1888
+ ],
+ "read": [
+  2023,
+  2059,
+  2126,
+  2072
+ ],
+ "total": [
+  3865,
+  3935,
+  4065,
+  3960
+ ],
+ "records": [
+  {
+   "kind": "answer",
+   "source": "Yes, I can see it from the lighting desk. Cue 84 takes the cyc to zero over two seconds, then the bottom row gives a single blue kick. The console output display stays dark. Can you check the playback timeline against that fade?",
+   "signal": "~Yes, I can see it from the lighting desk. Cue 84 takes the cyc to zero over two seconds, then the bottom row gives a single blue kick. The console output display stays dark. Can you check the playback timeline against that fade?",
+   "wire": "~Yes, I can see it from the lighting desk. Cue 84 takes the cyc to zero over two seconds, then the bottom row gives a single blue kick. The console output display stays dark. Can you check the playback timeline against that fade?"
+  },
+  {
+   "kind": "question",
+   "source": "Does the kick land exactly on the end of the fade or a few frames later? My timeline has a colour preset recall at frame 125 and a black video frame immediately after it. I’ll separate those events for the next run.",
+   "signal": "~Does the kick land exactly on the end of the fade or a few frames later? My timeline has a colour preset recall at frame 125 and a black video frame immediately after it. I’ll separate those events for the next run.",
+   "wire": "~Does the kick land exactly on the end of the fade or a few frames later? My timeline has a colour preset recall at frame 125 and a black video frame immediately after it. I’ll separate those events for the next run."
+  },
+  {
+   "kind": "failure report",
+   "source": "Moving the preset recall ahead by 12 frames made no difference. I ran the transition three times and got the flash every time. Do not overwrite the original playback timeline. I’ve saved the altered version as test 04 for comparison.",
+   "signal": "~Moving the preset recall ahead by 12 frames made no difference. I ran the transition three times and got the flash every time. I’ve saved the altered version as test 04 for comparison.",
+   "wire": "~Moving the preset recall ahead by 12 frames made no difference. I ran the transition three times and got the flash every time. I’ve saved the altered version as test 04 for comparison. Do not overwrite the original playback timeline."
+  },
+  {
+   "kind": "finding",
+   "source": "Found blue data on universe 6 during the blackout. The network capture shows the lighting desk holding channel 43 at zero while the playback desk sends 255 for one packet. Take a look at the output patch on your media layer.",
+   "signal": "~Found blue data on universe 6 during the blackout. The network capture shows the lighting desk holding channel 43 at zero while the playback desk sends 255 for one packet. Take a look at the output patch on your media layer.",
+   "wire": "~Found blue data on universe 6 during the blackout. The network capture shows the lighting desk holding channel 43 at zero while the playback desk sends 255 for one packet. Take a look at the output patch on your media layer."
+  },
+  {
+   "kind": "correction",
+   "source": "Correction to my earlier timing. Frame 125 recalls the video colour preset, but the lighting output comes from a separate automation lane at frame 126. I’m not sure why that lane is still active. I’ll trace its assignments back through the saved revisions.",
+   "signal": "~Correction to my earlier timing. Frame 125 recalls the video colour preset, but the lighting output comes from a separate automation lane at frame 126. I’ll trace its assignments back through the saved revisions.",
+   "wire": "~Correction to my earlier timing. Frame 125 recalls the video colour preset, but the lighting output comes from a separate automation lane at frame 126. I’ll trace its assignments back through the saved revisions. I’m not sure why that lane is still active."
+  },
+  {
+   "kind": "progress",
+   "source": "I’ve isolated the playback output on the spare receiver and captured 40 seconds of traffic. The blue packet appears there too. The main lighting desk is still running the original show file, so you can compare both sources against the same cue timing.",
+   "signal": "~I’ve isolated the playback output on the spare receiver and captured 40 seconds of traffic. The blue packet appears there too. The main lighting desk is still running the original show file, so you can compare both sources against the same cue timing.",
+   "wire": "~I’ve isolated the playback output on the spare receiver and captured 40 seconds of traffic. The blue packet appears there too. The main lighting desk is still running the original show file, so you can compare both sources against the same cue timing."
+  },
+  {
+   "kind": "history summary",
+   "source": "The bottom row moved from universe 4 to universe 6 when we rebuilt the cyc patch during technical rehearsals. We copied the old video colour chase into the blackout sequence before that move. Today’s capture explains why shifting the preset recall failed to move the flash. I’ll check the chase export.",
+   "signal": "~The bottom row moved from universe 4 to universe 6 when we rebuilt the cyc patch during technical rehearsals. We copied the old video colour chase into the blackout sequence before that move. Today’s capture explains why shifting the preset recall failed to move the flash. I’ll check the chase export.",
+   "wire": "~The bottom row moved from universe 4 to universe 6 when we rebuilt the cyc patch during technical rehearsals. We copied the old video colour chase into the blackout sequence before that move. Today’s capture explains why shifting the preset recall failed to move the flash. I’ll check the chase export."
+  },
+  {
+   "kind": "code change",
+   "source": "Found the old chase in the playback export script. I changed `send_dmx(6, 43, 255)` to `send_dmx(6, 43, 0)` in the blackout handler and rebuilt revision 18. Please run that against the spare receiver and check the following colour transition too.",
+   "signal": "~Found the old chase in the playback export script. I changed `send_dmx(6, 43, 255)` to `send_dmx(6, 43, 0)` in the blackout handler and rebuilt revision 18. Please run that against the spare receiver and check the following colour transition too.",
+   "wire": "~Found the old chase in the playback export script. I changed `send_dmx(6, 43, 255)` to `send_dmx(6, 43, 0)` in the blackout handler and rebuilt revision 18. Please run that against the spare receiver and check the following colour transition too."
+  },
+  {
+   "kind": "disagreement",
+   "source": "I disagree with sending zero from playback. The lighting desk owns that channel now, and the receiver uses latest takes precedence. A zero packet could interrupt the blue pickup in cue 85. Remove the channel assignment entirely and I’ll repeat the capture.",
+   "signal": "~I disagree with sending zero from playback. The lighting desk owns that channel now, and the receiver uses latest takes precedence. Remove the channel assignment entirely and I’ll repeat the capture.",
+   "wire": "~I disagree with sending zero from playback. The lighting desk owns that channel now, and the receiver uses latest takes precedence. Remove the channel assignment entirely and I’ll repeat the capture. A zero packet could interrupt the blue pickup in cue 85."
+  },
+  {
+   "kind": "numeric data",
+   "source": "Revision 19 ran through 20 transitions with zero visible flashes. Playback sent 0 packets containing channel 43, and the lighting desk reached blue level 192 on every pickup. The receiver logged a maximum packet interval of 27 milliseconds. I’ll attach both captures to the cue report.",
+   "signal": "~Revision 19 ran through 20 transitions with zero visible flashes. Playback sent 0 packets containing channel 43, and the lighting desk reached blue level 192 on every pickup. The receiver logged a maximum packet interval of 27 milliseconds. I’ll attach both captures to the cue report.",
+   "wire": "~Revision 19 ran through 20 transitions with zero visible flashes. Playback sent 0 packets containing channel 43, and the lighting desk reached blue level 192 on every pickup. The receiver logged a maximum packet interval of 27 milliseconds. I’ll attach both captures to the cue report."
+  },
+  {
+   "kind": "progress",
+   "source": "I've finished checking the watering phase against proof 14. The rulebook gives each gardener a second action when the reservoir fills, but the player aid awards that action to whoever placed the last water token.",
+   "signal": "~I've finished checking the watering phase against proof 14. The rulebook gives each gardener a second action when the reservoir fills, but the player aid awards that action to whoever placed the last water token.",
+   "wire": "~I've finished checking the watering phase against proof 14. The rulebook gives each gardener a second action when the reservoir fills, but the player aid awards that action to whoever placed the last water token."
+  },
+  {
+   "kind": "plan",
+   "source": "I'll set up three rounds using the drought scenario and alternate which gardener fills the reservoir. Keep the printed aid beside the board and record how many actions each player actually takes before cleanup.",
+   "signal": "~I'll set up three rounds using the drought scenario and alternate which gardener fills the reservoir. Keep the printed aid beside the board and record how many actions each player actually takes before cleanup.",
+   "wire": "~I'll set up three rounds using the drought scenario and alternate which gardener fills the reservoir. Keep the printed aid beside the board and record how many actions each player actually takes before cleanup."
+  },
+  {
+   "kind": "failure report",
+   "source": "The second run broke down on turn 6. Both gardeners claimed the extra action, and the resulting harvest emptied the seed supply before the weather card resolved. Do not use that run for the balance figures.",
+   "signal": "~The second run broke down on turn 6. Both gardeners claimed the extra action, and the resulting harvest emptied the seed supply before the weather card resolved.",
+   "wire": "~The second run broke down on turn 6. Both gardeners claimed the extra action, and the resulting harvest emptied the seed supply before the weather card resolved. Do not use that run for the balance figures."
+  },
+  {
+   "kind": "question",
+   "source": "Does the original timing chart give the bonus to the active gardener or everyone who contributed water? I've found a pencil bracket spanning both gardener columns on sheet 23, but the accompanying note refers to a single activation.",
+   "signal": "~Does the original timing chart give the bonus to the active gardener or everyone who contributed water? I've found a pencil bracket spanning both gardener columns on sheet 23, but the accompanying note refers to a single activation.",
+   "wire": "~Does the original timing chart give the bonus to the active gardener or everyone who contributed water? I've found a pencil bracket spanning both gardener columns on sheet 23, but the accompanying note refers to a single activation."
+  },
+  {
+   "kind": "history summary",
+   "source": "Back in revision 8, everyone watered simultaneously, so the shared bonus made sense. We switched to alternating turns after the drought tests, narrowed the wording on the aid, and carried the old paragraph into proof 14 when we restored the longer example.",
+   "signal": "~Back in revision 8, everyone watered simultaneously, so the shared bonus made sense. We switched to alternating turns after the drought tests, narrowed the wording on the aid, and carried the old paragraph into proof 14 when we restored the longer example.",
+   "wire": "~Back in revision 8, everyone watered simultaneously, so the shared bonus made sense. We switched to alternating turns after the drought tests, narrowed the wording on the aid, and carried the old paragraph into proof 14 when we restored the longer example."
+  },
+  {
+   "kind": "code change",
+   "source": "I've changed the bonus assignment in the replay script from `bonus = gardeners` to `bonus = [active]`. The export now prints the recipient beside each reservoir refill. Run fixture 31 against the revised script and compare it with the handwritten turn record.",
+   "signal": "~I've changed the bonus assignment in the replay script from `bonus = gardeners` to `bonus = [active]`. The export now prints the recipient beside each reservoir refill. Run fixture 31 against the revised script and compare it with the handwritten turn record.",
+   "wire": "~I've changed the bonus assignment in the replay script from `bonus = gardeners` to `bonus = [active]`. The export now prints the recipient beside each reservoir refill. Run fixture 31 against the revised script and compare it with the handwritten turn record."
+  },
+  {
+   "kind": "numeric data",
+   "source": "Across 12 simulated rounds, the reservoir filled seven times. The active gardener received seven extra actions in total, and the other gardeners received none. Seed consumption dropped from 46 tokens to 38 under the revised assignment.",
+   "signal": "~Across 12 simulated rounds, the reservoir filled seven times. The active gardener received seven extra actions in total, and the other gardeners received none. Seed consumption dropped from 46 tokens to 38 under the revised assignment.",
+   "wire": "~Across 12 simulated rounds, the reservoir filled seven times. The active gardener received seven extra actions in total, and the other gardeners received none. Seed consumption dropped from 46 tokens to 38 under the revised assignment."
+  },
+  {
+   "kind": "disagreement",
+   "source": "I disagree with making the active gardener the recipient. Card 17 lets another gardener interrupt and place the final water token. The revised script could award the bonus to someone who never touched the reservoir. I'd follow the printed aid here.",
+   "signal": "~I disagree with making the active gardener the recipient. Card 17 lets another gardener interrupt and place the final water token. I'd follow the printed aid here.",
+   "wire": "~I disagree with making the active gardener the recipient. Card 17 lets another gardener interrupt and place the final water token. I'd follow the printed aid here. The revised script could award the bonus to someone who never touched the reservoir."
+  },
+  {
+   "kind": "correction",
+   "source": "You're right about the interrupt. I checked the worked example on page 26 and found the final token credited to the interrupting gardener. I've corrected the assignment to `bonus = [last_contributor]` and added that sequence to the replay fixtures.",
+   "signal": "~You're right about the interrupt. I checked the worked example on page 26 and found the final token credited to the interrupting gardener. I've corrected the assignment to `bonus = [last_contributor]` and added that sequence to the replay fixtures.",
+   "wire": "~You're right about the interrupt. I checked the worked example on page 26 and found the final token credited to the interrupting gardener. I've corrected the assignment to `bonus = [last_contributor]` and added that sequence to the replay fixtures."
+  },
+  {
+   "kind": "work order",
+   "source": "Update the watering paragraph and both examples to award the extra action to whoever places the final token. Run fixture 32 with the interrupt enabled, then check the revised text against the player aid. Keep the print proof on hold until both readings agree.",
+   "signal": "~Update the watering paragraph and both examples to award the extra action to whoever places the final token. Run fixture 32 with the interrupt enabled, then check the revised text against the player aid.",
+   "wire": "~Update the watering paragraph and both examples to award the extra action to whoever places the final token. Run fixture 32 with the interrupt enabled, then check the revised text against the player aid. Keep the print proof on hold until both readings agree."
+  },
+  {
+   "kind": "answer",
+   "source": "Yes, I can reproduce the rub on build T14. The rotor catches the inboard pad once per revolution with the axle seated and tightened. I marked the contact point with a paint pen. Check whether that mark follows the wheel when you swap frames.",
+   "signal": "~Yes, I can reproduce the rub on build T14. The rotor catches the inboard pad once per revolution with the axle seated and tightened. I marked the contact point with a paint pen. Check whether that mark follows the wheel when you swap frames.",
+   "wire": "~Yes, I can reproduce the rub on build T14. The rotor catches the inboard pad once per revolution with the axle seated and tightened. I marked the contact point with a paint pen. Check whether that mark follows the wheel when you swap frames."
+  },
+  {
+   "kind": "finding",
+   "source": "I moved the wheel into frame T17 and the noise followed the paint mark. The original wheel from that frame runs quietly in both bikes. I also found a bright patch on the rotor about 12 mm long, directly opposite the valve.",
+   "signal": "~I moved the wheel into frame T17 and the noise followed the paint mark. The original wheel from that frame runs quietly in both bikes. I also found a bright patch on the rotor about 12 mm long, directly opposite the valve.",
+   "wire": "~I moved the wheel into frame T17 and the noise followed the paint mark. The original wheel from that frame runs quietly in both bikes. I also found a bright patch on the rotor about 12 mm long, directly opposite the valve."
+  },
+  {
+   "kind": "correction",
+   "source": "I gave you the wrong fixture number earlier. Both wheels went through fixture 04, but only the noisy one went through the revised rotor mounting station. The traveler has separate stamps for those operations. I'll pull the other wheels carrying the same mounting stamp.",
+   "signal": "~I gave you the wrong fixture number earlier. Both wheels went through fixture 04, but only the noisy one went through the revised rotor mounting station. The traveler has separate stamps for those operations. I'll pull the other wheels carrying the same mounting stamp.",
+   "wire": "~I gave you the wrong fixture number earlier. Both wheels went through fixture 04, but only the noisy one went through the revised rotor mounting station. The traveler has separate stamps for those operations. I'll pull the other wheels carrying the same mounting stamp."
+  },
+  {
+   "kind": "finding",
+   "source": "Three of the next eight wheels have the same periodic scrape. All three have six-bolt hubs and the same rotor pattern. I can't tell yet whether the mounting face or the rotor itself is responsible. Get a dial indicator on the worst one before taking it apart.",
+   "signal": "~Three of the next eight wheels have the same periodic scrape. All three have six-bolt hubs and the same rotor pattern. Get a dial indicator on the worst one before taking it apart.",
+   "wire": "~Three of the next eight wheels have the same periodic scrape. All three have six-bolt hubs and the same rotor pattern. Get a dial indicator on the worst one before taking it apart. I can't tell yet whether the mounting face or the rotor itself is responsible."
+  },
+  {
+   "kind": "disagreement",
+   "source": "I disagree with starting on the worst wheel. Somebody already tried straightening that rotor during final adjustment. Wheel W23 still has its original assembly marks and a very distinct scrape. I'd use that one for the first set of readings.",
+   "signal": "~I disagree with starting on the worst wheel. Somebody already tried straightening that rotor during final adjustment. Wheel W23 still has its original assembly marks and a very distinct scrape. I'd use that one for the first set of readings.",
+   "wire": "~I disagree with starting on the worst wheel. Somebody already tried straightening that rotor during final adjustment. Wheel W23 still has its original assembly marks and a very distinct scrape. I'd use that one for the first set of readings."
+  },
+  {
+   "kind": "numeric data",
+   "source": "W23 shows 0.34 mm total lateral runout at the braking track. With the rotor removed, I measured 0.03 mm across the hub mounting pads. The loose rotor sits flat on the inspection plate except for a 0.06 mm gap at one spoke.",
+   "signal": "~W23 shows 0.34 mm total lateral runout at the braking track. With the rotor removed, I measured 0.03 mm across the hub mounting pads. The loose rotor sits flat on the inspection plate except for a 0.06 mm gap at one spoke.",
+   "wire": "~W23 shows 0.34 mm total lateral runout at the braking track. With the rotor removed, I measured 0.03 mm across the hub mounting pads. The loose rotor sits flat on the inspection plate except for a 0.06 mm gap at one spoke."
+  },
+  {
+   "kind": "plan",
+   "source": "I'll rebuild W23 using the sequence on drawing R6, tightening opposite bolts in three stages. You take the next untouched wheel and record the spindle settings before running another cycle. Leave the automatic tightening program unchanged until we have both sets of readings.",
+   "signal": "~I'll rebuild W23 using the sequence on drawing R6, tightening opposite bolts in three stages. You take the next untouched wheel and record the spindle settings before running another cycle.",
+   "wire": "~I'll rebuild W23 using the sequence on drawing R6, tightening opposite bolts in three stages. You take the next untouched wheel and record the spindle settings before running another cycle. Leave the automatic tightening program unchanged until we have both sets of readings."
+  },
+  {
+   "kind": "failure report",
+   "source": "The staged rebuild failed to clear the rub. Runout dropped to 0.22 mm, but the high spot stayed beside bolt 5. I suspect the locating fingers are holding the rotor slightly off the hub during tightening. I'll check their clearance with the fixture closed.",
+   "signal": "~The staged rebuild failed to clear the rub. Runout dropped to 0.22 mm, but the high spot stayed beside bolt 5. I'll check their clearance with the fixture closed.",
+   "wire": "~The staged rebuild failed to clear the rub. Runout dropped to 0.22 mm, but the high spot stayed beside bolt 5. I'll check their clearance with the fixture closed. I suspect the locating fingers are holding the rotor slightly off the hub during tightening."
+  },
+  {
+   "kind": "history summary",
+   "source": "We started chasing frame alignment after the first two builds scraped, then the wheel swap shifted attention to rotor mounting. The hub measured nearly flat, and staged tightening helped only partly. I've now found a 0.25 mm witness ridge on the underside of the revised locating finger.",
+   "signal": "~We started chasing frame alignment after the first two builds scraped, then the wheel swap shifted attention to rotor mounting. The hub measured nearly flat, and staged tightening helped only partly. I've now found a 0.25 mm witness ridge on the underside of the revised locating finger.",
+   "wire": "~We started chasing frame alignment after the first two builds scraped, then the wheel swap shifted attention to rotor mounting. The hub measured nearly flat, and staged tightening helped only partly. I've now found a 0.25 mm witness ridge on the underside of the revised locating finger."
+  },
+  {
+   "kind": "progress",
+   "source": "I fitted the spare finger from fixture kit K9 and rebuilt W23. Runout is down to 0.07 mm and the wheel spins quietly with the original caliper setting. I've finished four more wheels with similar readings. You take the remaining affected wheels through the same check.",
+   "signal": "~I fitted the spare finger from fixture kit K9 and rebuilt W23. Runout is down to 0.07 mm and the wheel spins quietly with the original caliper setting. I've finished four more wheels with similar readings. You take the remaining affected wheels through the same check.",
+   "wire": "~I fitted the spare finger from fixture kit K9 and rebuilt W23. Runout is down to 0.07 mm and the wheel spins quietly with the original caliper setting. I've finished four more wheels with similar readings. You take the remaining affected wheels through the same check."
+  },
+  {
+   "kind": "history summary",
+   "source": "Last season we allowed 25 minutes between sets because every incoming act built its drum kit from scratch. This year we introduced rolling risers and cut the allowance to 15 minutes, but the rehearsal sheets still assume both kits share a single hardware rack.",
+   "signal": "~This year we introduced rolling risers and cut the allowance to 15 minutes, but the rehearsal sheets still assume both kits share a single hardware rack.",
+   "wire": "~This year we introduced rolling risers and cut the allowance to 15 minutes, but the rehearsal sheets still assume both kits share a single hardware rack. Last season we allowed 25 minutes between sets because every incoming act built its drum kit from scratch."
+  },
+  {
+   "kind": "work order",
+   "source": "Pull the latest backline manifest, revision 6, and match each drum package against the riser allocation sheet. I need the missing hardware flagged separately from anything the stage crew can transfer during the changeover.",
+   "signal": "~Pull the latest backline manifest, revision 6, and match each drum package against the riser allocation sheet. I need the missing hardware flagged separately from anything the stage crew can transfer during the changeover.",
+   "wire": "~Pull the latest backline manifest, revision 6, and match each drum package against the riser allocation sheet. I need the missing hardware flagged separately from anything the stage crew can transfer during the changeover."
+  },
+  {
+   "kind": "progress",
+   "source": "I've checked all 14 drum packages against the manifest. Both risers have complete cymbal stands, but the second package borrows its kick pedal and snare stand from the first. I've marked those transfers in amber on sheet BL-07.",
+   "signal": "~I've checked all 14 drum packages against the manifest. Both risers have complete cymbal stands, but the second package borrows its kick pedal and snare stand from the first. I've marked those transfers in amber on sheet BL-07.",
+   "wire": "~I've checked all 14 drum packages against the manifest. Both risers have complete cymbal stands, but the second package borrows its kick pedal and snare stand from the first. I've marked those transfers in amber on sheet BL-07."
+  },
+  {
+   "kind": "plan",
+   "source": "I'll build a second rehearsal sequence around the spare hardware in case 32. The incoming drum tech will assemble the kit during the preceding set, and the outgoing crew will clear the first riser before the second rolls into position.",
+   "signal": "~I'll build a second rehearsal sequence around the spare hardware in case 32. The incoming drum tech will assemble the kit during the preceding set, and the outgoing crew will clear the first riser before the second rolls into position.",
+   "wire": "~I'll build a second rehearsal sequence around the spare hardware in case 32. The incoming drum tech will assemble the kit during the preceding set, and the outgoing crew will clear the first riser before the second rolls into position."
+  },
+  {
+   "kind": "question",
+   "source": "Can you confirm whether case 32 contains the double pedal requested on rider 18? The inventory describes a standard pedal assembly, and the photograph shows only the primary pedal. I need that distinction before assigning the spare package.",
+   "signal": "~The inventory describes a standard pedal assembly, and the photograph shows only the primary pedal. I need that distinction before assigning the spare package.",
+   "wire": "~The inventory describes a standard pedal assembly, and the photograph shows only the primary pedal. I need that distinction before assigning the spare package. Can you confirm whether case 32 contains the double pedal requested on rider 18?"
+  },
+  {
+   "kind": "disagreement",
+   "source": "I disagree with holding up the whole rehearsal over that pedal. Rider 18 belongs to the fourth act, and the first 3 changeovers use single pedals. Let's run those transitions now and leave the fourth package on the inspection list.",
+   "signal": "~I disagree with holding up the whole rehearsal over that pedal. Rider 18 belongs to the fourth act, and the first 3 changeovers use single pedals. Let's run those transitions now and leave the fourth package on the inspection list.",
+   "wire": "~I disagree with holding up the whole rehearsal over that pedal. Rider 18 belongs to the fourth act, and the first 3 changeovers use single pedals. Let's run those transitions now and leave the fourth package on the inspection list."
+  },
+  {
+   "kind": "correction",
+   "source": "Correction on my earlier inventory check. The secondary pedal is packed underneath the snare basket in case 32, and the connecting shaft is clipped inside the lid. I've changed the equipment entry to `kick_pedal_qty=2` and cleared the rider exception.",
+   "signal": "~Correction on my earlier inventory check. The secondary pedal is packed underneath the snare basket in case 32, and the connecting shaft is clipped inside the lid. I've changed the equipment entry to `kick_pedal_qty=2` and cleared the rider exception.",
+   "wire": "~Correction on my earlier inventory check. The secondary pedal is packed underneath the snare basket in case 32, and the connecting shaft is clipped inside the lid. I've changed the equipment entry to `kick_pedal_qty=2` and cleared the rider exception."
+  },
+  {
+   "kind": "finding",
+   "source": "The timed rehearsal exposed a different bottleneck. Both risers need the same multipin audio loom, and repatching took 4 minutes longer than the crew sheet allows. Do not mark the second riser ready until the audio desk confirms its patch.",
+   "signal": "~The timed rehearsal exposed a different bottleneck. Both risers need the same multipin audio loom, and repatching took 4 minutes longer than the crew sheet allows.",
+   "wire": "~The timed rehearsal exposed a different bottleneck. Both risers need the same multipin audio loom, and repatching took 4 minutes longer than the crew sheet allows. Do not mark the second riser ready until the audio desk confirms its patch."
+  },
+  {
+   "kind": "numeric data",
+   "source": "The first three changeovers clocked 13:42, 14:18 and 17:06. The third included 5:20 of audio work against a planned 1:20. I've entered the actual durations in timing sheet T-09 for your revised running order.",
+   "signal": "~The first three changeovers clocked 13:42, 14:18 and 17:06. The third included 5:20 of audio work against a planned 1:20. I've entered the actual durations in timing sheet T-09 for your revised running order.",
+   "wire": "~The first three changeovers clocked 13:42, 14:18 and 17:06. The third included 5:20 of audio work against a planned 1:20. I've entered the actual durations in timing sheet T-09 for your revised running order."
+  },
+  {
+   "kind": "failure report",
+   "source": "The duplicate loom failed its continuity check on channels 7 and 8, so the fourth rehearsal stopped before line check. Keep the spare loom out of service until it passes a complete retest. I've returned the schedule to the shared-loom configuration and requested another timed run.",
+   "signal": "~The duplicate loom failed its continuity check on channels 7 and 8, so the fourth rehearsal stopped before line check. I've returned the schedule to the shared-loom configuration and requested another timed run.",
+   "wire": "~The duplicate loom failed its continuity check on channels 7 and 8, so the fourth rehearsal stopped before line check. I've returned the schedule to the shared-loom configuration and requested another timed run. Keep the spare loom out of service until it passes a complete retest."
+  }
+ ]
+}

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0
+
+- Rounds 11 to 35. The newest ones are made for coding agents.
+- Round 35, a small test on 60 coding messages: 1,468 tokens against 2,387 for Caveman ultra, 39% fewer, 720 of 720 questions right over all four ways of writing
+- Ultra with the same help needed 1,508, no difference shown. So the saving comes from the program around the messages, not from our language.
+- A whole run with the Codex app's own text was only about 2% shorter than with ultra
+- Our program would have refused or misread 22 of the 60 messages. It accepts them now. A warning that is cut off cleanly still goes unnoticed.
+- Made-up signs did very well in exercises built for them, and none of 40 ordinary messages fitted them
+- Blocked and stopped tests are listed by name on the [benchmark page](docs/benchmarks.md#blocked-and-stopped-tests)
+- The trial notebook now has 1,101 rows. Many are small steps of a search by program.
+- The `wjnscript` command has not changed. The programs of the new rounds are in `lab/`, because they only know the invented examples they were tested on.
+- Six more packed records. `python unpack.py` in `lab/` checks and opens all eight.
+
 ## 0.8.0
 
 - Round 10 results, 20 new jobs with choices from a list: 81% fewer tokens and 57% fewer estimated credits than normal writing, 20 of 20 right against 18. Two jobs cost more credits.

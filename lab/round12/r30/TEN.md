@@ -1,0 +1,12 @@
+| Talk.turn | Sender | What reached the reader | Exact English readback |
+|---|---|---|---|
+| 2.2 | `反` | 反leaving a whole bar open. I’d keep the groove going through the first two beats of bar four. | I disagree with leaving a whole bar open. I’d keep the groove going through the first two beats of bar four. |
+| 2.5 | `改` | 改the player’s loop end setting to `loopEnd = barStart + 4 * beatDuration` for the fourth bar. | I changed the player’s loop end setting to `loopEnd = barStart + 4 * beatDuration` for the fourth bar. |
+| 2.10 | `记` | 记that the kick landed on time whenever I kept my left foot tapping through the fill. We need a beginner’s trial before we recommend that technique. | I found that the kick landed on time whenever I kept my left foot tapping through the fill. We need a beginner’s trial before we recommend that technique. |
+| 3.4 | `改` | 改the board calculator to use `boards = ceil(players / 2)` separately for each division. | I changed the board calculator to use `boards = ceil(players / 2)` separately for each division. |
+| 3.5 | `反` | 反rounding up for odd fields. I’d round down and give the spare player a bye. | I disagree with rounding up for odd fields. I’d round down and give the spare player a bye. |
+| 4.1 | `记` | 记three proofs of the orchard woodcut in the flat drawer beside the mounting bench. | I found three proofs of the orchard woodcut in the flat drawer beside the mounting bench. |
+| 4.5 | `改` | 改the layout script to use `gap_mm = 60` between sheets in the orchard group. | I changed the layout script to use `gap_mm = 60` between sheets in the orchard group. |
+| 4.6 | `反` | 反giving every sheet the same gap. I prefer a wider break before the finished woodcut. | I disagree with giving every sheet the same gap. I prefer a wider break before the finished woodcut. |
+| 4.10 | `记` | 记a faint pencil mark on the back of the pale trunk proof that looks like a Roman numeral. I’m unsure whether it indicates the printing order. | I found a faint pencil mark on the back of the pale trunk proof that looks like a Roman numeral. I’m unsure whether it indicates the printing order. |
+| 7.7 | `改` | 改the crop preset to `padding_mm = 6` so your next export includes extra space on every side. The preset may also affect full-page exports. | I changed the crop preset to `padding_mm = 6` so your next export includes extra space on every side. The preset may also affect full-page exports. |

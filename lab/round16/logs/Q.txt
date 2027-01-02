@@ -1,0 +1,241 @@
+test_all_pairs_even (test_rill.TestRill.test_all_pairs_even) ... FAIL
+test_all_pairs_odd (test_rill.TestRill.test_all_pairs_odd) ... FAIL
+test_all_pairs_short (test_rill.TestRill.test_all_pairs_short) ... ok
+test_clean_label_newline (test_rill.TestRill.test_clean_label_newline) ... ok
+test_clean_label_spaces (test_rill.TestRill.test_clean_label_spaces) ... ok
+test_clean_label_tab (test_rill.TestRill.test_clean_label_tab) ... ok
+test_count_pages_exact (test_rill.TestRill.test_count_pages_exact) ... FAIL
+test_count_pages_partial (test_rill.TestRill.test_count_pages_partial) ... ok
+test_count_pages_zero (test_rill.TestRill.test_count_pages_zero) ... FAIL
+test_fill_level_default (test_rill.TestRill.test_fill_level_default) ... ok
+test_fill_level_positive (test_rill.TestRill.test_fill_level_positive) ... ok
+test_fill_level_zero (test_rill.TestRill.test_fill_level_zero) ... FAIL
+test_minute_slot_negative (test_rill.TestRill.test_minute_slot_negative) ... FAIL
+test_minute_slot_positive (test_rill.TestRill.test_minute_slot_positive) ... ok
+test_minute_slot_prior (test_rill.TestRill.test_minute_slot_prior) ... FAIL
+test_recent_pair_long (test_rill.TestRill.test_recent_pair_long) ... FAIL
+test_recent_pair_pair (test_rill.TestRill.test_recent_pair_pair) ... FAIL
+test_recent_pair_single (test_rill.TestRill.test_recent_pair_single) ... ok
+test_split_tag_empty (test_rill.TestRill.test_split_tag_empty) ... ok
+test_split_tag_nested (test_rill.TestRill.test_split_tag_nested) ... FAIL
+test_split_tag_simple (test_rill.TestRill.test_split_tag_simple) ... ok
+test_unique_labels_dupe (test_rill.TestRill.test_unique_labels_dupe) ... FAIL
+test_unique_labels_empty (test_rill.TestRill.test_unique_labels_empty) ... ok
+test_unique_labels_order (test_rill.TestRill.test_unique_labels_order) ... FAIL
+test_valid_level_boolean (test_rill.TestRill.test_valid_level_boolean) ... FAIL
+test_valid_level_edge (test_rill.TestRill.test_valid_level_edge) ... ok
+test_valid_level_negative (test_rill.TestRill.test_valid_level_negative) ... FAIL
+test_wrap_hour_before (test_rill.TestRill.test_wrap_hour_before) ... FAIL
+test_wrap_hour_day (test_rill.TestRill.test_wrap_hour_day) ... ok
+test_wrap_hour_midnight (test_rill.TestRill.test_wrap_hour_midnight) ... ok
+
+======================================================================
+FAIL: test_all_pairs_even (test_rill.TestRill.test_all_pairs_even)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 95, in test_all_pairs_even
+    self.assertEqual(all_pairs([1, 2, 3, 4]), [(1, 2), (2, 3), (3, 4)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(1, 2), (3, 4)] != [(1, 2), (2, 3), (3, 4)]
+
+First differing element 1:
+(3, 4)
+(2, 3)
+
+Second list contains 1 additional elements.
+First extra element 2:
+(3, 4)
+
+- [(1, 2), (3, 4)]
++ [(1, 2), (2, 3), (3, 4)]
+?          ++++++++
+
+
+======================================================================
+FAIL: test_all_pairs_odd (test_rill.TestRill.test_all_pairs_odd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 92, in test_all_pairs_odd
+    self.assertEqual(all_pairs([1, 2, 3]), [(1, 2), (2, 3)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(1, 2)] != [(1, 2), (2, 3)]
+
+Second list contains 1 additional elements.
+First extra element 1:
+(2, 3)
+
+- [(1, 2)]
++ [(1, 2), (2, 3)]
+
+======================================================================
+FAIL: test_count_pages_exact (test_rill.TestRill.test_count_pages_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 101, in test_count_pages_exact
+    self.assertEqual(count_pages(16), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+======================================================================
+FAIL: test_count_pages_zero (test_rill.TestRill.test_count_pages_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 104, in test_count_pages_zero
+    self.assertEqual(count_pages(0), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_fill_level_zero (test_rill.TestRill.test_fill_level_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 56, in test_fill_level_zero
+    self.assertEqual(fill_level(0), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 50 != 0
+
+======================================================================
+FAIL: test_minute_slot_negative (test_rill.TestRill.test_minute_slot_negative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 38, in test_minute_slot_negative
+    self.assertEqual(minute_slot(-1), -1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != -1
+
+======================================================================
+FAIL: test_minute_slot_prior (test_rill.TestRill.test_minute_slot_prior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 41, in test_minute_slot_prior
+    self.assertEqual(minute_slot(-61), -2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -1 != -2
+
+======================================================================
+FAIL: test_recent_pair_long (test_rill.TestRill.test_recent_pair_long)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 74, in test_recent_pair_long
+    self.assertEqual(recent_pair([1, 2, 3]), [2, 3])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [3] != [2, 3]
+
+First differing element 0:
+3
+2
+
+Second list contains 1 additional elements.
+First extra element 1:
+3
+
+- [3]
++ [2, 3]
+
+======================================================================
+FAIL: test_recent_pair_pair (test_rill.TestRill.test_recent_pair_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 77, in test_recent_pair_pair
+    self.assertEqual(recent_pair([5, 6]), [5, 6])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [6] != [5, 6]
+
+First differing element 0:
+6
+5
+
+Second list contains 1 additional elements.
+First extra element 1:
+6
+
+- [6]
++ [5, 6]
+
+======================================================================
+FAIL: test_split_tag_nested (test_rill.TestRill.test_split_tag_nested)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 29, in test_split_tag_nested
+    self.assertEqual(split_tag('k=a=b'), ['k', 'a=b'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['k', 'a', 'b'] != ['k', 'a=b']
+
+First differing element 1:
+'a'
+'a=b'
+
+First list contains 1 additional elements.
+First extra element 2:
+'b'
+
+- ['k', 'a', 'b']
+?         ^^^^
+
++ ['k', 'a=b']
+?         ^
+
+
+======================================================================
+FAIL: test_unique_labels_dupe (test_rill.TestRill.test_unique_labels_dupe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 86, in test_unique_labels_dupe
+    self.assertEqual(unique_labels(['b', 'a', 'b']), ['b', 'a'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['a', 'b'] != ['b', 'a']
+
+First differing element 0:
+'a'
+'b'
+
+- ['a', 'b']
++ ['b', 'a']
+
+======================================================================
+FAIL: test_unique_labels_order (test_rill.TestRill.test_unique_labels_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 83, in test_unique_labels_order
+    self.assertEqual(unique_labels(['z', 'a']), ['z', 'a'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['a', 'z'] != ['z', 'a']
+
+First differing element 0:
+'a'
+'z'
+
+- ['a', 'z']
++ ['z', 'a']
+
+======================================================================
+FAIL: test_valid_level_boolean (test_rill.TestRill.test_valid_level_boolean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 68, in test_valid_level_boolean
+    self.assertEqual(valid_level(True), False)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_valid_level_negative (test_rill.TestRill.test_valid_level_negative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 65, in test_valid_level_negative
+    self.assertEqual(valid_level(-1), False)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_wrap_hour_before (test_rill.TestRill.test_wrap_hour_before)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture\test_rill.py", line 47, in test_wrap_hour_before
+    self.assertEqual(wrap_hour(-1), 23)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 23
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.003s
+
+FAILED (failures=15)

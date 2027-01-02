@@ -1,6 +1,6 @@
-"""Check and open the packed records of rounds 9 and 10. Standard library only.
+"""Check and open the packed records of rounds 9 to 35. Standard library only.
 
-    python unpack.py            check both packs, then put every file back in its place
+    python unpack.py            check every pack, then put every file back in its place
     python unpack.py --check    check only, write nothing
 """
 import hashlib

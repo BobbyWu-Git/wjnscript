@@ -1,0 +1,60 @@
+order P ab
+test P AB
+finding P A2 the trim leaves tabs and newlines
+question P 05|I am unsure whether the tag value can contain another equals sign.
+finding P B6 splitting every equals sign breaks nested values
+ruling P A outer whitespace must be removed|Do not change whitespace inside a label.
+done Q
+order Q A
+test Q AB
+reason Q A trimming spaces alone left tabs in the labels
+ruling Q B only the first equals sign separates the value
+done R
+order R AB
+test R AB
+handoff R ab
+order R b
+finding R C2 truncation puts negative offsets in the next minute
+question R 08
+finding R D6 taking the absolute value reverses offsets before midnight
+ruling R C negative offsets must round down
+done S
+test S CD
+blocked S D the time zone fixture is missing|I did not test daylight saving transitions.
+order S 11,12
+done T
+test T CD
+handoff T
+order T c
+finding T E2 a valid zero becomes the default level
+ruling T E only missing readings need a default
+question T 14|I am unsure whether zero ever represents missing data.
+done U
+test U EF
+finding U F6 booleans and negative values pass validation
+ruling U F booleans must never count as readings
+order U 17,18
+done V
+test V EF
+order V de
+finding V G2 the slice drops the older reading from each pair
+finding V H6 sorting changes the first appearance order
+ruling V H the first occurrence must set the order
+done W
+test W GH
+question W 23
+order W GH
+done X|I did not test the command-line interface.
+test X GH
+finding X I2J6 odd-length series lose overlapping pairs and exact multiples of eight get an extra page
+finding X J6 empty input produces a page
+ruling X I adjacent pairs must overlap
+blocked X J the export contract conflicts with the sample|Do not publish the export.
+order X IJ
+done Y
+test Y IJ
+ruling Y J an empty report needs zero pages
+done Z
+order Z *
+test Z *
+handoff Z *|Review only. You may not merge or publish.

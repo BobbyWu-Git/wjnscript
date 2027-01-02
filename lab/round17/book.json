@@ -1,0 +1,33 @@
+{
+ "version": "WJN35",
+ "anchor": "c86d4d4bfc4cbd3a00fac6c8542091b45bb57e3f",
+ "signs": {
+  "order": ">",
+  "question": "問",
+  "done": "+",
+  "blocked": "止",
+  "test": "=",
+  "finding": "!",
+  "reason": "改",
+  "handoff": "交",
+  "ruling": "-"
+ },
+ "words": {
+  "order": "run",
+  "question": "ask",
+  "done": "fixed",
+  "blocked": "blocked",
+  "test": "tested",
+  "finding": "bug",
+  "reason": "changed",
+  "handoff": "review",
+  "ruling": "reject"
+ },
+ "rules": {
+  "words": "WJN35, newest commit:\nrun clean clock\nask split_tag nested\ntested clean_label ok, split_tag fail nested\nbug split_tag: reason. Warnings and doubts in full sentences.\nAlso fixed, changed, reject, blocked, review patch, review log, run all",
+  "signs": "WJN35. >order 問question +done 止blocked =test !finding 改reason 交handoff -ruling. Then files, functions, or a function and its failed or wanted test cases. Bare 交 patch, * suite or log. :reason |warnings, doubts and \"not tested\" in full sentences. The commit is the newest.",
+  "rival": "Names: files, functions, a test case after its function. All means the suite. Unless told, the commit is the newest.",
+  "prose": "WJN35. One line: run, ask, fixed, changed, tested, bug, reject, blocked or review. Then files, functions, or a function and its test cases. Also all, patch, log. Reason after a colon. Warnings, doubts and \"not tested\" in full sentences at the end. The commit is the newest.",
+  "write_not": "WJN35, newest commit.\nWrite | Not\nrun clean clock | Run the tests for rill/clean.py, rill/clock.py\nask split_tag nested | Does test_split_tag_nested pass?\ntested clean_label ok, split_tag fail nested | test_split_tag_nested failed\nbug split_tag: reason. I did not test X. | n.t. X\nAlso fixed, changed, reject, blocked, review patch, review log, all."
+ }
+}

@@ -7,6 +7,8 @@ How agents write to each other, with fewer tokens. There are two parts:
 
 Both are experiments. The first makes the whole bill smaller for one kind of work. The second does not save anything yet.
 
+**Newest:** [messages between coding agents](../docs/benchmarks.md#round-35-messages-between-coding-agents), rounds 33 to 35. Shorter than Caveman ultra, but only because of the program around them.
+
 ## Round 10: the whole job
 
 Twenty new invented jobs on GPT-6.3 Astra at low effort, in the Codex app. Each job has two to seven review sheets, 58 in all. A sheet brings a changed table and two either-or choices, and each choice has to be filed in the right place.

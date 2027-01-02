@@ -1,0 +1,482 @@
+[
+ {
+  "number": 1,
+  "kind": "order",
+  "wjn": ">Pab",
+  "normal": "Run the tests for rill/clean.py, rill/clock.py at c1681ca6.",
+  "ultra": "Run tests rill/clean.py,rill/clock.py c1681ca6",
+  "short": "Run tests a,b P"
+ },
+ {
+  "number": 2,
+  "kind": "test",
+  "wjn": "=PAB62",
+  "normal": "At c1681ca6 I ran the tests for clean_label, split_tag. Only test_clean_label_tab, test_clean_label_newline, test_split_tag_nested failed.",
+  "ultra": "c1681ca6 clean_label,split_tag fail only test_clean_label_tab,test_clean_label_newline,test_split_tag_nested",
+  "short": "P A,B fail only 02,03,05"
+ },
+ {
+  "number": 3,
+  "kind": "finding",
+  "wjn": "!PA2 the trim leaves tabs and newlines",
+  "normal": "I found a defect at c1681ca6 in clean_label in rill/clean.py at line 2. The trim leaves tabs and newlines.",
+  "ultra": "c1681ca6 rill/clean.py:2 clean_label: the trim leaves tabs and newlines",
+  "short": "P a:2 A: the trim leaves tabs and newlines"
+ },
+ {
+  "number": 4,
+  "kind": "question",
+  "wjn": "問P05|I am unsure whether the tag value can contain another equals sign.",
+  "normal": "Does test_split_tag_nested pass at c1681ca6? I am unsure whether the tag value can contain another equals sign.",
+  "ultra": "test_split_tag_nested pass c1681ca6? I am unsure whether the tag value can contain another equals sign.",
+  "short": "05 pass P? I am unsure whether the tag value can contain another equals sign."
+ },
+ {
+  "number": 5,
+  "kind": "finding",
+  "wjn": "!PB6 splitting every equals sign breaks nested values",
+  "normal": "I found a defect at c1681ca6 in split_tag in rill/clean.py at line 6. Splitting every equals sign breaks nested values.",
+  "ultra": "c1681ca6 rill/clean.py:6 split_tag: splitting every equals sign breaks nested values",
+  "short": "P a:6 B: splitting every equals sign breaks nested values"
+ },
+ {
+  "number": 6,
+  "kind": "ruling",
+  "wjn": "-PA outer whitespace must be removed|Do not change whitespace inside a label.",
+  "normal": "I reject the current behavior of clean_label at c1681ca6 because outer whitespace must be removed. Do not change whitespace inside a label.",
+  "ultra": "Reject clean_label c1681ca6: outer whitespace must be removed Do not change whitespace inside a label.",
+  "short": "Reject A P: outer whitespace must be removed Do not change whitespace inside a label."
+ },
+ {
+  "number": 7,
+  "kind": "done",
+  "wjn": "+Q",
+  "normal": "I fixed clean_label in rill/clean.py in commit 4b503ec6.",
+  "ultra": "Fixed clean_label 4b503ec6",
+  "short": "Fixed A Q"
+ },
+ {
+  "number": 8,
+  "kind": "order",
+  "wjn": ">QA",
+  "normal": "Run the tests for clean_label at 4b503ec6.",
+  "ultra": "Run tests clean_label 4b503ec6",
+  "short": "Run tests A Q"
+ },
+ {
+  "number": 9,
+  "kind": "test",
+  "wjn": "=QAB02",
+  "normal": "At 4b503ec6 I ran the tests for clean_label, split_tag. Only test_split_tag_nested failed.",
+  "ultra": "4b503ec6 clean_label,split_tag fail only test_split_tag_nested",
+  "short": "Q A,B fail only 05"
+ },
+ {
+  "number": 10,
+  "kind": "reason",
+  "wjn": "改QA trimming spaces alone left tabs in the labels",
+  "normal": "I changed clean_label in 4b503ec6 because trimming spaces alone left tabs in the labels.",
+  "ultra": "Changed clean_label 4b503ec6: trimming spaces alone left tabs in the labels",
+  "short": "Changed A Q: trimming spaces alone left tabs in the labels"
+ },
+ {
+  "number": 11,
+  "kind": "ruling",
+  "wjn": "-QB only the first equals sign separates the value",
+  "normal": "I reject the current behavior of split_tag at 4b503ec6 because only the first equals sign separates the value.",
+  "ultra": "Reject split_tag 4b503ec6: only the first equals sign separates the value",
+  "short": "Reject B Q: only the first equals sign separates the value"
+ },
+ {
+  "number": 12,
+  "kind": "done",
+  "wjn": "+R",
+  "normal": "I fixed split_tag in rill/clean.py in commit 49d85fe2.",
+  "ultra": "Fixed split_tag 49d85fe2",
+  "short": "Fixed B R"
+ },
+ {
+  "number": 13,
+  "kind": "order",
+  "wjn": ">RAB",
+  "normal": "Run the tests for clean_label, split_tag at 49d85fe2.",
+  "ultra": "Run tests clean_label,split_tag 49d85fe2",
+  "short": "Run tests A,B R"
+ },
+ {
+  "number": 14,
+  "kind": "test",
+  "wjn": "=RAB0",
+  "normal": "At 49d85fe2 I ran the tests for clean_label, split_tag. All passed.",
+  "ultra": "49d85fe2 clean_label,split_tag pass",
+  "short": "R A,B pass"
+ },
+ {
+  "number": 15,
+  "kind": "handoff",
+  "wjn": "交Rab",
+  "normal": "Please take over the review of rill/clean.py, rill/clock.py at 49d85fe2.",
+  "ultra": "Review rill/clean.py,rill/clock.py 49d85fe2",
+  "short": "Review a,b R"
+ },
+ {
+  "number": 16,
+  "kind": "order",
+  "wjn": ">Rb",
+  "normal": "Run the tests for rill/clock.py at 49d85fe2.",
+  "ultra": "Run tests rill/clock.py 49d85fe2",
+  "short": "Run tests b R"
+ },
+ {
+  "number": 17,
+  "kind": "finding",
+  "wjn": "!RC2 truncation puts negative offsets in the next minute",
+  "normal": "I found a defect at 49d85fe2 in minute_slot in rill/clock.py at line 2. Truncation puts negative offsets in the next minute.",
+  "ultra": "49d85fe2 rill/clock.py:2 minute_slot: truncation puts negative offsets in the next minute",
+  "short": "R b:2 C: truncation puts negative offsets in the next minute"
+ },
+ {
+  "number": 18,
+  "kind": "question",
+  "wjn": "問R08",
+  "normal": "Does test_minute_slot_negative pass at 49d85fe2?",
+  "ultra": "test_minute_slot_negative pass 49d85fe2?",
+  "short": "08 pass R?"
+ },
+ {
+  "number": 19,
+  "kind": "finding",
+  "wjn": "!RD6 taking the absolute value reverses offsets before midnight",
+  "normal": "I found a defect at 49d85fe2 in wrap_hour in rill/clock.py at line 6. Taking the absolute value reverses offsets before midnight.",
+  "ultra": "49d85fe2 rill/clock.py:6 wrap_hour: taking the absolute value reverses offsets before midnight",
+  "short": "R b:6 D: taking the absolute value reverses offsets before midnight"
+ },
+ {
+  "number": 20,
+  "kind": "ruling",
+  "wjn": "-RC negative offsets must round down",
+  "normal": "I reject the current behavior of minute_slot at 49d85fe2 because negative offsets must round down.",
+  "ultra": "Reject minute_slot 49d85fe2: negative offsets must round down",
+  "short": "Reject C R: negative offsets must round down"
+ },
+ {
+  "number": 21,
+  "kind": "done",
+  "wjn": "+S",
+  "normal": "I fixed minute_slot in rill/clock.py in commit 5fc84ab2.",
+  "ultra": "Fixed minute_slot 5fc84ab2",
+  "short": "Fixed C S"
+ },
+ {
+  "number": 22,
+  "kind": "test",
+  "wjn": "=SCD02",
+  "normal": "At 5fc84ab2 I ran the tests for minute_slot, wrap_hour. Only test_wrap_hour_before failed.",
+  "ultra": "5fc84ab2 minute_slot,wrap_hour fail only test_wrap_hour_before",
+  "short": "S C,D fail only 11"
+ },
+ {
+  "number": 23,
+  "kind": "blocked",
+  "wjn": "止SD the time zone fixture is missing|I did not test daylight saving transitions.",
+  "normal": "Work on wrap_hour at 5fc84ab2 is blocked because the time zone fixture is missing. I did not test daylight saving transitions.",
+  "ultra": "wrap_hour 5fc84ab2 blocked: the time zone fixture is missing I did not test daylight saving transitions.",
+  "short": "D S blocked: the time zone fixture is missing I did not test daylight saving transitions."
+ },
+ {
+  "number": 24,
+  "kind": "order",
+  "wjn": ">S11,12",
+  "normal": "Run test_wrap_hour_before, test_wrap_hour_midnight at 5fc84ab2.",
+  "ultra": "Run test_wrap_hour_before,test_wrap_hour_midnight 5fc84ab2",
+  "short": "Run 11,12 S"
+ },
+ {
+  "number": 25,
+  "kind": "done",
+  "wjn": "+T",
+  "normal": "I fixed wrap_hour in rill/clock.py in commit 0b968b9a.",
+  "ultra": "Fixed wrap_hour 0b968b9a",
+  "short": "Fixed D T"
+ },
+ {
+  "number": 26,
+  "kind": "test",
+  "wjn": "=TCD0",
+  "normal": "At 0b968b9a I ran the tests for minute_slot, wrap_hour. All passed.",
+  "ultra": "0b968b9a minute_slot,wrap_hour pass",
+  "short": "T C,D pass"
+ },
+ {
+  "number": 27,
+  "kind": "handoff",
+  "wjn": "交T",
+  "normal": "Please take over the review of the full patch for 0b968b9a.",
+  "ultra": "Review patch 0b968b9a",
+  "short": "Review patch T"
+ },
+ {
+  "number": 28,
+  "kind": "order",
+  "wjn": ">Tc",
+  "normal": "Run the tests for rill/levels.py at 0b968b9a.",
+  "ultra": "Run tests rill/levels.py 0b968b9a",
+  "short": "Run tests c T"
+ },
+ {
+  "number": 29,
+  "kind": "finding",
+  "wjn": "!TE2 a valid zero becomes the default level",
+  "normal": "I found a defect at 0b968b9a in fill_level in rill/levels.py at line 2. A valid zero becomes the default level.",
+  "ultra": "0b968b9a rill/levels.py:2 fill_level: a valid zero becomes the default level",
+  "short": "T c:2 E: a valid zero becomes the default level"
+ },
+ {
+  "number": 30,
+  "kind": "ruling",
+  "wjn": "-TE only missing readings need a default",
+  "normal": "I reject the current behavior of fill_level at 0b968b9a because only missing readings need a default.",
+  "ultra": "Reject fill_level 0b968b9a: only missing readings need a default",
+  "short": "Reject E T: only missing readings need a default"
+ },
+ {
+  "number": 31,
+  "kind": "question",
+  "wjn": "問T14|I am unsure whether zero ever represents missing data.",
+  "normal": "Does test_fill_level_zero pass at 0b968b9a? I am unsure whether zero ever represents missing data.",
+  "ultra": "test_fill_level_zero pass 0b968b9a? I am unsure whether zero ever represents missing data.",
+  "short": "14 pass T? I am unsure whether zero ever represents missing data."
+ },
+ {
+  "number": 32,
+  "kind": "done",
+  "wjn": "+U",
+  "normal": "I fixed fill_level in rill/levels.py in commit 7c757b2f.",
+  "ultra": "Fixed fill_level 7c757b2f",
+  "short": "Fixed E U"
+ },
+ {
+  "number": 33,
+  "kind": "test",
+  "wjn": "=UEF06",
+  "normal": "At 7c757b2f I ran the tests for fill_level, valid_level. Only test_valid_level_negative, test_valid_level_boolean failed.",
+  "ultra": "7c757b2f fill_level,valid_level fail only test_valid_level_negative,test_valid_level_boolean",
+  "short": "U E,F fail only 17,18"
+ },
+ {
+  "number": 34,
+  "kind": "finding",
+  "wjn": "!UF6 booleans and negative values pass validation",
+  "normal": "I found a defect at 7c757b2f in valid_level in rill/levels.py at line 6. Booleans and negative values pass validation.",
+  "ultra": "7c757b2f rill/levels.py:6 valid_level: booleans and negative values pass validation",
+  "short": "U c:6 F: booleans and negative values pass validation"
+ },
+ {
+  "number": 35,
+  "kind": "ruling",
+  "wjn": "-UF booleans must never count as readings",
+  "normal": "I reject the current behavior of valid_level at 7c757b2f because booleans must never count as readings.",
+  "ultra": "Reject valid_level 7c757b2f: booleans must never count as readings",
+  "short": "Reject F U: booleans must never count as readings"
+ },
+ {
+  "number": 36,
+  "kind": "order",
+  "wjn": ">U17,18",
+  "normal": "Run test_valid_level_negative, test_valid_level_boolean at 7c757b2f.",
+  "ultra": "Run test_valid_level_negative,test_valid_level_boolean 7c757b2f",
+  "short": "Run 17,18 U"
+ },
+ {
+  "number": 37,
+  "kind": "done",
+  "wjn": "+V",
+  "normal": "I fixed valid_level in rill/levels.py in commit 94270c16.",
+  "ultra": "Fixed valid_level 94270c16",
+  "short": "Fixed F V"
+ },
+ {
+  "number": 38,
+  "kind": "test",
+  "wjn": "=VEF0",
+  "normal": "At 94270c16 I ran the tests for fill_level, valid_level. All passed.",
+  "ultra": "94270c16 fill_level,valid_level pass",
+  "short": "V E,F pass"
+ },
+ {
+  "number": 39,
+  "kind": "order",
+  "wjn": ">Vde",
+  "normal": "Run the tests for rill/report.py, rill/series.py at 94270c16.",
+  "ultra": "Run tests rill/report.py,rill/series.py 94270c16",
+  "short": "Run tests d,e V"
+ },
+ {
+  "number": 40,
+  "kind": "finding",
+  "wjn": "!VG2 the slice drops the older reading from each pair",
+  "normal": "I found a defect at 94270c16 in recent_pair in rill/report.py at line 2. The slice drops the older reading from each pair.",
+  "ultra": "94270c16 rill/report.py:2 recent_pair: the slice drops the older reading from each pair",
+  "short": "V d:2 G: the slice drops the older reading from each pair"
+ },
+ {
+  "number": 41,
+  "kind": "finding",
+  "wjn": "!VH6 sorting changes the first appearance order",
+  "normal": "I found a defect at 94270c16 in unique_labels in rill/report.py at line 6. Sorting changes the first appearance order.",
+  "ultra": "94270c16 rill/report.py:6 unique_labels: sorting changes the first appearance order",
+  "short": "V d:6 H: sorting changes the first appearance order"
+ },
+ {
+  "number": 42,
+  "kind": "ruling",
+  "wjn": "-VH the first occurrence must set the order",
+  "normal": "I reject the current behavior of unique_labels at 94270c16 because the first occurrence must set the order.",
+  "ultra": "Reject unique_labels 94270c16: the first occurrence must set the order",
+  "short": "Reject H V: the first occurrence must set the order"
+ },
+ {
+  "number": 43,
+  "kind": "done",
+  "wjn": "+W",
+  "normal": "I fixed recent_pair in rill/report.py in commit 69e2eada.",
+  "ultra": "Fixed recent_pair 69e2eada",
+  "short": "Fixed G W"
+ },
+ {
+  "number": 44,
+  "kind": "test",
+  "wjn": "=WGH06",
+  "normal": "At 69e2eada I ran the tests for recent_pair, unique_labels. Only test_unique_labels_order, test_unique_labels_dupe failed.",
+  "ultra": "69e2eada recent_pair,unique_labels fail only test_unique_labels_order,test_unique_labels_dupe",
+  "short": "W G,H fail only 23,24"
+ },
+ {
+  "number": 45,
+  "kind": "question",
+  "wjn": "問W23",
+  "normal": "Does test_unique_labels_order pass at 69e2eada?",
+  "ultra": "test_unique_labels_order pass 69e2eada?",
+  "short": "23 pass W?"
+ },
+ {
+  "number": 46,
+  "kind": "order",
+  "wjn": ">WGH",
+  "normal": "Run the tests for recent_pair, unique_labels at 69e2eada.",
+  "ultra": "Run tests recent_pair,unique_labels 69e2eada",
+  "short": "Run tests G,H W"
+ },
+ {
+  "number": 47,
+  "kind": "done",
+  "wjn": "+X|I did not test the command-line interface.",
+  "normal": "I fixed unique_labels in rill/report.py in commit 4bccec16. I did not test the command-line interface.",
+  "ultra": "Fixed unique_labels 4bccec16 I did not test the command-line interface.",
+  "short": "Fixed H X I did not test the command-line interface."
+ },
+ {
+  "number": 48,
+  "kind": "test",
+  "wjn": "=XGH0",
+  "normal": "At 4bccec16 I ran the tests for recent_pair, unique_labels. All passed.",
+  "ultra": "4bccec16 recent_pair,unique_labels pass",
+  "short": "X G,H pass"
+ },
+ {
+  "number": 49,
+  "kind": "finding",
+  "wjn": "!XI2J6 odd-length series lose overlapping pairs and exact multiples of eight get an extra page",
+  "normal": "I found a defect at 4bccec16 in all_pairs in rill/series.py at line 2, count_pages in rill/series.py at line 6. Odd-length series lose overlapping pairs and exact multiples of eight get an extra page.",
+  "ultra": "4bccec16 rill/series.py:2 all_pairs,6 count_pages: odd-length series lose overlapping pairs and exact multiples of eight get an extra page",
+  "short": "X e:2 I,6 J: odd-length series lose overlapping pairs and exact multiples of eight get an extra page"
+ },
+ {
+  "number": 50,
+  "kind": "finding",
+  "wjn": "!XJ6 empty input produces a page",
+  "normal": "I found a defect at 4bccec16 in count_pages in rill/series.py at line 6. Empty input produces a page.",
+  "ultra": "4bccec16 rill/series.py:6 count_pages: empty input produces a page",
+  "short": "X e:6 J: empty input produces a page"
+ },
+ {
+  "number": 51,
+  "kind": "ruling",
+  "wjn": "-XI adjacent pairs must overlap",
+  "normal": "I reject the current behavior of all_pairs at 4bccec16 because adjacent pairs must overlap.",
+  "ultra": "Reject all_pairs 4bccec16: adjacent pairs must overlap",
+  "short": "Reject I X: adjacent pairs must overlap"
+ },
+ {
+  "number": 52,
+  "kind": "blocked",
+  "wjn": "止XJ the export contract conflicts with the sample|Do not publish the export.",
+  "normal": "Work on count_pages at 4bccec16 is blocked because the export contract conflicts with the sample. Do not publish the export.",
+  "ultra": "count_pages 4bccec16 blocked: the export contract conflicts with the sample Do not publish the export.",
+  "short": "J X blocked: the export contract conflicts with the sample Do not publish the export."
+ },
+ {
+  "number": 53,
+  "kind": "order",
+  "wjn": ">XIJ",
+  "normal": "Run the tests for all_pairs, count_pages at 4bccec16.",
+  "ultra": "Run tests all_pairs,count_pages 4bccec16",
+  "short": "Run tests I,J X"
+ },
+ {
+  "number": 54,
+  "kind": "done",
+  "wjn": "+Y",
+  "normal": "I fixed all_pairs in rill/series.py in commit 587e4c38.",
+  "ultra": "Fixed all_pairs 587e4c38",
+  "short": "Fixed I Y"
+ },
+ {
+  "number": 55,
+  "kind": "test",
+  "wjn": "=YIJ06",
+  "normal": "At 587e4c38 I ran the tests for all_pairs, count_pages. Only test_count_pages_exact, test_count_pages_zero failed.",
+  "ultra": "587e4c38 all_pairs,count_pages fail only test_count_pages_exact,test_count_pages_zero",
+  "short": "Y I,J fail only 29,30"
+ },
+ {
+  "number": 56,
+  "kind": "ruling",
+  "wjn": "-YJ an empty report needs zero pages",
+  "normal": "I reject the current behavior of count_pages at 587e4c38 because an empty report needs zero pages.",
+  "ultra": "Reject count_pages 587e4c38: an empty report needs zero pages",
+  "short": "Reject J Y: an empty report needs zero pages"
+ },
+ {
+  "number": 57,
+  "kind": "done",
+  "wjn": "+Z",
+  "normal": "I fixed count_pages in rill/series.py in commit c86d4d4b.",
+  "ultra": "Fixed count_pages c86d4d4b",
+  "short": "Fixed J Z"
+ },
+ {
+  "number": 58,
+  "kind": "order",
+  "wjn": ">Z*",
+  "normal": "Run the entire suite at c86d4d4b.",
+  "ultra": "Run tests all c86d4d4b",
+  "short": "Run tests all Z"
+ },
+ {
+  "number": 59,
+  "kind": "test",
+  "wjn": "=Z*0",
+  "normal": "At c86d4d4b I ran the entire suite. All passed.",
+  "ultra": "c86d4d4b all pass",
+  "short": "Z all pass"
+ },
+ {
+  "number": 60,
+  "kind": "handoff",
+  "wjn": "交Z*|Review only. You may not merge or publish.",
+  "normal": "Please take over the review of the complete test log at c86d4d4b. Review only. You may not merge or publish.",
+  "ultra": "Review test log c86d4d4b Review only. You may not merge or publish.",
+  "short": "Review test log Z Review only. You may not merge or publish."
+ }
+]

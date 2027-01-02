@@ -69,7 +69,8 @@ Compare only like suites, counters, scopes and grading methods. [Early client to
 Exchange counts include instructions, questions, lookups and replies. Client counts also include wrapper overhead.
 Round 7 (R7) counts whole jobs. There, full means normal writing without any instruction, and right means jobs done. R7-new is the frozen test. R7-dev and R7-tools came before it. R7-diagnostic and R7-value came after it, on the same jobs.
 Round 8 (R8) works the same way. R8-new is the frozen test, R8-diagnostic came after it. These rows count whole jobs. Tokens per handover are on the [Talk page](../talk/README.md#round-8-tokens-per-handover).
-Rounds 9 and 10 (R9, R10) count whole jobs too. "new" is the frozen test, "dev" the practice before it, "review" the code reviews. Rows named "without" leave out one part of the method. Their replies are packed, [here is how to open them](../lab/RECORDS.md).
+Rounds 9 and 10 (R9, R10) count whole jobs too. "new" is the frozen test, "dev" the practice before it, "review" the code reviews. Rows named "without" leave out one part of the method. Their replies are packed, like all later ones, [here is how to open them](../lab/RECORDS.md).
+Rounds 30, 31 and 35 (R30, R31, R35) count messages, not jobs. Full means normal writing. Client rows count whole runs. The R35 exchange rows count the rules, the messages written and the messages read, without the questions. Right means questions about the messages in R35, and messages understood in R30 and R31.
 See [trials](../docs/trials.md) for controls and [contributing](../CONTRIBUTING.md) to add a row.
 
 | Date | By | Suite | Program | Reader | Count | Tokens | Kept | Right | Grade | Cost | Replies |

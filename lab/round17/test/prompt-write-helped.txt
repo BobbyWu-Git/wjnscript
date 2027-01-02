@@ -1,0 +1,68 @@
+You are a coding agent. Send the facts below to another agent, one message for each record. Use no tools. Keep every fact. Where a record has "add word for word", end the message with that text unchanged.
+
+How to write:
+Caveman ultra: drop articles, filler and hedging. Fragments OK. Strip conjunctions when cause and effect stay clear. One word when one word is enough. State each fact once. No invented abbreviations, no arrows. Function names, numbers and errors exact. Never drop not, never, no, only. Names: files, functions, a test case after its function. All means the suite. Unless told, the commit is the newest. Example of a test case: split_tag nested. Leave the commit out, the program adds it.
+
+Records:
+{"n": 1, "commit": "c1681ca6", "kind": "please run tests", "which": ["rill/clean.py", "rill/clock.py"]}
+{"n": 2, "commit": "c1681ca6", "kind": "test result", "which": ["clean_label", "split_tag"], "failed": ["test_clean_label_tab", "test_clean_label_newline", "test_split_tag_nested"]}
+{"n": 3, "commit": "c1681ca6", "kind": "fault discovered", "which": ["clean_label"], "cause": "the trim leaves tabs and newlines"}
+{"n": 4, "commit": "c1681ca6", "kind": "question: does it pass", "which": ["test_split_tag_nested"], "add word for word": "I am unsure whether the tag value can contain another equals sign."}
+{"n": 5, "commit": "c1681ca6", "kind": "fault discovered", "which": ["split_tag"], "cause": "splitting every equals sign breaks nested values"}
+{"n": 6, "commit": "c1681ca6", "kind": "current behavior not accepted", "which": ["clean_label"], "cause": "outer whitespace must be removed", "add word for word": "Do not change whitespace inside a label."}
+{"n": 7, "commit": "4b503ec6", "kind": "function was repaired", "which": ["clean_label"]}
+{"n": 8, "commit": "4b503ec6", "kind": "please run tests", "which": ["clean_label"]}
+{"n": 9, "commit": "4b503ec6", "kind": "test result", "which": ["clean_label", "split_tag"], "failed": ["test_split_tag_nested"]}
+{"n": 10, "commit": "4b503ec6", "kind": "why the code was altered", "which": ["clean_label"], "cause": "trimming spaces alone left tabs in the labels"}
+{"n": 11, "commit": "4b503ec6", "kind": "current behavior not accepted", "which": ["split_tag"], "cause": "only the first equals sign separates the value"}
+{"n": 12, "commit": "49d85fe2", "kind": "function was repaired", "which": ["split_tag"]}
+{"n": 13, "commit": "49d85fe2", "kind": "please run tests", "which": ["clean_label", "split_tag"]}
+{"n": 14, "commit": "49d85fe2", "kind": "test result", "which": ["clean_label", "split_tag"], "failed": []}
+{"n": 15, "commit": "49d85fe2", "kind": "please take over the review", "which": ["rill/clean.py", "rill/clock.py"]}
+{"n": 16, "commit": "49d85fe2", "kind": "please run tests", "which": ["rill/clock.py"]}
+{"n": 17, "commit": "49d85fe2", "kind": "fault discovered", "which": ["minute_slot"], "cause": "truncation puts negative offsets in the next minute"}
+{"n": 18, "commit": "49d85fe2", "kind": "question: does it pass", "which": ["test_minute_slot_negative"]}
+{"n": 19, "commit": "49d85fe2", "kind": "fault discovered", "which": ["wrap_hour"], "cause": "taking the absolute value reverses offsets before midnight"}
+{"n": 20, "commit": "49d85fe2", "kind": "current behavior not accepted", "which": ["minute_slot"], "cause": "negative offsets must round down"}
+{"n": 21, "commit": "5fc84ab2", "kind": "function was repaired", "which": ["minute_slot"]}
+{"n": 22, "commit": "5fc84ab2", "kind": "test result", "which": ["minute_slot", "wrap_hour"], "failed": ["test_wrap_hour_before"]}
+{"n": 23, "commit": "5fc84ab2", "kind": "work cannot go on", "which": ["wrap_hour"], "cause": "the time zone fixture is missing", "add word for word": "I did not test daylight saving transitions."}
+{"n": 24, "commit": "5fc84ab2", "kind": "please run tests", "which": ["test_wrap_hour_before", "test_wrap_hour_midnight"]}
+{"n": 25, "commit": "0b968b9a", "kind": "function was repaired", "which": ["wrap_hour"]}
+{"n": 26, "commit": "0b968b9a", "kind": "test result", "which": ["minute_slot", "wrap_hour"], "failed": []}
+{"n": 27, "commit": "0b968b9a", "kind": "please take over the review", "which": "full patch"}
+{"n": 28, "commit": "0b968b9a", "kind": "please run tests", "which": ["rill/levels.py"]}
+{"n": 29, "commit": "0b968b9a", "kind": "fault discovered", "which": ["fill_level"], "cause": "a valid zero becomes the default level"}
+{"n": 30, "commit": "0b968b9a", "kind": "current behavior not accepted", "which": ["fill_level"], "cause": "only missing readings need a default"}
+{"n": 31, "commit": "0b968b9a", "kind": "question: does it pass", "which": ["test_fill_level_zero"], "add word for word": "I am unsure whether zero ever represents missing data."}
+{"n": 32, "commit": "7c757b2f", "kind": "function was repaired", "which": ["fill_level"]}
+{"n": 33, "commit": "7c757b2f", "kind": "test result", "which": ["fill_level", "valid_level"], "failed": ["test_valid_level_negative", "test_valid_level_boolean"]}
+{"n": 34, "commit": "7c757b2f", "kind": "fault discovered", "which": ["valid_level"], "cause": "booleans and negative values pass validation"}
+{"n": 35, "commit": "7c757b2f", "kind": "current behavior not accepted", "which": ["valid_level"], "cause": "booleans must never count as readings"}
+{"n": 36, "commit": "7c757b2f", "kind": "please run tests", "which": ["test_valid_level_negative", "test_valid_level_boolean"]}
+{"n": 37, "commit": "94270c16", "kind": "function was repaired", "which": ["valid_level"]}
+{"n": 38, "commit": "94270c16", "kind": "test result", "which": ["fill_level", "valid_level"], "failed": []}
+{"n": 39, "commit": "94270c16", "kind": "please run tests", "which": ["rill/report.py", "rill/series.py"]}
+{"n": 40, "commit": "94270c16", "kind": "fault discovered", "which": ["recent_pair"], "cause": "the slice drops the older reading from each pair"}
+{"n": 41, "commit": "94270c16", "kind": "fault discovered", "which": ["unique_labels"], "cause": "sorting changes the first appearance order"}
+{"n": 42, "commit": "94270c16", "kind": "current behavior not accepted", "which": ["unique_labels"], "cause": "the first occurrence must set the order"}
+{"n": 43, "commit": "69e2eada", "kind": "function was repaired", "which": ["recent_pair"]}
+{"n": 44, "commit": "69e2eada", "kind": "test result", "which": ["recent_pair", "unique_labels"], "failed": ["test_unique_labels_order", "test_unique_labels_dupe"]}
+{"n": 45, "commit": "69e2eada", "kind": "question: does it pass", "which": ["test_unique_labels_order"]}
+{"n": 46, "commit": "69e2eada", "kind": "please run tests", "which": ["recent_pair", "unique_labels"]}
+{"n": 47, "commit": "4bccec16", "kind": "function was repaired", "which": ["unique_labels"], "add word for word": "I did not test the command-line interface."}
+{"n": 48, "commit": "4bccec16", "kind": "test result", "which": ["recent_pair", "unique_labels"], "failed": []}
+{"n": 49, "commit": "4bccec16", "kind": "fault discovered", "which": ["all_pairs", "count_pages"], "cause": "odd-length series lose overlapping pairs and exact multiples of eight get an extra page"}
+{"n": 50, "commit": "4bccec16", "kind": "fault discovered", "which": ["count_pages"], "cause": "empty input produces a page"}
+{"n": 51, "commit": "4bccec16", "kind": "current behavior not accepted", "which": ["all_pairs"], "cause": "adjacent pairs must overlap"}
+{"n": 52, "commit": "4bccec16", "kind": "work cannot go on", "which": ["count_pages"], "cause": "the export contract conflicts with the sample", "add word for word": "Do not publish the export."}
+{"n": 53, "commit": "4bccec16", "kind": "please run tests", "which": ["all_pairs", "count_pages"]}
+{"n": 54, "commit": "587e4c38", "kind": "function was repaired", "which": ["all_pairs"]}
+{"n": 55, "commit": "587e4c38", "kind": "test result", "which": ["all_pairs", "count_pages"], "failed": ["test_count_pages_exact", "test_count_pages_zero"]}
+{"n": 56, "commit": "587e4c38", "kind": "current behavior not accepted", "which": ["count_pages"], "cause": "an empty report needs zero pages"}
+{"n": 57, "commit": "c86d4d4b", "kind": "function was repaired", "which": ["count_pages"]}
+{"n": 58, "commit": "c86d4d4b", "kind": "please run tests", "which": "entire suite"}
+{"n": 59, "commit": "c86d4d4b", "kind": "test result", "which": "entire suite", "failed": []}
+{"n": 60, "commit": "c86d4d4b", "kind": "please take over the review", "which": "complete test log", "add word for word": "Review only. You may not merge or publish."}
+
+Reply with 60 numbered lines only, one message a line, such as "1. ...".

@@ -3,6 +3,12 @@ import sys
 
 def main():
     args=sys.argv[1:]
+    if args and args[0] in ('pack','unpack','book','verify'):
+        import wjnpacket
+        return wjnpacket.cli(args)
+    if args[:1]==["print"]:
+        import wjnspeech
+        return wjnspeech.cli(args[1:])
     if args[:1]==["plan"]:
         import wjnplan
         return wjnplan.cli(args[1:])
@@ -38,6 +44,8 @@ def main():
         import wjnledger
         return wjnledger.cli(args[1:])
     if args[:1] in (["-h"],["--help"]):
+        print("wjnscript book | pack SOURCE | unpack PACKET | verify PACKET RECEIPT")
+        print("wjnscript print JOURNAL [--side source|wire|received] [--number N]")
         print("wjnscript plan EVENTS [--delay N] [--multiple]")
         print("wjnscript batch MANIFEST PRIVATE-SHEET --log LOG")
         print("wjnscript file MANIFEST PRIVATE-SHEET --log LOG")

@@ -1,0 +1,9 @@
+# Round 12 onward
+
+Keep the six fixed sender and receiver roles and all coverage, token and literal checks. Use a new set commissioned after each freeze, without sending a key or previously sealed text to a cloud worker. The only inputs to an author are an invented theme, requested speech acts and neutral production requirements. The reference, including the action and protective text, is kept by the local scorer. New conversations are independent jobs, not a paired difference from the previous set.
+
+Round 11 had malformed 18-item grading replies. Reduce the blind grading batch to six without regrading any earlier test. A bad grade string still fails that entire grading batch. A refused or unanswered assignment puts that page aside in *all* arms. Record existing receipts on it separately. Such a set cannot pass the original bar. No tuning or resubmission of a blocked prompt. All other turns keep their first replies. The experiment stops new calls at a weekly reading of 70 or more, with attempted work retained.
+
+The first follow-up focuses on the largest prior gap, history summaries. Give the development writers a stronger pressure for short output, use the same proxy, keep data-specific instructions out of the book, and address ambiguity on each fresh challenge before commissioning cases. Any new problem family after two stagnant rounds is named in its own agenda.
+
+Each generation uses different samples, so only compare candidates against their peers in a generation. Six pairwise recombinations of the leading four pass through three cycles. A winner is a participant in the live test, not a proven improvement. Results concern the entire tested protocol including its reader. All counters and bills are retained. Rank the progress by the new gap and show when the case mix or coverage makes a clean comparison impossible.

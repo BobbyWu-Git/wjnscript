@@ -38,6 +38,14 @@ Files: `talk/`, `results/`
 Run jobs like those of round 10 with a model we haven't used, with normal writing next to it, and count everything. [The records](../lab/RECORDS.md) hold the 20 jobs. They are public, so results on them are practice.
 Files: `lab/RECORDS.md`, `results/`
 
-### 10. Test another log reader
+### 10. Notice a lost warning
+In round 35 a message like `reject clean_label: reason. Do not change whitespace inside a label.` is still complete when the last sentence is lost. Let the sending program record, outside the text, that a warning belongs to the message, and let the reading program refuse the message without it.
+Files: `lab/r35_codec.py`, `lab/audit35.py`
+
+### 11. Coding messages in a real repository
+The round 35 program refuses every layout but its own. Make it read the names, files and tests of an open source project, and count the 60 kinds of messages again.
+Files: `lab/r34_codec.py`, `lab/r35_codec.py`
+
+### 12. Test another log reader
 Run the ten round 6 logs with a model we haven't used. [Contributing](../CONTRIBUTING.md#score-it-with-a-model) shows how.
 Files: `results/`

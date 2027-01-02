@@ -110,7 +110,38 @@ class Pages(unittest.TestCase):
         for name, body in re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", page, re.M | re.S):
             if name in parts:
                 self.assertEqual(len(re.findall(r"^\| \d+ \|", body, re.M)), int(parts[name]), name)
-        self.assertEqual(sum(map(int, parts.values())), 393)
+        self.assertEqual(sum(map(int, parts.values())), 1101)
+
+    def test_coding_messages_come_from_the_lab(self):
+        table = json.loads((ROOT / "lab/round17/test/table.json").read_bytes())
+        front, bench, release = ((ROOT / p).read_text(encoding="utf-8").replace("**", "")
+                                 for p in ("README.md", "docs/benchmarks.md", "docs/releases/v0.9.0.md"))
+        arms = [table[a] for a in ("normal", "ultra", "helped", "wjn")]
+        for label, x in zip(("Normal English", "Caveman ultra", "Caveman ultra with the same help", "WJNscript"), arms, strict=True):
+            self.assertEqual((x["wrong_read"], sum(x["wrong_write"])), ([0, 0, 0], 0))
+            for page in (front, release):
+                self.assertIn(f"| {label} | {x['form']:,.0f} | 180 of 180 |", page)
+        for label, key in (("Written", "wrote"), ("Rules for writing", "write_rules"), ("Read, with rules", "read"), ("Together", "form"),
+                           ("A whole run each way, with everything Codex adds", "whole")):
+            self.assertIn(f"| {label} | " + " | ".join(f"{x[key]:,.0f}" for x in arms) + " |", bench)
+        ultra, ours = table["ultra"], table["wjn"]
+        self.assertEqual([round(100 - 100 * ours[k] / ultra[k]) for k in ("form", "whole")], [39, 2])
+        self.assertEqual([x["runs_write"] for x in arms], [3, 3, 1, 3])
+        self.assertEqual(ours["form_slips"], [22, 22, 22])
+        for word in ("not from our language", "only about 2% shorter", "blocked", "22 of the 60"):
+            self.assertIn(word, front)
+
+    def test_free_message_numbers_come_from_the_lab(self):
+        bench = (ROOT / "docs/benchmarks.md").read_text(encoding="utf-8")
+        facts = json.loads((ROOT / "lab/round13/score.json").read_bytes())
+        for arm in ("names", "mix"):
+            a, b, c = (facts[k] for k in (arm, "ultra", "normal"))
+            self.assertIn(f"| {a['both'][0]:,} | {b['both'][0]:,} | {c['both'][0]:,} | {a['right']}, {b['right']}, {c['right']} of 62 |", bench)
+        for arm in ("names", "normal", "ultra"):
+            self.assertIn(f"{facts[arm]['usage']['cli']:,}", bench)
+        coding = json.loads((ROOT / "lab/round17/cost.json").read_bytes())
+        for arm in ("words", "ultra", "ultra, same names, stamp and small reads"):
+            self.assertIn(f"{coding[arm]['total'][0]:,}", bench)
 
     def test_job_picture_comes_from_the_lab(self):
         data = json.loads((ROOT / "talk/jobs.json").read_bytes())
